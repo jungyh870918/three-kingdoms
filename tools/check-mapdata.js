@@ -195,5 +195,7 @@ for (let i = 0; i < labs.length; i++)
 near.sort((a, b) => a[2] - b[2]);
 line(`  ΔE(CIE76) 30 미만인 쌍 ${near.length}개`);
 near.forEach(([a, b, d]) => line(`    ${a} / ${b}   ΔE ${d}`));
-line('\n  ※ 시나리오 «안»에서는 색이 유일하다 —  js/game.js 가 CLAN_COLORS[i % 20] 을 쓰고');
-line('     시나리오당 세력은 최대 20 이다. 문제는 지각 거리와 런타임 생성 쪽이다.');
+line('\n  ※ 시작 시점에는 색이 유일하다 —  js/game.js 가 CLAN_COLORS[i % 20] 을 쓰고');
+line('     시나리오당 세력은 최대 20 이다.');
+line('     판 도중에 서던 세력이 색을 재사용하던 것은 Events.clanColor 로 막았다.');
+line('     그러므로 남은 문제는 위의 지각 거리뿐이다 —  작은 테두리에서는 더 붙는다.');

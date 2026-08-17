@@ -19,4 +19,8 @@ assets/portraits/bust/
 #  ── 결정 전까지 막아 둔다 ───────────────────────────────────────
 #  원화를 git-lfs 로 뺄지가 아직 미결이다. 그냥 넣으면 64MB 가 히스토리에 박히고
 #  나중에 lfs 로 옮겨도 되돌릴 수 없다. 정해지면 이 칸을 지운다.
+#
+#  지울 때 —  reports/ 는 통과시키지 말 것. 판단 재료가 쌓이는 곳이고 파생물이다
+#  (python3 scripts/portraits/marker_size_sheet.py 로 다시 나온다, 9.4MB).
+#  남길 것은 source/ 와 prompts/ · manifests/ 다.
 assets/
