@@ -359,7 +359,11 @@ scripts/portraits/   원화 초상 파이프라인 (개발용, 게임은 이것 
 data/            파이프라인 산출물 — 그릴 순서(portrait-roster.json) · 우선 40명
 docs/portrait-*.md   우선순위 · 화풍 규약 · 프롬프트 다듬기 · 파이프라인 점검
 docs/art-studio-*.md 아트 스튜디오와 주고받은 발주·회신 기록 (확정 사양이 아니다)
+docs/PROJECT_STATE.md 현재 상태 — 끝난 것 · 지시만 받은 것 · 미정 · 다음 작업 순서
 ```
+
+**다음에 이 저장소를 여는 사람은 [docs/PROJECT_STATE.md](docs/PROJECT_STATE.md) 부터 봅니다.**
+README 는 게임이 «무엇인가»를 적고, 그 문서는 «지금 어디까지 왔고 다음에 무엇을 하는가»를 적습니다.
 
 `js/` 는 여전히 의존성이 없습니다. `scripts/portraits/` 는 개발용이라 Node 내장 fetch 를 쓰고,
 `marker_size_sheet.py` 만 Pillow 를 씁니다.
