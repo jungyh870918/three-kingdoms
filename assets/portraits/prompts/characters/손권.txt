@@ -1,0 +1,23 @@
+# 손권 (자 중모) —  인물 고정 속성 (프롬프트 2층)
+# 세력 오/손권 · 비중 S · 시나리오 12/16 등장
+# 외형 근거 : 자줏빛 수염에 푸른 눈
+# auto-sha: e7ae007bc11b
+#   이 줄은 자동 생성분이 그대로인지 가리는 표식입니다. 손대지 마세요.
+#   아래를 고치면 build_prompts.js 가 그 내용을 지키고 final/ 만 다시 만듭니다.
+#   자동 갱신을 아예 막으려면 '# locked' 한 줄을 남겨 두세요.
+Sun Quan, a warlord and ruler of men, seated in his own court
+in his thirties to forties, at full strength
+facing the viewer almost squarely, only the faintest turn of the head
+a faint halo of light behind the head separating him from the ground, the face itself in soft shadow
+square blocky face, angular squared chin
+pale indoor complexion, dark brown hair
+large round eyes with a fierce glint, straight nose, mouth set in a hard line
+low soft cheeks
+a full square-cut beard covering the jaw
+wearing an imperial mianguan crown: a flat rectangular board over the head with strings of jade beads hanging in front
+wide court robes with a stiff collar, in deep purple cloth
+gold trim and cap ornament
+the famous purple-tinged beard, a reddish violet cast in the whiskers
+blue-green eyes, unusual and striking, large and level
+deep purple robes, the colour of the Sun house
+a young ruler's face, square and broad-jawed, already used to being obeyed

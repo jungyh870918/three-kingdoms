@@ -1,0 +1,24 @@
+{
+  "character_name": "방덕",
+  "prompt_file": "assets/portraits/prompts/final/방덕.txt",
+  "prompt_sha": "40ec89828ff0",
+  "generation_model": null,
+  "provider": null,
+  "created_at": null,
+  "updated_at": null,
+  "batch": null,
+  "size": null,
+  "candidates": [
+    {
+      "file": "방덕-01.png",
+      "bytes": 2103119,
+      "file_ok": true,
+      "notes": ""
+    }
+  ],
+  "selected_candidate": null,
+  "source_file": null,
+  "status": "generated",
+  "notes": "",
+  "errors": []
+}

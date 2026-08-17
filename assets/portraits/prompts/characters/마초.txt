@@ -1,0 +1,28 @@
+# 마초 (자 맹기) —  인물 고정 속성 (프롬프트 2층)
+# 세력 군웅/마초 · 비중 S · 시나리오 12/16 등장
+# 외형 근거 : "금마초"라 불린 서량의 미남
+# auto-sha: e6af82dce353
+#   이 줄은 자동 생성분이 그대로인지 가리는 표식입니다. 손대지 마세요.
+#   아래를 고치면 build_prompts.js 가 그 내용을 지키고 final/ 만 다시 만듭니다.
+#   자동 갱신을 아예 막으려면 '# locked' 한 줄을 남겨 두세요.
+Ma Chao, a warlord who still rides at the head of his own army
+in his twenties, youthful and unlined
+the head turned well round toward his right, close to profile, the far eye only just visible
+a faint halo of light behind the head separating him from the ground, the face itself in soft shadow
+long oval face, pointed tapering chin, a narrow face
+pale indoor complexion, dark brown hair
+brows raised at the outer ends, keen sharply-cut eyes, hawk-like, straight nose, mouth set in a hard line
+close-set eyes, crowding the bridge of the nose, brows sitting low and heavy over the eyes
+clean-shaven
+wearing a burnished helmet crowned with two very long pheasant tail plumes sweeping back
+scale armour over the shoulders, in off-white cloth
+silvered metal fittings on the helmet
+a young frontier warlord at the very height of his vigour, commanding a great host of Liang cavalry and Qiang tribesmen who called him a god of war
+the man who drove Cao Cao to the far bank of the Wei and made him cut off his own beard and throw away his robe to escape
+his grandmother was a Qiang woman and it shows plainly in the bone — a deep heavy brow ridge, high hard cheekbones set wide, a strong straight nose and a squarer heavier jaw than any Han courtier carries
+a big-boned masculine face, broad through the temples and the jaw, nothing fine-featured about it
+open-hearted and swaggering, chin up and shoulders squared, grinning at the odds — a young man who has never once doubted himself
+bright bold eyes full of dash and appetite, alight with the pleasure of a fight he expects to win
+high wind-burnt colour across the cheekbones from desert sun, the skin roughened but young and taut, no lines of age anywhere
+a thick strong neck and heavy square shoulders, the build of a man raised on horseback since boyhood
+the splendour of "Splendid Ma Chao" is in the brocade and silver of his armour and in his bearing, not in a pretty face

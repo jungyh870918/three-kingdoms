@@ -1,0 +1,30 @@
+{
+  "character_name": "사마의",
+  "prompt_file": "assets/portraits/prompts/final/사마의.txt",
+  "prompt_sha": "ccdd5dfec30e",
+  "generation_model": null,
+  "provider": null,
+  "created_at": null,
+  "updated_at": null,
+  "batch": null,
+  "size": null,
+  "candidates": [
+    {
+      "file": "사마의-01.png",
+      "bytes": 2541886,
+      "file_ok": true,
+      "notes": ""
+    },
+    {
+      "file": "사마의-02.png",
+      "bytes": 2257936,
+      "file_ok": true,
+      "notes": ""
+    }
+  ],
+  "selected_candidate": "사마의-01.png",
+  "source_file": "assets/portraits/source/사마의.png",
+  "status": "selected",
+  "notes": "",
+  "errors": []
+}

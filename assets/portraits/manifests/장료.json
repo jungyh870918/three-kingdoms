@@ -1,0 +1,24 @@
+{
+  "character_name": "장료",
+  "prompt_file": "assets/portraits/prompts/final/장료.txt",
+  "prompt_sha": "941d9c760f12",
+  "generation_model": null,
+  "provider": null,
+  "created_at": null,
+  "updated_at": null,
+  "batch": null,
+  "size": null,
+  "candidates": [
+    {
+      "file": "장료-01.png",
+      "bytes": 2441122,
+      "file_ok": true,
+      "notes": ""
+    }
+  ],
+  "selected_candidate": "장료-01.png",
+  "source_file": "assets/portraits/source/장료.png",
+  "status": "selected",
+  "notes": "",
+  "errors": []
+}

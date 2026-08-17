@@ -1,0 +1,24 @@
+{
+  "character_name": "노숙",
+  "prompt_file": "assets/portraits/prompts/final/노숙.txt",
+  "prompt_sha": "5bb90efb148f",
+  "generation_model": null,
+  "provider": null,
+  "created_at": null,
+  "updated_at": null,
+  "batch": null,
+  "size": null,
+  "candidates": [
+    {
+      "file": "노숙-01.png",
+      "bytes": 2231459,
+      "file_ok": true,
+      "notes": ""
+    }
+  ],
+  "selected_candidate": null,
+  "source_file": null,
+  "status": "generated",
+  "notes": "",
+  "errors": []
+}

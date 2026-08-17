@@ -1,0 +1,19 @@
+# 문추 —  인물 고정 속성 (프롬프트 2층)
+# 세력 군웅/원소 · 비중 C · 시나리오 7/16 등장
+# 외형 근거 : 안량과 나란한 맹장
+# auto-sha: efd214dc57f0
+#   이 줄은 자동 생성분이 그대로인지 가리는 표식입니다. 손대지 마세요.
+#   아래를 고치면 build_prompts.js 가 그 내용을 지키고 final/ 만 다시 만듭니다.
+#   자동 갱신을 아예 막으려면 '# locked' 한 줄을 남겨 두세요.
+Wen Chou, a front-rank general who fights at the head of the charge
+in his thirties to forties, at full strength
+the head turned in three-quarter view toward his left, one cheek beginning to recede
+a single band of light across the eyes, the crown of the head and the chest falling away dark
+broad heavy-jawed face, angular squared chin, a notably wide heavy jaw, a broad face
+dark swarthy skin, black hair
+heavy thick brows, hard glaring eyes under a low brow, broad flat-bridged nose, mouth open mid-shout
+wide-set eyes, far apart across a broad bridge, brows sitting low and heavy over the eyes
+a wild bristling beard flaring outward
+wearing a Han-dynasty iron war helmet with a domed crown and hanging cheek guards
+scale armour over the shoulders, in dark blue cloth
+dark iron metal fittings on the helmet

@@ -1,0 +1,24 @@
+{
+  "character_name": "순욱",
+  "prompt_file": "assets/portraits/prompts/final/순욱.txt",
+  "prompt_sha": "97db751a3cf1",
+  "generation_model": null,
+  "provider": null,
+  "created_at": null,
+  "updated_at": null,
+  "batch": null,
+  "size": null,
+  "candidates": [
+    {
+      "file": "순욱-01.png",
+      "bytes": 2167373,
+      "file_ok": true,
+      "notes": ""
+    }
+  ],
+  "selected_candidate": null,
+  "source_file": null,
+  "status": "generated",
+  "notes": "",
+  "errors": []
+}

@@ -1,0 +1,24 @@
+{
+  "character_name": "주유",
+  "prompt_file": "assets/portraits/prompts/final/주유.txt",
+  "prompt_sha": "cc5f08768c9b",
+  "generation_model": null,
+  "provider": null,
+  "created_at": null,
+  "updated_at": null,
+  "batch": null,
+  "size": null,
+  "candidates": [
+    {
+      "file": "주유-01.png",
+      "bytes": 2410247,
+      "file_ok": true,
+      "notes": ""
+    }
+  ],
+  "selected_candidate": "주유-01.png",
+  "source_file": "assets/portraits/source/주유.png",
+  "status": "selected",
+  "notes": "",
+  "errors": []
+}

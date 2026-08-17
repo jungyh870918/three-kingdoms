@@ -1,0 +1,19 @@
+# 유봉 —  인물 고정 속성 (프롬프트 2층)
+# 세력 군웅/장로 · 비중 C · 시나리오 11/16 등장
+# 외형 근거 : 유비의 양자, 끝이 좋지 않음
+# auto-sha: ca28b69b1ace
+#   이 줄은 자동 생성분이 그대로인지 가리는 표식입니다. 손대지 마세요.
+#   아래를 고치면 build_prompts.js 가 그 내용을 지키고 final/ 만 다시 만듭니다.
+#   자동 갱신을 아예 막으려면 '# locked' 한 줄을 남겨 두세요.
+Liu Feng, a field commander of the line
+in his twenties, youthful and unlined
+the head turned in three-quarter view toward his left, one cheek beginning to recede
+lit sharply from the upper left on a diagonal, a hard division running across the face
+round full face, angular squared chin
+weathered tan skin, black hair
+keen sharply-cut eyes, hawk-like, straight nose, downturned mouth, sour set
+brows sitting low and heavy over the eyes
+clean-shaven
+wearing a Han-dynasty iron war helmet with a domed crown and hanging cheek guards
+scale armour over the shoulders, in gold cloth
+bronze metal fittings on the helmet

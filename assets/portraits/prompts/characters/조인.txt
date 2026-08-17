@@ -1,0 +1,19 @@
+# 조인 (자 자효) —  인물 고정 속성 (프롬프트 2층)
+# 세력 위/조조 · 비중 B · 시나리오 13/16 등장
+# 외형 근거 : 수성의 명장, 듬직함
+# auto-sha: c1a487bd61a5
+#   이 줄은 자동 생성분이 그대로인지 가리는 표식입니다. 손대지 마세요.
+#   아래를 고치면 build_prompts.js 가 그 내용을 지키고 final/ 만 다시 만듭니다.
+#   자동 갱신을 아예 막으려면 '# locked' 한 줄을 남겨 두세요.
+Cao Ren, a field commander of the line
+in his thirties to forties, at full strength
+facing the viewer almost squarely, only the faintest turn of the head
+a single band of light across the eyes, the crown of the head and the chest falling away dark
+broad heavy-jawed face, angular squared chin, a notably wide heavy jaw, a broad face
+weathered tan skin, black hair
+calm wide-open eyes, steady gaze, broad flat-bridged nose, lips closed evenly
+wide-set eyes, far apart across a broad bridge, brows set high above the eyes, leaving a broad lid
+a full square-cut beard covering the jaw
+wearing a Han-dynasty iron war helmet with a domed crown and hanging cheek guards
+scale armour over the shoulders, in deep crimson cloth
+dark iron metal fittings on the helmet

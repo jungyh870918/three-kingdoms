@@ -1,0 +1,24 @@
+{
+  "character_name": "우금",
+  "prompt_file": "assets/portraits/prompts/final/우금.txt",
+  "prompt_sha": "247d63ce4a1d",
+  "generation_model": null,
+  "provider": null,
+  "created_at": null,
+  "updated_at": null,
+  "batch": null,
+  "size": null,
+  "candidates": [
+    {
+      "file": "우금-01.png",
+      "bytes": 2439692,
+      "file_ok": true,
+      "notes": ""
+    }
+  ],
+  "selected_candidate": null,
+  "source_file": null,
+  "status": "generated",
+  "notes": "",
+  "errors": []
+}

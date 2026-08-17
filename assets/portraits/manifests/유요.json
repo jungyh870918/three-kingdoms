@@ -1,0 +1,24 @@
+{
+  "character_name": "유요",
+  "prompt_file": "assets/portraits/prompts/final/유요.txt",
+  "prompt_sha": "8c1ade9ee168",
+  "generation_model": null,
+  "provider": null,
+  "created_at": null,
+  "updated_at": null,
+  "batch": null,
+  "size": null,
+  "candidates": [
+    {
+      "file": "유요-01.png",
+      "bytes": 2164683,
+      "file_ok": true,
+      "notes": ""
+    }
+  ],
+  "selected_candidate": null,
+  "source_file": null,
+  "status": "generated",
+  "notes": "",
+  "errors": []
+}

@@ -1,0 +1,24 @@
+{
+  "character_name": "왕윤",
+  "prompt_file": "assets/portraits/prompts/final/왕윤.txt",
+  "prompt_sha": "9129c704c898",
+  "generation_model": null,
+  "provider": null,
+  "created_at": null,
+  "updated_at": null,
+  "batch": null,
+  "size": null,
+  "candidates": [
+    {
+      "file": "왕윤-01.png",
+      "bytes": 2470400,
+      "file_ok": true,
+      "notes": ""
+    }
+  ],
+  "selected_candidate": "왕윤-01.png",
+  "source_file": "assets/portraits/source/왕윤.png",
+  "status": "selected",
+  "notes": "",
+  "errors": []
+}

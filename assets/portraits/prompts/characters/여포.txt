@@ -1,0 +1,22 @@
+# 여포 (자 봉선) —  인물 고정 속성 (프롬프트 2층)
+# 세력 군웅/여포 · 비중 S · 시나리오 5/16 등장
+# 외형 근거 : "사람 중엔 여포"
+# auto-sha: f46a78180241
+#   이 줄은 자동 생성분이 그대로인지 가리는 표식입니다. 손대지 마세요.
+#   아래를 고치면 build_prompts.js 가 그 내용을 지키고 final/ 만 다시 만듭니다.
+#   자동 갱신을 아예 막으려면 '# locked' 한 줄을 남겨 두세요.
+Lu Bu, a warlord who still rides at the head of his own army
+in his thirties to forties, at full strength
+the head turned well round toward his right, close to profile, the far eye only just visible
+a faint halo of light behind the head separating him from the ground, the face itself in soft shadow
+long oval face, angular squared chin
+pale indoor complexion, dark brown hair
+brows raised at the outer ends, keen sharply-cut eyes, hawk-like, straight nose, downturned mouth, sour set
+close-set eyes, crowding the bridge of the nose, brows sitting low and heavy over the eyes
+a trimmed drooping moustache only, chin bare
+wearing a burnished helmet crowned with two very long pheasant tail plumes sweeping back
+scale armour over the shoulders, in deep crimson cloth
+gold metal fittings on the helmet
+the finest warrior alive and aware of it, arrogance in the set of the mouth
+a tall helmet crowned with two enormous pheasant tail plumes sweeping far back
+the head turned sharply, chin lifted, looking down the line of the cheekbone

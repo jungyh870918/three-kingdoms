@@ -1,0 +1,19 @@
+# 노식 (자 자간) —  인물 고정 속성 (프롬프트 2층)
+# 세력 군웅/하진 · 비중 C · 시나리오 1/16 등장
+# 외형 근거 : 유비의 스승인 대유학자
+# auto-sha: 7a4f7d95ea0b
+#   이 줄은 자동 생성분이 그대로인지 가리는 표식입니다. 손대지 마세요.
+#   아래를 고치면 build_prompts.js 가 그 내용을 지키고 final/ 만 다시 만듭니다.
+#   자동 갱신을 아예 막으려면 '# locked' 한 줄을 남겨 두세요.
+Lu Zhi, a great classical scholar of the Han, teacher to men who became emperors
+an old man past sixty, deeply lined
+facing the viewer almost squarely, only the faintest turn of the head
+a faint halo of light behind the head separating him from the ground, the face itself in soft shadow
+long oval face, pointed tapering chin, a long vertical face, a narrow face
+pale indoor complexion, greying hair at the temples
+gracefully arched brows, soft kindly eyes, warm and unhurried, long high-bridged nose, lips closed evenly
+brows set high above the eyes, leaving a broad lid
+a long snow-white beard falling onto the chest
+wearing a Han court official's black lacquered cap (jinxian guan) with a stepped ridge
+wide court robes with a stiff collar, in off-white cloth
+black trim and cap ornament

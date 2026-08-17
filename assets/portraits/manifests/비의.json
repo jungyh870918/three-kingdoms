@@ -1,0 +1,24 @@
+{
+  "character_name": "비의",
+  "prompt_file": "assets/portraits/prompts/final/비의.txt",
+  "prompt_sha": "89b0d0d26b16",
+  "generation_model": null,
+  "provider": null,
+  "created_at": null,
+  "updated_at": null,
+  "batch": null,
+  "size": null,
+  "candidates": [
+    {
+      "file": "비의-01.png",
+      "bytes": 2095404,
+      "file_ok": true,
+      "notes": ""
+    }
+  ],
+  "selected_candidate": null,
+  "source_file": null,
+  "status": "generated",
+  "notes": "",
+  "errors": []
+}

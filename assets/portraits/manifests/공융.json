@@ -1,0 +1,24 @@
+{
+  "character_name": "공융",
+  "prompt_file": "assets/portraits/prompts/final/공융.txt",
+  "prompt_sha": "09e6c0beb8b5",
+  "generation_model": null,
+  "provider": null,
+  "created_at": null,
+  "updated_at": null,
+  "batch": null,
+  "size": null,
+  "candidates": [
+    {
+      "file": "공융-01.png",
+      "bytes": 2589075,
+      "file_ok": true,
+      "notes": ""
+    }
+  ],
+  "selected_candidate": null,
+  "source_file": null,
+  "status": "generated",
+  "notes": "",
+  "errors": []
+}

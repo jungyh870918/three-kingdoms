@@ -1,0 +1,19 @@
+# 정욱 (자 중덕) —  인물 고정 속성 (프롬프트 2층)
+# 세력 위/조조 · 비중 B · 시나리오 9/16 등장
+# 외형 근거 : 키 여덟 자 여덟 치에 수염이 아름다웠다
+# auto-sha: ae36de74cc6e
+#   이 줄은 자동 생성분이 그대로인지 가리는 표식입니다. 손대지 마세요.
+#   아래를 고치면 build_prompts.js 가 그 내용을 지키고 final/ 만 다시 만듭니다.
+#   자동 갱신을 아예 막으려면 '# locked' 한 줄을 남겨 두세요.
+Cheng Yu, a chief strategist, a civil officer whose weapon is counsel
+in his thirties to forties, at full strength
+facing the viewer almost squarely, only the faintest turn of the head
+lit from high above, the brow and cheekbones catching the light while the jaw sinks into shadow
+long oval face, angular squared chin, a long vertical face
+weathered tan skin, black hair
+hard glaring eyes under a low brow, long high-bridged nose, mouth set in a hard line
+close-set eyes, crowding the bridge of the nose
+a long beard falling to the waist, extraordinarily long
+wearing a Han court official's black lacquered cap (jinxian guan) with a stepped ridge
+wide court robes with a stiff collar, in earth brown cloth
+black trim and cap ornament

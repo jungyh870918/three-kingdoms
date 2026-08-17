@@ -1,0 +1,24 @@
+{
+  "character_name": "저수",
+  "prompt_file": "assets/portraits/prompts/final/저수.txt",
+  "prompt_sha": "6654ade09427",
+  "generation_model": null,
+  "provider": null,
+  "created_at": null,
+  "updated_at": null,
+  "batch": null,
+  "size": null,
+  "candidates": [
+    {
+      "file": "저수-01.png",
+      "bytes": 2175460,
+      "file_ok": true,
+      "notes": ""
+    }
+  ],
+  "selected_candidate": null,
+  "source_file": null,
+  "status": "generated",
+  "notes": "",
+  "errors": []
+}

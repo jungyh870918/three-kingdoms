@@ -1,0 +1,19 @@
+# 순유 (자 공달) —  인물 고정 속성 (프롬프트 2층)
+# 세력 위/조조 · 비중 B · 시나리오 8/16 등장
+# 외형 근거 : "겉은 어리석고 속은 밝다"
+# auto-sha: 3aa0716c3b8e
+#   이 줄은 자동 생성분이 그대로인지 가리는 표식입니다. 손대지 마세요.
+#   아래를 고치면 build_prompts.js 가 그 내용을 지키고 final/ 만 다시 만듭니다.
+#   자동 갱신을 아예 막으려면 '# locked' 한 줄을 남겨 두세요.
+Xun You, a chief strategist, a civil officer whose weapon is counsel
+in his thirties to forties, at full strength
+facing the viewer almost squarely, only the faintest turn of the head
+lit hard from one side, half the face in full light and half swallowed by shadow
+gaunt narrow face, pointed tapering chin, a notably narrow tapering jaw, a narrow face
+pale indoor complexion, black hair
+heavy drowsy lids, slack gaze, straight nose, lips closed evenly
+brows set high above the eyes, leaving a broad lid
+a neat pointed chin beard with thin moustache
+wearing a Han court official's black lacquered cap (jinxian guan) with a stepped ridge
+wide court robes with a stiff collar, in deep purple cloth
+black trim and cap ornament

@@ -1,0 +1,19 @@
+# 등애 (자 사재) —  인물 고정 속성 (프롬프트 2층)
+# 세력 위/사마의 · 비중 A · 시나리오 2/16 등장
+# 외형 근거 : 말더듬 둔전관 출신의 노장
+# auto-sha: 26365f7199b1
+#   이 줄은 자동 생성분이 그대로인지 가리는 표식입니다. 손대지 마세요.
+#   아래를 고치면 build_prompts.js 가 그 내용을 지키고 final/ 만 다시 만듭니다.
+#   자동 갱신을 아예 막으려면 '# locked' 한 줄을 남겨 두세요.
+Deng Ai, a front-rank general who fights at the head of the charge
+in his fifties, greying but vigorous
+facing the viewer almost squarely, only the faintest turn of the head
+lit sharply from the upper left on a diagonal, a hard division running across the face
+square blocky face, angular squared chin
+sun-darkened bronze skin, greying hair at the temples
+unsettling eyes showing white beneath the iris, broad flat-bridged nose, mouth open mid-shout
+wide-set eyes, far apart across a broad bridge
+a full square-cut beard covering the jaw
+wearing a Han-dynasty iron war helmet with a domed crown and hanging cheek guards
+scale armour over the shoulders, in earth brown cloth
+bronze metal fittings on the helmet

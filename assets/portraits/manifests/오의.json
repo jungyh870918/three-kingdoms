@@ -1,0 +1,24 @@
+{
+  "character_name": "오의",
+  "prompt_file": "assets/portraits/prompts/final/오의.txt",
+  "prompt_sha": "86f57d737e80",
+  "generation_model": null,
+  "provider": null,
+  "created_at": null,
+  "updated_at": null,
+  "batch": null,
+  "size": null,
+  "candidates": [
+    {
+      "file": "오의-01.png",
+      "bytes": 2325380,
+      "file_ok": true,
+      "notes": ""
+    }
+  ],
+  "selected_candidate": null,
+  "source_file": null,
+  "status": "generated",
+  "notes": "",
+  "errors": []
+}

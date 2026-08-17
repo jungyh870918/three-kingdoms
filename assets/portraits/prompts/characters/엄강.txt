@@ -1,0 +1,19 @@
+# 엄강 —  인물 고정 속성 (프롬프트 2층)
+# 세력 군웅/공손찬 · 비중 C · 시나리오 6/16 등장
+# 외형 근거 : 공손찬의 부장
+# auto-sha: 370425f349e5
+#   이 줄은 자동 생성분이 그대로인지 가리는 표식입니다. 손대지 마세요.
+#   아래를 고치면 build_prompts.js 가 그 내용을 지키고 final/ 만 다시 만듭니다.
+#   자동 갱신을 아예 막으려면 '# locked' 한 줄을 남겨 두세요.
+Yan Gang, a field commander of the line
+in his thirties to forties, at full strength
+the head turned in three-quarter view toward his left, one cheek beginning to recede
+lit from high above, the brow and cheekbones catching the light while the jaw sinks into shadow
+square blocky face, angular squared chin
+weathered tan skin, black hair
+calm wide-open eyes, steady gaze, broad flat-bridged nose, lips closed evenly
+brows sitting low and heavy over the eyes
+a full square-cut beard covering the jaw
+wearing a Han-dynasty iron war helmet with a domed crown and hanging cheek guards
+scale armour over the shoulders, in off-white cloth
+steel grey metal fittings on the helmet

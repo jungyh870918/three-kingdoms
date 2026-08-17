@@ -1,0 +1,24 @@
+{
+  "character_name": "유비",
+  "prompt_file": "assets/portraits/prompts/final/유비.txt",
+  "prompt_sha": "c65883c5ccb0",
+  "generation_model": null,
+  "provider": null,
+  "created_at": null,
+  "updated_at": null,
+  "batch": null,
+  "size": null,
+  "candidates": [
+    {
+      "file": "유비-01.png",
+      "bytes": 2566622,
+      "file_ok": true,
+      "notes": ""
+    }
+  ],
+  "selected_candidate": "유비-01.png",
+  "source_file": "assets/portraits/source/유비.png",
+  "status": "selected",
+  "notes": "",
+  "errors": []
+}

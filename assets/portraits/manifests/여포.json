@@ -1,0 +1,24 @@
+{
+  "character_name": "여포",
+  "prompt_file": "assets/portraits/prompts/final/여포.txt",
+  "prompt_sha": "6fe49266a95d",
+  "generation_model": null,
+  "provider": null,
+  "created_at": null,
+  "updated_at": null,
+  "batch": null,
+  "size": null,
+  "candidates": [
+    {
+      "file": "여포-01.png",
+      "bytes": 2249048,
+      "file_ok": true,
+      "notes": ""
+    }
+  ],
+  "selected_candidate": "여포-01.png",
+  "source_file": "assets/portraits/source/여포.png",
+  "status": "selected",
+  "notes": "",
+  "errors": []
+}

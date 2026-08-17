@@ -1,0 +1,23 @@
+# 하후돈 (자 원양) —  인물 고정 속성 (프롬프트 2층)
+# 세력 위/조조 · 비중 S · 시나리오 12/16 등장
+# 외형 근거 : 화살에 왼눈을 잃음
+# auto-sha: 33221c7653c8
+#   이 줄은 자동 생성분이 그대로인지 가리는 표식입니다. 손대지 마세요.
+#   아래를 고치면 build_prompts.js 가 그 내용을 지키고 final/ 만 다시 만듭니다.
+#   자동 갱신을 아예 막으려면 '# locked' 한 줄을 남겨 두세요.
+Xiahou Dun, a front-rank general who fights at the head of the charge
+in his thirties to forties, at full strength
+the head turned in three-quarter view toward his left, one cheek beginning to recede
+lit from high above, the brow and cheekbones catching the light while the jaw sinks into shadow
+square blocky face, angular squared chin, a notably wide heavy jaw, a broad face
+sun-darkened bronze skin, black hair
+bushy untamed brows, a black leather patch over the left eye, the right eye fierce and undimmed, broad flat-bridged nose, mouth set in a hard line
+brows sitting low and heavy over the eyes
+a full square-cut beard covering the jaw
+wearing a Han-dynasty iron war helmet with a domed crown and hanging cheek guards
+scale armour over the shoulders, in black cloth
+dark iron metal fittings on the helmet
+an old scar across the face
+a black leather patch covering the lost left eye, the strap crossing the brow
+the remaining right eye fierce and wide, unflinching
+a heavy squared jaw, thick untamed brows

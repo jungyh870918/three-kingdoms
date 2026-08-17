@@ -1,0 +1,19 @@
+# 고옹 (자 원탄) —  인물 고정 속성 (프롬프트 2층)
+# 세력 오/손권 · 비중 C · 시나리오 7/16 등장
+# 외형 근거 : 말수가 적어 "고공이 말하지 않으면 까닭이 있다"
+# auto-sha: efad9053473d
+#   이 줄은 자동 생성분이 그대로인지 가리는 표식입니다. 손대지 마세요.
+#   아래를 고치면 build_prompts.js 가 그 내용을 지키고 final/ 만 다시 만듭니다.
+#   자동 갱신을 아예 막으려면 '# locked' 한 줄을 남겨 두세요.
+Gu Yong, a senior civil administrator of the Han court
+an old man past sixty, deeply lined
+facing the viewer almost squarely, only the faintest turn of the head
+lit hard from one side, half the face in full light and half swallowed by shadow
+gaunt narrow face, pointed tapering chin, a notably narrow tapering jaw, a long vertical face, a narrow face
+pale indoor complexion, greying hair at the temples
+eyes almost closed, expression withheld, straight nose, mouth set in a hard line
+close-set eyes, crowding the bridge of the nose, brows set high above the eyes, leaving a broad lid
+a long snow-white beard falling onto the chest
+wearing a Han court official's black lacquered cap (jinxian guan) with a stepped ridge
+wide court robes with a stiff collar, in dark blue cloth
+black trim and cap ornament

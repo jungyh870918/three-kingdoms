@@ -1,0 +1,24 @@
+{
+  "character_name": "원술",
+  "prompt_file": "assets/portraits/prompts/final/원술.txt",
+  "prompt_sha": "b1b7e702265c",
+  "generation_model": null,
+  "provider": null,
+  "created_at": null,
+  "updated_at": null,
+  "batch": null,
+  "size": null,
+  "candidates": [
+    {
+      "file": "원술-01.png",
+      "bytes": 2582552,
+      "file_ok": true,
+      "notes": ""
+    }
+  ],
+  "selected_candidate": "원술-01.png",
+  "source_file": "assets/portraits/source/원술.png",
+  "status": "selected",
+  "notes": "",
+  "errors": []
+}

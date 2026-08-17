@@ -1,0 +1,36 @@
+{
+  "character_name": "관우",
+  "prompt_file": "assets/portraits/prompts/final/관우.txt",
+  "prompt_sha": "ee4b6f3bf37f",
+  "generation_model": null,
+  "provider": null,
+  "created_at": null,
+  "updated_at": null,
+  "batch": null,
+  "size": null,
+  "candidates": [
+    {
+      "file": "관우-01.png",
+      "bytes": 2369698,
+      "file_ok": true,
+      "notes": ""
+    },
+    {
+      "file": "관우-02.png",
+      "bytes": 2246860,
+      "file_ok": true,
+      "notes": ""
+    },
+    {
+      "file": "관우-03.png",
+      "bytes": 2459731,
+      "file_ok": true,
+      "notes": ""
+    }
+  ],
+  "selected_candidate": "관우-01.png",
+  "source_file": "assets/portraits/source/관우.png",
+  "status": "pixelized",
+  "notes": "",
+  "errors": []
+}

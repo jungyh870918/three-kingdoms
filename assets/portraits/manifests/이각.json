@@ -1,0 +1,24 @@
+{
+  "character_name": "이각",
+  "prompt_file": "assets/portraits/prompts/final/이각.txt",
+  "prompt_sha": "4825de00bd76",
+  "generation_model": null,
+  "provider": null,
+  "created_at": null,
+  "updated_at": null,
+  "batch": null,
+  "size": null,
+  "candidates": [
+    {
+      "file": "이각-01.png",
+      "bytes": 2303234,
+      "file_ok": true,
+      "notes": ""
+    }
+  ],
+  "selected_candidate": null,
+  "source_file": null,
+  "status": "generated",
+  "notes": "",
+  "errors": []
+}

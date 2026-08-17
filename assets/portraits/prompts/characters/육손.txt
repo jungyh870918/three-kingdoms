@@ -1,0 +1,21 @@
+# 육손 (자 백언) —  인물 고정 속성 (프롬프트 2층)
+# 세력 오/손권 · 비중 S · 시나리오 8/16 등장
+# 외형 근거 : 서생이라 얕보인 젊은 도독
+# auto-sha: 75b09acffc69
+#   이 줄은 자동 생성분이 그대로인지 가리는 표식입니다. 손대지 마세요.
+#   아래를 고치면 build_prompts.js 가 그 내용을 지키고 final/ 만 다시 만듭니다.
+#   자동 갱신을 아예 막으려면 '# locked' 한 줄을 남겨 두세요.
+Lu Xun, a chief strategist, a civil officer whose weapon is counsel
+in his twenties, youthful and unlined
+the head turned in three-quarter view toward his right, one cheek beginning to recede
+a faint halo of light behind the head separating him from the ground, the face itself in soft shadow
+gaunt narrow face, pointed tapering chin, a notably narrow tapering jaw, a narrow face
+pale indoor complexion, black hair
+gracefully arched brows, narrow slit eyes, hooded lids, straight nose, lips closed evenly
+brows set high above the eyes, leaving a broad lid
+clean-shaven
+wearing a Han court official's black lacquered cap (jinxian guan) with a stepped ridge
+wide court robes with a stiff collar, in off-white cloth
+black trim and cap ornament
+young enough to be dismissed as a bookish scholar, and calmly aware of it
+a narrow beardless face, arched brows, scholar's cap rather than a helmet

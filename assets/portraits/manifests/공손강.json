@@ -1,0 +1,24 @@
+{
+  "character_name": "공손강",
+  "prompt_file": "assets/portraits/prompts/final/공손강.txt",
+  "prompt_sha": "635d25686b87",
+  "generation_model": null,
+  "provider": null,
+  "created_at": null,
+  "updated_at": null,
+  "batch": null,
+  "size": null,
+  "candidates": [
+    {
+      "file": "공손강-01.png",
+      "bytes": 2393957,
+      "file_ok": true,
+      "notes": ""
+    }
+  ],
+  "selected_candidate": null,
+  "source_file": null,
+  "status": "generated",
+  "notes": "",
+  "errors": []
+}

@@ -1,0 +1,24 @@
+{
+  "character_name": "왕랑",
+  "prompt_file": "assets/portraits/prompts/final/왕랑.txt",
+  "prompt_sha": "e8ca5151539d",
+  "generation_model": null,
+  "provider": null,
+  "created_at": null,
+  "updated_at": null,
+  "batch": null,
+  "size": null,
+  "candidates": [
+    {
+      "file": "왕랑-01.png",
+      "bytes": 2076098,
+      "file_ok": true,
+      "notes": ""
+    }
+  ],
+  "selected_candidate": null,
+  "source_file": null,
+  "status": "generated",
+  "notes": "",
+  "errors": []
+}

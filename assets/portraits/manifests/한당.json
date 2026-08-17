@@ -1,0 +1,24 @@
+{
+  "character_name": "한당",
+  "prompt_file": "assets/portraits/prompts/final/한당.txt",
+  "prompt_sha": "e0f896a86834",
+  "generation_model": null,
+  "provider": null,
+  "created_at": null,
+  "updated_at": null,
+  "batch": null,
+  "size": null,
+  "candidates": [
+    {
+      "file": "한당-01.png",
+      "bytes": 2176853,
+      "file_ok": true,
+      "notes": ""
+    }
+  ],
+  "selected_candidate": null,
+  "source_file": null,
+  "status": "generated",
+  "notes": "",
+  "errors": []
+}

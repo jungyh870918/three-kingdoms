@@ -1,0 +1,24 @@
+{
+  "character_name": "조예",
+  "prompt_file": "assets/portraits/prompts/final/조예.txt",
+  "prompt_sha": "ef7bdb181889",
+  "generation_model": null,
+  "provider": null,
+  "created_at": null,
+  "updated_at": null,
+  "batch": null,
+  "size": null,
+  "candidates": [
+    {
+      "file": "조예-01.png",
+      "bytes": 2499481,
+      "file_ok": true,
+      "notes": ""
+    }
+  ],
+  "selected_candidate": null,
+  "source_file": null,
+  "status": "generated",
+  "notes": "",
+  "errors": []
+}

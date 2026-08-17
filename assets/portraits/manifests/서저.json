@@ -1,0 +1,24 @@
+{
+  "character_name": "서저",
+  "prompt_file": "assets/portraits/prompts/final/서저.txt",
+  "prompt_sha": "e5c5fb2eec21",
+  "generation_model": null,
+  "provider": null,
+  "created_at": null,
+  "updated_at": null,
+  "batch": null,
+  "size": null,
+  "candidates": [
+    {
+      "file": "서저-01.png",
+      "bytes": 2392220,
+      "file_ok": true,
+      "notes": ""
+    }
+  ],
+  "selected_candidate": "서저-01.png",
+  "source_file": "assets/portraits/source/서저.png",
+  "status": "selected",
+  "notes": "",
+  "errors": []
+}

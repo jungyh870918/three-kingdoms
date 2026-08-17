@@ -1,0 +1,18 @@
+# 공손강 —  인물 고정 속성 (프롬프트 2층)
+# 세력 군웅/공손강 · 비중 A · 시나리오 6/16 등장
+# 외형 근거 : 원씨 형제의 목을 베어 보냄
+# auto-sha: 3cc64ae08d2f
+#   이 줄은 자동 생성분이 그대로인지 가리는 표식입니다. 손대지 마세요.
+#   아래를 고치면 build_prompts.js 가 그 내용을 지키고 final/ 만 다시 만듭니다.
+#   자동 갱신을 아예 막으려면 '# locked' 한 줄을 남겨 두세요.
+Gongsun Kang, a warlord who still rides at the head of his own army
+in his thirties to forties, at full strength
+the head turned in three-quarter view toward his right, one cheek beginning to recede
+lit sharply from the upper left on a diagonal, a hard division running across the face
+long oval face, angular squared chin
+sun-darkened bronze skin, black hair
+keen sharply-cut eyes, hawk-like, straight nose, mouth set in a hard line
+brows sitting low and heavy over the eyes
+a full square-cut beard covering the jaw
+wearing a fur-trimmed frontier cap of the northern marches
+a fur mantle over the shoulders, in dark iron cloth

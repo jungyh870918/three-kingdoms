@@ -1,0 +1,36 @@
+{
+  "character_name": "마초",
+  "prompt_file": "assets/portraits/prompts/final/마초.txt",
+  "prompt_sha": "895b6bd02f14",
+  "generation_model": null,
+  "provider": null,
+  "created_at": null,
+  "updated_at": null,
+  "batch": null,
+  "size": null,
+  "candidates": [
+    {
+      "file": "마초-01.png",
+      "bytes": 2493635,
+      "file_ok": true,
+      "notes": ""
+    },
+    {
+      "file": "마초-02.png",
+      "bytes": 2632556,
+      "file_ok": true,
+      "notes": ""
+    },
+    {
+      "file": "마초-03.png",
+      "bytes": 2557791,
+      "file_ok": true,
+      "notes": ""
+    }
+  ],
+  "selected_candidate": "마초-03.png",
+  "source_file": "assets/portraits/source/마초.png",
+  "status": "selected",
+  "notes": "",
+  "errors": []
+}

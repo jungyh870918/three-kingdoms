@@ -1,0 +1,30 @@
+{
+  "character_name": "황충",
+  "prompt_file": "assets/portraits/prompts/final/황충.txt",
+  "prompt_sha": "d2aff2f762b4",
+  "generation_model": null,
+  "provider": null,
+  "created_at": null,
+  "updated_at": null,
+  "batch": null,
+  "size": null,
+  "candidates": [
+    {
+      "file": "황충-01.png",
+      "bytes": 2745226,
+      "file_ok": true,
+      "notes": ""
+    },
+    {
+      "file": "황충-02.png",
+      "bytes": 2447780,
+      "file_ok": true,
+      "notes": ""
+    }
+  ],
+  "selected_candidate": "황충-01.png",
+  "source_file": "assets/portraits/source/황충.png",
+  "status": "selected",
+  "notes": "",
+  "errors": []
+}

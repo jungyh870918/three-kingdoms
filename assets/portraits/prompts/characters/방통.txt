@@ -1,0 +1,18 @@
+# 방통 (자 사원) —  인물 고정 속성 (프롬프트 2층)
+# 세력 촉/유비 · 비중 B · 시나리오 1/16 등장
+# 외형 근거 : 생김이 볼품없어 홀대받음
+# auto-sha: d1acdee65d17
+#   이 줄은 자동 생성분이 그대로인지 가리는 표식입니다. 손대지 마세요.
+#   아래를 고치면 build_prompts.js 가 그 내용을 지키고 final/ 만 다시 만듭니다.
+#   자동 갱신을 아예 막으려면 '# locked' 한 줄을 남겨 두세요.
+Pang Tong, a chief strategist, a civil officer whose weapon is counsel
+in his thirties to forties, at full strength
+the head turned well round toward his left, close to profile, the far eye only just visible
+a single band of light across the eyes, the crown of the head and the chest falling away dark
+broad heavy-jawed face, angular squared chin, a notably wide heavy jaw, a short compact face, a broad face
+sallow unhealthy complexion, black hair
+heavy thick brows, unsettling eyes showing white beneath the iris, broad flat-bridged nose, downturned mouth, sour set
+wide-set eyes, far apart across a broad bridge, brows sitting low and heavy over the eyes, low soft cheeks
+a wild bristling beard flaring outward
+wearing a white silk scholar's kerchief (lunjin) folded over the head
+layered silk robes, in earth brown cloth

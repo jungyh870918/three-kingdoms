@@ -1,0 +1,24 @@
+{
+  "character_name": "서성",
+  "prompt_file": "assets/portraits/prompts/final/서성.txt",
+  "prompt_sha": "050575153393",
+  "generation_model": null,
+  "provider": null,
+  "created_at": null,
+  "updated_at": null,
+  "batch": null,
+  "size": null,
+  "candidates": [
+    {
+      "file": "서성-01.png",
+      "bytes": 2306053,
+      "file_ok": true,
+      "notes": ""
+    }
+  ],
+  "selected_candidate": null,
+  "source_file": null,
+  "status": "generated",
+  "notes": "",
+  "errors": []
+}

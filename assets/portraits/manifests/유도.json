@@ -1,0 +1,24 @@
+{
+  "character_name": "유도",
+  "prompt_file": "assets/portraits/prompts/final/유도.txt",
+  "prompt_sha": "187d85e0551a",
+  "generation_model": null,
+  "provider": null,
+  "created_at": null,
+  "updated_at": null,
+  "batch": null,
+  "size": null,
+  "candidates": [
+    {
+      "file": "유도-01.png",
+      "bytes": 2230400,
+      "file_ok": true,
+      "notes": ""
+    }
+  ],
+  "selected_candidate": null,
+  "source_file": null,
+  "status": "generated",
+  "notes": "",
+  "errors": []
+}

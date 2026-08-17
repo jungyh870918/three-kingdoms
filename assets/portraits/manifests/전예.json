@@ -1,0 +1,24 @@
+{
+  "character_name": "전예",
+  "prompt_file": "assets/portraits/prompts/final/전예.txt",
+  "prompt_sha": "2cbfe772749e",
+  "generation_model": null,
+  "provider": null,
+  "created_at": null,
+  "updated_at": null,
+  "batch": null,
+  "size": null,
+  "candidates": [
+    {
+      "file": "전예-01.png",
+      "bytes": 2371267,
+      "file_ok": true,
+      "notes": ""
+    }
+  ],
+  "selected_candidate": null,
+  "source_file": null,
+  "status": "generated",
+  "notes": "",
+  "errors": []
+}

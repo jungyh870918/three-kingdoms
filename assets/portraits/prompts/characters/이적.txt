@@ -1,0 +1,19 @@
+# 이적 (자 기백) —  인물 고정 속성 (프롬프트 2층)
+# 세력 군웅/유표 · 비중 C · 시나리오 4/16 등장
+# 외형 근거 : 채모의 흉계를 몰래 알림
+# auto-sha: 2614c1b42281
+#   이 줄은 자동 생성분이 그대로인지 가리는 표식입니다. 손대지 마세요.
+#   아래를 고치면 build_prompts.js 가 그 내용을 지키고 final/ 만 다시 만듭니다.
+#   자동 갱신을 아예 막으려면 '# locked' 한 줄을 남겨 두세요.
+Yi Ji, a senior civil administrator of the Han court
+in his thirties to forties, at full strength
+the head turned in three-quarter view toward his left, one cheek beginning to recede
+a faint halo of light behind the head separating him from the ground, the face itself in soft shadow
+long oval face, rounded chin
+pale indoor complexion, black hair
+narrow slit eyes, hooded lids, straight nose, lips closed evenly
+brows set high above the eyes, leaving a broad lid
+a neat pointed chin beard with thin moustache
+wearing a Han court official's black lacquered cap (jinxian guan) with a stepped ridge
+wide court robes with a stiff collar, in off-white cloth
+black trim and cap ornament

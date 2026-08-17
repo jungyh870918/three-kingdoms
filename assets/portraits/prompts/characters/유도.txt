@@ -1,0 +1,19 @@
+# 유도 —  인물 고정 속성 (프롬프트 2층)
+# 세력 군웅/유도 · 비중 B · 시나리오 8/16 등장
+# 외형 근거 : 영릉태수
+# auto-sha: 44f65453f349
+#   이 줄은 자동 생성분이 그대로인지 가리는 표식입니다. 손대지 마세요.
+#   아래를 고치면 build_prompts.js 가 그 내용을 지키고 final/ 만 다시 만듭니다.
+#   자동 갱신을 아예 막으려면 '# locked' 한 줄을 남겨 두세요.
+Liu Du, a warlord and ruler of men, seated in his own court
+in his fifties, greying but vigorous
+facing the viewer almost squarely, only the faintest turn of the head
+lit hard from one side, half the face in full light and half swallowed by shadow
+round full face, rounded chin
+weathered tan skin, greying hair at the temples
+soft kindly eyes, warm and unhurried, straight nose, lips closed evenly
+brows set high above the eyes, leaving a broad lid
+a full square-cut beard covering the jaw
+wearing a Han court official's black lacquered cap (jinxian guan) with a stepped ridge
+wide court robes with a stiff collar, in blue-green teal cloth
+black trim and cap ornament

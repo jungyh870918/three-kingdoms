@@ -1,0 +1,19 @@
+# 조진 (자 자단) —  인물 고정 속성 (프롬프트 2층)
+# 세력 위/조조 · 비중 C · 시나리오 7/16 등장
+# 외형 근거 : 북벌을 막아낸 총사령관
+# auto-sha: 667c72c6449f
+#   이 줄은 자동 생성분이 그대로인지 가리는 표식입니다. 손대지 마세요.
+#   아래를 고치면 build_prompts.js 가 그 내용을 지키고 final/ 만 다시 만듭니다.
+#   자동 갱신을 아예 막으려면 '# locked' 한 줄을 남겨 두세요.
+Cao Zhen, a field commander of the line
+in his thirties to forties, at full strength
+facing the viewer almost squarely, only the faintest turn of the head
+lit from high above, the brow and cheekbones catching the light while the jaw sinks into shadow
+square blocky face, angular squared chin, a broad face
+weathered tan skin, black hair
+keen sharply-cut eyes, hawk-like, broad flat-bridged nose, mouth set in a hard line
+brows sitting low and heavy over the eyes
+a full square-cut beard covering the jaw
+wearing a heavy iron helmet with hinged face-guard plates framing the cheeks
+iron lamellar armour, in deep crimson cloth
+dark iron metal fittings on the helmet

@@ -1,0 +1,24 @@
+{
+  "character_name": "법정",
+  "prompt_file": "assets/portraits/prompts/final/법정.txt",
+  "prompt_sha": "50b52c772b27",
+  "generation_model": null,
+  "provider": null,
+  "created_at": null,
+  "updated_at": null,
+  "batch": null,
+  "size": null,
+  "candidates": [
+    {
+      "file": "법정-01.png",
+      "bytes": 2041852,
+      "file_ok": true,
+      "notes": ""
+    }
+  ],
+  "selected_candidate": null,
+  "source_file": null,
+  "status": "generated",
+  "notes": "",
+  "errors": []
+}

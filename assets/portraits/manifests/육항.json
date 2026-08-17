@@ -1,0 +1,24 @@
+{
+  "character_name": "육항",
+  "prompt_file": "assets/portraits/prompts/final/육항.txt",
+  "prompt_sha": "8b48d098d506",
+  "generation_model": null,
+  "provider": null,
+  "created_at": null,
+  "updated_at": null,
+  "batch": null,
+  "size": null,
+  "candidates": [
+    {
+      "file": "육항-01.png",
+      "bytes": 2220779,
+      "file_ok": true,
+      "notes": ""
+    }
+  ],
+  "selected_candidate": null,
+  "source_file": null,
+  "status": "generated",
+  "notes": "",
+  "errors": []
+}

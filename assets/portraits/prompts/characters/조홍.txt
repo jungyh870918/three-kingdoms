@@ -1,0 +1,20 @@
+# 조홍 (자 자렴) —  인물 고정 속성 (프롬프트 2층)
+# 세력 위/조조 · 비중 C · 시나리오 12/16 등장
+# 외형 근거 : 재물을 몹시 아낀 인색함
+# auto-sha: 9d42bae4d042
+#   이 줄은 자동 생성분이 그대로인지 가리는 표식입니다. 손대지 마세요.
+#   아래를 고치면 build_prompts.js 가 그 내용을 지키고 final/ 만 다시 만듭니다.
+#   자동 갱신을 아예 막으려면 '# locked' 한 줄을 남겨 두세요.
+Cao Hong, a field commander of the line
+in his thirties to forties, at full strength
+the head turned in three-quarter view toward his left, one cheek beginning to recede
+lit low from beneath, the light climbing the jaw and throat, the brow left dark
+round full face, rounded chin, a short compact face, an exceptionally broad face, wide across the temples and cheekbones
+weathered tan skin, black hair
+narrow slit eyes, hooded lids, broad flat-bridged nose, downturned mouth, sour set
+low soft cheeks
+a neat pointed chin beard with thin moustache
+wearing a Han-dynasty iron war helmet with a domed crown and hanging cheek guards
+scale armour over the shoulders, in red cloth
+bronze metal fittings on the helmet
+a heavy fleshy build, thick neck and jowls

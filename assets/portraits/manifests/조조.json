@@ -1,0 +1,42 @@
+{
+  "character_name": "조조",
+  "prompt_file": "assets/portraits/prompts/final/조조.txt",
+  "prompt_sha": "c5a8a9bb6749",
+  "generation_model": null,
+  "provider": null,
+  "created_at": null,
+  "updated_at": null,
+  "batch": null,
+  "size": null,
+  "candidates": [
+    {
+      "file": "조조-01.png",
+      "bytes": 2499760,
+      "file_ok": true,
+      "notes": ""
+    },
+    {
+      "file": "조조-02.png",
+      "bytes": 2337051,
+      "file_ok": true,
+      "notes": ""
+    },
+    {
+      "file": "조조-03.png",
+      "bytes": 2362077,
+      "file_ok": true,
+      "notes": ""
+    },
+    {
+      "file": "조조-04.png",
+      "bytes": 2261121,
+      "file_ok": true,
+      "notes": ""
+    }
+  ],
+  "selected_candidate": "조조-01.png",
+  "source_file": "assets/portraits/source/조조.png",
+  "status": "pixelized",
+  "notes": "",
+  "errors": []
+}

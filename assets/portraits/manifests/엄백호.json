@@ -1,0 +1,24 @@
+{
+  "character_name": "엄백호",
+  "prompt_file": "assets/portraits/prompts/final/엄백호.txt",
+  "prompt_sha": "1cdad8469139",
+  "generation_model": null,
+  "provider": null,
+  "created_at": null,
+  "updated_at": null,
+  "batch": null,
+  "size": null,
+  "candidates": [
+    {
+      "file": "엄백호-01.png",
+      "bytes": 2281844,
+      "file_ok": true,
+      "notes": ""
+    }
+  ],
+  "selected_candidate": null,
+  "source_file": null,
+  "status": "generated",
+  "notes": "",
+  "errors": []
+}

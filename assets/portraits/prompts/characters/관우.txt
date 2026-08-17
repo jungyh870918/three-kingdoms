@@ -1,0 +1,22 @@
+# 관우 (자 운장) —  인물 고정 속성 (프롬프트 2층)
+# 세력 촉/유비 · 비중 S · 시나리오 12/16 등장
+# 외형 근거 : 붉은 얼굴에 두 자 수염, 봉안
+# auto-sha: 76b0d8140870
+#   이 줄은 자동 생성분이 그대로인지 가리는 표식입니다. 손대지 마세요.
+#   아래를 고치면 build_prompts.js 가 그 내용을 지키고 final/ 만 다시 만듭니다.
+#   자동 갱신을 아예 막으려면 '# locked' 한 줄을 남겨 두세요.
+Guan Yu, a front-rank general who fights at the head of the charge
+in his thirties to forties, at full strength
+the head turned in three-quarter view toward his right, one cheek beginning to recede
+a faint halo of light behind the head separating him from the ground, the face itself in soft shadow
+long oval face, angular squared chin, a long vertical face, a narrow face
+a famously ruddy red complexion, black hair
+bushy untamed brows, keen sharply-cut eyes, hawk-like, long high-bridged nose, mouth set in a hard line
+close-set eyes, crowding the bridge of the nose, high hard cheekbones
+a long beard falling to the waist, extraordinarily long
+wearing a cloth war-turban bound tightly over the head, knotted at the front
+scale armour over the shoulders, in dark green cloth
+the legendary ruddy crimson complexion, the face of a red-faced god of war
+a magnificent beard two feet long, silken and combed, falling well past the chest
+phoenix eyes — long narrow lids sweeping upward at the outer corners, half-lowered
+thick caterpillar brows, a green cloth war-turban above them

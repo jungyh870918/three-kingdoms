@@ -1,0 +1,30 @@
+{
+  "character_name": "손권",
+  "prompt_file": "assets/portraits/prompts/final/손권.txt",
+  "prompt_sha": "99480f7b54dd",
+  "generation_model": null,
+  "provider": null,
+  "created_at": null,
+  "updated_at": null,
+  "batch": null,
+  "size": null,
+  "candidates": [
+    {
+      "file": "손권-01.png",
+      "bytes": 2564736,
+      "file_ok": true,
+      "notes": ""
+    },
+    {
+      "file": "손권-02.png",
+      "bytes": 2352569,
+      "file_ok": true,
+      "notes": ""
+    }
+  ],
+  "selected_candidate": "손권-01.png",
+  "source_file": "assets/portraits/source/손권.png",
+  "status": "pixelized",
+  "notes": "",
+  "errors": []
+}

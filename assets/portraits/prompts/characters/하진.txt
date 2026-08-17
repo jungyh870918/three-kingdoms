@@ -1,0 +1,20 @@
+# 하진 (자 수고) —  인물 고정 속성 (프롬프트 2층)
+# 세력 군웅/하진 · 비중 C · 시나리오 1/16 등장
+# 외형 근거 : 백정 출신 대장군
+# auto-sha: 980a101e2bc3
+#   이 줄은 자동 생성분이 그대로인지 가리는 표식입니다. 손대지 마세요.
+#   아래를 고치면 build_prompts.js 가 그 내용을 지키고 final/ 만 다시 만듭니다.
+#   자동 갱신을 아예 막으려면 '# locked' 한 줄을 남겨 두세요.
+He Jin, a warlord and ruler of men, seated in his own court
+in his thirties to forties, at full strength
+facing the viewer almost squarely, only the faintest turn of the head
+a single band of light across the eyes, the crown of the head and the chest falling away dark
+broad heavy-jawed face, angular squared chin, a notably wide heavy jaw, an exceptionally broad face, wide across the temples and cheekbones
+weathered tan skin, black hair
+brows falling away at the outer ends, heavy drowsy lids, slack gaze, broad flat-bridged nose, mouth open mid-shout
+wide-set eyes, far apart across a broad bridge, brows set high above the eyes, leaving a broad lid, low soft cheeks
+a full square-cut beard covering the jaw
+wearing a Han court official's black lacquered cap (jinxian guan) with a stepped ridge
+wide court robes with a stiff collar, in deep purple cloth
+gold trim and cap ornament
+a heavy fleshy build, thick neck and jowls

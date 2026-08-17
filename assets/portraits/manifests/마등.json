@@ -1,0 +1,30 @@
+{
+  "character_name": "마등",
+  "prompt_file": "assets/portraits/prompts/final/마등.txt",
+  "prompt_sha": "70e362c69b9f",
+  "generation_model": null,
+  "provider": null,
+  "created_at": null,
+  "updated_at": null,
+  "batch": null,
+  "size": null,
+  "candidates": [
+    {
+      "file": "마등-01.png",
+      "bytes": 2421626,
+      "file_ok": true,
+      "notes": ""
+    },
+    {
+      "file": "마등-02.png",
+      "bytes": 2532310,
+      "file_ok": true,
+      "notes": ""
+    }
+  ],
+  "selected_candidate": null,
+  "source_file": null,
+  "status": "generated",
+  "notes": "",
+  "errors": []
+}

@@ -1,0 +1,24 @@
+{
+  "character_name": "장합",
+  "prompt_file": "assets/portraits/prompts/final/장합.txt",
+  "prompt_sha": "a3051e5b024d",
+  "generation_model": null,
+  "provider": null,
+  "created_at": null,
+  "updated_at": null,
+  "batch": null,
+  "size": null,
+  "candidates": [
+    {
+      "file": "장합-01.png",
+      "bytes": 2392944,
+      "file_ok": true,
+      "notes": ""
+    }
+  ],
+  "selected_candidate": null,
+  "source_file": null,
+  "status": "generated",
+  "notes": "",
+  "errors": []
+}

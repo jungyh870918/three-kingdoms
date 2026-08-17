@@ -1,0 +1,42 @@
+{
+  "character_name": "제갈량",
+  "prompt_file": "assets/portraits/prompts/final/제갈량.txt",
+  "prompt_sha": "c9e01ca9bf4c",
+  "generation_model": null,
+  "provider": null,
+  "created_at": null,
+  "updated_at": null,
+  "batch": null,
+  "size": null,
+  "candidates": [
+    {
+      "file": "제갈량-01.png",
+      "bytes": 2371251,
+      "file_ok": true,
+      "notes": ""
+    },
+    {
+      "file": "제갈량-02.png",
+      "bytes": 2841747,
+      "file_ok": true,
+      "notes": ""
+    },
+    {
+      "file": "제갈량-03.png",
+      "bytes": 2715901,
+      "file_ok": true,
+      "notes": ""
+    },
+    {
+      "file": "제갈량-04.png",
+      "bytes": 2431402,
+      "file_ok": true,
+      "notes": ""
+    }
+  ],
+  "selected_candidate": "제갈량-01.png",
+  "source_file": "assets/portraits/source/제갈량.png",
+  "status": "pixelized",
+  "notes": "",
+  "errors": []
+}

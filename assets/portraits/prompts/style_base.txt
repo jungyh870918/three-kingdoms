@@ -1,0 +1,29 @@
+# 공통 스타일 —  모든 인물 프롬프트의 1층.
+# scripts/portraits/build_prompts.js 가 이 파일을 그대로 읽어 맨 앞에 붙인다.
+# '#' 로 시작하는 줄과 빈 줄은 무시된다. 여기를 고치면 181명이 한꺼번에 따라온다.
+#
+# 2026-08-16  반신 규약을 시험했다가 되돌렸다.
+#   반신 + 무기 + 세력 배경을 넣으니 화면의 3/4 를 구도가 차지했고, 얼굴이 그림의
+#   주인이 아니게 되자 그 자리를 "위엄 있는 군주" 같은 클리셰가 메웠다.
+#   손권과 조조가 같은 자세·같은 칼자루로 나온 것이 증거다.
+#   흉상은 얼굴밖에 없어서 개성이 그림을 끌고 간다. 그래서 흉상으로 돌아왔다.
+#   반신 규약은 style_base.halfbody.txt 에 남겨 두었다 —  UI 작업이 끝난 뒤 다시 볼 것.
+#
+#   구도를 정하는 값(고개 각도·빛의 방향)은 여기 두지 않는다. 인물마다 달라야 하므로
+#   2층에서 js/faces.js 의 yaw·bgStyle 이 정한다. docs/portrait-style-guide.md 6절 참고.
+
+painted character portrait in the style of early-1990s Japanese historical strategy game box art
+hand-painted gouache and airbrush on board, visible brush texture, no digital gloss
+Late Han dynasty and Three Kingdoms period China, 2nd-3rd century, historically grounded costume
+dense controlled rendering, firm ink-like outlines, restrained muted earth palette
+one hard key light and no fill, deep shadow taking whatever the key light does not reach
+a dark low-key painting overall: the lit side of the face is the brightest thing in the picture, and even white cloth is painted in shadow, never left bare white
+the weight of a man painted for a dynastic record, no theatricality beyond what the man himself carried
+
+bust portrait, head and shoulders only, cut off at mid-chest
+the whole cap or helmet inside the frame with a little air above it, chin near the lower third
+plain very dark background, a single flat colour with a faint vignette, nothing behind the figure
+
+the shape of cap, beard and jaw must stay legible as a black silhouette
+broad clear masses rather than fine detail, so the face survives being reduced to a thumbnail
+high contrast between the face and the background, hair and cap separated from the dark ground

@@ -1,0 +1,24 @@
+{
+  "character_name": "하후돈",
+  "prompt_file": "assets/portraits/prompts/final/하후돈.txt",
+  "prompt_sha": "e659f9beb0e9",
+  "generation_model": null,
+  "provider": null,
+  "created_at": null,
+  "updated_at": null,
+  "batch": null,
+  "size": null,
+  "candidates": [
+    {
+      "file": "하후돈-01.png",
+      "bytes": 2271302,
+      "file_ok": true,
+      "notes": ""
+    }
+  ],
+  "selected_candidate": "하후돈-01.png",
+  "source_file": "assets/portraits/source/하후돈.png",
+  "status": "selected",
+  "notes": "",
+  "errors": []
+}

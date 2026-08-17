@@ -1,0 +1,30 @@
+{
+  "character_name": "조운",
+  "prompt_file": "assets/portraits/prompts/final/조운.txt",
+  "prompt_sha": "7de81de86e6a",
+  "generation_model": null,
+  "provider": null,
+  "created_at": null,
+  "updated_at": null,
+  "batch": null,
+  "size": null,
+  "candidates": [
+    {
+      "file": "조운-01.png",
+      "bytes": 2638314,
+      "file_ok": true,
+      "notes": ""
+    },
+    {
+      "file": "조운-02.png",
+      "bytes": 2447985,
+      "file_ok": true,
+      "notes": ""
+    }
+  ],
+  "selected_candidate": "조운-02.png",
+  "source_file": "assets/portraits/source/조운.png",
+  "status": "selected",
+  "notes": "",
+  "errors": []
+}

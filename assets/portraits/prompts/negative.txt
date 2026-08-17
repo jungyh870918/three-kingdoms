@@ -1,0 +1,13 @@
+# 금지 목록 —  네거티브 프롬프트를 받는 생성기(SDXL·Replicate 계열)에서만 쓴다.
+# FLUX(BFL API)는 네거티브 프롬프트를 받지 않는다. 그래서 style_base.txt 는
+# 금지 사항을 "무엇을 그릴지"로 바꿔 적어 두었다.  docs/portrait-style-guide.md 참고.
+
+full body, standing pose, action pose, dynamic composition, weapon raised
+complex background, landscape, battlefield, architecture, clouds, banners, crowd
+lens flare, bloom, rim light, glowing effects, neon, volumetric god rays
+photorealistic, photograph, 3d render, octane, cgi, plastic skin
+western fantasy armour, pauldron spikes, horned helmet, plate mail, viking, knight
+anime moe, idol face, bishounen, cute, chibi, glossy lips, heavy makeup
+modern webtoon shading, airbrushed skin smoothing, instagram filter
+text, letters, signature, watermark, logo, frame, border, ui
+multiple people, two heads, extra limbs, deformed hands

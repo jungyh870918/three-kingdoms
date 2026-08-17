@@ -1,0 +1,24 @@
+{
+  "character_name": "한현",
+  "prompt_file": "assets/portraits/prompts/final/한현.txt",
+  "prompt_sha": "f9713c1a7fae",
+  "generation_model": null,
+  "provider": null,
+  "created_at": null,
+  "updated_at": null,
+  "batch": null,
+  "size": null,
+  "candidates": [
+    {
+      "file": "한현-01.png",
+      "bytes": 2132377,
+      "file_ok": true,
+      "notes": ""
+    }
+  ],
+  "selected_candidate": null,
+  "source_file": null,
+  "status": "generated",
+  "notes": "",
+  "errors": []
+}

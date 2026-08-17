@@ -1,0 +1,24 @@
+{
+  "character_name": "동탁",
+  "prompt_file": "assets/portraits/prompts/final/동탁.txt",
+  "prompt_sha": "1d2a368d082e",
+  "generation_model": null,
+  "provider": null,
+  "created_at": null,
+  "updated_at": null,
+  "batch": null,
+  "size": null,
+  "candidates": [
+    {
+      "file": "동탁-01.png",
+      "bytes": 2800176,
+      "file_ok": true,
+      "notes": ""
+    }
+  ],
+  "selected_candidate": "동탁-01.png",
+  "source_file": "assets/portraits/source/동탁.png",
+  "status": "selected",
+  "notes": "",
+  "errors": []
+}

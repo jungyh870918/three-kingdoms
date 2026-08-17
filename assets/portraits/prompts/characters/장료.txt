@@ -1,0 +1,21 @@
+# 장료 (자 문원) —  인물 고정 속성 (프롬프트 2층)
+# 세력 위/조조 · 비중 S · 시나리오 12/16 등장
+# 외형 근거 : 오자양장의 으뜸, 합비의 위엄
+# auto-sha: 881a79698464
+#   이 줄은 자동 생성분이 그대로인지 가리는 표식입니다. 손대지 마세요.
+#   아래를 고치면 build_prompts.js 가 그 내용을 지키고 final/ 만 다시 만듭니다.
+#   자동 갱신을 아예 막으려면 '# locked' 한 줄을 남겨 두세요.
+Zhang Liao, a front-rank general who fights at the head of the charge
+in his thirties to forties, at full strength
+the head turned in three-quarter view toward his right, one cheek beginning to recede
+a faint halo of light behind the head separating him from the ground, the face itself in soft shadow
+long oval face, angular squared chin
+weathered tan skin, dark brown hair
+bushy untamed brows, keen sharply-cut eyes, hawk-like, straight nose, mouth set in a hard line
+brows sitting low and heavy over the eyes
+a full square-cut beard covering the jaw
+wearing a Han-dynasty iron war helmet with a domed crown and hanging cheek guards
+scale armour over the shoulders, in dark blue cloth
+silvered metal fittings on the helmet
+the first of the Five Elite Generals, a long severe face
+sharp eyes under heavy shaggy brows, a full beard, veteran iron helm

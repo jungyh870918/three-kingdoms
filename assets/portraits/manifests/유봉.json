@@ -1,0 +1,24 @@
+{
+  "character_name": "유봉",
+  "prompt_file": "assets/portraits/prompts/final/유봉.txt",
+  "prompt_sha": "21f2564be00a",
+  "generation_model": null,
+  "provider": null,
+  "created_at": null,
+  "updated_at": null,
+  "batch": null,
+  "size": null,
+  "candidates": [
+    {
+      "file": "유봉-01.png",
+      "bytes": 2404827,
+      "file_ok": true,
+      "notes": ""
+    }
+  ],
+  "selected_candidate": null,
+  "source_file": null,
+  "status": "generated",
+  "notes": "",
+  "errors": []
+}

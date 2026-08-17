@@ -1,0 +1,36 @@
+{
+  "character_name": "장비",
+  "prompt_file": "assets/portraits/prompts/final/장비.txt",
+  "prompt_sha": "13cc319d7821",
+  "generation_model": null,
+  "provider": null,
+  "created_at": null,
+  "updated_at": null,
+  "batch": null,
+  "size": null,
+  "candidates": [
+    {
+      "file": "장비-01.png",
+      "bytes": 2419312,
+      "file_ok": true,
+      "notes": ""
+    },
+    {
+      "file": "장비-02.png",
+      "bytes": 2273538,
+      "file_ok": true,
+      "notes": ""
+    },
+    {
+      "file": "장비-03.png",
+      "bytes": 2240067,
+      "file_ok": true,
+      "notes": ""
+    }
+  ],
+  "selected_candidate": "장비-01.png",
+  "source_file": "assets/portraits/source/장비.png",
+  "status": "pixelized",
+  "notes": "",
+  "errors": []
+}

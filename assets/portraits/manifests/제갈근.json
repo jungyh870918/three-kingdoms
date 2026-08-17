@@ -1,0 +1,24 @@
+{
+  "character_name": "제갈근",
+  "prompt_file": "assets/portraits/prompts/final/제갈근.txt",
+  "prompt_sha": "a19570ba7fa0",
+  "generation_model": null,
+  "provider": null,
+  "created_at": null,
+  "updated_at": null,
+  "batch": null,
+  "size": null,
+  "candidates": [
+    {
+      "file": "제갈근-01.png",
+      "bytes": 2067385,
+      "file_ok": true,
+      "notes": ""
+    }
+  ],
+  "selected_candidate": null,
+  "source_file": null,
+  "status": "generated",
+  "notes": "",
+  "errors": []
+}

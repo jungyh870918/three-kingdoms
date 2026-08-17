@@ -1,0 +1,24 @@
+{
+  "character_name": "장소",
+  "prompt_file": "assets/portraits/prompts/final/장소.txt",
+  "prompt_sha": "078e467c3271",
+  "generation_model": null,
+  "provider": null,
+  "created_at": null,
+  "updated_at": null,
+  "batch": null,
+  "size": null,
+  "candidates": [
+    {
+      "file": "장소-01.png",
+      "bytes": 2232387,
+      "file_ok": true,
+      "notes": ""
+    }
+  ],
+  "selected_candidate": null,
+  "source_file": null,
+  "status": "generated",
+  "notes": "",
+  "errors": []
+}
