@@ -6,7 +6,7 @@ const STORY_EVENTS = (() => {
   const {
     flag, setFlag, since, clanOf, isFree, alive, pc, pClan, pRuler, cities, capital,
     clanByRuler, clanGens, join, leave, S, cname, rr, rnd, clamp, scenes, grant,
-    adjacentTo, anyCityOf, notify,
+    adjacentTo, anyCityOf, notify, clanColor,
     mem, elapsed, startYear, clanAny, ownerOf, everHeld, peakOf, tookFrom, sinceFell,
     troopsOf, broken, declined, serves, cityOf, together, gone, captive,
     bondOf, addBond, bondsOf,
@@ -237,7 +237,7 @@ const STORY_EVENTS = (() => {
           const nid = st.clans.length;
           const city = cs[cs.length - 1];
           st.clans.push({
-            id: nid, ruler: rebels[0], color: CLAN_COLORS[nid % CLAN_COLORS.length],
+            id: nid, ruler: rebels[0], color: clanColor(st),
             isPlayer: false, alive: true, emperor: false, allies: {}, truce: {}, relation: {},
           });
           st.clans.forEach((x, i) => { if (i !== nid) { x.relation[nid] = rr(15, 35); st.clans[nid].relation[i] = rr(15, 35); } });
@@ -881,7 +881,7 @@ const STORY_EVENTS = (() => {
         ]);
         const nid = st.clans.length, city = cs[cs.length - 1];
         st.clans.push({
-          id: nid, ruler: other, color: CLAN_COLORS[nid % CLAN_COLORS.length],
+          id: nid, ruler: other, color: clanColor(st),
           isPlayer: false, alive: true, emperor: false, allies: {}, truce: {}, relation: {},
         });
         st.clans.forEach((x, i) => { if (i !== nid) { x.relation[nid] = rr(10, 30); st.clans[nid].relation[i] = rr(10, 30); } });
@@ -1803,7 +1803,7 @@ const STORY_EVENTS = (() => {
             const city = cs[cs.length - 1];
             const nid = st.clans.length;
             st.clans.push({
-              id: nid, ruler: '위연', color: CLAN_COLORS[nid % CLAN_COLORS.length],
+              id: nid, ruler: '위연', color: clanColor(st),
               isPlayer: false, alive: true, emperor: false, allies: {}, truce: {}, relation: {},
             });
             st.clans.forEach((x, i) => { if (i !== nid) { x.relation[nid] = rr(5, 20); st.clans[nid].relation[i] = rr(5, 20); } });

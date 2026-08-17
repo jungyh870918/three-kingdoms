@@ -58,6 +58,18 @@ const Events = (() => {
   /* 사람 사이의 일 — human.js. 읽는 순서에 매이지 않도록 그때그때 찾는다 */
   const randomList = () => RANDOM.concat(typeof HUMAN_EVENTS !== 'undefined' ? HUMAN_EVENTS : []);
 
+  /* 새로 선 세력의 깃발색 —  살아 있는 세력이 쓰지 않는 색을 고른다.
+   *
+   *  st.clans 는 망한 세력도 지우지 않고 alive:false 로 남긴다. 그래서 예전처럼
+   *  CLAN_COLORS[st.clans.length % 20] 을 쓰면, 세력이 20을 넘는 순간부터
+   *  살아 있는 세력과 같은 색이 나온다. 20세력 시나리오(184·190)에서는 첫 반란에서
+   *  바로 터진다. 지도에서 두 세력이 같은 색이 되면 그 화면은 읽을 수 없다. */
+  function clanColor(st) {
+    const used = new Set(st.clans.filter(c => c.alive).map(c => c.color));
+    return CLAN_COLORS.find(c => !used.has(c))
+        || CLAN_COLORS[st.clans.length % CLAN_COLORS.length];   /* 20세력이 전부 살아 있으면 어쩔 수 없다 */
+  }
+
   /* 무장을 세력에 합류시킨다 */
   function join(st, name, clanIdx, cityId, loyal) {
     if (!st.gens[name]) {
@@ -1219,7 +1231,7 @@ const Events = (() => {
   const api = {
     flag, setFlag, since, clanOf, isFree, alive, pc, pClan, pRuler, cities, capital,
     clanByRuler, clanGens, join, leave, S, cname, rr, rnd, clamp, scenes, grant,
-    adjacentTo, anyCityOf, notify, deathMonth,
+    adjacentTo, anyCityOf, notify, deathMonth, clanColor,
     /* 조건을 까다롭게 쓰기 위한 것들 */
     mem, elapsed, startYear, clanAny, ownerOf, everHeld, peakOf, tookFrom, sinceFell,
     troopsOf, broken, declined, serves, cityOf, together, gone, captive,
@@ -1229,6 +1241,6 @@ const Events = (() => {
   return {
     monthly, aiHistory, lifecycle, bookkeep, tierOk, TIER,
     get STORY() { return storyList(); }, get RANDOM_ALL() { return randomList(); },
-    DIPLO, RANDOM, join, leave, api,
+    DIPLO, RANDOM, join, leave, clanColor, api,
   };
 })();

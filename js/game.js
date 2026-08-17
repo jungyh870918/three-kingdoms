@@ -1170,7 +1170,7 @@ const Game = (() => {
         /* 태수 모반 → 독립 */
         const nid = st.clans.length;
         st.clans.push({
-          id: nid, ruler: g.name, color: CLAN_COLORS[nid % CLAN_COLORS.length],
+          id: nid, ruler: g.name, color: Events.clanColor(st),
           isPlayer: false, alive: true, emperor: false, allies: {}, truce: {}, relation: {},
         });
         st.clans.forEach((x, i) => { if (i !== nid) { x.relation[nid] = rr(20, 40); st.clans[nid].relation[i] = rr(20, 40); } });

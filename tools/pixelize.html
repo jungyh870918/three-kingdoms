@@ -315,11 +315,31 @@ const ART = {
 ${lines.join('\n')}
 };
 `;
-  const blob = new Blob([body], { type: 'text/javascript' });
+}
+
+/* 내려받기 —  buildArtFile() 이 만든 내용을 art.js 로 저장한다.
+ *  · 앵커를 문서에 붙였다 떼야 하는 브라우저가 있다
+ *  · click() 은 비동기로 시작하므로 URL 폐기를 미뤄야 한다. 바로 지우면 취소된다 */
+$('#save').onclick = () => {
+  if (!items.length) { alert('먼저 그림을 불러오세요.'); return; }
+  let body;
+  try {
+    body = buildArtFile();
+  } catch (e) {
+    alert('그림을 파일로 바꾸지 못했습니다.\n' +
+          '웹 서버가 아니라 파일로 직접 열었다면 브라우저가 막습니다.\n\n' + e.message);
+    return;
+  }
+  const url = URL.createObjectURL(new Blob([body], { type: 'text/javascript' }));
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
+  a.href = url;
   a.download = 'art.js';
+  a.style.display = 'none';
+  document.body.appendChild(a);
   a.click();
+  setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 2000);
+  $('#status').textContent =
+    `art.js 를 내려받았습니다 (${items.filter(it => it.name).length}명). 프로젝트의 js/art.js 에 덮어쓰세요.`;
 };
 
 /* 시험용 :  ?load=파일1,파일2  (웹 서버로 열었을 때만 동작) */
