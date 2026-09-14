@@ -1,0 +1,24 @@
+{
+  "character_name": "채모",
+  "prompt_file": "assets/portraits/prompts/final/채모.txt",
+  "prompt_sha": "be62e093ffe6",
+  "generation_model": null,
+  "provider": null,
+  "created_at": null,
+  "updated_at": null,
+  "batch": null,
+  "size": null,
+  "candidates": [
+    {
+      "file": "채모-01.png",
+      "bytes": 2318512,
+      "file_ok": true,
+      "notes": ""
+    }
+  ],
+  "selected_candidate": null,
+  "source_file": null,
+  "status": "generated",
+  "notes": "",
+  "errors": []
+}

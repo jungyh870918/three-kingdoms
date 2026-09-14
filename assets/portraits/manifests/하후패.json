@@ -1,0 +1,24 @@
+{
+  "character_name": "하후패",
+  "prompt_file": "assets/portraits/prompts/final/하후패.txt",
+  "prompt_sha": "e0499887f313",
+  "generation_model": null,
+  "provider": null,
+  "created_at": null,
+  "updated_at": null,
+  "batch": null,
+  "size": null,
+  "candidates": [
+    {
+      "file": "하후패-01.png",
+      "bytes": 2142614,
+      "file_ok": true,
+      "notes": ""
+    }
+  ],
+  "selected_candidate": null,
+  "source_file": null,
+  "status": "generated",
+  "notes": "",
+  "errors": []
+}

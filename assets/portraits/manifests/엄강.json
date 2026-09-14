@@ -1,0 +1,24 @@
+{
+  "character_name": "엄강",
+  "prompt_file": "assets/portraits/prompts/final/엄강.txt",
+  "prompt_sha": "8ea3089d214b",
+  "generation_model": null,
+  "provider": null,
+  "created_at": null,
+  "updated_at": null,
+  "batch": null,
+  "size": null,
+  "candidates": [
+    {
+      "file": "엄강-01.png",
+      "bytes": 2544289,
+      "file_ok": true,
+      "notes": ""
+    }
+  ],
+  "selected_candidate": null,
+  "source_file": null,
+  "status": "generated",
+  "notes": "",
+  "errors": []
+}

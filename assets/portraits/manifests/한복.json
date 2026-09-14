@@ -1,0 +1,24 @@
+{
+  "character_name": "한복",
+  "prompt_file": "assets/portraits/prompts/final/한복.txt",
+  "prompt_sha": "c49942f64e7b",
+  "generation_model": null,
+  "provider": null,
+  "created_at": null,
+  "updated_at": null,
+  "batch": null,
+  "size": null,
+  "candidates": [
+    {
+      "file": "한복-01.png",
+      "bytes": 2371609,
+      "file_ok": true,
+      "notes": ""
+    }
+  ],
+  "selected_candidate": null,
+  "source_file": null,
+  "status": "generated",
+  "notes": "",
+  "errors": []
+}

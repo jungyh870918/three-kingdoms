@@ -3635,7 +3635,7 @@
       "score": 34.1,
       "priority": "C",
       "prompt_status": "generated",
-      "generation_status": "none"
+      "generation_status": "generated"
     },
     {
       "name": "화타",
@@ -3663,7 +3663,7 @@
       "score": 33.4,
       "priority": "C",
       "prompt_status": "generated",
-      "generation_status": "none"
+      "generation_status": "generated"
     },
     {
       "name": "곽회",
@@ -3691,7 +3691,7 @@
       "score": 33.3,
       "priority": "C",
       "prompt_status": "generated",
-      "generation_status": "none"
+      "generation_status": "generated"
     },
     {
       "name": "채모",
@@ -3719,7 +3719,7 @@
       "score": 33.2,
       "priority": "C",
       "prompt_status": "generated",
-      "generation_status": "none"
+      "generation_status": "generated"
     },
     {
       "name": "국의",
@@ -3747,7 +3747,7 @@
       "score": 33.2,
       "priority": "C",
       "prompt_status": "generated",
-      "generation_status": "none"
+      "generation_status": "generated"
     },
     {
       "name": "유선",
@@ -3775,7 +3775,7 @@
       "score": 33.2,
       "priority": "C",
       "prompt_status": "generated",
-      "generation_status": "none"
+      "generation_status": "generated"
     },
     {
       "name": "고옹",
@@ -3803,7 +3803,7 @@
       "score": 32.4,
       "priority": "C",
       "prompt_status": "generated",
-      "generation_status": "none"
+      "generation_status": "generated"
     },
     {
       "name": "관평",
@@ -3831,7 +3831,7 @@
       "score": 32.1,
       "priority": "C",
       "prompt_status": "generated",
-      "generation_status": "none"
+      "generation_status": "generated"
     },
     {
       "name": "진규",
@@ -3859,7 +3859,7 @@
       "score": 32,
       "priority": "C",
       "prompt_status": "generated",
-      "generation_status": "none"
+      "generation_status": "generated"
     },
     {
       "name": "사마휘",
@@ -3887,7 +3887,7 @@
       "score": 31.4,
       "priority": "C",
       "prompt_status": "generated",
-      "generation_status": "none"
+      "generation_status": "generated"
     },
     {
       "name": "고순",
@@ -3915,7 +3915,7 @@
       "score": 31,
       "priority": "C",
       "prompt_status": "generated",
-      "generation_status": "none"
+      "generation_status": "generated"
     },
     {
       "name": "오반",
@@ -3943,7 +3943,7 @@
       "score": 29.7,
       "priority": "C",
       "prompt_status": "generated",
-      "generation_status": "none"
+      "generation_status": "generated"
     },
     {
       "name": "기령",
@@ -3971,7 +3971,7 @@
       "score": 29.6,
       "priority": "C",
       "prompt_status": "generated",
-      "generation_status": "none"
+      "generation_status": "generated"
     },
     {
       "name": "미축",
@@ -3999,7 +3999,7 @@
       "score": 28.7,
       "priority": "C",
       "prompt_status": "generated",
-      "generation_status": "none"
+      "generation_status": "generated"
     },
     {
       "name": "이통",
@@ -4027,7 +4027,7 @@
       "score": 28.5,
       "priority": "C",
       "prompt_status": "generated",
-      "generation_status": "none"
+      "generation_status": "generated"
     },
     {
       "name": "종요",
@@ -4055,7 +4055,7 @@
       "score": 28.2,
       "priority": "C",
       "prompt_status": "generated",
-      "generation_status": "none"
+      "generation_status": "generated"
     },
     {
       "name": "이유",
@@ -4111,7 +4111,7 @@
       "score": 27.8,
       "priority": "C",
       "prompt_status": "generated",
-      "generation_status": "none"
+      "generation_status": "generated"
     },
     {
       "name": "황보숭",
@@ -4139,7 +4139,7 @@
       "score": 27.8,
       "priority": "C",
       "prompt_status": "generated",
-      "generation_status": "none"
+      "generation_status": "generated"
     },
     {
       "name": "허유",
@@ -4167,7 +4167,7 @@
       "score": 27.6,
       "priority": "C",
       "prompt_status": "generated",
-      "generation_status": "none"
+      "generation_status": "generated"
     },
     {
       "name": "문앙",
@@ -4195,7 +4195,7 @@
       "score": 25.8,
       "priority": "C",
       "prompt_status": "generated",
-      "generation_status": "none"
+      "generation_status": "generated"
     },
     {
       "name": "고람",
@@ -4223,7 +4223,7 @@
       "score": 25.6,
       "priority": "C",
       "prompt_status": "generated",
-      "generation_status": "none"
+      "generation_status": "generated"
     },
     {
       "name": "보즐",
@@ -4251,7 +4251,7 @@
       "score": 25.6,
       "priority": "C",
       "prompt_status": "generated",
-      "generation_status": "none"
+      "generation_status": "generated"
     },
     {
       "name": "하후패",
@@ -4279,7 +4279,7 @@
       "score": 24.9,
       "priority": "C",
       "prompt_status": "generated",
-      "generation_status": "none"
+      "generation_status": "generated"
     },
     {
       "name": "관흥",
@@ -4307,7 +4307,7 @@
       "score": 24.4,
       "priority": "C",
       "prompt_status": "generated",
-      "generation_status": "none"
+      "generation_status": "generated"
     },
     {
       "name": "노식",
@@ -4335,7 +4335,7 @@
       "score": 24.4,
       "priority": "C",
       "prompt_status": "generated",
-      "generation_status": "none"
+      "generation_status": "generated"
     },
     {
       "name": "원담",
@@ -4363,7 +4363,7 @@
       "score": 24.3,
       "priority": "C",
       "prompt_status": "generated",
-      "generation_status": "none"
+      "generation_status": "generated"
     },
     {
       "name": "장포",
@@ -4391,7 +4391,7 @@
       "score": 23.9,
       "priority": "C",
       "prompt_status": "generated",
-      "generation_status": "none"
+      "generation_status": "generated"
     },
     {
       "name": "한복",
@@ -4419,7 +4419,7 @@
       "score": 23.8,
       "priority": "C",
       "prompt_status": "generated",
-      "generation_status": "none"
+      "generation_status": "generated"
     },
     {
       "name": "엄강",
@@ -4447,7 +4447,7 @@
       "score": 23.3,
       "priority": "C",
       "prompt_status": "generated",
-      "generation_status": "none"
+      "generation_status": "generated"
     },
     {
       "name": "장제",
@@ -4475,7 +4475,7 @@
       "score": 22.7,
       "priority": "C",
       "prompt_status": "generated",
-      "generation_status": "none"
+      "generation_status": "generated"
     },
     {
       "name": "양송",
@@ -4503,7 +4503,7 @@
       "score": 22.6,
       "priority": "C",
       "prompt_status": "generated",
-      "generation_status": "none"
+      "generation_status": "generated"
     },
     {
       "name": "서영",
@@ -4531,7 +4531,7 @@
       "score": 22.4,
       "priority": "C",
       "prompt_status": "generated",
-      "generation_status": "none"
+      "generation_status": "generated"
     },
     {
       "name": "장윤",

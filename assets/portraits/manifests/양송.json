@@ -1,0 +1,24 @@
+{
+  "character_name": "양송",
+  "prompt_file": "assets/portraits/prompts/final/양송.txt",
+  "prompt_sha": "df740a7cb6eb",
+  "generation_model": null,
+  "provider": null,
+  "created_at": null,
+  "updated_at": null,
+  "batch": null,
+  "size": null,
+  "candidates": [
+    {
+      "file": "양송-01.png",
+      "bytes": 2274757,
+      "file_ok": true,
+      "notes": ""
+    }
+  ],
+  "selected_candidate": null,
+  "source_file": null,
+  "status": "generated",
+  "notes": "",
+  "errors": []
+}

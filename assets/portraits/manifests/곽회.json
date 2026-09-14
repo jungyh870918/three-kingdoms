@@ -1,0 +1,24 @@
+{
+  "character_name": "곽회",
+  "prompt_file": "assets/portraits/prompts/final/곽회.txt",
+  "prompt_sha": "51eb76e94c6b",
+  "generation_model": null,
+  "provider": null,
+  "created_at": null,
+  "updated_at": null,
+  "batch": null,
+  "size": null,
+  "candidates": [
+    {
+      "file": "곽회-01.png",
+      "bytes": 2307820,
+      "file_ok": true,
+      "notes": ""
+    }
+  ],
+  "selected_candidate": null,
+  "source_file": null,
+  "status": "generated",
+  "notes": "",
+  "errors": []
+}

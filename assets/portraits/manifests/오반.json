@@ -1,0 +1,24 @@
+{
+  "character_name": "오반",
+  "prompt_file": "assets/portraits/prompts/final/오반.txt",
+  "prompt_sha": "aa4b84fb27a1",
+  "generation_model": null,
+  "provider": null,
+  "created_at": null,
+  "updated_at": null,
+  "batch": null,
+  "size": null,
+  "candidates": [
+    {
+      "file": "오반-01.png",
+      "bytes": 2409340,
+      "file_ok": true,
+      "notes": ""
+    }
+  ],
+  "selected_candidate": null,
+  "source_file": null,
+  "status": "generated",
+  "notes": "",
+  "errors": []
+}

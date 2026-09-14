@@ -1,0 +1,24 @@
+{
+  "character_name": "허유",
+  "prompt_file": "assets/portraits/prompts/final/허유.txt",
+  "prompt_sha": "5109acb9ac25",
+  "generation_model": null,
+  "provider": null,
+  "created_at": null,
+  "updated_at": null,
+  "batch": null,
+  "size": null,
+  "candidates": [
+    {
+      "file": "허유-01.png",
+      "bytes": 2313179,
+      "file_ok": true,
+      "notes": ""
+    }
+  ],
+  "selected_candidate": null,
+  "source_file": null,
+  "status": "generated",
+  "notes": "",
+  "errors": []
+}
