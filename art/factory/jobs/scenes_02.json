@@ -1,0 +1,67 @@
+[
+ {
+  "id": "TK_SCENE2_baekmun",
+  "style": "scene",
+  "prompt": "On top of the White Gate Tower of Xiapi under an overcast sky. In the center foreground the defeated warrior Lu Bu, a big man in red lamellar armor with a helmet crowned by two long pheasant tail feathers, kneels on the stone floor, his arms bound behind him with thick ropes, looking up and pleading. To the right Cao Cao, a short bearded lord in a dark red robe and black court cap, sits on a chair judging him. Behind Cao Cao stands Liu Bei in a plain yellow-brown robe, calm. Guards with spears line the battlements.",
+  "w": 1344,
+  "h": 832,
+  "seeds": [
+   91,
+   92
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/scene"
+ },
+ {
+  "id": "TK_SCENE2_cheollihang",
+  "style": "scene",
+  "prompt": "Long-bearded red-faced Guan Yu in a green robe over armor, riding a tall chestnut red horse and holding the long Green Dragon Crescent Blade, escorts a small covered two-wheeled carriage pulled by an ox along a rocky mountain road. Two noble ladies look out from the carriage window. In the background a fortified pass gate, fallen guards on the road behind them.",
+  "w": 1344,
+  "h": 832,
+  "seeds": [
+   91,
+   92
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/scene"
+ },
+ {
+  "id": "TK_SCENE2_iryeong",
+  "style": "scene",
+  "prompt": "Wide distant view at night: a long chain of wooden army stockade camps strung along wooded hills beside a river, all burning, flames leaping from camp to camp across the trees, tiny fleeing soldiers silhouetted against the fire, smoke rising into the dark sky. Seen from far above, no large figures in the foreground.",
+  "w": 1344,
+  "h": 832,
+  "seeds": [
+   91,
+   92
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/scene"
+ },
+ {
+  "id": "TK_SCENE2_baekje",
+  "style": "scene",
+  "prompt": "A dim candlelit palace bedchamber at Baidi City. Lying in the canopy bed on the left is the dying old emperor Liu Bei, an aged gray-bearded man in a yellow imperial robe, pale and weak, reaching out his hand. Kneeling on the floor beside the bed on the right is Zhuge Liang in a white scholar robe and white cap, holding a white feather fan, clasping the emperor's hand and weeping. Two young princes kneel behind Zhuge Liang. Officials bow at the far wall.",
+  "w": 1344,
+  "h": 832,
+  "seeds": [
+   91,
+   92
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/scene"
+ },
+ {
+  "id": "TK_SCENE2_chulsa",
+  "style": "scene",
+  "prompt": "A grand palace hall at Chengdu. On a raised throne platform at the back sits the young emperor Liu Shan, a soft-faced youth in a yellow imperial robe and crown with bead strings. In the foreground center, seen from behind and side, Zhuge Liang in a white scholar robe and white cap kneels on the floor facing the throne, raising a rolled memorial scroll with both hands. Rows of armored generals and officials stand on both sides of the hall.",
+  "w": 1344,
+  "h": 832,
+  "seeds": [
+   91,
+   92
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/scene"
+ }
+]

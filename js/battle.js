@@ -70,8 +70,29 @@ const Battle = (() => {
   }
 
   /* ── 렌더 ───────────────────────────────────────────────────────── */
+  /*  캔버스는 1280x648, 논리 좌표는 640x324 그대로 (마우스 · 격자 계산은 그대로).
+   *  승인된 전장 그림(PAINT.battle)이 모두 있으면 회화 전장, 하나라도 없으면 도트 전장. */
+  const TKEY = ['tex_plain', 'tex_forest', 'tex_mountain', 'tex_water', 'tex_castle'];
+  const UKEY = { '보병': 'unit_infantry', '노궁': 'unit_archer', '강노': 'unit_crossbow', '기마': 'unit_cavalry' };
+  const BIMG = {};
+  function bimg(k) {
+    if (typeof PAINT === 'undefined' || !PAINT.battle || !PAINT.battle[k]) return null;
+    if (!BIMG[k]) {
+      const im = new Image();
+      im.onload = () => { if (B && B.fieldCache !== undefined) { B.fieldCache = null; drawField(); } };
+      im.src = PAINT.battle[k];
+      BIMG[k] = im;
+    }
+    return BIMG[k].complete && BIMG[k].naturalWidth ? BIMG[k] : null;
+  }
+  const paintedReady = () => TKEY.every(k => bimg(k)) && Object.values(UKEY).every(k => bimg(k));
+
   function drawField() {
     const cv = UI.$('#warmap'), g = cv.getContext('2d');
+    const painted = paintedReady();
+    cv.classList.toggle('painted', painted);
+    g.setTransform(cv.width / (COLS * TW), 0, 0, cv.width / (COLS * TW), 0, 0);
+    if (painted) return drawPainted(g);
     g.imageSmoothingEnabled = false;
     for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
       const t = B.grid[y][x], [c0, c1] = TCOL[t];
@@ -137,6 +158,170 @@ const Battle = (() => {
     if (B.cur) {
       g.strokeStyle = B.blink ? '#ffff00' : '#ff8000'; g.lineWidth = 2;
       g.strokeRect(B.cur[0] * TW + 1, B.cur[1] * TH + 1, TW - 2, TH - 2);
+    }
+  }
+
+  /* 지형 층 — 평지를 깔고 숲 · 산 · 물 · 성을 부드러운 가장자리로 얹는다 (한 번 그려 둔다) */
+  function fieldLayer() {
+    if (B.fieldCache) return B.fieldCache;
+    const W = COLS * TW * 2, H = ROWS * TH * 2;
+    const c = document.createElement('canvas'); c.width = W; c.height = H;
+    const g = c.getContext('2d');
+    const tile = (gg, t, pad) => {
+      for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++)
+        if (B.grid[y][x] === t) gg.fillRect(x * TW * 2 - pad, y * TH * 2 - pad, TW * 2 + pad * 2, TH * 2 + pad * 2);
+    };
+    /* 지형 그림은 이음매 없는 타일이 아니라 한 장의 풍경 — 반복하지 않고 판 전체를 덮게 한 번 깐다.
+     *  zoom 은 덮은 뒤 더 당겨 보는 배율 (지형마다 결이 겹쳐 보이지 않게 조금씩 다르게) */
+    const tex = (gg, k, zoom) => {
+      const im = bimg(k), iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height;
+      const s = Math.max(W / iw, H / ih) * zoom, dw = iw * s, dh = ih * s;
+      gg.drawImage(im, (W - dw) / 2, (H - dh) / 2, dw, dh);
+    };
+    tex(g, 'tex_plain', 1);
+    for (const t of [3, 1, 2, 4]) {
+      if (!B.grid.some(r => r.includes(t))) continue;
+      const m = document.createElement('canvas'); m.width = W; m.height = H;
+      const mg = m.getContext('2d');
+      mg.filter = t === 4 ? 'blur(2px)' : 'blur(9px)';
+      mg.fillStyle = '#fff'; tile(mg, t, t === 4 ? 0 : 4);
+      mg.filter = 'none';
+      mg.globalCompositeOperation = 'source-in';
+      tex(mg, TKEY[t], t === 2 ? 1.25 : 1.1);
+      if (t === 2 || t === 1) {           // 숲 · 산은 그늘을 조금 — 높이가 읽히게
+        mg.globalCompositeOperation = 'source-atop';
+        mg.fillStyle = 'rgba(20, 16, 8, .12)'; mg.fillRect(0, 0, W, H);
+      }
+      if (t === 3) {                       // 물은 조금 깊게, 물결 몇 줄
+        mg.globalCompositeOperation = 'source-atop';
+        mg.fillStyle = 'rgba(28, 58, 70, .28)'; mg.fillRect(0, 0, W, H);
+        mg.strokeStyle = 'rgba(235, 240, 232, .35)'; mg.lineWidth = 1.6;
+        for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
+          if (B.grid[y][x] !== 3) continue;
+          for (let k = 0; k < 2; k++) {
+            const wx = x * TW * 2 + 14 + ((x * 7 + y * 13 + k * 29) % 40), wy = y * TH * 2 + 20 + k * 28;
+            mg.beginPath(); mg.arc(wx, wy + 10, 12, Math.PI * 1.15, Math.PI * 1.85); mg.stroke();
+          }
+        }
+      }
+      g.drawImage(m, 0, 0);
+    }
+    /* 숲 · 산 표식 — 지도와 같은 그림(나무 무리 · 언덕 · 봉우리)을 칸마다, 위 줄부터 */
+    const stamp = [];
+    for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
+      const t = B.grid[y][x], h = (x * 73856093 ^ y * 19349663) >>> 0;
+      const jx = (h % 17) - 8, jy = ((h >> 5) % 9) - 4;
+      if (t === 1) stamp.push(['spr_forest', x, y, 100 + (h % 3) * 8, jx, jy, h & 1]);
+      if (t === 2) stamp.push(h % 3 === 0 ? ['spr_peak', x, y, 86, jx, jy, h & 1] : ['spr_hill', x, y, 128, jx, jy, h & 1]);
+    }
+    for (const [k, x, y, w, jx, jy, flip] of stamp) {
+      const im = bimg(k); if (!im) continue;
+      const h = w * im.naturalHeight / im.naturalWidth;
+      const cx = x * TW * 2 + TW + jx, by = y * TH * 2 + TH * 2 - 6 + jy;
+      g.save();
+      g.fillStyle = 'rgba(10, 8, 4, .22)';
+      g.beginPath(); g.ellipse(cx + 4, by - 2, w * .42, h * .14, 0, 0, Math.PI * 2); g.fill();
+      g.translate(cx, by); if (flip) g.scale(-1, 1);
+      g.drawImage(im, -w / 2, -h, w, h);
+      g.restore();
+    }
+    /* 성벽 — 승인된 성벽 그림(spr_wall: 모서리 각루 둘 · 가운데 성문루)이 있으면 13열에 세운다 */
+    const wallIm = bimg('spr_wall');
+    if (wallIm) {
+      const y0 = 1 * TH * 2 - 10, y1 = 8 * TH * 2 + 10, wh = y1 - y0, ww = wh * wallIm.naturalWidth / wallIm.naturalHeight;
+      const cx = 13 * TW * 2 + 12;
+      g.fillStyle = 'rgba(8, 6, 3, .30)'; g.fillRect(cx - ww / 2 + 10, y0 + 8, ww, wh);
+      g.drawImage(wallIm, cx - ww / 2, y0, ww, wh);
+    } else drawVectorWall();
+    function drawVectorWall() {
+    /* 성벽 — 13열을 흙벽과 총안으로, 14열 가운데에 성루 */
+    g.save(); g.scale(2, 2);
+    const wx = 13 * TW, wy0 = 1 * TH, wy1 = 8 * TH;
+    g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(wx - 3, wy0 + 4, 12, wy1 - wy0);
+    const wall = g.createLinearGradient(wx, 0, wx + 12, 0);
+    wall.addColorStop(0, '#6d5a40'); wall.addColorStop(.5, '#8f7a58'); wall.addColorStop(1, '#5a4a34');
+    g.fillStyle = wall; g.fillRect(wx, wy0, 12, wy1 - wy0);
+    g.fillStyle = '#4a3c2a';
+    for (let y = wy0; y < wy1; y += 9) g.fillRect(wx - 2, y, 5, 5);
+    g.strokeStyle = 'rgba(30,22,12,.6)'; g.lineWidth = 1; g.strokeRect(wx + .5, wy0 + .5, 11, wy1 - wy0 - 1);
+    const tx = 14 * TW + 6, ty = 4 * TH + 2;
+    g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(tx + 3, ty + 6, 30, 28);
+    g.fillStyle = '#5e4a32'; g.fillRect(tx, ty + 14, 28, 18);
+    g.fillStyle = '#7a2a1a'; g.fillRect(tx + 3, ty + 16, 22, 14);
+    g.fillStyle = '#2a2018';
+    g.beginPath(); g.moveTo(tx - 5, ty + 16); g.quadraticCurveTo(tx + 14, ty + 2, tx + 33, ty + 16); g.closePath(); g.fill();
+    g.restore();
+    }
+    /* 격자 — 아주 옅게, 가장자리 그늘 */
+    g.strokeStyle = 'rgba(20, 14, 6, .16)'; g.lineWidth = 1;
+    for (let x = 1; x < COLS; x++) { g.beginPath(); g.moveTo(x * TW * 2 + .5, 0); g.lineTo(x * TW * 2 + .5, H); g.stroke(); }
+    for (let y = 1; y < ROWS; y++) { g.beginPath(); g.moveTo(0, y * TH * 2 + .5); g.lineTo(W, y * TH * 2 + .5); g.stroke(); }
+    const v = g.createRadialGradient(W / 2, H / 2, H * .35, W / 2, H / 2, W * .62);
+    v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(10,6,2,.45)');
+    g.fillStyle = v; g.fillRect(0, 0, W, H);
+    return (B.fieldCache = c);
+  }
+
+  function drawPainted(g) {
+    g.imageSmoothingEnabled = true;
+    g.drawImage(fieldLayer(), 0, 0, COLS * TW, ROWS * TH);
+    const box = (x, y, fill, line) => {
+      g.fillStyle = fill; g.fillRect(x * TW + 1.5, y * TH + 1.5, TW - 3, TH - 3);
+      g.strokeStyle = line; g.lineWidth = 1; g.strokeRect(x * TW + 1.5, y * TH + 1.5, TW - 3, TH - 3);
+    };
+    if (B.mode === 'move' && B.sel) B.reach.forEach(k => { const [x, y] = k.split(',').map(Number); box(x, y, 'rgba(255, 240, 200, .16)', 'rgba(240, 210, 140, .55)'); });
+    if (B.mode === 'attack' && B.sel) B.targets.forEach(u => box(u.x, u.y, 'rgba(200, 40, 24, .26)', 'rgba(240, 90, 60, .8)'));
+
+    /* 부대 — 아래 줄부터 그려 앞뒤가 맞게 */
+    const alive = B.units.filter(u => u.alive).sort((a, b) => a.y - b.y);
+    for (const u of alive) {
+      const cx = u.x * TW + TW / 2, by = u.y * TH + TH - 3;
+      const col = u.side === 'A' ? B.atkColor : B.defColor;
+      /* 그림자 · 세력색 받침 */
+      g.fillStyle = 'rgba(0,0,0,.42)';
+      g.beginPath(); g.ellipse(cx, by, 17, 5, 0, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = col; g.lineWidth = 2;
+      g.beginPath(); g.ellipse(cx, by - 1, 16, 4.6, 0, 0, Math.PI * 2); g.stroke();
+      if (u === B.sel) { g.strokeStyle = '#f5dc9c'; g.lineWidth = 1.4; g.beginPath(); g.ellipse(cx, by - 1, 19.5, 6.2, 0, 0, Math.PI * 2); g.stroke(); }
+      /* 부대 그림 — 수비측은 왼쪽을 보게 뒤집는다 */
+      const im = bimg(UKEY[u.weapon] || 'unit_infantry'), sz = 50;
+      g.save();
+      if (u.acted) g.filter = 'grayscale(.75) brightness(.72)';
+      g.translate(cx, by + 2);
+      if (u.side === 'D') g.scale(-1, 1);
+      g.drawImage(im, -sz / 2, -sz + 2, sz, sz);
+      g.restore();
+      /* 깃발 */
+      const fx = cx + (u.side === 'A' ? -16 : 16), fy = by - 42;
+      g.strokeStyle = '#2a1f14'; g.lineWidth = 1; g.beginPath(); g.moveTo(fx, fy); g.lineTo(fx, fy + 18); g.stroke();
+      g.fillStyle = col; g.fillRect(u.side === 'A' ? fx : fx - 8, fy, 8, 6);
+      /* 이름 · 병력 */
+      const nm = u.faceless ? '병사' : u.name;
+      g.font = '700 9px "Noto Serif KR", serif'; g.textBaseline = 'middle'; g.textAlign = 'center';
+      const w = g.measureText(nm).width + 10, ny = u.y * TH - 1;
+      const nx = clamp(cx, w / 2 + 1, COLS * TW - w / 2 - 1);
+      g.fillStyle = 'rgba(14, 10, 7, .82)'; g.fillRect(nx - w / 2, ny - 5.5, w, 11);
+      g.fillStyle = col; g.fillRect(nx - w / 2, ny - 5.5, 2, 11);
+      g.fillStyle = '#f1e3c0'; g.fillText(nm, nx + 1, ny + .5);
+      const bw = 26, bx = cx - bw / 2, bb = by + 3;
+      g.fillStyle = 'rgba(0,0,0,.6)'; g.fillRect(bx - .5, bb - .5, bw + 1, 3);
+      g.fillStyle = u.morale > 60 ? '#7fc98a' : u.morale > 30 ? '#e0c060' : '#e0604a';
+      g.fillRect(bx, bb, bw * u.morale / 100, 2);
+      g.font = '600 7.5px "Noto Serif KR", serif';
+      g.lineWidth = 2; g.strokeStyle = 'rgba(0,0,0,.85)'; g.strokeText(String(u.troops), cx, bb + 7);
+      g.fillStyle = '#f5dc9c'; g.fillText(String(u.troops), cx, bb + 7);
+      g.textAlign = 'start';
+    }
+    /* 커서 — 금빛 모서리 */
+    if (B.cur) {
+      const x = B.cur[0] * TW + 1, y = B.cur[1] * TH + 1, w = TW - 2, h = TH - 2, k = 8;
+      g.strokeStyle = B.blink ? '#f5dc9c' : '#c89a4a'; g.lineWidth = 1.6;
+      g.beginPath();
+      g.moveTo(x, y + k); g.lineTo(x, y); g.lineTo(x + k, y);
+      g.moveTo(x + w - k, y); g.lineTo(x + w, y); g.lineTo(x + w, y + k);
+      g.moveTo(x + w, y + h - k); g.lineTo(x + w, y + h); g.lineTo(x + w - k, y + h);
+      g.moveTo(x + k, y + h); g.lineTo(x, y + h); g.lineTo(x, y + h - k);
+      g.stroke();
     }
   }
 
@@ -378,7 +563,7 @@ const Battle = (() => {
       grid: makeField(o.toCity),
       units: [...place(o.atkUnits, 'A'), ...place(o.defUnits, 'D')],
       turn: 1, maxTurn: 30, phase: 'A', sel: null, hover: null, cur: null,
-      mode: 'select', reach: new Set(), targets: [], blink: true,
+      mode: 'select', reach: new Set(), targets: [], blink: true, fieldCache: null,
       playerSide: o.playerSide,
       atkColor: atkClan.color, defColor: defClan ? defClan.color : '#ffffff',
       atkName: atkClan.ruler, defName: defClan ? defClan.ruler : '무주공산',

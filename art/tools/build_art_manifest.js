@@ -1,0 +1,33 @@
+// assets/art/ 아래 승인 자산을 훑어 js/artmap.js 를 쓴다 — 게임은 여기 적힌 것만 부른다(404 없음).
+// usage: node art/tools/build_art_manifest.js
+const fs = require('fs'), path = require('path');
+const ROOT = path.resolve(__dirname, '../..');
+const A = path.join(ROOT, 'assets/art');
+const ls = d => fs.existsSync(path.join(A, d)) ? fs.readdirSync(path.join(A, d)).filter(f => /\.(webp|png|jpg)$/.test(f)).sort() : [];
+const rel = (d, f) => `assets/art/${d}/${f}`;
+const stem = f => f.replace(/\.(webp|png|jpg)$/, '');
+
+const art = { portraits: {}, stages: {}, scenes: {}, map: null, ui: {}, icons: {}, sprites: {}, figures: {}, title: null, battle: {} };
+for (const f of ls('portraits')) art.portraits[stem(f)] = rel('portraits', f);
+for (const f of ls('stages')) art.stages[stem(f)] = rel('stages', f);
+for (const f of ls('scenes')) art.scenes[stem(f)] = rel('scenes', f);
+for (const f of ls('ui')) art.ui[stem(f)] = rel('ui', f);
+for (const f of ls('icons')) art.icons[stem(f)] = rel('icons', f);
+for (const f of ls('battle')) art.battle[stem(f)] = rel('battle', f);
+for (const f of ls('sprites')) art.sprites[stem(f)] = rel('sprites', f);
+for (const f of ls('figures')) art.figures[stem(f)] = rel('figures', f);
+const maps = ls('map');
+if (maps.length) {
+  const pick = n => maps.find(f => stem(f) === n);
+  art.map = { base: pick('china') ? rel('map', pick('china')) : rel('map', maps[0]), seasons: [] };
+  ['spring', 'summer', 'autumn', 'winter'].forEach((s, i) => { const f = pick('china_' + s); if (f) art.map.seasons[i] = rel('map', f); });
+}
+const t = ls('title');
+if (t.length) art.title = rel('title', t[0]);
+
+const out = `/* 자동 생성 — node art/tools/build_art_manifest.js
+ * 승인된 회화 자산 목록. 손으로 고치지 않는다. 기준은 art/BIBLE.md */
+const PAINT = ${JSON.stringify(art, null, 1)};
+`;
+fs.writeFileSync(path.join(ROOT, 'js/artmap.js'), out);
+console.log('js/artmap.js', Object.fromEntries(Object.entries(art).map(([k, v]) => [k, v && typeof v === 'object' ? Object.keys(v).length : v ? 1 : 0])));

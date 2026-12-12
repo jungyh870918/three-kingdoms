@@ -1,0 +1,47 @@
+{
+  "_doc": "공통 화풍 층. run.py 가 작업 prompt 앞(pre)·뒤(post)에 붙인다. 여기를 고치면 그 범주 전체가 따라온다. 근거: art/BIBLE.md §2 (TK_MASTER_STYLE 을 로컬 생성기용 문장으로 옮긴 것). 특정 게임·작가·작품 이름은 쓰지 않는다 — 속성으로만 적는다.",
+  "portrait": {
+    "pre": "semi-realistic oil painting portrait of a historical Chinese figure of the late Eastern Han and Three Kingdoms period, 2nd-3rd century, hand-painted oil and gouache on board with visible brush strokes and fine canvas grain, no digital gloss, historically grounded costume, firm controlled drawing, restrained muted earth palette, one warm hard key light from the upper side and no fill, deep shadow, dark low-key painting where the lit side of the face is the brightest area, bust portrait from mid-chest up, the whole cap or helmet inside the frame with a little air above it, plain very dark brown-black background with a faint vignette, nothing behind the figure, strong legible silhouette of cap, beard and jaw, broad clear masses so the face reads at thumbnail size",
+    "post": "single figure alone, one head only, no text, no letters, no signature, no watermark, no border"
+  },
+  "stage": {
+    "pre": "empty location set for an event scene of a 2D historical strategy game, late Eastern Han dynasty China, elevated three-quarter view looking down at about 35 degrees, gentle perspective without wide-angle distortion, a clear open floor area in the centre of the frame where actors can stand, entrances at the left, right and rear, distinct foreground, midground and background layers, polished 2D painterly game illustration with dense oil brush texture and rich detail, believable architecture and furnishings of the Han period, low-key dramatic lighting with warm pools of light and deep soft shadows, restrained muted palette of umber, grey-brown, dark lacquered wood, dull red, indigo and olive",
+    "post": "no people, no figures, no characters, no animals, no text, no letters, no calligraphy, no watermark, no UI, no stage platform"
+  },
+  "scene": {
+    "pre": "wide cinematic painted illustration of a historical event in late Eastern Han and Three Kingdoms China, polished 2D painterly game illustration with visible oil brush texture, semi-realistic figures with believable Han period costume, armour and architecture, elevated three-quarter view, small figures inside a large readable space, restrained muted earth palette with one controlled accent colour, clear silhouettes, atmospheric depth, no fantasy armour, no glowing effects",
+    "post": "no text, no letters, no watermark, no UI, no border"
+  },
+  "keyart": {
+    "pre": "grand painted title illustration for a historical strategy game set in late Eastern Han China, semi-realistic oil painting with visible brush strokes and rich texture, sweeping landscape, low-key dramatic light at dusk with deep shadows and a few warm highlights, restrained muted earth palette with deep indigo, umber and dull red accents, epic scale, atmospheric perspective and haze",
+    "post": "no text, no letters, no title, no watermark, no border, no keys, no locks, no floating objects"
+  },
+  "map": {
+    "pre": "hand-painted antique map of ancient China seen from directly above, painted on aged silk and paper with ink and mineral pigments, Chinese blue-green landscape painting tradition, soft washes of ochre, sage green and umber for land, muted grey-teal sea, delicate ink outlines of coast and rivers, small painted mountain ranges, gentle paper texture and faded edges, calm and readable, top-down orthographic view",
+    "post": "no text, no letters, no labels, no characters, no legend, no compass, no border, no people"
+  },
+  "prop": {
+    "pre": "single isolated object for a 2D historical strategy game, late Eastern Han dynasty China, polished 2D painterly game illustration with oil brush texture, seen from an elevated three-quarter view about 35 degrees above, muted earthy palette, believable materials of bronze, lacquered wood, silk and bamboo, centred on a plain flat light grey background with generous margin, soft even light, small soft contact shadow",
+    "post": "nothing else in frame, no hands, no people, no text, no letters, no watermark"
+  },
+  "figure": {
+    "pre": "full-body character sprite for a 2D historical strategy game event stage, late Eastern Han dynasty China, polished 2D painterly game illustration with oil brush texture, semi-realistic proportions about seven heads tall, seen from an elevated three-quarter view, whole body from head to feet inside the frame with margin, standing on a plain flat light grey background, soft even light, small soft shadow under the feet, clear readable silhouette, believable Han period costume",
+    "post": "single figure only, nothing else in frame, no text, no watermark"
+  },
+  "icon": {
+    "pre": "small painted game icon of a single object, late Eastern Han dynasty China, painterly 2D illustration with bold readable shape, three-quarter view, muted earthy palette with gold and dull red accents, centred on a plain flat light grey background with margin, soft even light",
+    "post": "single object only, no text, no letters, no frame, no border, no watermark"
+  },
+  "texture": {
+    "pre": "seamless flat texture swatch, top-down, evenly lit, no perspective",
+    "post": "no objects, no text, no watermark, no border"
+  },
+  "battle": {
+    "pre": "top-down painted battlefield terrain for a 2D historical strategy game, ancient China, seen from directly above, hand-painted with oil brush texture, muted natural palette, readable terrain types, even soft daylight",
+    "post": "no people, no soldiers, no text, no grid lines, no UI, no watermark"
+  },
+  "mapsprite": {
+    "pre": "single isolated miniature landscape element for a hand-painted strategy game map of ancient China, painterly 2D illustration with oil brush texture and fine ink accents, seen from an elevated three-quarter view about 35 degrees above, muted earthy palette of umber, grey-brown, ochre and olive with blue-grey shadows, soft light from the upper left, centred on a plain flat light grey background with generous margin",
+    "post": "nothing else in frame, no ground plane, no people, no text, no letters, no watermark, no border"
+  }
+}

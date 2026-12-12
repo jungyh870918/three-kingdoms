@@ -1,6 +1,6 @@
 # 현재 상태 — 게임 저장소 관점
 
-갱신 2026-08-17 · 기준 커밋 `2b3d4e7` · 마지막으로 받은 회신 `art-studio-reply-04.md`
+갱신 2026-12-12 (★ 절) · 이전 갱신 2026-08-17 · 기준 커밋 `2b3d4e7` · 마지막으로 받은 회신 `art-studio-reply-04.md`
 
 <!--
 이 문서는 «게임 저장소가 지금 어디까지 왔고 다음에 무엇을 하는가» 하나만 담는다.
@@ -10,6 +10,33 @@
   Studio 관점의 진행은 그쪽 PROGRESS.md
 값을 여기로 복사하지 않는다. 복사하면 정본이 둘이 된다.
 -->
+
+---
+
+## ★ 2026-12-12 — 로컬 아트 팩토리로 그래픽 전면 개편 (1차 완료)
+
+사용자 지시로 **경계가 바뀌었다.** 아래 §0 의 «Studio 가 처방» 경계는 이 개편에는 적용하지 않는다.
+Claude 가 아트 디렉터로서 로컬 생성기(mflux · Z-Image Turbo 4bit)로 그리고, 검수하고, 게임에 넣는다.
+방법의 정본은 [art/BIBLE.md](../art/BIBLE.md), 판단 기록은 `art/factory/reviews/`, 채택 기록은 `art/factory/approvals.jsonl`.
+
+내세우는 두 기둥 — **① 이 게임을 위해 새로 그린 삽화와 이벤트 장면** · **② 정사(正史)를 적극 채용** (출처 낙관 正史/演義/世事, 화첩).
+
+| 영역 | 상태 | 자산 · 코드 |
+|---|---|---|
+| 전국 지도 | **됨** — 생성 텍스처·산 스프라이트를 코드로 합성, 계절 4종 | `art/tools/map_paint.py` → `assets/art/map/` |
+| 도시 표식 | **됨** — 성채 스프라이트 3단 | `assets/art/sprites/` · `js/map.js` |
+| UI 재질 · 명령 아이콘 · 붓 명패 | **됨** | `assets/art/ui/` · `assets/art/icons/` · `js/ui.js theme()` |
+| 이벤트 연출 (MASTER 018 비율) | **됨** — 큰 초상 + 쿼터뷰 무대 + 낮은 대사창 | `css/style.css` · `js/ui.js scene()` |
+| 출처 낙관 · 화첩(畫帖) | **됨** | `js/ui.js banner()/gallery()` · `js/stages.js` |
+| 전투 화면 | **됨** — 회화 지형 · 지도 스프라이트 숲/산 · 그린 성벽 · 병종 4 부대 그림 (들판은 판 비율 그대로 다시 그림) | `assets/art/battle/` · `js/battle.js fieldLayer()/drawPainted()` |
+| 무대 배경 17 | **됨** — 무대가 배정된 이벤트 179 개 전부가 그림 무대 위에서 돈다 | `assets/art/stages/` · 검수 `reviews/2026-12-12_stages.md` |
+| 무대 단역 10 | **됨** — 17 무대에 1~3 명씩, 왼쪽의 주인공을 보게 | `assets/art/figures/` · `js/stages_map.js STAGE_EXTRAS` |
+| S 급 장면 24 (화첩) | **됨** — 24 전부. 5 는 인물 역할이 뒤바뀌어 다시 그림 (scenes_02) | `assets/art/scenes/` · 검수 `reviews/2026-12-12_scenes.md` |
+| 타이틀 그림 | **됨** — 해 질 녘 적벽 (하늘의 가짜 한자는 잘라 냄) | `assets/art/title/keyart.webp` · 검수 `reviews/2026-12-12_title.md` |
+| 초상 | **됨** — 무장 181 명 전원 (미보유 20 인을 정본 유형 img2img 로) | `assets/art/portraits/` · `art/factory/approved/portrait/` |
+
+돌리는 법: `art/factory/queue.sh jobs/<x>.json` → `art/tools/batch_sheets.py` 로 검수 시트 →
+`art/tools/export_art.py` 로 내보내기 → `node art/tools/build_art_manifest.js` → `art/tools/shot.py` 로 게임 안 확인.
 
 ---
 

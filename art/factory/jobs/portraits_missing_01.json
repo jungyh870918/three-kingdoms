@@ -1,0 +1,302 @@
+[
+ {
+  "id": "TK_PORTRAIT_곽도",
+  "style": "portrait",
+  "prompt": "Guo Tu, a civil officer in court service, in his thirties to forties, at full strength, the head turned well round toward his left, close to profile, the far eye only just visible, lit hard from one side, half the face in full light and half swallowed by shadow, gaunt narrow face, pointed tapering chin, a narrow face, sallow unhealthy complexion, black hair, brows raised at the outer ends, unsettling eyes showing white beneath the iris, hooked aquiline nose, faint knowing smile, wide-set eyes, far apart across a broad bridge, brows set high above the eyes, leaving a broad lid, a neat pointed chin beard with thin moustache, wearing a Han court official's black lacquered cap (jinxian guan) with a stepped ridge, wide court robes with a stiff collar, in deep purple cloth, black trim and cap ornament",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   6185,
+   6186
+  ],
+  "steps": 10,
+  "out": "art/factory/candidates/portrait/곽도",
+  "init": "art/factory/refs/portrait/사마의.png",
+  "strength": 0.25
+ },
+ {
+  "id": "TK_PORTRAIT_뇌박",
+  "style": "portrait",
+  "prompt": "Lei Bo, a field commander of the line, in his thirties to forties, at full strength, the head turned in three-quarter view toward his left, one cheek beginning to recede, a single band of light across the eyes, the crown of the head and the chest falling away dark, square blocky face, angular squared chin, a short compact face, dark swarthy skin, black hair, hard glaring eyes under a low brow, broad flat-bridged nose, downturned mouth, sour set, wide-set eyes, far apart across a broad bridge, brows sitting low and heavy over the eyes, thick sideburns joining a short beard, wearing bare-headed, hair bound into a high topknot, scale armour over the shoulders, in earth brown cloth",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   5666,
+   5667
+  ],
+  "steps": 10,
+  "out": "art/factory/candidates/portrait/뇌박",
+  "init": "art/factory/refs/portrait/서저.png",
+  "strength": 0.25
+ },
+ {
+  "id": "TK_PORTRAIT_손유",
+  "style": "portrait",
+  "prompt": "Sun Yu, an officer in service, in his thirties to forties, at full strength, facing the viewer almost squarely, only the faintest turn of the head, a faint halo of light behind the head separating him from the ground, the face itself in soft shadow, round full face, rounded chin, pale indoor complexion, black hair, calm wide-open eyes, steady gaze, straight nose, faint knowing smile, brows set high above the eyes, leaving a broad lid, a neat pointed chin beard with thin moustache, wearing a cloth war-turban bound tightly over the head, knotted at the front, scale armour over the shoulders, in red cloth",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   4255,
+   4256
+  ],
+  "steps": 10,
+  "out": "art/factory/candidates/portrait/손유",
+  "init": "art/factory/refs/portrait/관우.png",
+  "strength": 0.25
+ },
+ {
+  "id": "TK_PORTRAIT_원상",
+  "style": "portrait",
+  "prompt": "Yuan Shang, a civil officer in court service, in his twenties, youthful and unlined, the head turned in three-quarter view toward his right, one cheek beginning to recede, a faint halo of light behind the head separating him from the ground, the face itself in soft shadow, long oval face, pointed tapering chin, a narrow face, pale indoor complexion, black hair, gracefully arched brows, calm wide-open eyes, steady gaze, straight nose, faint knowing smile, brows set high above the eyes, leaving a broad lid, clean-shaven, wearing an imperial mianguan crown: a flat rectangular board over the head with strings of jade beads hanging in front, wide court robes with a stiff collar, in blue-green teal cloth, gold trim and cap ornament",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   2550,
+   2551
+  ],
+  "steps": 10,
+  "out": "art/factory/candidates/portrait/원상",
+  "init": "art/factory/refs/portrait/원소.png",
+  "strength": 0.25
+ },
+ {
+  "id": "TK_PORTRAIT_원희",
+  "style": "portrait",
+  "prompt": "Yuan Xi, a civil officer in court service, in his twenties, youthful and unlined, facing the viewer almost squarely, only the faintest turn of the head, lit low from beneath, the light climbing the jaw and throat, the brow left dark, long oval face, rounded chin, pale indoor complexion, black hair, soft kindly eyes, warm and unhurried, straight nose, lips closed evenly, brows set high above the eyes, leaving a broad lid, a trimmed drooping moustache only, chin bare, wearing a Han court official's black lacquered cap (jinxian guan) with a stepped ridge, wide court robes with a stiff collar, in dark blue cloth",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   3297,
+   3298
+  ],
+  "steps": 10,
+  "out": "art/factory/candidates/portrait/원희",
+  "init": "art/factory/refs/portrait/육손.png",
+  "strength": 0.25
+ },
+ {
+  "id": "TK_PORTRAIT_유기",
+  "style": "portrait",
+  "prompt": "Liu Qi, a civil officer in court service, in his twenties, youthful and unlined, the head turned in three-quarter view toward his right, one cheek beginning to recede, lit low from beneath, the light climbing the jaw and throat, the brow left dark, gaunt narrow face, pointed tapering chin, a notably narrow tapering jaw, a narrow face, pale indoor complexion, black hair, brows falling away at the outer ends, heavy drowsy lids, slack gaze, small short nose, lips closed evenly, brows set high above the eyes, leaving a broad lid, clean-shaven, wearing a white silk scholar's kerchief (lunjin) folded over the head, layered silk robes, in off-white cloth",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   2053,
+   2054
+  ],
+  "steps": 10,
+  "out": "art/factory/candidates/portrait/유기",
+  "init": "art/factory/refs/portrait/제갈량.png",
+  "strength": 0.25
+ },
+ {
+  "id": "TK_PORTRAIT_유선",
+  "style": "portrait",
+  "prompt": "Liu Shan, a warlord and ruler of men, seated in his own court, in his thirties to forties, at full strength, facing the viewer almost squarely, only the faintest turn of the head, a faint halo of light behind the head separating him from the ground, the face itself in soft shadow, round full face, rounded chin, a short compact face, a broad face, pale indoor complexion, black hair, brows falling away at the outer ends, heavy drowsy lids, slack gaze, small short nose, mouth open mid-shout, wide-set eyes, far apart across a broad bridge, brows set high above the eyes, leaving a broad lid, low soft cheeks, clean-shaven, wearing an imperial mianguan crown: a flat rectangular board over the head with strings of jade beads hanging in front, wide court robes with a stiff collar, in gold cloth, a heavy fleshy build, thick neck and jowls, notably large earlobes, soft round gentle face with mild hesitant eyes yet upright bearing, dignified and calm, not comic, not fat",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   8726,
+   8727
+  ],
+  "steps": 10,
+  "out": "art/factory/candidates/portrait/유선",
+  "init": "art/factory/refs/portrait/원소.png",
+  "strength": 0.25
+ },
+ {
+  "id": "TK_PORTRAIT_유종",
+  "style": "portrait",
+  "prompt": "Liu Cong, a civil officer in court service, in his twenties, youthful and unlined, facing the viewer almost squarely, only the faintest turn of the head, a faint halo of light behind the head separating him from the ground, the face itself in soft shadow, round full face, pointed tapering chin, a short compact face, a narrow face, pale indoor complexion, black hair, gracefully arched brows, large round eyes with a fierce glint, small short nose, mouth open mid-shout, brows set high above the eyes, leaving a broad lid, clean-shaven, wearing a Han court official's black lacquered cap (jinxian guan) with a stepped ridge, wide court robes with a stiff collar, in dark green cloth",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   2199,
+   2200
+  ],
+  "steps": 10,
+  "out": "art/factory/candidates/portrait/유종",
+  "init": "art/factory/refs/portrait/육손.png",
+  "strength": 0.25
+ },
+ {
+  "id": "TK_PORTRAIT_이유",
+  "style": "portrait",
+  "prompt": "Li Ru, a chief strategist, a civil officer whose weapon is counsel, in his thirties to forties, at full strength, the head turned well round toward his left, close to profile, the far eye only just visible, lit sharply from the upper left on a diagonal, a hard division running across the face, gaunt narrow face, pointed tapering chin, a notably narrow tapering jaw, a narrow face, sallow unhealthy complexion, black hair, brows raised at the outer ends, narrow slit eyes, hooded lids, hooked aquiline nose, downturned mouth, sour set, close-set eyes, crowding the bridge of the nose, brows set high above the eyes, leaving a broad lid, a neat pointed chin beard with thin moustache, wearing a Han court official's black lacquered cap (jinxian guan) with a stepped ridge, wide court robes with a stiff collar, in black cloth",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   1189,
+   1190
+  ],
+  "steps": 10,
+  "out": "art/factory/candidates/portrait/이유",
+  "init": "art/factory/refs/portrait/사마의.png",
+  "strength": 0.25
+ },
+ {
+  "id": "TK_PORTRAIT_이적",
+  "style": "portrait",
+  "prompt": "Yi Ji, a senior civil administrator of the Han court, in his thirties to forties, at full strength, the head turned in three-quarter view toward his left, one cheek beginning to recede, a faint halo of light behind the head separating him from the ground, the face itself in soft shadow, long oval face, rounded chin, pale indoor complexion, black hair, narrow slit eyes, hooded lids, straight nose, lips closed evenly, brows set high above the eyes, leaving a broad lid, a neat pointed chin beard with thin moustache, wearing a Han court official's black lacquered cap (jinxian guan) with a stepped ridge, wide court robes with a stiff collar, in off-white cloth, black trim and cap ornament",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   46,
+   47
+  ],
+  "steps": 10,
+  "out": "art/factory/candidates/portrait/이적",
+  "init": "art/factory/refs/portrait/주유.png",
+  "strength": 0.25
+ },
+ {
+  "id": "TK_PORTRAIT_장량",
+  "style": "portrait",
+  "prompt": "Zhang Liang, a general of the Yellow Turban religious rebellion, youngest of the three brothers, in his thirties to forties, at full strength, the head turned in three-quarter view toward his left, one cheek beginning to recede, lit low from beneath, the light climbing the jaw and throat, the brow left dark, square blocky face, angular squared chin, a broad face, sallow unhealthy complexion, black hair, hard glaring eyes under a low brow, broad flat-bridged nose, mouth open mid-shout, brows sitting low and heavy over the eyes, a neat pointed chin beard with thin moustache, wearing a Daoist priest's dark cap over coiled hair, layered silk robes, in earth brown cloth, ochre yellow trim and cap ornament",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   4453,
+   4454
+  ],
+  "steps": 10,
+  "out": "art/factory/candidates/portrait/장량",
+  "init": "art/factory/refs/portrait/곽가.png",
+  "strength": 0.25
+ },
+ {
+  "id": "TK_PORTRAIT_장보",
+  "style": "portrait",
+  "prompt": "Zhang Bao, a general of the Yellow Turban religious rebellion, brother to its prophet, in his thirties to forties, at full strength, the head turned in three-quarter view toward his right, one cheek beginning to recede, lit from high above, the brow and cheekbones catching the light while the jaw sinks into shadow, square blocky face, angular squared chin, sallow unhealthy complexion, black hair, keen sharply-cut eyes, hawk-like, straight nose, mouth set in a hard line, brows sitting low and heavy over the eyes, a full square-cut beard covering the jaw, wearing a Daoist priest's dark cap over coiled hair, layered silk robes, in ochre yellow cloth",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   3572,
+   3573
+  ],
+  "steps": 10,
+  "out": "art/factory/candidates/portrait/장보",
+  "init": "art/factory/refs/portrait/곽가.png",
+  "strength": 0.25
+ },
+ {
+  "id": "TK_PORTRAIT_장영",
+  "style": "portrait",
+  "prompt": "Zhang Ying, a field commander of the line, in his thirties to forties, at full strength, the head turned in three-quarter view toward his left, one cheek beginning to recede, lit from high above, the brow and cheekbones catching the light while the jaw sinks into shadow, square blocky face, angular squared chin, weathered tan skin, black hair, calm wide-open eyes, steady gaze, straight nose, mouth set in a hard line, brows sitting low and heavy over the eyes, a trimmed drooping moustache only, chin bare, wearing a Han-dynasty iron war helmet with a domed crown and hanging cheek guards, scale armour over the shoulders, in dark green cloth, steel grey metal fittings on the helmet",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   4189,
+   4190
+  ],
+  "steps": 10,
+  "out": "art/factory/candidates/portrait/장영",
+  "init": "art/factory/refs/portrait/장료.png",
+  "strength": 0.25
+ },
+ {
+  "id": "TK_PORTRAIT_장윤",
+  "style": "portrait",
+  "prompt": "Zhang Yun, an officer in service, in his thirties to forties, at full strength, the head turned in three-quarter view toward his right, one cheek beginning to recede, lit low from beneath, the light climbing the jaw and throat, the brow left dark, round full face, rounded chin, weathered tan skin, black hair, narrow slit eyes, hooded lids, straight nose, downturned mouth, sour set, a trimmed drooping moustache only, chin bare, wearing a cloth war-turban bound tightly over the head, knotted at the front, scale armour over the shoulders, in dark green cloth",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   2584,
+   2585
+  ],
+  "steps": 10,
+  "out": "art/factory/candidates/portrait/장윤",
+  "init": "art/factory/refs/portrait/관우.png",
+  "strength": 0.25
+ },
+ {
+  "id": "TK_PORTRAIT_전해",
+  "style": "portrait",
+  "prompt": "Tian Kai, an officer in service, in his thirties to forties, at full strength, facing the viewer almost squarely, only the faintest turn of the head, a single band of light across the eyes, the crown of the head and the chest falling away dark, long oval face, rounded chin, weathered tan skin, black hair, calm wide-open eyes, steady gaze, straight nose, lips closed evenly, a neat pointed chin beard with thin moustache, wearing a cloth war-turban bound tightly over the head, knotted at the front, scale armour over the shoulders, in dark blue cloth",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   7882,
+   7883
+  ],
+  "steps": 10,
+  "out": "art/factory/candidates/portrait/전해",
+  "init": "art/factory/refs/portrait/관우.png",
+  "strength": 0.25
+ },
+ {
+  "id": "TK_PORTRAIT_제갈탄",
+  "style": "portrait",
+  "prompt": "Zhuge Dan, a field commander of the line, in his thirties to forties, at full strength, the head turned in three-quarter view toward his right, one cheek beginning to recede, lit hard from one side, half the face in full light and half swallowed by shadow, long oval face, angular squared chin, pale indoor complexion, black hair, keen sharply-cut eyes, hawk-like, long high-bridged nose, mouth set in a hard line, close-set eyes, crowding the bridge of the nose, brows set high above the eyes, leaving a broad lid, a full square-cut beard covering the jaw, wearing a Han-dynasty iron war helmet with a domed crown and hanging cheek guards, scale armour over the shoulders, in deep purple cloth, silvered metal fittings on the helmet",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   1628,
+   1629
+  ],
+  "steps": 10,
+  "out": "art/factory/candidates/portrait/제갈탄",
+  "init": "art/factory/refs/portrait/조운.png",
+  "strength": 0.25
+ },
+ {
+  "id": "TK_PORTRAIT_조표",
+  "style": "portrait",
+  "prompt": "Cao Bao, a field commander of the line, in his thirties to forties, at full strength, the head turned in three-quarter view toward his right, one cheek beginning to recede, lit sharply from the upper left on a diagonal, a hard division running across the face, square blocky face, angular squared chin, weathered tan skin, black hair, hard glaring eyes under a low brow, broad flat-bridged nose, downturned mouth, sour set, wide-set eyes, far apart across a broad bridge, brows sitting low and heavy over the eyes, a full square-cut beard covering the jaw, wearing a Han-dynasty iron war helmet with a domed crown and hanging cheek guards, scale armour over the shoulders, in deep crimson cloth, steel grey metal fittings on the helmet",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   7338,
+   7339
+  ],
+  "steps": 10,
+  "out": "art/factory/candidates/portrait/조표",
+  "init": "art/factory/refs/portrait/하후돈.png",
+  "strength": 0.25
+ },
+ {
+  "id": "TK_PORTRAIT_주준",
+  "style": "portrait",
+  "prompt": "Zhu Jun, a field commander of the line, in his fifties, greying but vigorous, the head turned in three-quarter view toward his left, one cheek beginning to recede, lit low from beneath, the light climbing the jaw and throat, the brow left dark, long oval face, angular squared chin, weathered tan skin, greying hair at the temples, calm wide-open eyes, steady gaze, straight nose, mouth set in a hard line, brows set high above the eyes, leaving a broad lid, a full square-cut beard covering the jaw, wearing a Han-dynasty iron war helmet with a domed crown and hanging cheek guards, scale armour over the shoulders, in dark blue cloth, gold metal fittings on the helmet",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   2056,
+   2057
+  ],
+  "steps": 10,
+  "out": "art/factory/candidates/portrait/주준",
+  "init": "art/factory/refs/portrait/황충.png",
+  "strength": 0.25
+ },
+ {
+  "id": "TK_PORTRAIT_진림",
+  "style": "portrait",
+  "prompt": "Chen Lin, a court writer whose proclamations were weapons in themselves, in his thirties to forties, at full strength, the head turned in three-quarter view toward his left, one cheek beginning to recede, lit hard from one side, half the face in full light and half swallowed by shadow, gaunt narrow face, pointed tapering chin, a notably narrow tapering jaw, a narrow face, pale indoor complexion, black hair, gracefully arched brows, narrow slit eyes, hooded lids, straight nose, faint knowing smile, brows set high above the eyes, leaving a broad lid, a neat pointed chin beard with thin moustache, wearing a white silk scholar's kerchief (lunjin) folded over the head, layered silk robes, in off-white cloth",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   2586,
+   2587
+  ],
+  "steps": 10,
+  "out": "art/factory/candidates/portrait/진림",
+  "init": "art/factory/refs/portrait/제갈량.png",
+  "strength": 0.25
+ },
+ {
+  "id": "TK_PORTRAIT_포신",
+  "style": "portrait",
+  "prompt": "Bao Xin, a field commander of the line, in his thirties to forties, at full strength, the head turned in three-quarter view toward his right, one cheek beginning to recede, lit sharply from the upper left on a diagonal, a hard division running across the face, square blocky face, angular squared chin, weathered tan skin, black hair, calm wide-open eyes, steady gaze, straight nose, mouth set in a hard line, a full square-cut beard covering the jaw, wearing a Han-dynasty iron war helmet with a domed crown and hanging cheek guards, scale armour over the shoulders, in dark blue cloth, steel grey metal fittings on the helmet",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   6814,
+   6815
+  ],
+  "steps": 10,
+  "out": "art/factory/candidates/portrait/포신",
+  "init": "art/factory/refs/portrait/장료.png",
+  "strength": 0.25
+ }
+]

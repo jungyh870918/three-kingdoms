@@ -1,0 +1,314 @@
+[
+ {
+  "id": "TK_SCENE_hwangeon",
+  "style": "scene",
+  "prompt": "At dusk on a raised earthen altar at the edge of a farming village, the Taoist healer Zhang Jue in yellow robes lifts a talisman staff before a vast crowd of peasants in yellow head-scarves holding hoes and bamboo spears, plain yellow banners rising against a darkening sky.",
+  "w": 1344,
+  "h": 832,
+  "seeds": [
+   81,
+   82
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/scene"
+ },
+ {
+  "id": "TK_SCENE_nakyang",
+  "style": "scene",
+  "prompt": "At night the timber palace halls and gate towers of Luoyang burn under a red sky while Dong Zhuo's Liangzhou cavalry drive long columns of weeping commoners and ox-carts west out through the city gate. Characters: Dong Zhuo, a huge corpulent tyrant with a heavy black beard in purple court robes.",
+  "w": 1344,
+  "h": 832,
+  "seeds": [
+   81,
+   82
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/scene"
+ },
+ {
+  "id": "TK_SCENE_oksae",
+  "style": "scene",
+  "prompt": "In the burned-out ruins of the Luoyang palace at night, Sun Jian's soldiers hold lanterns over an old stone well from which a faint five-colored glow rises, as Sun Jian lifts a small brocade box holding a square jade seal with a coiled-dragon knob. Characters: Sun Jian in a bronze helmet and red-trimmed armour.",
+  "w": 1344,
+  "h": 832,
+  "seeds": [
+   81,
+   82
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/scene"
+ },
+ {
+  "id": "TK_SCENE_yeonhwan",
+  "style": "scene",
+  "prompt": "On a moonlit night in Wang Yun's mansion garden, the young beauty Diaochan in flowing Han silk robes kneels at an incense table beside a pavilion praying to the full moon, while the old minister Wang Yun watches from behind a willow. Characters: Wang Yun, an old minister with a long white beard in red court robes.",
+  "w": 1344,
+  "h": 832,
+  "seeds": [
+   81,
+   82
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/scene"
+ },
+ {
+  "id": "TK_SCENE_dongtak_dead",
+  "style": "scene",
+  "prompt": "Before a palace gate of Chang'an in daylight, Lu Bu in lamellar armor drives his long crescent halberd down into the corpulent tyrant Dong Zhuo, who has tumbled from his carriage in court robes, while armored guards hold up the imperial edict. Characters: Lu Bu in a gilded helmet with two long pheasant tail plumes and red lamellar armour; Dong Zhuo, a huge corpulent tyrant with a heavy black beard in purple court robes.",
+  "w": 1344,
+  "h": 832,
+  "seeds": [
+   81,
+   82
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/scene"
+ },
+ {
+  "id": "TK_SCENE_hwaung",
+  "style": "scene",
+  "prompt": "Inside the coalition command tent, long-bearded Guan Yu in a green robe strides in and tosses Hua Xiong's cloth-wrapped head before the astonished seated warlords, the cup of wine he left on the table still steaming. Characters: Guan Yu with a deep red face, a very long black beard, a green head kerchief and green robe over scale armour.",
+  "w": 1344,
+  "h": 832,
+  "seeds": [
+   81,
+   82
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/scene"
+ },
+ {
+  "id": "TK_SCENE_samyoung",
+  "style": "scene",
+  "prompt": "Before the towering gate fortress of Hulao Pass under a bright sky, Lu Bu on the red horse Red Hare swings his crescent halberd against Liu Bei with twin swords, Guan Yu with his crescent blade and Zhang Fei with his serpent spear, dust swirling as two armies watch. Characters: Guan Yu with a deep red face, a very long black beard, a green head kerchief and green robe over scale armour; Liu Bei, a calm dignified man with a thin moustache and small beard in ochre-gold robes; Zhang Fei, a burly man with a fierce face and a black bristling beard in dark iron armour; Lu Bu in a gilded helmet with two long pheasant tail plumes and red lamellar armour.",
+  "w": 1344,
+  "h": 832,
+  "seeds": [
+   81,
+   82
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/scene"
+ },
+ {
+  "id": "TK_SCENE_baekmun",
+  "style": "scene",
+  "prompt": "On top of the White Gate Tower of Xiapi under an overcast sky, Lu Bu, bound tightly with ropes, kneels pleading before a seated Cao Cao while Liu Bei stands coolly at his side and Chen Gong walks proudly toward execution behind them. Characters: Liu Bei, a calm dignified man with a thin moustache and small beard in ochre-gold robes; Cao Cao, a sharp-eyed man with a thin moustache in crimson robes; Lu Bu in a gilded helmet with two long pheasant tail plumes and red lamellar armour.",
+  "w": 1344,
+  "h": 832,
+  "seeds": [
+   81,
+   82
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/scene"
+ },
+ {
+  "id": "TK_SCENE_cheongmae",
+  "style": "scene",
+  "prompt": "In a small pavilion in Cao Cao's rear garden beneath gathering black storm clouds, Cao Cao points across a table of green plums and warmed wine at Liu Bei, who drops his chopsticks as lightning flashes. Characters: Liu Bei, a calm dignified man with a thin moustache and small beard in ochre-gold robes; Cao Cao, a sharp-eyed man with a thin moustache in crimson robes.",
+  "w": 1344,
+  "h": 832,
+  "seeds": [
+   81,
+   82
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/scene"
+ },
+ {
+  "id": "TK_SCENE_wanseong",
+  "style": "scene",
+  "prompt": "At night in a burning camp outside Wancheng, the giant bodyguard Dian Wei, his armor bristling with arrows, holds the narrow camp gate alone with a pair of iron halberds against a flood of attackers while Cao Cao escapes on horseback behind him. Characters: Cao Cao, a sharp-eyed man with a thin moustache in crimson robes; Dian Wei, a giant bearded bodyguard.",
+  "w": 1344,
+  "h": 832,
+  "seeds": [
+   81,
+   82
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/scene"
+ },
+ {
+  "id": "TK_SCENE_gwando",
+  "style": "scene",
+  "prompt": "On a winter night at Wuchao, Cao Cao's torch-bearing cavalry set Yuan Shao's vast grain depot ablaze, rows of granaries and supply carts burning as Yuan's guards flee in confusion. Characters: Cao Cao, a sharp-eyed man with a thin moustache in crimson robes.",
+  "w": 1344,
+  "h": 832,
+  "seeds": [
+   81,
+   82
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/scene"
+ },
+ {
+  "id": "TK_SCENE_cheollihang",
+  "style": "scene",
+  "prompt": "Long-bearded Guan Yu in a green robe with the Green Dragon Crescent Blade rides beside an ox-drawn carriage carrying his two sisters-in-law through a steep mountain pass, a fortified pass gate and fallen gate guards behind him. Characters: Guan Yu with a deep red face, a very long black beard, a green head kerchief and green robe over scale armour.",
+  "w": 1344,
+  "h": 832,
+  "seeds": [
+   81,
+   82
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/scene"
+ },
+ {
+  "id": "TK_SCENE_jeokro",
+  "style": "scene",
+  "prompt": "Liu Bei on the white-blazed horse Dilu leaps in one great bound across the rushing Tan Stream in a rocky ravine, while pursuing horsemen with bows rein in on the far bank under a grey sky. Characters: Liu Bei, a calm dignified man with a thin moustache and small beard in ochre-gold robes.",
+  "w": 1344,
+  "h": 832,
+  "seeds": [
+   81,
+   82
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/scene"
+ },
+ {
+  "id": "TK_SCENE_samgo",
+  "style": "scene",
+  "prompt": "Liu Bei, Guan Yu and Zhang Fei stand bundled against the cold at the wicker gate of a snow-covered thatched cottage in a bamboo grove at Longzhong, a servant boy bowing at the gate as snow drifts over the bamboo. Characters: Guan Yu with a deep red face, a very long black beard, a green head kerchief and green robe over scale armour; Liu Bei, a calm dignified man with a thin moustache and small beard in ochre-gold robes; Zhang Fei, a burly man with a fierce face and a black bristling beard in dark iron armour.",
+  "w": 1344,
+  "h": 832,
+  "seeds": [
+   81,
+   82
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/scene"
+ },
+ {
+  "id": "TK_SCENE_jangpan",
+  "style": "scene",
+  "prompt": "Zhao Yun on a white horse, the infant A Dou bound inside his breastplate, cuts his way alone through ranks of Cao Cao's cavalry across the Changban slope, while far behind Zhang Fei stands alone on a wooden bridge with his serpent spear. Characters: Zhang Fei, a burly man with a fierce face and a black bristling beard in dark iron armour; Cao Cao, a sharp-eyed man with a thin moustache in crimson robes; Zhao Yun, a handsome young general in a silver helmet with a plume and a pale scarf over dark armour.",
+  "w": 1344,
+  "h": 832,
+  "seeds": [
+   81,
+   82
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/scene"
+ },
+ {
+  "id": "TK_SCENE_jeokbyeok",
+  "style": "scene",
+  "prompt": "At night on the Yangtze beneath the red cliffs, burning fire-ships driven by the southeast wind ram Cao Cao's great fleet of war junks chained together, the whole river ablaze and soldiers leaping into the water. Characters: Cao Cao, a sharp-eyed man with a thin moustache in crimson robes.",
+  "w": 1344,
+  "h": 832,
+  "seeds": [
+   81,
+   82
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/scene"
+ },
+ {
+  "id": "TK_SCENE_hapbi",
+  "style": "scene",
+  "prompt": "At dawn near Hefei, Zhang Liao in armor leads a charge of eight hundred cavalry straight into Sun Quan's vast army, while Sun Quan watches in alarm from a low hill ringed by his guards. Characters: Sun Quan with a purplish beard in purple robes; Zhang Liao in a dark iron helmet with cheek guards and black scale armour.",
+  "w": 1344,
+  "h": 832,
+  "seeds": [
+   81,
+   82
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/scene"
+ },
+ {
+  "id": "TK_SCENE_baekui",
+  "style": "scene",
+  "prompt": "At night on the Yangtze, Wu elite soldiers disguised in plain white merchant robes beach laden trading boats below a riverside beacon tower and silently overpower its garrison before the signal fire can be lit.",
+  "w": 1344,
+  "h": 832,
+  "seeds": [
+   81,
+   82
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/scene"
+ },
+ {
+  "id": "TK_SCENE_iryeong",
+  "style": "scene",
+  "prompt": "At night Lu Xun's fire attack sweeps through Liu Bei's chain of wooden stockade camps strung along wooded riverside hills, flames leaping from tree to tree as Shu soldiers flee. Characters: Liu Bei, a calm dignified man with a thin moustache and small beard in ochre-gold robes; Lu Xun, a young pale scholar-general in white robes and a black court cap.",
+  "w": 1344,
+  "h": 832,
+  "seeds": [
+   81,
+   82
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/scene"
+ },
+ {
+  "id": "TK_SCENE_baekje",
+  "style": "scene",
+  "prompt": "In a dim candlelit chamber of the Baidi City palace, the dying Liu Bei on his sickbed clasps Zhuge Liang's hand and entrusts his young sons to him while Zhuge Liang kneels weeping beside the bed curtains. Characters: Zhuge Liang in a white silk scholar kerchief and white robes holding a white feather fan; Liu Bei, a calm dignified man with a thin moustache and small beard in ochre-gold robes.",
+  "w": 1344,
+  "h": 832,
+  "seeds": [
+   81,
+   82
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/scene"
+ },
+ {
+  "id": "TK_SCENE_chiljong",
+  "style": "scene",
+  "prompt": "In Zhuge Liang's camp in the humid southern jungle, the Nanman king Meng Huo, bare-shouldered with bead necklaces and a feathered headdress, kneels and bows his head before Zhuge Liang, who sits calmly with a feather fan as Shu soldiers line the way. Characters: Zhuge Liang in a white silk scholar kerchief and white robes holding a white feather fan.",
+  "w": 1344,
+  "h": 832,
+  "seeds": [
+   81,
+   82
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/scene"
+ },
+ {
+  "id": "TK_SCENE_chulsa",
+  "style": "scene",
+  "prompt": "In the palace hall at Chengdu, Zhuge Liang in scholar robe and cap kneels before the young emperor Liu Shan, presenting a rolled memorial with both hands while ministers stand in rows along the hall. Characters: Zhuge Liang in a white silk scholar kerchief and white robes holding a white feather fan.",
+  "w": 1344,
+  "h": 832,
+  "seeds": [
+   81,
+   82
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/scene"
+ },
+ {
+  "id": "TK_SCENE_eupcham",
+  "style": "scene",
+  "prompt": "In the command tent, Zhuge Liang turns his face away and wipes his tears with his sleeve as guards drag the bound Ma Su out toward execution, officers bowing their heads in silence. Characters: Zhuge Liang in a white silk scholar kerchief and white robes holding a white feather fan.",
+  "w": 1344,
+  "h": 832,
+  "seeds": [
+   81,
+   82
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/scene"
+ },
+ {
+  "id": "TK_SCENE_ojangwon",
+  "style": "scene",
+  "prompt": "On a cold night at Wuzhang Plains, the gravely ill Zhuge Liang sits wrapped in a robe in his lamp-lit tent, handing a bundle of bamboo military books to Jiang Wei as a great star falls across the sky beyond the open tent flap. Characters: Zhuge Liang in a white silk scholar kerchief and white robes holding a white feather fan.",
+  "w": 1344,
+  "h": 832,
+  "seeds": [
+   81,
+   82
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/scene"
+ }
+]

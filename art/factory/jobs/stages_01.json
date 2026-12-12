@@ -1,0 +1,240 @@
+[
+ {
+  "id": "TK_STAGE_COUNCIL_101",
+  "style": "stage",
+  "prompt": "a strategy council room in a Han government hall at night, a low dark lacquered table in the middle ground holding a large painted campaign map, bamboo scrolls and a brush holder, bronze candlestands with lit candles, a folding screen painted with an ink landscape against the rear wall, shelves of bamboo-slip scrolls at the left, an open veranda with a wooden railing at the right looking out to misty mountains under moonlight",
+  "w": 1344,
+  "h": 768,
+  "seeds": [
+   11,
+   12,
+   13
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/stage"
+ },
+ {
+  "id": "TK_STAGE_THRONE_101",
+  "style": "stage",
+  "prompt": "the imperial audience hall of the Han court, a raised dais at the rear with a lacquered throne platform under hanging silk banners, two rows of thick red-lacquered timber pillars, polished dark stone floor with a long open aisle in the centre, bronze incense burners and tall standing lamps, carved lattice screens, shafts of dim light from high windows",
+  "w": 1344,
+  "h": 768,
+  "seeds": [
+   11,
+   12,
+   13
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/stage"
+ },
+ {
+  "id": "TK_STAGE_CAMP_101",
+  "style": "stage",
+  "prompt": "the interior of a large military command tent in an army camp, canvas walls held by timber poles, a low command table with a map and tally tokens, racks of halberds and spears, war banners, a bronze brazier with glowing coals, the tent flap open at the rear showing camp fires at dusk",
+  "w": 1344,
+  "h": 768,
+  "seeds": [
+   11,
+   12,
+   13
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/stage"
+ },
+ {
+  "id": "TK_STAGE_BANQUET_101",
+  "style": "stage",
+  "prompt": "a feast hall of a Han lord, rows of low lacquered tables along both sides with bronze wine vessels, cups and dishes, an open polished floor in the centre for dancers, red pillars, hanging paper lanterns, a corner with zithers and a rack of bronze bells, warm lamplight",
+  "w": 1344,
+  "h": 768,
+  "seeds": [
+   11,
+   12,
+   13
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/stage"
+ },
+ {
+  "id": "TK_STAGE_CHAMBER_101",
+  "style": "stage",
+  "prompt": "a nobleman's bedchamber, a curtained wooden bed platform with silk drapes at the rear, a low table with a medicine bowl and a bronze lamp, a folding screen, a brazier, dim warm candlelight, quiet and sorrowful atmosphere",
+  "w": 1344,
+  "h": 768,
+  "seeds": [
+   11,
+   12,
+   13
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/stage"
+ },
+ {
+  "id": "TK_STAGE_STUDY_101",
+  "style": "stage",
+  "prompt": "a scholar's study and archive, tall shelves of bamboo-slip scrolls tied in bundles, a low writing desk with brush, ink stone and an unrolled silk scroll, a lattice window with bamboo outside, a bronze lamp, soft daylight through paper windows",
+  "w": 1344,
+  "h": 768,
+  "seeds": [
+   11,
+   12,
+   13
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/stage"
+ },
+ {
+  "id": "TK_STAGE_PRISON_101",
+  "style": "stage",
+  "prompt": "a prison of rammed earth walls and heavy timber, wooden cage cells along the back wall, straw on the stone floor, iron chains, a single burning torch, cold grey light from a high barred opening",
+  "w": 1344,
+  "h": 768,
+  "seeds": [
+   11,
+   12,
+   13
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/stage"
+ },
+ {
+  "id": "TK_STAGE_GARDEN_101",
+  "style": "stage",
+  "prompt": "the garden of a Han mansion, a pavilion with upturned eaves beside a lotus pond, a zigzag wooden bridge, ornamental rocks and willow trees, a round moon gate in a white plastered wall, a paved open courtyard in the centre",
+  "w": 1344,
+  "h": 768,
+  "seeds": [
+   11,
+   12,
+   13
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/stage"
+ },
+ {
+  "id": "TK_STAGE_COTTAGE_101",
+  "style": "stage",
+  "prompt": "a thatched hermit cottage in a bamboo grove on a mountain slope, a brushwood gate and a low woven fence, a stone path, a little stream with a plank bridge, distant misty peaks",
+  "w": 1344,
+  "h": 768,
+  "seeds": [
+   11,
+   12,
+   13
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/stage"
+ },
+ {
+  "id": "TK_STAGE_WALL_101",
+  "style": "stage",
+  "prompt": "the great gate of a walled Han city seen across the open square in front of it, a massive rammed-earth wall with crenellated parapet, a two-storey gate tower with a tiled roof, heavy timber gate doors, banners on the wall, packed earth square in the foreground",
+  "w": 1344,
+  "h": 768,
+  "seeds": [
+   11,
+   12,
+   13
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/stage"
+ },
+ {
+  "id": "TK_STAGE_FIELD_101",
+  "style": "stage",
+  "prompt": "an open battlefield plain after a clash, trampled grass and churned earth, broken spears and a fallen banner, war drums on a wooden stand, distant tents and banners of an army camp on the horizon under a heavy sky",
+  "w": 1344,
+  "h": 768,
+  "seeds": [
+   11,
+   12,
+   13
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/stage"
+ },
+ {
+  "id": "TK_STAGE_RIVER_101",
+  "style": "stage",
+  "prompt": "the bank of the great Yangtze river, a long wooden pier with moored war junks with tall batten sails, the wide river fading into mist, steep cliffs on the far bank, reeds along the shore",
+  "w": 1344,
+  "h": 768,
+  "seeds": [
+   11,
+   12,
+   13
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/stage"
+ },
+ {
+  "id": "TK_STAGE_PASS_101",
+  "style": "stage",
+  "prompt": "a narrow mountain pass, a stone-paved road climbing between steep cliffs, a fortified gate tower spanning the pass, a plank road on wooden brackets along the cliff face, twisted pines, mist below",
+  "w": 1344,
+  "h": 768,
+  "seeds": [
+   11,
+   12,
+   13
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/stage"
+ },
+ {
+  "id": "TK_STAGE_STREET_101",
+  "style": "stage",
+  "prompt": "a market street inside a Han city, shop fronts with cloth awnings and wooden signboards without writing, stalls with pottery, cloth and vegetables, a stone well, tiled roofs, hanging lanterns, a packed-earth street open in the centre",
+  "w": 1344,
+  "h": 768,
+  "seeds": [
+   11,
+   12,
+   13
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/stage"
+ },
+ {
+  "id": "TK_STAGE_SHRINE_101",
+  "style": "stage",
+  "prompt": "an ancestral temple courtyard, a hall with a heavy tiled roof at the rear above stone steps, a bronze ding cauldron with rising incense smoke in the middle ground, a stone stele, old cypress trees, white mourning streamers",
+  "w": 1344,
+  "h": 768,
+  "seeds": [
+   11,
+   12,
+   13
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/stage"
+ },
+ {
+  "id": "TK_STAGE_VILLAGE_101",
+  "style": "stage",
+  "prompt": "a farming village in a river plain, terraced rice fields and irrigation channels, thatched farmhouses with mud walls, a wooden waterwheel, willow trees, a beaten earth yard open in the centre",
+  "w": 1344,
+  "h": 768,
+  "seeds": [
+   11,
+   12,
+   13
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/stage"
+ },
+ {
+  "id": "TK_STAGE_COURTYARD_101",
+  "style": "stage",
+  "prompt": "the courtyard of a government office used as a training ground, a packed-earth yard with straw archery targets and weapon racks, a hall with a tiled roof at the rear, a drum tower, tall flagpoles with pennants",
+  "w": 1344,
+  "h": 768,
+  "seeds": [
+   11,
+   12,
+   13
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/stage"
+ }
+]

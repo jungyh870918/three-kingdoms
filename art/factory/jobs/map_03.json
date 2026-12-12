@@ -1,0 +1,122 @@
+[
+ {
+  "id": "TK_MAP_TEX_LAND_101",
+  "style": "texture",
+  "prompt": "painted land surface for an antique map seen from above, soft layered washes of ochre, sage green and warm umber on aged paper, gentle mottled brush texture, very subtle, low contrast",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/map"
+ },
+ {
+  "id": "TK_MAP_TEX_SEA_101",
+  "style": "texture",
+  "prompt": "painted sea surface for an antique map seen from above, muted grey-teal washes with fine horizontal brush strokes and faint stylised wave ripples, low contrast",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/map"
+ },
+ {
+  "id": "TK_MAP_MTN_RANGE_101",
+  "style": "mapsprite",
+  "prompt": "a long ridge of steep rocky mountain peaks with pale summits and blue-grey shadowed valleys, wide horizontal mountain range",
+  "w": 1344,
+  "h": 768,
+  "seeds": [
+   41,
+   42,
+   43
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/map/sprites"
+ },
+ {
+  "id": "TK_MAP_MTN_PEAKS_101",
+  "style": "mapsprite",
+  "prompt": "a tight cluster of three tall jagged mountain peaks with small pine trees clinging to the slopes",
+  "w": 768,
+  "h": 768,
+  "seeds": [
+   41,
+   42,
+   43
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/map/sprites"
+ },
+ {
+  "id": "TK_MAP_MTN_HILLS_101",
+  "style": "mapsprite",
+  "prompt": "a low group of rounded olive-brown hills with a few small trees",
+  "w": 1024,
+  "h": 640,
+  "seeds": [
+   41,
+   42,
+   43
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/map/sprites"
+ },
+ {
+  "id": "TK_MAP_CITY_L_101",
+  "style": "mapsprite",
+  "prompt": "a large walled Han dynasty city, square rammed-earth walls with crenellations, a two-storey gate tower with dark grey tiled roof at the front, many small tiled roofs inside the walls",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   51,
+   52
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/map/sprites"
+ },
+ {
+  "id": "TK_MAP_CITY_M_101",
+  "style": "mapsprite",
+  "prompt": "a medium walled town with earthen walls and a single gate tower with dark tiled roof, a few tiled roofs inside",
+  "w": 768,
+  "h": 768,
+  "seeds": [
+   51,
+   52
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/map/sprites"
+ },
+ {
+  "id": "TK_MAP_CITY_S_101",
+  "style": "mapsprite",
+  "prompt": "a small fortified frontier outpost with a wooden watchtower and a low earthen wall",
+  "w": 768,
+  "h": 768,
+  "seeds": [
+   51,
+   52
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/map/sprites"
+ },
+ {
+  "id": "TK_MAP_FOREST_101",
+  "style": "mapsprite",
+  "prompt": "a small dense cluster of dark green pine trees",
+  "w": 768,
+  "h": 768,
+  "seeds": [
+   41,
+   42
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/map/sprites"
+ }
+]

@@ -1,0 +1,16 @@
+[
+ {
+  "id": "TK_TITLE_DUSK_102",
+  "style": "keyart",
+  "prompt": "dusk over the great Yangtze river between towering dark red cliffs, a fleet of war junks with batten sails at anchor in the mist below, campfires of three distant armies on three ridges each under its own banners of dull red, indigo and ochre, a lone watchtower on the nearest cliff, vast scale, the upper third of the picture is a calm darkening sky with soft clouds leaving room for a title",
+  "w": 1600,
+  "h": 992,
+  "seeds": [
+   24,
+   25,
+   26
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/title"
+ }
+]

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>삼국지 III — 웹 오마주</title>
+<title>삼국지 정사(正史) — 사관의 붓</title>
 <!--
   검색엔진에는 이 실행 페이지 대신 소개 페이지를 색인시킨다.
   실행 페이지는 캔버스로만 그려져 본문 텍스트가 없으므로 단독으로는 검색 가치가
@@ -14,6 +14,11 @@
 -->
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://web-production-f5ce4.up.railway.app/games/three-kingdoms">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="icon" href="favicon.png">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -21,32 +26,25 @@
   <div id="stage">
 
     <!-- 지도 -->
-    <div id="mapwrap"><canvas id="map" width="640" height="378"></canvas></div>
+    <div id="mapwrap"><canvas id="map" width="1280" height="756"></canvas></div>
 
-    <!-- 상단 명령 바 -->
-    <div id="cmdbar"></div>
+    <!-- HUD — 세력 · 연월 · 총자원 · 시세 -->
+    <header id="hud" class="bare"></header>
 
-    <!-- 시세 -->
-    <div id="market" class="panel">
-      <div class="ttl">시세</div>
-      <div class="row"><span>쌀팜</span><span id="m-ricebuy">0</span></div>
-      <div class="row"><span>쌀삼</span><span id="m-ricesell">0</span></div>
-      <div class="row"><span>노궁</span><span id="m-bow">0</span></div>
-      <div class="row"><span>강노</span><span id="m-cbow">0</span></div>
-      <div class="row"><span>군마</span><span id="m-horse">0</span></div>
+    <!-- 도시 카드 -->
+    <aside id="citypane" class="card hidden"></aside>
+
+    <!-- 명령 레일 -->
+    <nav id="cmdbar" class="gone"></nav>
+
+    <!-- 대화창 -->
+    <div id="dock" class="empty">
+      <div id="dialog" class="card noface">
+        <div class="face"><canvas id="face" width="95" height="110"></canvas></div>
+        <div class="body"><div class="who" id="who"></div><div id="msg"></div></div>
+        <div class="more"><i>▼</i> 계속</div>
+      </div>
     </div>
-
-    <!-- 초상화 -->
-    <div id="facepane" class="panel"><canvas id="face" width="95" height="110"></canvas></div>
-
-    <!-- 도시 정보 -->
-    <div id="citypane" class="panel hidden"></div>
-
-    <!-- 연월 -->
-    <div id="datebox" class="panel"><span id="d-year">190년</span><span id="d-season">봄</span><span id="d-month">1월</span></div>
-
-    <!-- 메시지 -->
-    <div id="msgbar" class="panel"><div class="line" id="msg"></div></div>
 
     <!-- 중앙 레이어(메뉴/대화/일람) -->
     <div id="center"></div>
@@ -54,31 +52,38 @@
     <!-- 전투 -->
     <div id="warscreen">
       <div id="warbar"></div>
-      <canvas id="warmap" width="640" height="324"></canvas>
+      <canvas id="warmap" width="1280" height="648"></canvas>
       <div id="warhud"></div>
       <div id="unitinfo" class="panel hidden"></div>
     </div>
 
     <!-- 타이틀 -->
     <div id="title">
-      <div class="box panel">
-        <div class="big">삼국지 Ⅲ</div>
-        <div class="sub">SAN·GUO·ZHI Ⅲ　—　WEB HOMAGE</div>
-        <div class="cred">코에이 「삼국지 Ⅲ」(1992) 오마주 · 도트 웹 버전</div>
+      <div class="art"></div>
+      <div class="orn"></div>
+      <div class="han">三國志</div>
+      <div class="big">삼국지 정사</div>
+      <div class="sub">史官의 붓으로 다시 그린 난세</div>
+      <div class="orn b"></div>
+      <div class="result hidden" id="titleresult"></div>
+      <div class="hint" id="titlehint">시작하려면 아무 키나 누르세요</div>
+      <div class="cred">진수 『삼국지』 · 배송지 주(注) · 「삼국지연의」를 바탕으로 한 창작 역사 전략 게임 · 모든 그림은 이 게임을 위해 새로 그렸습니다</div>
+      <div class="keys">
+        <span><b class="kbd">0</b>~<b class="kbd">9</b> 명령</span>
+        <span><b class="kbd">↑</b><b class="kbd">↓</b> 고르기</span>
+        <span><b class="kbd">Enter</b> 결정</span>
+        <span><b class="kbd">Esc</b> 취소</span>
+        <span>마우스로도 모두 할 수 있습니다</span>
       </div>
-      <div class="hint" id="titlehint">아무 키나 눌러 주세요</div>
-      <div class="keys">키보드 : 숫자 0~9 명령　방향키 이동　Enter 결정　ESC 취소　마우스도 사용 가능</div>
-      <div class="keys" id="touchkeys">손가락 : 눌러서 고르고 다시 눌러 결정　바깥을 누르면 닫힙니다</div>
     </div>
-
-    <!-- 군주 선택 -->
-    <div id="rulersel" class="panel hidden"></div>
 
   </div>
 
 </div>
 
 <script src="js/data.js"></script>
+<script src="js/names.js"></script>
+<script src="js/artmap.js"></script>
 <script src="js/bios.js"></script>
 <script src="js/lore.js"></script>
 <script src="js/faces.js"></script>
@@ -93,6 +98,8 @@
 <script src="js/annals.js"></script>
 <script src="js/renown.js"></script>
 <script src="js/human.js"></script>
+<script src="js/stages_map.js"></script>
+<script src="js/stages.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

@@ -28,6 +28,12 @@ const Game = (() => {
   }
   const itemsOf = name => (st.gens[name] && st.gens[name].items) || [];
   const cname = id => `${id}.${CITIES[id - 1].name}`;
+  /* 수량 입력 창의 미리보기 조각 — 아래 공식과 같은 자리에서 같은 식으로 셈한다 */
+  const n0 = v => Math.round(v).toLocaleString('ko-KR');
+  const neg = (k, v) => `${k} <span class="neg">−${n0(v)}</span>`;
+  const pos = (k, v) => `${k} <span class="pos">+${n0(v)}</span>`;
+  const left = (k, v) => `남는 ${k} <b>${n0(v)}</b>`;
+  const dim = t => `<span class="dim">${t}</span>`;
 
   const ADJ = {}, SEAROUTE = {};
   CITIES.forEach(c => { ADJ[c.id] = []; });
@@ -213,7 +219,7 @@ const Game = (() => {
     if (!list.length) { await UI.anyKey(UI.rd('행동할 수 있는 무장이 없습니다')); return null; }
     if (sortKey !== undefined) list = list.slice().sort((a, b) => S(b)[sortKey] - S(a)[sortKey]);
     const rows = list.map(n => ({ name: n, loyal: st.gens[n].loyal, acted: false }));
-    return await UI.pickGeneral(st, prompt, rows);
+    return await UI.pickGeneral(st, prompt, rows, { key: sortKey });
   }
 
   /* ── 1. 군사 ────────────────────────────────────────────────────── */
@@ -226,7 +232,11 @@ const Game = (() => {
     if (i === 0) {
       const max = Math.min(Math.floor(c.pop * 0.06) - 0, c.gold * 40, Math.max(0, 100000 - c.troops));
       if (max < 100) { await UI.anyKey(UI.rd('징병할 여력이 없습니다')); return; }
-      const n = await UI.pickNum(`${cname(cid)} 징병 인원`, 100, Math.floor(max / 100) * 100, 1000);
+      const n = await UI.pickNum(`${cname(cid)} 징병 인원`, 100, Math.floor(max / 100) * 100, 1000, {
+        unit: '명',
+        hint: v => [neg('금', Math.ceil(v / 40)), neg('인구', v), neg('민충', Math.ceil(v / 2500)),
+          left('금', c.gold - Math.ceil(v / 40)), dim('모이는 병사는 맡은 무장의 매력과 민충에 따라 70~125%')],
+      });
       if (!n) return;
       const actor = await chooseActor(cid, '누가 징병하겠습니까?', 3);
       if (!actor) return;
@@ -271,7 +281,12 @@ const Game = (() => {
     const units = chosen.slice(0, 5);
     const maxT = Math.min(c.troops - 500, units.length * 30000);
     if (maxT < units.length * 500) { await UI.anyKey(UI.rd('병사가 부족합니다')); return; }
-    const n = await UI.pickNum('출진 병력', units.length * 500, maxT, Math.min(maxT, units.length * 8000));
+    const n = await UI.pickNum('출진 병력', units.length * 500, maxT, Math.min(maxT, units.length * 8000), {
+      unit: '명',
+      hint: v => [`${units.length}부대 · 부대당 <b>${n0(Math.floor(v / units.length))}</b>명`,
+        `성에 남는 병사 <b>${n0(c.troops - v)}</b>`,
+        `상대 ${cname(tgt)} 병사 <b>${n0(st.cities[tgt].troops)}</b>`],
+    });
     if (!n) return;
 
     st.marchArrow = [cid, tgt];
@@ -517,7 +532,10 @@ const Game = (() => {
     const key = ['gold', 'rice', 'troops'][k], nm = ['금', '군량', '병사'][k];
     const max = key === 'troops' ? c.troops - 500 : c[key];
     if (max <= 0) { await UI.anyKey(UI.rd('수송할 것이 없습니다')); return; }
-    const n = await UI.pickNum(`${nm} 수송량`, 1, max, Math.floor(max / 2));
+    const n = await UI.pickNum(`${nm} 수송량`, 1, max, Math.floor(max / 2), {
+      unit: { gold: '', rice: '석', troops: '명' }[key],
+      hint: v => [`${cname(cid)} <b>${n0(c[key] - v)}</b>`, `→ ${cname(to)} <b>${n0(st.cities[to][key] + v)}</b>`],
+    });
     if (!n) return;
     const actor = await chooseActor(cid, '누가 수송하겠습니까?', 4);
     if (!actor) return;
@@ -530,7 +548,7 @@ const Game = (() => {
   async function cmdPersonnel(cid) {
     const c = st.cities[cid];
     const i = await UI.menu([
-      { label: '1 탐색' }, { label: '2 등용' }, { label: '3 이동' },
+      { label: '1 탐색', meta: '금 50' }, { label: '2 등용' }, { label: '3 이동' },
       { label: '4 태수임명' }, { label: '5 포상' }, { label: '6 추방' },
     ], { title: '인사', x: 40, y: 60 });
     if (i === null) return;
@@ -598,7 +616,12 @@ const Game = (() => {
       if (!who) return;
       const max = Math.min(c.gold, 2000);
       if (max < 50) { await UI.anyKey(UI.rd('금이 부족합니다')); return; }
-      const n = await UI.pickNum('하사할 금', 50, max, Math.min(300, max));
+      const lo = st.gens[who].loyal;
+      const n = await UI.pickNum('하사할 금', 50, max, Math.min(300, max), {
+        unit: '',
+        hint: v => [`${who}의 충성 <b>${lo}</b> → <span class="pos">${Math.min(100, lo + Math.floor(v / 60))}~${Math.min(100, lo + Math.floor(v / 60) + 3)}</span>`,
+          left('금', c.gold - v)],
+      });
       if (!n) return;
       c.gold -= n;
       const up = Math.floor(n / 60) + rr(0, 3);
@@ -644,7 +667,11 @@ const Game = (() => {
     const actor = await chooseActor(cid, '누구를 사자로 보냅니까?', 3);
     if (!actor) return;
     st.gens[actor].acted = true;
-    const gift = await UI.pickNum('보낼 예물(금)', 0, st.cities[cid].gold, 300);
+    const gift = await UI.pickNum('보낼 예물(금)', 0, st.cities[cid].gold, 300, {
+      unit: '',
+      hint: v => [left('금', st.cities[cid].gold - v), `${cl.ruler}의 우리에 대한 감정 <b>${cl.relation[st.playerClan] || 30}</b>`,
+        dim('예물이 클수록, 사자의 매력이 높을수록 받아들이기 쉽다')],
+    });
     if (gift === null) return;
     st.cities[cid].gold -= gift;
     const rel = cl.relation[st.playerClan] || 30;
@@ -749,7 +776,8 @@ const Game = (() => {
       ['개간', 'agri', 300], ['치수', 'flood', 300], ['상업', 'comm', 300],
       ['기술', 'tech', 400], ['축성', 'wall', 500], ['순찰', 'loyal', 150],
     ];
-    const i = await UI.menu(opts.map((o, k) => ({ label: `${k + 1} ${o[0]}  ${UI.cy(c[o[1]])}` })),
+    const i = await UI.menu(opts.map((o, k) => ({
+      label: `${k + 1} ${o[0]}`, meta: `<b>${c[o[1]]}</b> · 금 ${o[2]}`, dis: c[o[1]] >= 100 })),
       { title: '개발', x: 40, y: 60, width: 300 });
     if (i === null) return;
     const [nm, key, cost] = opts[i];
@@ -771,14 +799,14 @@ const Game = (() => {
     const c = st.cities[cid];
     const foes = ADJ[cid].filter(t => st.cities[t].clan >= 0 && st.cities[t].clan !== st.playerClan);
     if (!foes.length) { await UI.anyKey(UI.rd('인접한 적 도시가 없습니다')); return; }
-    const i = await UI.menu([
-      { label: '1 유언비어' }, { label: '2 매수' }, { label: '3 화계' }, { label: '4 선동' },
-    ], { title: '계략', x: 40, y: 60 });
+    const COST = [300, 800, 500, 600];
+    const i = await UI.menu(['유언비어', '매수', '화계', '선동'].map((nm, k) => ({
+      label: `${k + 1} ${nm}`, meta: `금 ${COST[k]}`, dis: c.gold < COST[k] })), { title: '계략', x: 40, y: 60 });
     if (i === null) return;
     const tgt = await UI.pickCity(st, '어느 도시에 계략을 씁니까?', id => foes.includes(id), foes[0]);
     if (tgt === null) return;
     const t = st.cities[tgt];
-    const cost = [300, 800, 500, 600][i];
+    const cost = COST[i];
     if (c.gold < cost) { await UI.anyKey(UI.rd(`금이 부족합니다 (${cost} 필요)`)); return; }
     const actor = await chooseActor(cid, '누가 계략을 씁니까?', 1);
     if (!actor) return;
@@ -814,9 +842,9 @@ const Game = (() => {
     const i = await UI.menu([
       { label: `1 쌀 구입   ${UI.cy(m.riceBuy)}금/100석` },
       { label: `2 쌀 매도   ${UI.cy(m.riceSell)}금/100석` },
-      { label: `3 노궁 구입 ${UI.cy(m.bow)}금/개` },
-      { label: `4 강노 구입 ${UI.cy(m.cbow)}금/개` },
-      { label: `5 군마 구입 ${UI.cy(m.horse)}금/필` },
+      { label: `3 노궁 구입 ${UI.cy(m.bow)}금/100개` },
+      { label: `4 강노 구입 ${UI.cy(m.cbow)}금/100개` },
+      { label: `5 군마 구입 ${UI.cy(m.horse)}금/100필` },
     ], { title: '상인', x: 40, y: 60, width: 420 });
     if (i === null) return;
     const actor = await chooseActor(cid, '누가 거래합니까?', 2);
@@ -825,14 +853,21 @@ const Game = (() => {
     if (i === 0) {
       const max = Math.floor(c.gold / (m.riceBuy * bonus)) * 100;
       if (max < 100) { await UI.anyKey(UI.rd('금이 부족합니다')); return; }
-      const n = await UI.pickNum('구입할 쌀(석)', 100, max, Math.min(max, 10000));
+      const n = await UI.pickNum('구입할 쌀(석)', 100, max, Math.min(max, 10000), {
+        unit: '석',
+        hint: v => [neg('금', Math.floor(v / 100 * m.riceBuy * bonus)), left('금', c.gold - Math.floor(v / 100 * m.riceBuy * bonus)),
+          `군량 <b>${n0(c.rice + v)}</b>`],
+      });
       if (!n) return;
       const cost = Math.floor(n / 100 * m.riceBuy * bonus);
       c.gold -= cost; c.rice += n; st.gens[actor].acted = true;
       await UI.anyKey(`쌀 ${UI.yl(n)}석을 금 ${UI.yl(cost)}에 사들였습니다`);
     } else if (i === 1) {
       if (c.rice < 100) { await UI.anyKey(UI.rd('군량이 부족합니다')); return; }
-      const n = await UI.pickNum('매도할 쌀(석)', 100, Math.floor(c.rice / 100) * 100, Math.min(c.rice, 10000));
+      const n = await UI.pickNum('매도할 쌀(석)', 100, Math.floor(c.rice / 100) * 100, Math.min(c.rice, 10000), {
+        unit: '석',
+        hint: v => [pos('금', Math.floor(v / 100 * m.riceSell * (2 - bonus))), left('군량', c.rice - v)],
+      });
       if (!n) return;
       const gain = Math.floor(n / 100 * m.riceSell * (2 - bonus));
       c.rice -= n; c.gold += gain; st.gens[actor].acted = true;
@@ -842,7 +877,10 @@ const Game = (() => {
       const unit = price / 100;
       const max = Math.floor(c.gold / unit);
       if (max < 10) { await UI.anyKey(UI.rd('금이 부족합니다')); return; }
-      const n = await UI.pickNum(`구입할 ${nm}`, 10, max, Math.min(max, 2000));
+      const n = await UI.pickNum(`구입할 ${nm}`, 10, max, Math.min(max, 2000), {
+        hint: v => [neg('금', Math.floor(v * unit)), left('금', c.gold - Math.floor(v * unit)),
+          `${nm} <b>${n0(c[key] + v)}</b>`],
+      });
       if (!n) return;
       const cost = Math.floor(n * unit);
       c.gold -= cost; c[key] += n; st.gens[actor].acted = true;
@@ -855,7 +893,7 @@ const Game = (() => {
     const p = player();
     const cities = clanCities(st.playerClan);
     const i = await UI.menu([
-      { label: '1 논공행상' }, { label: '2 즉위', dis: cities.length < 20 || p.emperor },
+      { label: '1 논공행상', meta: `금 ${clanGens(st.playerClan).length * 100}` }, { label: '2 즉위', dis: cities.length < 20 || p.emperor },
       { label: '3 인재천거' }, { label: '4 항복' },
     ], { title: '특별', x: 40, y: 60 });
     if (i === null) return;
@@ -898,9 +936,10 @@ const Game = (() => {
   async function cmdSystem(cid) {
     const i = await UI.menu([
       { label: '1 저장' }, { label: '2 불러오기' }, { label: '3 이 도시 턴 종료' },
-      { label: '4 타이틀로' },
+      { label: '4 타이틀로' }, { label: '5 화첩(畫帖)' },
     ], { title: '기능', x: 40, y: 60 });
     if (i === null) return;
+    if (i === 4) { await UI.gallery(Stages.gallery()); return; }
     if (i === 0) {
       const slot = await UI.menu([{ label: '1 슬롯 1' }, { label: '2 슬롯 2' }, { label: '3 슬롯 3' }], { title: '저장', x: 340, y: 60 });
       if (slot === null) return;

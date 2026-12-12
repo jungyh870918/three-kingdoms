@@ -1130,7 +1130,7 @@ const Events = (() => {
       setFlag(st, ev.id);
       mem(st).tier[tier] = now(st);
       (st.hist || (st.hist = [])).push([st.year, st.month, ev.title || ev.id]);
-      try { await ev.run(st, lines); } catch (e) { /* 한 이벤트의 실패가 진행을 막지 않는다 */ }
+      try { await Stages.play(ev, st, lines); } catch (e) { /* 한 이벤트의 실패가 진행을 막지 않는다 */ }
       fired++;
       if (tier >= 3) heavy++;
       if (st.gameOver) return;
@@ -1148,7 +1148,7 @@ const Events = (() => {
       if (bag.length) {
         const [d, cl] = bag[rnd(bag.length)];
         (st.hist || (st.hist = [])).push([st.year, st.month, `${cl.ruler} 군의 사자가 오다`]);
-        try { await d.run(st, cl); } catch (e) { /* 사자 하나가 넘어져도 진행 */ }
+        try { await Stages.play(d, st, cl); } catch (e) { /* 사자 하나가 넘어져도 진행 */ }
       }
     }
     if (st.gameOver) return;
@@ -1185,7 +1185,7 @@ const Events = (() => {
       if (used.has(e.id)) continue;
       used.add(e.id);
       if (e.cond) { let ok = false; try { ok = e.cond(st); } catch (err) { ok = false; } if (!ok) continue; }
-      try { await e.run(st, lines); } catch (err) { /* 사건 하나가 실패해도 진행 */ }
+      try { await Stages.play(e, st, lines); } catch (err) { /* 사건 하나가 실패해도 진행 */ }
       if (st.gameOver) return;
     }
   }

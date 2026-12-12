@@ -1,0 +1,104 @@
+[
+ {
+  "id": "TK_PORTRAIT_이유",
+  "style": "portrait",
+  "prompt": "Li Ru, a chief strategist, a civil officer whose weapon is counsel, in his thirties to forties, at full strength, the head turned well round toward his left, close to profile, the far eye only just visible, lit sharply from the upper left on a diagonal, a hard division running across the face, gaunt narrow face, pointed tapering chin, a notably narrow tapering jaw, a narrow face, sallow unhealthy complexion, black hair, brows raised at the outer ends, narrow slit eyes, hooded lids, hooked aquiline nose, downturned mouth, sour set, close-set eyes, crowding the bridge of the nose, brows set high above the eyes, leaving a broad lid, a neat pointed chin beard with thin moustache, wearing a Han court official's black lacquered cap (jinxian guan) with a stepped ridge, wide court robes with a stiff collar, in black cloth",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   1,
+   2
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/portrait/이유"
+ },
+ {
+  "id": "TK_PORTRAIT_순욱",
+  "style": "portrait",
+  "prompt": "Xun Yu, a chief strategist, a civil officer whose weapon is counsel, in his thirties to forties, at full strength, the head turned in three-quarter view toward his left, one cheek beginning to recede, a faint halo of light behind the head separating him from the ground, the face itself in soft shadow, gaunt narrow face, pointed tapering chin, a notably narrow tapering jaw, a long vertical face, an unusually narrow face, the temples close together, pale indoor complexion, black hair, soft kindly eyes, warm and unhurried, straight nose, lips closed evenly, brows set high above the eyes, leaving a broad lid, a neat pointed chin beard with thin moustache, wearing a Han court official's black lacquered cap (jinxian guan) with a stepped ridge, wide court robes with a stiff collar, in off-white cloth, black trim and cap ornament",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   1,
+   2
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/portrait/순욱"
+ },
+ {
+  "id": "TK_PORTRAIT_방통",
+  "style": "portrait",
+  "prompt": "Pang Tong, a chief strategist, a civil officer whose weapon is counsel, in his thirties to forties, at full strength, the head turned well round toward his left, close to profile, the far eye only just visible, a single band of light across the eyes, the crown of the head and the chest falling away dark, broad heavy-jawed face, angular squared chin, a notably wide heavy jaw, a short compact face, a broad face, sallow unhealthy complexion, black hair, heavy thick brows, unsettling eyes showing white beneath the iris, broad flat-bridged nose, downturned mouth, sour set, wide-set eyes, far apart across a broad bridge, brows sitting low and heavy over the eyes, low soft cheeks, a wild bristling beard flaring outward, wearing a white silk scholar's kerchief (lunjin) folded over the head, layered silk robes, in earth brown cloth",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   1,
+   2
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/portrait/방통"
+ },
+ {
+  "id": "TK_STAGE_STRATEGY_ROOM_101",
+  "style": "stage",
+  "prompt": "a strategy council room in a Han dynasty government hall, a low dark lacquered wooden table in the centre holding a large painted campaign map, bamboo scrolls and a brush holder, bronze candlestands, a folding painted screen with ink landscape at the rear wall, shelves of bamboo scrolls at the left, an open veranda with wooden railing at the right looking out to misty mountains, warm candle light mixed with cool daylight from the veranda, dark plank floor with a patterned mat",
+  "w": 1344,
+  "h": 768,
+  "seeds": [
+   1,
+   2
+  ],
+  "out": "art/factory/candidates/stage"
+ },
+ {
+  "id": "TK_STAGE_THRONE_HALL_101",
+  "style": "stage",
+  "prompt": "an imperial audience hall of the Han court, a raised dais at the rear with a lacquered throne platform under hanging silk banners, thick red-lacquered timber pillars in two rows, polished dark stone floor with a long open aisle in the centre, bronze incense burners and tall standing lamps, carved lattice screens, cool dim light falling from high windows, solemn and spacious",
+  "w": 1344,
+  "h": 768,
+  "seeds": [
+   1,
+   2
+  ],
+  "out": "art/factory/candidates/stage"
+ },
+ {
+  "id": "TK_MAP_CHINA_T55",
+  "style": "map",
+  "prompt": "the eastern lands of ancient China with the Yellow River and the Yangtze winding from the western highlands to the eastern sea, a northeastern peninsula, the high western plateau painted as layered brown mountains, green lowland plains in the east, lakes in the south",
+  "w": 1600,
+  "h": 944,
+  "seeds": [
+   1
+  ],
+  "init": "art/map/guide_1600.png",
+  "strength": 0.55,
+  "out": "art/factory/candidates/map"
+ },
+ {
+  "id": "TK_MAP_CHINA_T70",
+  "style": "map",
+  "prompt": "the eastern lands of ancient China with the Yellow River and the Yangtze winding from the western highlands to the eastern sea, a northeastern peninsula, the high western plateau painted as layered brown mountains, green lowland plains in the east, lakes in the south",
+  "w": 1600,
+  "h": 944,
+  "seeds": [
+   1
+  ],
+  "init": "art/map/guide_1600.png",
+  "strength": 0.7,
+  "out": "art/factory/candidates/map"
+ },
+ {
+  "id": "TK_MAP_CHINA_T85",
+  "style": "map",
+  "prompt": "the eastern lands of ancient China with the Yellow River and the Yangtze winding from the western highlands to the eastern sea, a northeastern peninsula, the high western plateau painted as layered brown mountains, green lowland plains in the east, lakes in the south",
+  "w": 1600,
+  "h": 944,
+  "seeds": [
+   1
+  ],
+  "init": "art/map/guide_1600.png",
+  "strength": 0.85,
+  "out": "art/factory/candidates/map"
+ }
+]

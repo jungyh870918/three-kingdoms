@@ -30,3 +30,11 @@ assets/portraits/reports/
 #
 #  ※ lfs 용량 —  지금 22명에 56MB. 181명까지 가면 450MB 쯤 된다.
 #     GitHub 무료 몫은 저장 1GB · 월 전송 1GB 다. 넘길 무렵에 다시 정해야 한다.
+
+# ── 로컬 아트 팩토리 (2026-12-12) ──────────────────────────────────
+#  후보 —  art/factory/jobs/*.json 의 시드로 다시 뽑을 수 있다 (312MB). 고른 것은 assets/art/ 와 approved/ 에 남는다.
+art/factory/candidates/
+art/factory/smoke/
+#  ChatGPT 디렉터 방 기록의 사본 —  원본은 저장소 밖(다운로드 폴더)에 있다 (231MB). 요약은 art/chatgpt-archive/DIGEST.md
+art/chatgpt-archive/*
+!art/chatgpt-archive/DIGEST.md

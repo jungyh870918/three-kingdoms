@@ -1,0 +1,132 @@
+[
+ {
+  "id": "TK_FIG_GUARD_HALBERD_101",
+  "style": "figure",
+  "prompt": "a Han dynasty palace guard in dark lamellar armour over a dull red robe standing at attention holding a tall halberd upright, body turned three-quarter to the left",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   61,
+   62
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/figure"
+ },
+ {
+  "id": "TK_FIG_GUARD_SPEAR_101",
+  "style": "figure",
+  "prompt": "a Han dynasty soldier in padded brown coat and plain iron helmet holding a spear and a round wooden shield, standing guard, body turned three-quarter to the left",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   61,
+   62
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/figure"
+ },
+ {
+  "id": "TK_FIG_OFFICIAL_BOW_101",
+  "style": "figure",
+  "prompt": "a Han dynasty court official in dark indigo robes and black court cap bowing slightly with hands clasped inside his long sleeves, body turned three-quarter to the left",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   61,
+   62
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/figure"
+ },
+ {
+  "id": "TK_FIG_OFFICIAL_KNEEL_101",
+  "style": "figure",
+  "prompt": "a Han dynasty official in dark robes kneeling formally on the floor holding up a bamboo-slip tablet with both hands, body turned three-quarter to the left",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   61,
+   62
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/figure"
+ },
+ {
+  "id": "TK_FIG_SCRIBE_101",
+  "style": "figure",
+  "prompt": "a young Han dynasty scribe in plain grey-brown robe and small black cap holding a rolled bamboo scroll, standing, body turned three-quarter to the left",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   61,
+   62
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/figure"
+ },
+ {
+  "id": "TK_FIG_MAID_101",
+  "style": "figure",
+  "prompt": "a Han dynasty palace maid in layered pale ochre robes holding a black lacquer tray with a wine cup, standing, body turned three-quarter to the left",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   61,
+   62
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/figure"
+ },
+ {
+  "id": "TK_FIG_MESSENGER_101",
+  "style": "figure",
+  "prompt": "a Han dynasty messenger soldier kneeling on one knee presenting a sealed letter with both hands, body turned three-quarter to the left",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   61,
+   62
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/figure"
+ },
+ {
+  "id": "TK_FIG_BANNER_101",
+  "style": "figure",
+  "prompt": "a Han dynasty standard bearer soldier in lamellar armour holding a tall pole with a dark red war banner, standing, body turned three-quarter to the left",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   61,
+   62
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/figure"
+ },
+ {
+  "id": "TK_FIG_ARCHER_101",
+  "style": "figure",
+  "prompt": "a Han dynasty archer in padded coat and head cloth standing with a bow held low, quiver at the hip, body turned three-quarter to the left",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   61,
+   62
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/figure"
+ },
+ {
+  "id": "TK_FIG_PEASANT_101",
+  "style": "figure",
+  "prompt": "a Han dynasty peasant man in a patched hemp tunic and straw hat holding a hoe, standing, body turned three-quarter to the left",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   61,
+   62
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/figure"
+ }
+]

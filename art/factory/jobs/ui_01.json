@@ -1,0 +1,330 @@
+[
+ {
+  "id": "TK_TITLE_KEYART_101",
+  "style": "keyart",
+  "prompt": "dawn over the great Yangtze river between towering red cliffs, a fleet of war junks with batten sails anchored in mist, three distant armies on three ridges each with its own banners in dull red, indigo and ochre, a lone watchtower on the nearest cliff, vast scale, the upper third of the picture is calm pale sky with soft clouds leaving room for a title",
+  "w": 1600,
+  "h": 992,
+  "seeds": [
+   21,
+   22,
+   23
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/title"
+ },
+ {
+  "id": "TK_UI_BRUSH_PLATE_101",
+  "style": "texture",
+  "prompt": "a single bold horizontal stroke of black ink made with a wide dry calligraphy brush on plain white paper, the stroke runs from left to right across the middle, ragged dry-brush edges and split bristle streaks at the right end, nothing else",
+  "w": 1280,
+  "h": 320,
+  "seeds": [
+   31,
+   32,
+   33
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/ui"
+ },
+ {
+  "id": "TK_UI_BRUSH_EDGE_101",
+  "style": "texture",
+  "prompt": "a large vertical area of black ink painted with a wide wet brush on plain white paper, the left two thirds solid black, the right edge broken into ragged dry-brush streaks and ink splatter fading into the white paper",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   34,
+   35,
+   36
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/ui"
+ },
+ {
+  "id": "TK_UI_LACQUER_101",
+  "style": "texture",
+  "prompt": "dark brown-black lacquered wood surface with very subtle grain and faint warm sheen, almost black, even and calm",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   41,
+   42
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/ui"
+ },
+ {
+  "id": "TK_UI_SILK_101",
+  "style": "texture",
+  "prompt": "aged dark olive-brown silk fabric with fine woven texture and faint irregular stains, dim and even",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   43,
+   44
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/ui"
+ },
+ {
+  "id": "TK_UI_PAPER_101",
+  "style": "texture",
+  "prompt": "aged warm ivory mulberry paper with visible fibres, faint foxing and soft uneven tone",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   45,
+   46
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/ui"
+ },
+ {
+  "id": "TK_ICON_CMD_REST_101",
+  "style": "icon",
+  "prompt": "a celadon teacup with gentle steam on a small lacquered tray",
+  "w": 768,
+  "h": 768,
+  "seeds": [
+   51,
+   52
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/icon"
+ },
+ {
+  "id": "TK_ICON_CMD_MILITARY_101",
+  "style": "icon",
+  "prompt": "a bronze halberd crossed with a furled dark red war banner",
+  "w": 768,
+  "h": 768,
+  "seeds": [
+   51,
+   52
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/icon"
+ },
+ {
+  "id": "TK_ICON_CMD_PERSONNEL_101",
+  "style": "icon",
+  "prompt": "a square bronze official seal with a coiled tiger knob and a red silk ribbon tassel",
+  "w": 768,
+  "h": 768,
+  "seeds": [
+   51,
+   52
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/icon"
+ },
+ {
+  "id": "TK_ICON_CMD_DIPLOMACY_101",
+  "style": "icon",
+  "prompt": "a rolled silk letter tied with cord beside a pale jade bi disc",
+  "w": 768,
+  "h": 768,
+  "seeds": [
+   51,
+   52
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/icon"
+ },
+ {
+  "id": "TK_ICON_CMD_INFO_101",
+  "style": "icon",
+  "prompt": "a stack of tied bamboo-slip books with one bundle partly unrolled",
+  "w": 768,
+  "h": 768,
+  "seeds": [
+   51,
+   52
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/icon"
+ },
+ {
+  "id": "TK_ICON_CMD_DEVELOP_101",
+  "style": "icon",
+  "prompt": "an iron hoe leaning against a golden sheaf of harvested rice",
+  "w": 768,
+  "h": 768,
+  "seeds": [
+   51,
+   52
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/icon"
+ },
+ {
+  "id": "TK_ICON_CMD_SCHEME_101",
+  "style": "icon",
+  "prompt": "a white crane-feather fan with a dark wooden handle",
+  "w": 768,
+  "h": 768,
+  "seeds": [
+   51,
+   52
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/icon"
+ },
+ {
+  "id": "TK_ICON_CMD_TRADE_101",
+  "style": "icon",
+  "prompt": "a string of round copper coins with square holes beside a small hemp sack of rice",
+  "w": 768,
+  "h": 768,
+  "seeds": [
+   51,
+   52
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/icon"
+ },
+ {
+  "id": "TK_ICON_CMD_SPECIAL_101",
+  "style": "icon",
+  "prompt": "a carved jade imperial seal with a coiled dragon knob on a red silk cushion",
+  "w": 768,
+  "h": 768,
+  "seeds": [
+   51,
+   52
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/icon"
+ },
+ {
+  "id": "TK_ICON_CMD_SYSTEM_101",
+  "style": "icon",
+  "prompt": "a calligraphy brush resting on a dark ink stone",
+  "w": 768,
+  "h": 768,
+  "seeds": [
+   51,
+   52
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/icon"
+ },
+ {
+  "id": "TK_BATTLE_TEX_PLAIN_101",
+  "style": "battle",
+  "prompt": "grassy plain with patches of dry earth and small wildflowers, trampled paths",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   61,
+   62
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/battle"
+ },
+ {
+  "id": "TK_BATTLE_TEX_FOREST_101",
+  "style": "battle",
+  "prompt": "dense forest canopy of pines and broadleaf trees seen from above, dark green with depth",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   61,
+   62
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/battle"
+ },
+ {
+  "id": "TK_BATTLE_TEX_MOUNTAIN_101",
+  "style": "battle",
+  "prompt": "rocky mountain terrain with ridges, cliffs and scree seen from above, grey-brown stone with sparse shrubs",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   61,
+   62
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/battle"
+ },
+ {
+  "id": "TK_BATTLE_TEX_WATER_101",
+  "style": "battle",
+  "prompt": "river water seen from above, muted grey-green with gentle ripples and reflections",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   61,
+   62
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/battle"
+ },
+ {
+  "id": "TK_BATTLE_TEX_CASTLE_101",
+  "style": "battle",
+  "prompt": "stone-paved fortress courtyard with rammed earth and worn flagstones seen from above",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   61,
+   62
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/battle"
+ },
+ {
+  "id": "TK_BATTLE_UNIT_INFANTRY_101",
+  "style": "prop",
+  "prompt": "a compact square formation of about a dozen Han dynasty infantry spearmen in lamellar armour with tall spears and shields, seen from an elevated three-quarter view, small figures, readable group silhouette, no flags",
+  "w": 896,
+  "h": 896,
+  "seeds": [
+   71,
+   72
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/battle"
+ },
+ {
+  "id": "TK_BATTLE_UNIT_ARCHER_101",
+  "style": "prop",
+  "prompt": "a compact formation of about a dozen Han dynasty archers in padded coats drawing composite bows, seen from an elevated three-quarter view, small figures, readable group silhouette, no flags",
+  "w": 896,
+  "h": 896,
+  "seeds": [
+   71,
+   72
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/battle"
+ },
+ {
+  "id": "TK_BATTLE_UNIT_CROSSBOW_101",
+  "style": "prop",
+  "prompt": "a compact formation of about a dozen Han dynasty crossbowmen kneeling and aiming heavy crossbows, with pavise shields, seen from an elevated three-quarter view, small figures, readable group silhouette, no flags",
+  "w": 896,
+  "h": 896,
+  "seeds": [
+   71,
+   72
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/battle"
+ },
+ {
+  "id": "TK_BATTLE_UNIT_CAVALRY_101",
+  "style": "prop",
+  "prompt": "a compact group of about six Han dynasty cavalrymen on horses with lances, charging, seen from an elevated three-quarter view, small figures, readable group silhouette, no flags",
+  "w": 896,
+  "h": 896,
+  "seeds": [
+   71,
+   72
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/battle"
+ }
+]

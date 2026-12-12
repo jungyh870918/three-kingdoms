@@ -230,9 +230,150 @@ const GameMap = (() => {
     g.fillStyle = col; g.fillText(txt, x, y);
   }
 
+  /* ── 회화 지도 (art/BIBLE.md §3-2) ──────────────────────────────────
+   *  같은 폴리곤으로 그린 밑그림에 붓질만 입힌 그림이라 nx·ny 가 그대로 맞는다.
+   *  그림이 없거나 아직 안 읽혔으면 도트 지형으로 그린다. */
+  const painted = {};
+  function paintedMap(season) {
+    const A = typeof PAINT !== 'undefined' && PAINT.map;
+    if (!A) return null;
+    const src = (A.seasons && A.seasons[season]) || A.base;
+    if (!src) return null;
+    let im = painted[src];
+    if (!im) {
+      im = painted[src] = new Image();
+      im.src = src;
+    }
+    return im.complete && im.naturalWidth ? im : null;
+  }
+
+  /* 그린 성 조각 (PAINT.sprites.city_s/m/l) — 없으면 아래 fort() 의 실루엣 */
+  const SPR = {};
+  function citySprite(size) {
+    const S = typeof PAINT !== 'undefined' && PAINT.sprites;
+    const key = ['city_s', 'city_s', 'city_m', 'city_l'][Math.max(0, Math.min(3, size))];
+    if (!S || !S[key]) return null;
+    let im = SPR[key];
+    if (!im) { im = SPR[key] = new Image(); im.src = S[key]; }
+    return im.complete && im.naturalWidth ? im : null;
+  }
+  function paintedFort(g, x, y, size, im, owned) {
+    const w = 17 + size * 5.2, h = w * im.naturalHeight / im.naturalWidth;
+    const sh = g.createRadialGradient(x + 1, y + 0.6, 0, x + 1, y + 0.6, w * 0.5);
+    sh.addColorStop(0, 'rgba(20,14,8,.30)'); sh.addColorStop(1, 'rgba(20,14,8,0)');
+    g.save(); g.translate(x + 1, y + 0.6); g.scale(1, 0.22); g.translate(-x - 1, -y - 0.6);
+    g.fillStyle = sh; g.beginPath(); g.arc(x + 1, y + 0.6, w * 0.5, 0, 7); g.fill();
+    g.restore();
+    if (!owned) g.filter = 'saturate(.55) brightness(.9)';
+    g.drawImage(im, x - w / 2, y + 1.6 - h, w, h);
+    g.filter = 'none';
+  }
+
+  /* 도시 표식 — 성채 실루엣 + 세력 깃발(성씨 한 글자). 논리 좌표(640×378) 단위 */
+  function fort(g, x, y, size, ink) {
+    const w = 6 + size * 2, h = 3.4 + size * 0.7;
+    g.fillStyle = 'rgba(20,14,8,.45)';
+    g.beginPath(); g.ellipse(x, y + h * 0.55, w * 0.62, 1.6, 0, 0, 7); g.fill();
+    g.fillStyle = ink;
+    g.fillRect(x - w / 2, y - h, w, h);                                    // 성벽
+    for (let i = 0; i <= size + 1; i++) {                                   // 성가퀴
+      const cx = x - w / 2 + (w / (size + 1)) * i;
+      g.fillRect(cx - 0.7, y - h - 1.2, 1.4, 1.2);
+    }
+    g.fillStyle = '#c9b48a';                                                // 성문
+    g.fillRect(x - 0.9, y - h * 0.62, 1.8, h * 0.62);
+    if (size >= 2) {                                                        // 문루
+      g.fillStyle = ink;
+      g.beginPath(); g.moveTo(x - 3.2, y - h - 1.2); g.lineTo(x, y - h - 3.6); g.lineTo(x + 3.2, y - h - 1.2); g.fill();
+    }
+  }
+  function flag(g, x, y, col, glyph, mine) {
+    const fx = x + 1.4, fy = y - 15.5, fw = 9.5, fh = 9.5;
+    g.strokeStyle = '#2a1e12'; g.lineWidth = 0.9;
+    g.beginPath(); g.moveTo(x + 1.4, y - 4); g.lineTo(x + 1.4, fy - 1); g.stroke();   // 깃대
+    g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(fx + 0.6, fy + 0.6, fw, fh);
+    g.fillStyle = col; g.fillRect(fx, fy, fw, fh);
+    g.strokeStyle = mine ? '#f4d27a' : 'rgba(25,18,10,.85)'; g.lineWidth = mine ? 1.1 : 0.6;
+    g.strokeRect(fx, fy, fw, fh);
+    if (glyph) {
+      const n = parseInt(col.slice(1), 16);
+      const lum = (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
+      g.fillStyle = lum > 0.62 ? '#1b130b' : '#fbf3df';
+      g.font = `700 ${glyph.length > 1 ? 4.3 : 7.2}px "Noto Serif KR", serif`;
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText(glyph, fx + fw / 2, fy + fh / 2 + 0.4);
+    }
+  }
+  function nameTag(g, txt, x, y, hot) {
+    g.font = `600 ${hot ? 7 : 6}px "Noto Serif KR", serif`;
+    g.textAlign = 'center'; g.textBaseline = 'top';
+    g.lineJoin = 'round';
+    g.strokeStyle = 'rgba(18,13,8,.82)'; g.lineWidth = 2.2;
+    g.strokeText(txt, x, y);
+    g.fillStyle = hot ? '#f7dc8f' : '#efe4c9';
+    g.fillText(txt, x, y);
+  }
+
+  function drawPainted(g, st, im) {
+    g.imageSmoothingEnabled = true;
+    g.imageSmoothingQuality = 'high';
+    g.drawImage(im, 0, 0, W, H);
+
+    /* 관문 — 작은 먹빛 마름모 */
+    PASSES.forEach(p => {
+      const x = p.nx * W, y = p.ny * H;
+      g.fillStyle = 'rgba(30,22,14,.75)';
+      g.beginPath(); g.moveTo(x, y - 2.6); g.lineTo(x + 2.6, y); g.lineTo(x, y + 2.6); g.lineTo(x - 2.6, y); g.fill();
+      g.strokeStyle = 'rgba(236,222,190,.7)'; g.lineWidth = 0.5; g.stroke();
+    });
+
+    /* 진군 화살표 — 붓으로 그은 주홍 */
+    if (st.marchArrow) {
+      const [a, b] = st.marchArrow;
+      const A = CITIES[a - 1], B = CITIES[b - 1];
+      const ax = A.nx * W, ay = A.ny * H, bx = B.nx * W, by = B.ny * H;
+      const ang = Math.atan2(by - ay, bx - ax), L = Math.hypot(bx - ax, by - ay);
+      g.save(); g.translate(ax, ay); g.rotate(ang);
+      g.strokeStyle = 'rgba(160,32,20,.9)'; g.lineWidth = 2.4; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(4, 0); g.quadraticCurveTo(L / 2, -L * 0.12, L - 9, 0); g.stroke();
+      g.fillStyle = 'rgba(160,32,20,.95)';
+      g.beginPath(); g.moveTo(L - 4, 0); g.lineTo(L - 11, -4); g.lineTo(L - 9.5, 0); g.lineTo(L - 11, 4); g.fill();
+      g.restore();
+    }
+
+    /* 도시 */
+    const pcl = st.clans && st.clans[st.playerClan];
+    /* 세 겹으로 — 성 · 깃발 · 이름. 촘촘한 곳에서도 이름이 이웃 깃발에 가리지 않게 */
+    const rows = CITIES.map(c => {
+      const city = st.cities[c.id];
+      return { c, x: c.nx * W, y: c.ny * H, cl: city && city.clan >= 0 ? st.clans[city.clan] : null };
+    }).sort((a, b) => a.y - b.y);
+    rows.forEach(({ c, x, y, cl }) => {
+      const spr = citySprite(c.size);
+      if (spr) paintedFort(g, x, y, c.size, spr, !!cl);
+      else fort(g, x, y, c.size, cl ? '#2b2116' : '#4a4238');
+    });
+    rows.forEach(({ x, y, cl }) =>
+      flag(g, x, y, cl ? cl.color : '#8d8577', cl && typeof surnameGlyph === 'function' ? surnameGlyph(cl.ruler) : '', cl && cl === pcl));
+    rows.forEach(({ c, x, y }) => nameTag(g, c.name, x, y + 2.2, st.cursorCity === c.id));
+
+    /* 선택 — 금빛 고리 */
+    if (st.cursorCity) {
+      const c = CITIES[st.cursorCity - 1];
+      const x = c.nx * W, y = c.ny * H - 4;
+      g.strokeStyle = st.blink ? 'rgba(247,220,143,.95)' : 'rgba(247,220,143,.45)';
+      g.lineWidth = 1.2;
+      g.beginPath(); g.ellipse(x, y, 13, 11, 0, 0, 7); g.stroke();
+    }
+  }
+
   /* ── 전체 그리기 ────────────────────────────────────────────────── */
   function draw(canvas, st) {
     const g = canvas.getContext('2d');
+    const k = canvas.width / W;                   /* 캔버스는 논리 해상도의 k 배 (회화 지도는 2) */
+    g.setTransform(k, 0, 0, k, 0, 0);
+    const im = paintedMap(st.seasonIdx || 0);
+    if (im) { drawPainted(g, st, im); return; }
     g.imageSmoothingEnabled = false;
     g.drawImage(terrain(st.seasonIdx), 0, 0);
 

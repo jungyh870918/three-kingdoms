@@ -1,0 +1,47 @@
+[
+ {
+  "id": "TK_MAP_CHINA_V2_T45",
+  "style": "map",
+  "prompt": "an antique hand-painted map of the lands of the late Han empire, the great rivers winding from the western highlands to the eastern sea, ranges of small painted mountains in the blue-green landscape tradition with ink contours and mineral green and ochre washes, the western plateau rugged and brown, green fertile lowland plains in the east, two lakes in the south, a calm grey-teal sea with fine wave lines, aged silk texture, soft faded colours, elegant and readable",
+  "w": 1600,
+  "h": 944,
+  "seeds": [
+   1,
+   2
+  ],
+  "steps": 16,
+  "init": "art/map/guide2_1600.png",
+  "strength": 0.45,
+  "out": "art/factory/candidates/map"
+ },
+ {
+  "id": "TK_MAP_CHINA_V2_T55",
+  "style": "map",
+  "prompt": "an antique hand-painted map of the lands of the late Han empire, the great rivers winding from the western highlands to the eastern sea, ranges of small painted mountains in the blue-green landscape tradition with ink contours and mineral green and ochre washes, the western plateau rugged and brown, green fertile lowland plains in the east, two lakes in the south, a calm grey-teal sea with fine wave lines, aged silk texture, soft faded colours, elegant and readable",
+  "w": 1600,
+  "h": 944,
+  "seeds": [
+   1,
+   2
+  ],
+  "steps": 16,
+  "init": "art/map/guide2_1600.png",
+  "strength": 0.55,
+  "out": "art/factory/candidates/map"
+ },
+ {
+  "id": "TK_MAP_CHINA_V2_T62",
+  "style": "map",
+  "prompt": "an antique hand-painted map of the lands of the late Han empire, the great rivers winding from the western highlands to the eastern sea, ranges of small painted mountains in the blue-green landscape tradition with ink contours and mineral green and ochre washes, the western plateau rugged and brown, green fertile lowland plains in the east, two lakes in the south, a calm grey-teal sea with fine wave lines, aged silk texture, soft faded colours, elegant and readable",
+  "w": 1600,
+  "h": 944,
+  "seeds": [
+   1,
+   2
+  ],
+  "steps": 16,
+  "init": "art/map/guide2_1600.png",
+  "strength": 0.62,
+  "out": "art/factory/candidates/map"
+ }
+]

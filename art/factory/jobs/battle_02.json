@@ -1,0 +1,5 @@
+[
+ {"id": "TK_BATTLE_FIELD_PLAIN_102", "style": "battle",
+  "prompt": "wide open grassy plain seen from high above, patches of dry earth, faint trampled paths, scattered small shrubs and wildflowers, even ground with no buildings, no roads crossing, no people",
+  "w": 1344, "h": 688, "seeds": [81, 82], "steps": 10, "out": "art/factory/candidates/battle"}
+]
