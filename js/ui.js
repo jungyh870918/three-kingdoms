@@ -262,6 +262,8 @@ const UI = (() => {
     stack: '<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>',
     scroll: '<path d="M15 12h-5M15 8h-5M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/>',
     x: '<path d="M6 6l12 12M18 6L6 18"/>',
+    expand: '<path d="M4 9.5V4h5.5M20 9.5V4h-5.5M4 14.5V20h5.5M20 14.5V20h-5.5"/>',
+    shrink: '<path d="M9.5 4v5.5H4M14.5 4v5.5H20M9.5 20v-5.5H4M14.5 20v-5.5H20"/>',
     up: '<path d="M6 15l6-6 6 6"/>',
     left: '<path d="M15 6l-6 6 6 6"/>',
     right: '<path d="M9 6l6 6-6 6"/>',
@@ -352,6 +354,7 @@ const UI = (() => {
       <div class="sp"></div>
       <button class="hbtn wide" data-local="mkt" title="시세">${ico('scales')}<span>시세</span></button>
       <button class="hbtn" data-local="log" title="지난 기록">${ico('scroll')}</button>
+      ${FS.button('hbtn')}
       <button class="hbtn sysb" data-cmd="9" title="기능 — 저장 · 불러오기">${ico('gear')}</button>`;
     if ($('#mktpop')) renderMarket();
   }
@@ -399,6 +402,68 @@ const UI = (() => {
     $('#cmdbar').classList.toggle('gone', !on);
     if (!on) { $('#citypane').classList.add('hidden'); msg(''); face(null); }
   }
+
+  /* ── 전체 화면 ─────────────────────────────────────────────────────
+   *  폰 · 태블릿에서 주소창 · 상태 막대를 걷는다. 단추는 타이틀 오른쪽 위 · HUD · 전투 바 세 곳.
+   *  안드로이드는 전체 화면에 들면서 가로로 잠근다(가로 화면 전용 게임).
+   *  아이폰 사파리는 영상 말고는 전체 화면을 허락하지 않는다 — 누르면 «홈 화면에 추가» 길을 알려 준다
+   *  (index.html 의 apple-mobile-web-app-capable — 홈 화면에서 열면 주소창 없이 꽉 찬다).
+   *  홈 화면 앱 · 앱 껍데기(Capacitor) 안에서는 이미 꽉 차 있으므로 단추를 숨긴다 (html.fsable 이 없으면 숨김).
+   *  손가락은 stage 의 touchstart 를 막아 두어 click 이 오지 않는다 — «뗄 때»(touchend) 가 사용자 동작으로 인정된다.
+   * ---------------------------------------------------------------- */
+  const FS = (() => {
+    const de = document.documentElement;
+    const can = !!(de.requestFullscreen || de.webkitRequestFullscreen) &&
+      (document.fullscreenEnabled || document.webkitFullscreenEnabled) !== false;
+    const mm = q => !!(window.matchMedia && window.matchMedia(q).matches);
+    const inApp = mm('(display-mode: fullscreen)') || mm('(display-mode: standalone)') || navigator.standalone === true ||
+      !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+    const ios = /iPhone|iPod/.test(navigator.userAgent);
+    const show = QS.get('fs') === '1' || (TOUCH && !inApp && (can || ios));
+    de.classList.toggle('fsable', show);
+    const cur = () => document.fullscreenElement || document.webkitFullscreenElement || null;
+    const button = cls => `<button class="${cls || ''} fsb" data-local="fs" title="전체 화면" aria-label="전체 화면">` +
+      `${ico('expand', 'fs-in')}${ico('shrink', 'fs-out')}</button>`;
+
+    function hint() {
+      let el = $('#fshint');
+      if (el) { el.remove(); return; }
+      el = document.createElement('div');
+      el.id = 'fshint'; el.className = 'card'; el.setAttribute('data-local', 'fshint');
+      el.innerHTML = `<div class="mh">${ico('expand')}전체 화면으로 즐기려면</div>
+        <p>아이폰 사파리는 웹 페이지의 전체 화면을 막아 두었습니다.</p>
+        <p>사파리 <b>공유</b> 메뉴의 <b>홈 화면에 추가</b>로 아이콘을 만들어 열면 주소창 없이 꽉 찬 화면으로 즐길 수 있습니다.</p>
+        <p class="note">홈 화면에서 연 게임은 사파리와 저장 칸을 따로 씁니다.</p>
+        <div class="mn">아무 곳이나 눌러 닫기</div>`;
+      stage.appendChild(el);
+    }
+    let last = 0;
+    async function toggle() {
+      if (Date.now() - last < 600) return;           /* touchend 뒤 click 이 또 와도 한 번만 */
+      last = Date.now();
+      if (!can) { hint(); return; }
+      try {
+        if (cur()) { await (document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen()); return; }
+        await (de.requestFullscreen ? de.requestFullscreen({ navigationUI: 'hide' }) : de.webkitRequestFullscreen());
+        if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => { /* 못 잠그면 화면 맞춤이 돌려 준다 */ });
+      } catch (e) { /* 브라우저가 거절하면 그대로 */ }
+    }
+    const sync = () => { de.classList.toggle('fson', !!cur()); fit(); };
+    document.addEventListener('fullscreenchange', sync);
+    document.addEventListener('webkitfullscreenchange', sync);
+    const hit = e => e.target && e.target.closest && e.target.closest('[data-local="fs"]');
+    document.addEventListener('touchend', e => { if (hit(e)) { e.preventDefault(); toggle(); } }, { passive: false });
+    document.addEventListener('click', e => { if (hit(e)) toggle(); });
+    /* 알림 판은 어디든 누르면 닫힌다 */
+    document.addEventListener('pointerdown', e => {
+      const h = $('#fshint');
+      if (h && !hit(e)) h.remove();
+    }, true);
+    /* 타이틀 오른쪽 위 */
+    const t = $('#title');
+    if (t) t.insertAdjacentHTML('beforeend', button('tfs'));
+    return { button, toggle };
+  })();
 
   /* ── 상단 명령 → 오른쪽 레일 ────────────────────────────────────── */
   const CMDS = ['휴양', '군사', '인사', '외교', '정보', '개발', '계략', '상인', '특별', '기능'];
@@ -1639,6 +1704,7 @@ const UI = (() => {
     cy, yl, gr, mg, og, rd, $,
     /* 새 화면(main.js)이 같이 쓰는 재료 */
     chrome, hud, ico, crest, crestOfClan, faceBox, fillFaces, faceSlot, modal, tapHint, asKey, fmt, twoTap,
+    fsButton: FS.button,
   };
 })();
 

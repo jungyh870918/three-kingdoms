@@ -342,10 +342,58 @@ const GameMap = (() => {
   const ZMAX = 3;
   const zmin = () => Math.max(1, VW / W, VH / H);
   const reliefOn = () => !!(typeof PAINT !== 'undefined' && PAINT.map && PAINT.map.relief);
+  /* 지도 위에 얹힌 판 — 왼쪽 도시 카드 · 오른쪽 명령 레일 · 아래 대화창이 가리는 너비(css px).
+   * 그만큼 더 끌 수 있어야 가장자리 땅이 판 뒤에 갇히지 않는다. 판이 접히거나 사라지면 0 */
+  const NOCOVER = { l: 0, r: 0, b: 0 };
+  let coverAt = -1e9, coverV = NOCOVER;
+  function cover() {
+    const now = typeof performance !== 'undefined' ? performance.now() : 0;
+    if (now - coverAt < 250) return coverV;
+    coverAt = now;
+    const doc = typeof document !== 'undefined' ? document : null;
+    const wrap = doc && doc.getElementById('mapwrap');
+    if (!wrap || !wrap.offsetWidth) return coverV = NOCOVER;
+    const on = el => !!(el && el.offsetWidth && getComputedStyle(el).visibility !== 'hidden');
+    const ml = wrap.offsetLeft, mr = ml + wrap.offsetWidth, mb = wrap.offsetTop + wrap.offsetHeight;
+    const p = doc.getElementById('citypane'), c = doc.getElementById('cmdbar'), d = doc.getElementById('dialog');
+    return coverV = {
+      l: on(p) ? Math.max(0, p.offsetLeft + p.offsetWidth - ml) : 0,
+      r: on(c) ? Math.max(0, mr - c.offsetLeft) : 0,
+      b: on(d) ? Math.max(0, mb - (d.offsetParent ? d.offsetParent.offsetTop : 0) - d.offsetTop) : 0,
+    };
+  }
   function clampCam() {
     cam.z = Math.max(zmin(), cam.z);
+    const hw = VW / (2 * cam.z), hh = VH / (2 * cam.z), o = reliefOn() ? cover() : NOCOVER;
+    const l = o.l / 2 / cam.z, r = o.r / 2 / cam.z, b = o.b / 2 / cam.z;     /* css → 논리(/2) → 지도(/배율) */
+    cam.x = Math.min(W - hw + r, Math.max(hw - l, cam.x)); cam.y = Math.min(H - hh + b, Math.max(hh, cam.y));
+  }
+  /* 지도 끝이 화면 안에 들어오면 칼로 자른 듯한 경계 대신 어둠 속으로 스며들게 */
+  function edgeFade(g) {
+    /* 세기는 끝이 화면 안으로 들어온 만큼 — 평소(끝이 화면 테두리에 딱 붙은 때)는 0 */
+    const F = 26, [lx, ty] = S(0, 0), [rx, by] = S(W, H);
+    const band = (k, x0, y0, x1, y1, w, h) => {
+      if (k <= 0) return;
+      k = Math.min(1, k);
+      const gr = g.createLinearGradient(x0, y0, x1, y1);
+      gr.addColorStop(0, `rgba(5,6,5,${.96 * k})`); gr.addColorStop(.45, `rgba(5,6,5,${.55 * k})`); gr.addColorStop(1, 'rgba(5,6,5,0)');
+      g.fillStyle = gr; g.fillRect(Math.min(x0, x1), Math.min(y0, y1), w, h);
+    };
+    band(lx / F, lx, 0, lx + F, 0, F, VH);
+    band((VW - rx) / F, rx, 0, rx - F, 0, F, VH);
+    band(ty / F, 0, ty, 0, ty + F, VW, F);
+    band((VH - by) / F, 0, by, 0, by - F, VW, F);
+  }
+  /* 카메라 창을 그림에서 오려 붙인다 — 창이 지도 밖으로 나가면(판 뒤로 민 가장자리) 안쪽만 그린다.
+   * 원본 사각형이 그림 밖으로 나가면 브라우저마다 그리지 않기도 해서 직접 자른다 */
+  function blitCam(g, src) {
+    const s = src.naturalWidth ? src.naturalWidth / W : src.width / W;
     const hw = VW / (2 * cam.z), hh = VH / (2 * cam.z);
-    cam.x = Math.min(W - hw, Math.max(hw, cam.x)); cam.y = Math.min(H - hh, Math.max(hh, cam.y));
+    const x0 = cam.x - hw, y0 = cam.y - hh;
+    const cx0 = Math.max(0, x0), cy0 = Math.max(0, y0), cx1 = Math.min(W, cam.x + hw), cy1 = Math.min(H, cam.y + hh);
+    if (cx1 <= cx0 || cy1 <= cy0) return;
+    g.drawImage(src, cx0 * s, cy0 * s, (cx1 - cx0) * s, (cy1 - cy0) * s,
+      (cx0 - x0) * cam.z, (cy0 - y0) * cam.z, (cx1 - cx0) * cam.z, (cy1 - cy0) * cam.z);
   }
   /* 논리 좌표 → 화면(css/2 단위 — 1배 지도의 논리 좌표와 같은 눈금) */
   const S = (x, y) => [(x - cam.x) * cam.z + VW / 2, (y - cam.y) * cam.z + VH / 2];
@@ -548,10 +596,14 @@ const GameMap = (() => {
     g.setTransform(k, 0, 0, k, 0, 0);
     g.imageSmoothingEnabled = true;
     g.imageSmoothingQuality = 'high';
-    const sc = im.naturalWidth / W, hw = VW / (2 * cam.z), hh = VH / (2 * cam.z);
-    g.drawImage(im, (cam.x - hw) * sc, (cam.y - hh) * sc, hw * 2 * sc, hh * 2 * sc, 0, 0, VW, VH);
+    const hw = VW / (2 * cam.z), hh = VH / (2 * cam.z);
+    if (cam.x - hw < 0 || cam.y - hh < 0 || cam.x + hw > W || cam.y + hh > H) {   /* 지도 끝 너머 — 판 뒤의 빈 바다 */
+      g.fillStyle = '#050605'; g.fillRect(0, 0, VW, VH);
+    }
+    blitCam(g, im);
     const tv = territory(st, im);
-    if (tv) { const s2 = tv.width / W; g.drawImage(tv, (cam.x - hw) * s2, (cam.y - hh) * s2, hw * 2 * s2, hh * 2 * s2, 0, 0, VW, VH); }
+    if (tv) blitCam(g, tv);
+    edgeFade(g);
     if (relief && cam.z > 1.15) drawClouds(g, t);
     const on = (x, y, pad) => x > -pad && x < VW + pad && y > -pad && y < VH + pad;
     const at_ = (x, y, sc2) => g.setTransform(k * sc2, 0, 0, k * sc2, x * k, y * k);

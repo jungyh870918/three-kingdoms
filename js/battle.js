@@ -438,7 +438,8 @@ const Battle = (() => {
   function optButtons() {
     if (typeof Sfx === 'undefined' || !B.playerSide) return '';
     return `<span class="wopts" data-local="opts">` +
-      `<button class="obtn${optOn('tk_sound') ? ' on' : ''}" data-opt="sound" title="소리 (M)">소리</button></span>`;
+      `<button class="obtn${optOn('tk_sound') ? ' on' : ''}" data-opt="sound" title="소리 (M)">소리</button>` +
+      UI.fsButton('obtn') + `</span>`;
   }
 
   /* ── 셈 도우미 ─────────────────────────────────────────────────── */
@@ -1055,7 +1056,16 @@ const Battle = (() => {
     const bar = UI.$('#warbar');
     if (!bar.dataset.opts) {
       bar.dataset.opts = '1';
-      bar.addEventListener('click', e => { const o = e.target.closest && e.target.closest('[data-opt]'); if (o) toggleOpt(); });
+      /* 손가락은 stage 가 touchstart 를 막아 click 이 오지 않는다 — 뗄 때(touchend)도 받는다 */
+      let tOpt = 0;
+      const onOpt = e => {
+        const o = e.target.closest && e.target.closest('[data-opt]');
+        if (!o) return;
+        if (e.type === 'touchend') { e.preventDefault(); tOpt = Date.now(); } else if (Date.now() - tOpt < 700) return;
+        toggleOpt();
+      };
+      bar.addEventListener('click', onOpt);
+      bar.addEventListener('touchend', onOpt, { passive: false });
     }
     const who = B.cur ? (B.cur.side === B.playerSide ? '<span class="hi">지휘하시오</span>' : B.playerSide ? '<span class="hr">적군 행동 중</span>' : '<span class="hi">관전</span>') : '';
     bar.innerHTML =

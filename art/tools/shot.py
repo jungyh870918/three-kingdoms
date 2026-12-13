@@ -8,6 +8,7 @@ usage: uv run art/tools/shot.py URL OUT.png [--w 1280 --h 800] [--steps "key:Ent
 steps 는 쉼표가 아니라 ' ;; ' 로 구분한다.
   key:Enter       키 누르기
   click:x,y       클릭
+  tap:x,y         손가락 누르기 (--mobile 일 때 — touchstart · touchend)
   wheel:x,y,dy    바퀴 (dy<0 당기기)
   move:x,y        마우스 옮기기
   wait:ms         대기
@@ -25,12 +26,16 @@ ap.add_argument("--w", type=int, default=1280)
 ap.add_argument("--h", type=int, default=800)
 ap.add_argument("--steps", default="")
 ap.add_argument("--mobile", action="store_true")
+ap.add_argument("--ua", default=None, help="User-Agent 바꾸기 (예: 아이폰 흉내)")
+ap.add_argument("--init", default=None, help="페이지 스크립트보다 먼저 돌릴 JS (예: API 지우기)")
 a = ap.parse_args()
 
 with sync_playwright() as p:
     b = p.chromium.launch(channel="chrome", headless=True)
     ctx = b.new_context(viewport={"width": a.w, "height": a.h}, device_scale_factor=a.scale,
-                        is_mobile=a.mobile, has_touch=a.mobile)
+                        is_mobile=a.mobile, has_touch=a.mobile, user_agent=a.ua)
+    if a.init:
+        ctx.add_init_script(a.init)
     pg = ctx.new_page()
     errs = []
     pg.on("pageerror", lambda e: errs.append(str(e)))
@@ -44,6 +49,9 @@ with sync_playwright() as p:
         elif kind == "click":
             x, y = map(float, arg.split(","))
             pg.mouse.click(x, y)
+        elif kind == "tap":
+            x, y = map(float, arg.split(","))
+            pg.touchscreen.tap(x, y)
         elif kind == "wheel":                       # wheel:x,y,dy — 지도 확대 등
             x, y, dy = map(float, arg.split(","))
             pg.mouse.move(x, y)
