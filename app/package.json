@@ -1,0 +1,24 @@
+{
+  "name": "samgukji-jeongsa-app",
+  "private": true,
+  "version": "0.1.0",
+  "description": "삼국지 정사 — 안드로이드 · iOS 앱 껍데기 (Capacitor). 게임 본체는 저장소 뿌리의 정적 웹",
+  "type": "module",
+  "scripts": {
+    "www": "node scripts/build-www.mjs",
+    "sync": "node scripts/build-www.mjs && cap sync",
+    "android:apk": "node scripts/build-www.mjs && cap sync android && cd android && ./gradlew assembleDebug",
+    "ios:open": "node scripts/build-www.mjs && cap sync ios && cap open ios",
+    "android:aab": "node scripts/build-www.mjs && cap sync android && cd android && ./gradlew bundleRelease"
+  },
+  "dependencies": {
+    "@capacitor/android": "9.2.0",
+    "@capacitor/app": "9.0.2",
+    "@capacitor/core": "9.2.0",
+    "@capacitor/ios": "9.2.0",
+    "@capacitor/preferences": "9.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.2.0"
+  }
+}

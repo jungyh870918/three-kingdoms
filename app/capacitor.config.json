@@ -1,0 +1,14 @@
+{
+  "appId": "com.samgukji.jeongsa",
+  "appName": "삼국지 정사",
+  "webDir": "www",
+  "backgroundColor": "#050605",
+  "android": {
+    "backgroundColor": "#050605"
+  },
+  "ios": {
+    "backgroundColor": "#050605",
+    "contentInset": "never",
+    "scrollEnabled": false
+  }
+}

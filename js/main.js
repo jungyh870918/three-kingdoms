@@ -6,6 +6,8 @@
  *  그 군주의 본거지로 바뀐다 — 지도를 보면서 고른다.
  * ========================================================================= */
 (async function main() {
+  /* 앱 껍데기 안이면 네이티브 저장소에서 기록을 되살린 뒤 시작한다 (app/native.js). 웹에서는 없다 */
+  if (window.__storeReady) await window.__storeReady;
 
   const $ = UI.$;
   UI.fit();

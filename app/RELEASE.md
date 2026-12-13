@@ -1,0 +1,63 @@
+# 출시 체크리스트 — 삼국지 정사 (안드로이드 · iOS)
+
+voyage(`~/Desktop/Projects/streaming` — `android-release-STATUS.md` · `ios-appstore-STATUS.md`)를 두 스토어에 올린 경험을 이 게임에 맞게 옮겼다.
+voyage 와 같은 계정 · 같은 방식을 쓴다: Capacitor 단일 코드베이스, Apple 자동 서명, Play 개인 계정.
+
+## 정해진 것
+
+| 항목 | 값 | 출처 |
+|---|---|---|
+| Apple 팀 | `29GK27Q49B` (자동 서명) — `ios/App/App.xcodeproj` 에 넣어 둠 | voyage Xcode 프로젝트 |
+| 버전 | 1.0.0 (iOS 빌드 1 · 안드로이드 versionCode 1) | |
+| 수출 규정 | `ITSAppUsesNonExemptEncryption = false` — 업로드마다 묻지 않는다 (게임은 통신이 없다) | voyage 는 매번 «면제» 신고 |
+| 안드로이드 서명 | `android/keystore.properties` 를 읽는 방식 (git 제외) — `app/build.gradle` | voyage 와 같음 |
+| 화면 | 가로 고정 · 상태/홈/내비 막대 숨김 | |
+
+## 정할 것 (사용자)
+
+- [ ] **앱 ID** — 지금은 자리표시 `com.samgukji.jeongsa`. 첫 업로드 뒤에는 못 바꾼다.
+      voyage 는 자기 도메인을 뒤집어 `org.voyageapp.app`. 이 게임도 가진 도메인 기준으로 정한다.
+- [ ] **앱 이름 상표 확인** — «삼국지 / 三國志» 가 게임 분야 상표에 걸리는지
+- [ ] **개인정보처리방침 URL** — 수집하는 것이 없어도 두 스토어 모두 URL 이 필요하다.
+      voyage 본보기: `~/Desktop/Projects/voyage앱스토어등록/privacy.html`
+
+## 안드로이드
+
+1. **릴리스 키 만들기** (사용자가 직접 — 비밀번호는 본인만)
+   ```sh
+   cd app/android
+   "/Applications/Android Studio.app/Contents/jbr/Contents/Home/bin/keytool" -genkeypair -v \
+     -keystore samgukji-release.keystore -alias samgukji -keyalg RSA -keysize 2048 -validity 10000
+   ```
+   그다음 `app/android/keystore.properties`:
+   ```
+   storeFile=../samgukji-release.keystore
+   storePassword=…
+   keyAlias=samgukji
+   keyPassword=…
+   ```
+   **저장소 밖에 백업** (voyage 는 루트 백업본 + SHA-256 대조). 잃어버리면 업데이트를 영영 못 올린다.
+2. **AAB** — `npm run android:aab` (JAVA_HOME 은 README) → `android/app/build/outputs/bundle/release/app-release.aab`
+3. **Play Console** — 개인 계정이라 **비공개 테스트에 테스터 20명 · 14일 연속**을 채워야 프로덕션 신청이 된다.
+   가장 긴 병목이니 AAB 가 나오는 대로 비공개 테스트부터 연다.
+4. 그래픽 (voyage 함정 메모)
+   - 앱 아이콘 512×512 — **알파 없이** 정사각 꽉 채움 (Play 가 둥글게 깎는다)
+   - 그래픽 이미지 1024×500 (가로)
+   - 스크린샷 — 이 게임은 가로라 **16:9 (1920×1080)**. 에뮬레이터 20:9 그대로는 «자르기 필요»로 막힌다
+   - **안드로이드 12+ 시작 화면은 OS 가 «단색 배경 + 가운데 둥근 아이콘»만 허락** — 가로로 긴 제목 글씨는 잘린다. 문장(紋章)만 크게
+5. 앱 콘텐츠 — 데이터 보안: **수집 없음**(저장은 기기 안), 콘텐츠 등급 설문(역사 전쟁 · 유혈 표현 정도), 대상 연령, 광고 없음
+6. versionCode 는 Play 전체에서 올라가기만 한다. 같은 릴리스에 옛 코드가 묶이면 «대체됨» 오류 → 옛 코드를 릴리스에서 뺀다
+
+## iOS
+
+1. App Store Connect 에서 새 앱 — 번들 ID 는 위 «앱 ID», 카테고리 게임 › 전략, 무료
+2. `npm run ios:open` → Xcode › Product › Archive → Distribute (자동 서명, 팀 29GK27Q49B)
+3. 앱 개인정보: **데이터 수집 안 함**
+4. 스크린샷 — 가로. iPhone 6.9" 와, iPad 를 지원하면(지금 `TARGETED_DEVICE_FAMILY = 1,2`) **iPad 13" 도 필요**. iPad 를 빼려면 1 로
+5. 심사 메모 — 로그인 없음 · 오프라인 게임 · 저장은 기기 안 (voyage 는 OTP 로그인이라 데모 계정 안내가 필요했지만 이 게임은 없다)
+
+## 남은 제작 일
+
+- [ ] 앱 아이콘 · 시작 화면 그림 (로컬 아트 팩토리) → `@capacitor/assets` 로 크기별 생성 (voyage 와 같은 도구)
+- [ ] 스토어 스크린샷 · 그래픽 이미지
+- [ ] 글꼴 라이선스 고지 (Noto Serif KR · Pretendard · Galmuri — SIL OFL 1.1)
