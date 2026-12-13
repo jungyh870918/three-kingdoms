@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 시작 화면 바탕 — 게임 바탕색과 같게 (css body #050605) -->
+    <color name="splash_background">#050605</color>
+</resources>

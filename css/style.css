@@ -1120,6 +1120,9 @@ html.touch #warscreen .tbtn:active { background: rgba(217, 181, 108, .25); }
  *  회화 UI 재료 — js/ui.js theme() 가 승인된 그림을 변수로 넘긴다 (art/BIBLE.md)
  *  변수가 없으면 아래 규칙은 아무것도 바꾸지 않는다.
  * ====================================================================== */
+/* 앱 — 네이티브 시작 화면이 덮고 있는 동안 타이틀 등장 연출(그림 · 글자)을 멈춰 둔다(걷힐 때 처음부터). app/native.js ③
+   #title 자체의 fadein 은 멈추지 않는다 — 멈추면 걷힐 때 투명한 타이틀 밑으로 지도가 비친다 */
+html.booting #title *, html.booting #title::before { animation-play-state: paused !important; }
 #title .art { display: none; }
 #title.has-art { background: #050605; }
 #title.has-art .art {

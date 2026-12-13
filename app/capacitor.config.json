@@ -10,5 +10,16 @@
     "backgroundColor": "#050605",
     "contentInset": "never",
     "scrollEnabled": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchAutoHide": false,
+      "launchShowDuration": 15000,
+      "launchFadeOutDuration": 450,
+      "backgroundColor": "#050605",
+      "showSpinner": false,
+      "splashFullScreen": true,
+      "splashImmersive": true
+    }
   }
 }

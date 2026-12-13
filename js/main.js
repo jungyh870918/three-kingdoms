@@ -154,6 +154,7 @@
     $('#title').classList.remove('hidden');
     $('#titleresult').classList.add('hidden');
     $('#titlehint').textContent = UI.TOUCH ? '눌러서 시작' : '시작하려면 아무 키나 누르세요';
+    window.dispatchEvent(new Event('tk:ready'));               /* 앱: 시작 화면을 걷는다 (app/native.js ③) */
     await UI.nextInput();
     $('#title').classList.add('hidden');
   }

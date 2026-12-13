@@ -1,0 +1,20 @@
+[
+ {
+  "id": "TK_APP_ICONBG_101",
+  "style": "",
+  "prompt": "a square panel of deep black lacquer, glossy and smooth like urushi, decorated in the Chinese gold-painted lacquer manner with very faint fine gold dust drawings: a low range of distant misty mountains with a few pine trees and drifting clouds only along the bottom edge, the centre and the upper half left as plain dark lacquer, a soft warm sheen from the upper left, gentle dark vignette at the corners, elegant, restrained, flat front view, no text, no letters, no seal, no signature, no frame, no border, no watermark",
+  "w": 1024, "h": 1024,
+  "seeds": [1, 2, 3, 4],
+  "steps": 9,
+  "out": "art/factory/candidates/appicon"
+ },
+ {
+  "id": "TK_APP_SPLASHBG_101",
+  "style": "",
+  "prompt": "a wide panel of deep black lacquer, glossy and smooth like urushi, decorated in the Chinese gold-painted lacquer manner with very faint fine gold dust drawings: a long low band of distant misty mountain ranges, pine trees, a small pavilion and drifting clouds stretching across the lower middle of the panel, a few tiny gold flecks, the centre and the top left as plain dark lacquer, a soft warm sheen, dark vignette, elegant, restrained, flat front view, no text, no letters, no seal, no signature, no frame, no border, no watermark",
+  "w": 1536, "h": 1536,
+  "seeds": [1, 2, 3],
+  "steps": 9,
+  "out": "art/factory/candidates/appicon"
+ }
+]

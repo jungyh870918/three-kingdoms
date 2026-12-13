@@ -1,0 +1,12 @@
+[
+ {
+  "id": "TK_APP_ICONGOLD_101",
+  "style": "",
+  "prompt": "a thick square plaque of polished gold with softly rounded corners and a fine engraved inner border line, hammered gold leaf surface with rich warm reflections, bright highlight on the upper left edge, deep amber shading toward the lower right, bevelled edges catching the light, casting a soft shadow, resting on a panel of black lacquer decorated with faint gold maki-e mountains and pine trees, luxurious, crisp, centred, front view, the face of the plaque left completely blank and smooth, no text, no letters, no characters, no symbols, no engraving on the face, no watermark",
+  "w": 1024, "h": 1024,
+  "init": "art/factory/candidates/appicon/icon_blank.png", "strength": 0.3,
+  "seeds": [1, 2, 3, 4],
+  "steps": 9,
+  "out": "art/factory/candidates/appicon"
+ }
+]

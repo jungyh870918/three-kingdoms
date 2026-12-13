@@ -9,14 +9,26 @@
         <item name="colorAccent">@color/colorAccent</item>
     </style>
 
+    <!-- 창 바탕도 게임 바탕색 — 밝은 테마의 흰 바탕이 카메라 구멍 쪽 가장자리로 잠깐 비치던 것을 막는다 -->
     <style name="AppTheme.NoActionBar" parent="Theme.AppCompat.DayNight.NoActionBar">
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
         <item name="android:background">@null</item>
+        <item name="android:windowBackground">@color/splash_background</item>
     </style>
 
-
+    <!--
+      시작 화면 — androidx 시작 화면(core-splashscreen) 하나로 8 ~ 15 모두 같다: «바탕색 + 가운데 금빛 문장».
+      12+ 는 OS 가 꽉 찬 그림을 허락하지 않으므로 iOS(칠기 산수 + 문장)와 달리 문장만 둔다.
+      문장: drawable-<밀도>/splash_icon.png (288dp, 가운데 지름 192dp 원 안) — art/tools/app_icon.py 가 쓴다.
+      @capacitor/splash-screen(launchAutoHide:false)이 이 화면을 타이틀이 다 그려질 때까지 붙잡는다(app/native.js ③).
+    -->
     <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
-        <item name="android:background">@drawable/splash</item>
+        <item name="windowSplashScreenBackground">@color/splash_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_icon</item>
+        <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>
+        <!-- 시작 화면에서도 상태 표시줄을 숨긴다 (게임 화면과 같게) -->
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
     </style>
 </resources>
