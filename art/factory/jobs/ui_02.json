@@ -1,0 +1,5 @@
+[
+ {"id": "TK_UI_MAKIE_LANDSCAPE", "style": "texture",
+  "prompt": "a long horizontal lacquerware panel in the Chinese maki-e manner: on deep glossy black lacquer, a very faint sparse landscape of misty layered mountains, a few pine trees, a waterfall and a small lone pavilion, painted only in fine gold line and scattered gold dust, mostly empty black space, the gold very subtle and low contrast, elegant and restrained decorative art",
+  "w": 1664, "h": 512, "seeds": [1, 2, 3], "steps": 9, "out": "art/factory/candidates/ui2"}
+]

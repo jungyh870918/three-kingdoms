@@ -1,0 +1,30 @@
+[
+ {
+  "id": "TK_SET_COTTAGE_P7_50",
+  "style": "stage3",
+  "prompt": "a secluded thatched cottage in a bamboo grove: an earthen-walled hut with a thick thatched roof and a plain wooden door at the far back, a low wooden doorstep, paper lanterns, a woven bamboo fence along the back, tall green bamboo and a leafy tree, a green shrub at the left; the wide swept earth yard is richly textured: packed earth with fine cracks, footpath wear, scattered pebbles, small tufts of grass and moss, a few fallen bamboo leaves, subtle puddle stains, nothing standing in the yard, no veranda, no deck, no railing in the yard",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   13
+  ],
+  "steps": 9,
+  "init": "art/factory/candidates/sets_p6/TK_SET_COTTAGE_P6__s11.png",
+  "strength": 0.5,
+  "out": "art/factory/candidates/sets_p7"
+ },
+ {
+  "id": "TK_SET_COTTAGE_P7_62",
+  "style": "stage3",
+  "prompt": "a secluded thatched cottage in a bamboo grove: an earthen-walled hut with a thick thatched roof and a plain wooden door at the far back, a low wooden doorstep, paper lanterns, a woven bamboo fence along the back, tall green bamboo and a leafy tree, a green shrub at the left; the wide swept earth yard is richly textured: packed earth with fine cracks, footpath wear, scattered pebbles, small tufts of grass and moss, a few fallen bamboo leaves, subtle puddle stains, nothing standing in the yard, no veranda, no deck, no railing in the yard",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   13
+  ],
+  "steps": 9,
+  "init": "art/factory/candidates/sets_p6/TK_SET_COTTAGE_P6__s11.png",
+  "strength": 0.62,
+  "out": "art/factory/candidates/sets_p7"
+ }
+]

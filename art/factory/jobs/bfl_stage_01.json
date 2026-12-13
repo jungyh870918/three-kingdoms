@@ -1,0 +1,66 @@
+[
+ {
+  "id": "TK_BFL_THRONE_A",
+  "prompt": "Image 1 shows the room to paint: keep its exact camera angle, framing, perspective and layout — where the walls, pillars, the throne dais, the canopy, the lamp stands and doors stand, and the open floor in the middle left clear for people to stand. Images 2 and 3 show the art style to match exactly: the same semi-realistic hand-painted illustration with fine dark ink linework and rich painterly texture, the same density of fine detail in woven rugs with key-fret borders, wood grain, lacquer, bronze and silk, the same warm pools of candle light and soft daylight against deep warm umber shadows, and the same dark carved wooden railing framing the near foreground. Paint the audience hall of a Han dynasty palace: on the far left a raised three-step stone dais with a gilded throne under a carved lacquered canopy hung with silk, a tall folding screen painted with gold clouds behind the throne, massive red lacquered pillars on carved stone bases, heavy carved ceiling beams, hanging embroidered silk banners, tall bronze lamp stands with lit flames, a bronze incense burner with a thread of smoke, a long red carpet with a woven gold key-fret border across the polished dark stone floor, open lattice doors on the right with daylight falling in and a glimpse of palace roofs and misty sky. Nobody is present: no people, no figures. No text, no letters, no seal stamps, no watermark.",
+  "refs": [
+   "art/factory/candidates/pilot/TK_PILOT_THRONE_TEX2_44__s4.png",
+   "art/chatgpt-archive/TK_STAGE_STRATEGY_ROOM_001_CANDIDATE_A_review/images/004.png",
+   "art/chatgpt-archive/TK_STAGE_LIBRARY_MASTER_INTEGRATION_HANDOFF/images/002.png"
+  ],
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   1,
+   2
+  ],
+  "out": "art/factory/candidates/bfl"
+ },
+ {
+  "id": "TK_BFL_THRONE_B",
+  "prompt": "Image 1 shows the room to paint: keep its exact camera angle, framing, perspective and layout — where the walls, pillars, the throne dais, the canopy, the lamp stands and doors stand, and the open floor in the middle left clear for people to stand. Images 2 and 3 show the art style to match exactly: the same semi-realistic hand-painted illustration with fine dark ink linework and rich painterly texture, the same density of fine detail in woven rugs with key-fret borders, wood grain, lacquer, bronze and silk, the same warm pools of candle light and soft daylight against deep warm umber shadows, and the same dark carved wooden railing framing the near foreground. Paint the audience hall of a Han dynasty palace: on the far left a raised three-step stone dais with a gilded throne under a carved lacquered canopy hung with silk, a tall folding screen painted with gold clouds behind the throne, massive red lacquered pillars on carved stone bases, heavy carved ceiling beams, hanging embroidered silk banners, tall bronze lamp stands with lit flames, a bronze incense burner with a thread of smoke, a long red carpet with a woven gold key-fret border across the polished dark stone floor, open lattice doors on the right with daylight falling in and a glimpse of palace roofs and misty sky. Nobody is present: no people, no figures. No text, no letters, no seal stamps, no watermark.",
+  "refs": [
+   "art/stage/clay/THRONE.png",
+   "art/chatgpt-archive/TK_STAGE_STRATEGY_ROOM_001_CANDIDATE_A_review/images/004.png",
+   "art/chatgpt-archive/TK_STAGE_LIBRARY_MASTER_INTEGRATION_HANDOFF/images/002.png"
+  ],
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   1,
+   2
+  ],
+  "out": "art/factory/candidates/bfl"
+ },
+ {
+  "id": "TK_BFL_COUNCIL_A",
+  "prompt": "Image 1 shows the room to paint: keep its exact camera angle, framing, perspective and layout — where the walls, pillars, the bookshelves, the folding screen, the cabinet and doors stand, and the open floor in the middle left clear for people to stand. Images 2 and 3 show the art style to match exactly: the same semi-realistic hand-painted illustration with fine dark ink linework and rich painterly texture, the same density of fine detail in woven rugs with key-fret borders, wood grain, lacquer, bronze and silk, the same warm pools of candle light and soft daylight against deep warm umber shadows, and the same dark carved wooden railing framing the near foreground. Paint a council chamber in a Han dynasty official residence: tall dark wooden bookshelves stacked with bamboo scrolls and lacquer boxes along the left wall, a paper lattice window, a red lacquered pillar in the far corner, a large folding screen painted with a misty ink landscape against the right wall, a carved cabinet, a bronze candle stand with lit candles, a large dull red patterned carpet with a gold border on the polished dark wooden floor, a woven rug with a key-fret border, bamboo scroll baskets, an open side looking onto a balcony railing and misty mountains in daylight. Nobody is present: no people, no figures. No text, no letters, no seal stamps, no watermark.",
+  "refs": [
+   "art/factory/candidates/pilot/TK_PILOT_COUNCIL_TEX_44__s3.png",
+   "art/chatgpt-archive/TK_STAGE_STRATEGY_ROOM_001_CANDIDATE_A_review/images/004.png",
+   "art/chatgpt-archive/TK_STAGE_LIBRARY_MASTER_INTEGRATION_HANDOFF/images/002.png"
+  ],
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   1,
+   2
+  ],
+  "out": "art/factory/candidates/bfl"
+ },
+ {
+  "id": "TK_BFL_COUNCIL_B",
+  "prompt": "Image 1 shows the room to paint: keep its exact camera angle, framing, perspective and layout — where the walls, pillars, the bookshelves, the folding screen, the cabinet and doors stand, and the open floor in the middle left clear for people to stand. Images 2 and 3 show the art style to match exactly: the same semi-realistic hand-painted illustration with fine dark ink linework and rich painterly texture, the same density of fine detail in woven rugs with key-fret borders, wood grain, lacquer, bronze and silk, the same warm pools of candle light and soft daylight against deep warm umber shadows, and the same dark carved wooden railing framing the near foreground. Paint a council chamber in a Han dynasty official residence: tall dark wooden bookshelves stacked with bamboo scrolls and lacquer boxes along the left wall, a paper lattice window, a red lacquered pillar in the far corner, a large folding screen painted with a misty ink landscape against the right wall, a carved cabinet, a bronze candle stand with lit candles, a large dull red patterned carpet with a gold border on the polished dark wooden floor, a woven rug with a key-fret border, bamboo scroll baskets, an open side looking onto a balcony railing and misty mountains in daylight. Nobody is present: no people, no figures. No text, no letters, no seal stamps, no watermark.",
+  "refs": [
+   "art/stage/clay/COUNCIL.png",
+   "art/chatgpt-archive/TK_STAGE_STRATEGY_ROOM_001_CANDIDATE_A_review/images/004.png",
+   "art/chatgpt-archive/TK_STAGE_LIBRARY_MASTER_INTEGRATION_HANDOFF/images/002.png"
+  ],
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   1,
+   2
+  ],
+  "out": "art/factory/candidates/bfl"
+ }
+]

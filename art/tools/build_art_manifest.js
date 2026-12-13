@@ -7,7 +7,7 @@ const ls = d => fs.existsSync(path.join(A, d)) ? fs.readdirSync(path.join(A, d))
 const rel = (d, f) => `assets/art/${d}/${f}`;
 const stem = f => f.replace(/\.(webp|png|jpg)$/, '');
 
-const art = { portraits: {}, stages: {}, scenes: {}, map: null, ui: {}, icons: {}, sprites: {}, figures: {}, title: null, battle: {} };
+const art = { portraits: {}, stages: {}, scenes: {}, map: null, ui: {}, icons: {}, sprites: {}, figures: {}, title: null, battle: {}, iso: {}, actors: {}, fg: {}, field: {}, cast: {}, sets: {}, props: {}, prologue: {}, castMeta: {} };
 for (const f of ls('portraits')) art.portraits[stem(f)] = rel('portraits', f);
 for (const f of ls('stages')) art.stages[stem(f)] = rel('stages', f);
 for (const f of ls('scenes')) art.scenes[stem(f)] = rel('scenes', f);
@@ -16,11 +16,20 @@ for (const f of ls('icons')) art.icons[stem(f)] = rel('icons', f);
 for (const f of ls('battle')) art.battle[stem(f)] = rel('battle', f);
 for (const f of ls('sprites')) art.sprites[stem(f)] = rel('sprites', f);
 for (const f of ls('figures')) art.figures[stem(f)] = rel('figures', f);
+for (const d of ['iso', 'actors', 'fg', 'field', 'cast', 'sets', 'props', 'prologue']) for (const f of ls(d)) art[d][stem(f)] = rel(d, f);
+/* 무대 배우의 키 재기 (art/tools/cast_export.py) */
+const cm = path.join(A, 'cast/_meta.json');
+if (fs.existsSync(cm)) art.castMeta = JSON.parse(fs.readFileSync(cm, 'utf8'));
 const maps = ls('map');
 if (maps.length) {
   const pick = n => maps.find(f => stem(f) === n);
   art.map = { base: pick('china') ? rel('map', pick('china')) : rel('map', maps[0]), seasons: [] };
   ['spring', 'summer', 'autumn', 'winter'].forEach((s, i) => { const f = pick('china_' + s); if (f) art.map.seasons[i] = rel('map', f); });
+  /* 2차 — 가까이 보는 회화 지형 (art/tools/map_relief.py). 있으면 게임은 이것을 훑는 지도로 쓴다 */
+  if (pick('relief') || pick('relief_spring')) {
+    art.map.relief = { base: rel('map', pick('relief') || pick('relief_spring')), seasons: [] };
+    ['spring', 'summer', 'autumn', 'winter'].forEach((s, i) => { const f = pick('relief_' + s); if (f) art.map.relief.seasons[i] = rel('map', f); });
+  }
 }
 const t = ls('title');
 if (t.length) art.title = rel('title', t[0]);

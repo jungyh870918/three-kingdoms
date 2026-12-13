@@ -1,0 +1,28 @@
+[
+ {
+  "id": "TK_PILOT_CHULSA_HALL",
+  "style": "scene4",
+  "prompt": "Inside the vast throne hall of Chengdu at dawn, seen from a low camera angle behind and to the left of Zhuge Liang (a calm scholar strategist with a thin moustache and a small goatee, a white silk scholar's cap with a hanging tail, layered white and pale grey robes, a white crane feather fan tucked in his sash), who kneels on one knee at the foot of a long flight of stone steps and holds up the unrolled memorial scroll with both hands; high above at the top of the steps the young emperor Liu Shan (a soft plump young man in an orange-gold imperial robe and a tall black crown) sits on the throne under a lacquered canopy and leans forward, moved; tall shafts of golden morning light fall through high lattice windows across the hall, rows of armoured generals and robed ministers stand in silence along both sides receding into the haze, incense smoke drifts through the light beams, massive red pillars frame the near foreground",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   1,
+   2
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/pilot"
+ },
+ {
+  "id": "TK_PILOT_CHULSA_TERRACE",
+  "style": "scene4",
+  "prompt": "At dawn on the high terrace of the palace in Chengdu, seen from a low camera angle, Zhuge Liang (a calm scholar strategist with a thin moustache and a small goatee, a white silk scholar's cap with a hanging tail, layered white and pale grey robes, a white crane feather fan tucked in his sash) stands at the top of the stone stairs holding the rolled memorial, the tail of his cap and his wide sleeves lifted by the wind, gazing north; far below him the northern expedition army fills the great square in endless ranks of spears and dark red banners fading into the morning mist toward distant mountains; behind him in the shadow of the hall doorway the young emperor Liu Shan (a soft plump young man in an orange-gold imperial robe and a tall black crown) watches; low golden sunlight breaks through the clouds and rim-lights Zhuge Liang",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   1,
+   2
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/pilot"
+ }
+]

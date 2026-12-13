@@ -8,6 +8,8 @@ usage: uv run art/tools/shot.py URL OUT.png [--w 1280 --h 800] [--steps "key:Ent
 steps 는 쉼표가 아니라 ' ;; ' 로 구분한다.
   key:Enter       키 누르기
   click:x,y       클릭
+  wheel:x,y,dy    바퀴 (dy<0 당기기)
+  move:x,y        마우스 옮기기
   wait:ms         대기
   js:CODE         페이지에서 JS 실행
   shot:PATH       중간 스크린샷
@@ -42,6 +44,13 @@ with sync_playwright() as p:
         elif kind == "click":
             x, y = map(float, arg.split(","))
             pg.mouse.click(x, y)
+        elif kind == "wheel":                       # wheel:x,y,dy — 지도 확대 등
+            x, y, dy = map(float, arg.split(","))
+            pg.mouse.move(x, y)
+            pg.mouse.wheel(0, dy)
+        elif kind == "move":
+            x, y = map(float, arg.split(","))
+            pg.mouse.move(x, y)
         elif kind == "wait":
             pg.wait_for_timeout(int(arg))
         elif kind == "js":

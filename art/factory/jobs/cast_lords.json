@@ -1,0 +1,467 @@
+[
+ {
+  "id": "TK_CAST2_GONGSUNZAN",
+  "style": "figure_hq",
+  "prompt": "Gongsun Zan, a stern handsome warrior lord in his thirties with a short black beard and moustache, wearing a steel helmet with cheek guards, polished silver-grey scale armour, a white silk scarf at the neck and a white cloak, a sword at his hip, body turned three-quarters toward the right of the frame, standing at ease, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast_lords",
+  "init": "art/factory/refs/fullbody/var/sol_silver.png",
+  "strength": 0.3
+ },
+ {
+  "id": "TK_CAST2_LIUZHANG",
+  "style": "figure_hq",
+  "prompt": "Liu Zhang, a plump soft-faced lord with a round face, a thin moustache and a small goatee, wearing a flat-topped black mian crown with strings of jade beads and a teal green brocade robe with gold patterned trim, body turned three-quarters toward the right of the frame, standing at ease, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast_lords",
+  "init": "art/factory/refs/fullbody/var/lord_green.png",
+  "strength": 0.3
+ },
+ {
+  "id": "TK_CAST2_ZHANGLU",
+  "style": "figure_hq",
+  "prompt": "Zhang Lu, a lean Daoist master with a long thin greying beard and calm narrow eyes, wearing a tall black Daoist cap and a mustard-yellow robe with a dark collar and wide sleeves, body turned three-quarters toward the right of the frame, standing at ease, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast_lords",
+  "init": "art/factory/refs/fullbody/var/lord_ochre.png",
+  "strength": 0.3
+ },
+ {
+  "id": "TK_CAST2_MATENG",
+  "style": "figure_hq",
+  "prompt": "Ma Teng, a tall weathered old warrior lord of the western frontier with a long white beard and a hawk nose, wearing a dark iron helmet with a neck guard, dark iron scale armour over a brown robe and a pale grey cloth scarf at the neck, a sword at his hip, body turned three-quarters toward the right of the frame, standing at ease, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast_lords",
+  "init": "art/factory/refs/fullbody/soldier.png",
+  "strength": 0.3
+ },
+ {
+  "id": "TK_CAST2_LIUBIAO",
+  "style": "figure_hq",
+  "prompt": "Liu Biao, a dignified elderly scholar-lord with a long white beard and a gentle refined face, wearing a flat-topped black mian crown with strings of jade beads and a dark green brocade robe with gold trim, body turned three-quarters toward the right of the frame, standing at ease, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast_lords",
+  "init": "art/factory/refs/fullbody/var/lord_green.png",
+  "strength": 0.3
+ },
+ {
+  "id": "TK_CAST2_YUANSHU",
+  "style": "figure_hq",
+  "prompt": "Yuan Shu, an arrogant heavy-set lord with a fleshy face, a black moustache and a short black beard, wearing a flat-topped black mian crown with strings of jade beads and a lavish golden-yellow brocade robe with a red inner collar, body turned three-quarters toward the right of the frame, standing at ease, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast_lords",
+  "init": "art/factory/refs/fullbody/var/lord_ochre.png",
+  "strength": 0.3
+ },
+ {
+  "id": "TK_CAST2_SHIXIE",
+  "style": "figure_hq",
+  "prompt": "Shi Xie, a kindly elderly governor of the far south with a long white beard, wearing a tall black official cap and a teal blue-green robe with a black collar, hands folded, body turned three-quarters toward the right of the frame, standing at ease, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast_lords",
+  "init": "art/factory/refs/fullbody/var/lord_green.png",
+  "strength": 0.3
+ },
+ {
+  "id": "TK_CAST2_GONGSUNKANG",
+  "style": "figure_hq",
+  "prompt": "Gongsun Kang, a rugged northeastern warlord with a black moustache and a short black beard, wearing a round fur-trimmed cap with a bronze top and a heavy brown fur mantle over dark lamellar armour, body turned three-quarters toward the right of the frame, standing at ease, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast_lords",
+  "init": "art/factory/refs/fullbody/soldier.png",
+  "strength": 0.3
+ },
+ {
+  "id": "TK_CAST2_WANGLANG",
+  "style": "figure_hq",
+  "prompt": "Wang Lang, an elderly scholar-official with a long white beard and a proud face, wearing a tall black official cap and a deep purple robe with a black embroidered collar, body turned three-quarters toward the right of the frame, standing at ease, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast_lords",
+  "init": "art/factory/refs/fullbody/var/off_purple.png",
+  "strength": 0.3
+ },
+ {
+  "id": "TK_CAST2_LIJUE",
+  "style": "figure_hq",
+  "prompt": "Li Jue, a brutal warlord of Liang province with a thick bristling black beard and a fierce snarl, wearing a brown cloth head wrap and a fur-lined brown coat over dark scale armour, a sword at his hip, body turned three-quarters toward the right of the frame, standing at ease, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast_lords",
+  "init": "art/factory/refs/fullbody/soldier.png",
+  "strength": 0.3
+ },
+ {
+  "id": "TK_CAST2_JINXUAN",
+  "style": "figure_hq",
+  "prompt": "Jin Xuan, a stern provincial governor with a black moustache and a short black beard, wearing a tall black official cap and a plain brown robe with a dark collar, body turned three-quarters toward the right of the frame, standing at ease, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast_lords",
+  "init": "art/factory/refs/fullbody/var/off_brown.png",
+  "strength": 0.3
+ },
+ {
+  "id": "TK_CAST2_TAOQIAN",
+  "style": "figure_hq",
+  "prompt": "Tao Qian, a frail old governor with a long white beard and a gaunt kindly face, wearing a tall black official cap and a muted olive-brown robe, body turned three-quarters toward the right of the frame, standing at ease, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast_lords",
+  "init": "art/factory/refs/fullbody/var/off_olive.png",
+  "strength": 0.3
+ },
+ {
+  "id": "TK_CAST2_KONGRONG",
+  "style": "figure_hq",
+  "prompt": "Kong Rong, a learned old scholar-official with a long white beard and a cheerful face, wearing a tall black official cap and a white robe with a black collar, body turned three-quarters toward the right of the frame, standing at ease, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast_lords",
+  "init": "art/factory/refs/fullbody/var/off_white.png",
+  "strength": 0.3
+ },
+ {
+  "id": "TK_CAST2_LIUYAO",
+  "style": "figure_hq",
+  "prompt": "Liu Yao, a refined governor in his forties with a thin moustache and a small goatee, wearing a tall black official cap and a dark green robe with a black collar, body turned three-quarters toward the right of the frame, standing at ease, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast_lords",
+  "init": "art/factory/refs/fullbody/var/lord_green.png",
+  "strength": 0.3
+ },
+ {
+  "id": "TK_CAST2_HANSUI",
+  "style": "figure_hq",
+  "prompt": "Han Sui, a wily old frontier warlord with a long white beard and deep-set eyes, wearing a dark brown cloth hood and a brown robe over a dark leather vest, body turned three-quarters toward the right of the frame, standing at ease, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast_lords",
+  "init": "art/factory/refs/fullbody/var/off_brown.png",
+  "strength": 0.3
+ },
+ {
+  "id": "TK_CAST2_LIUSHAN",
+  "style": "figure_hq",
+  "prompt": "Liu Shan, a soft-faced young emperor with a thin moustache and a small goatee, wearing a flat-topped black mian crown with strings of jade beads and a brown and gold brocade robe, body turned three-quarters toward the right of the frame, standing at ease, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast_lords",
+  "init": "art/factory/refs/fullbody/var/lord_ochre.png",
+  "strength": 0.3
+ },
+ {
+  "id": "TK_CAST2_HANFU",
+  "style": "figure_hq",
+  "prompt": "Han Fu, a plump anxious governor with a round face, a thin moustache and a small goatee, wearing a tall black official cap and a golden-ochre brocade robe, body turned three-quarters toward the right of the frame, standing at ease, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast_lords",
+  "init": "art/factory/refs/fullbody/var/lord_ochre.png",
+  "strength": 0.3
+ },
+ {
+  "id": "TK_CAST2_LIUDU",
+  "style": "figure_hq",
+  "prompt": "Liu Du, a sturdy provincial governor with a full black beard, wearing a tall black ornate official cap and a teal green robe with a dark collar, body turned three-quarters toward the right of the frame, standing at ease, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast_lords",
+  "init": "art/factory/refs/fullbody/var/lord_green.png",
+  "strength": 0.3
+ },
+ {
+  "id": "TK_CAST2_YANBAIHU",
+  "style": "figure_hq",
+  "prompt": "Yan Baihu, a fierce bandit chief with his hair in a topknot, a thick black beard and glaring eyes, wearing dark iron lamellar armour over a dark red tunic and a red scarf at the neck, a broad sword at his hip, body turned three-quarters toward the right of the frame, standing at ease, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast_lords",
+  "init": "art/factory/refs/fullbody/soldier.png",
+  "strength": 0.3
+ },
+ {
+  "id": "TK_CAST2_ZHAOFAN",
+  "style": "figure_hq",
+  "prompt": "Zhao Fan, a smooth-faced governor with a thin moustache, wearing a tall black official cap and a deep purple robe, body turned three-quarters toward the right of the frame, standing at ease, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast_lords",
+  "init": "art/factory/refs/fullbody/var/off_purple.png",
+  "strength": 0.3
+ },
+ {
+  "id": "TK_CAST2_ZHANGYAN",
+  "style": "figure_hq",
+  "prompt": "Zhang Yan, the lean agile leader of the Black Mountain bandits with a thin moustache and sharp eyes, wearing a black cloth headscarf, a plain black robe with a dark sash and leather bracers, a sword at his hip, body turned three-quarters toward the right of the frame, standing at ease, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast_lords",
+  "init": "art/factory/refs/fullbody/var/off_brown.png",
+  "strength": 0.3
+ },
+ {
+  "id": "TK_CAST2_ZHANGJIAO",
+  "style": "figure_hq",
+  "prompt": "Zhang Jue, the gaunt Daoist leader of the Yellow Turbans with a very long white beard and stern piercing eyes, wearing a tall black Daoist cap bound with a yellow cloth band and a flowing yellow robe, holding a wooden ritual sword, body turned three-quarters toward the right of the frame, standing at ease, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast_lords",
+  "init": "art/factory/refs/fullbody/var/lord_ochre.png",
+  "strength": 0.3
+ },
+ {
+  "id": "TK_CAST2_HEJIN",
+  "style": "figure_hq",
+  "prompt": "He Jin, a heavy-set grand general with a thick black beard and a hot-tempered face, wearing a tall black official cap with a gold ornament and a purple robe with a gold brocade collar, body turned three-quarters toward the right of the frame, standing at ease, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast_lords",
+  "init": "art/factory/refs/fullbody/var/lord_purple.png",
+  "strength": 0.3
+ },
+ {
+  "id": "TK_CAST2_GONGSUNDU",
+  "style": "figure_hq",
+  "prompt": "Gongsun Du, a hard northeastern warlord with a full black beard, wearing a round fur cap with a bronze top and a heavy fur mantle over dark lamellar armour, body turned three-quarters toward the right of the frame, standing at ease, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast_lords",
+  "init": "art/factory/refs/fullbody/soldier.png",
+  "strength": 0.3
+ },
+ {
+  "id": "TK_CAST2_HANXUAN",
+  "style": "figure_hq",
+  "prompt": "Han Xuan, a stout bad-tempered governor with a full black beard and a scowl, wearing a tall black official cap and a dark red robe, body turned three-quarters toward the right of the frame, standing at ease, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast_lords",
+  "init": "art/factory/refs/fullbody/caocao.png",
+  "strength": 0.3
+ },
+ {
+  "id": "TK_CAST2_MACHAO",
+  "style": "figure_hq",
+  "prompt": "Ma Chao, a handsome fierce young warrior with a thin moustache, wearing a silver helmet with a long white plume, ornate silver armour with a lion-face breastplate, a white silk scarf at the neck and a pale grey cloak, holding a long spear upright, body turned three-quarters toward the right of the frame, standing at ease, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast_lords",
+  "init": "art/factory/refs/fullbody/var/sol_silver.png",
+  "strength": 0.3
+ },
+ {
+  "id": "TK_CAST2_CAOPI",
+  "style": "figure_hq",
+  "prompt": "Cao Pi, a cold elegant young emperor with a thin moustache, wearing a flat-topped black mian crown with strings of jade beads and a deep red robe with a gold patterned collar, body turned three-quarters toward the right of the frame, standing at ease, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast_lords",
+  "init": "art/factory/refs/fullbody/caocao.png",
+  "strength": 0.3
+ },
+ {
+  "id": "TK_CAST2_CAORUI",
+  "style": "figure_hq",
+  "prompt": "Cao Rui, a stern young emperor with a short black beard and moustache, wearing a flat-topped black mian crown with strings of jade beads and a deep purple brocade robe, body turned three-quarters toward the right of the frame, standing at ease, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast_lords",
+  "init": "art/factory/refs/fullbody/var/lord_purple.png",
+  "strength": 0.3
+ },
+ {
+  "id": "TK_CAST2_SIMASHI",
+  "style": "figure_hq",
+  "prompt": "Sima Shi, a grim hard-faced regent with a black moustache and a short black beard, wearing a tall black official cap and a black robe with a dark grey collar, body turned three-quarters toward the right of the frame, standing at ease, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast_lords",
+  "init": "art/factory/refs/fullbody/var/off_purple.png",
+  "strength": 0.3
+ },
+ {
+  "id": "TK_CAST2_GUANQIUJIAN",
+  "style": "figure_hq",
+  "prompt": "Guanqiu Jian, a hardened veteran general with a black beard and a grim face, wearing a round steel helmet and dark iron lamellar armour, a sword at his hip, body turned three-quarters toward the right of the frame, standing at ease, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast_lords",
+  "init": "art/factory/refs/fullbody/soldier.png",
+  "strength": 0.3
+ },
+ {
+  "id": "TK_CAST2_LUKANG",
+  "style": "figure_hq",
+  "prompt": "Lu Kang, a calm upright young commander with a thin moustache and a small goatee, wearing a tall black official cap and a dark green robe with a black collar, body turned three-quarters toward the right of the frame, standing at ease, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast_lords",
+  "init": "art/factory/refs/fullbody/var/lord_green.png",
+  "strength": 0.3
+ }
+]

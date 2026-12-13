@@ -1,0 +1,493 @@
+[
+ {
+  "id": "TK_CAST2_LIUBEI",
+  "style": "figure_hq",
+  "prompt": "Liu Bei, a gentle dignified lord in his early forties with a kind face, long earlobes and a neat short black beard and moustache, wearing a flat-topped black mian crown with strings of jade beads hanging at the front and back, a rich ochre-gold brocade robe with dark trim and a dark sash, a sword at his hip, body turned three-quarters toward the right of the frame, standing at ease, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast2",
+  "init": "art/factory/refs/fullbody/var/lord_ochre.png",
+  "strength": 0.3
+ },
+ {
+  "id": "TK_CAST2_GUANYU",
+  "style": "figure_hq",
+  "prompt": "Guan Yu, a tall imposing general with a deep red face, long phoenix eyes and a very long flowing black beard reaching his chest, wearing a dark green cloth headscarf, a green brocade robe over dark iron scale armour, holding a long glaive with a crescent blade upright, body turned three-quarters toward the right of the frame, standing at ease, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast2",
+  "init": "art/factory/refs/fullbody/var/sol_green.png",
+  "strength": 0.3
+ },
+ {
+  "id": "TK_CAST2_ZHANGFEI",
+  "style": "figure_hq",
+  "prompt": "Zhang Fei, a burly fierce general with a wild bristling black beard and round glaring eyes, wearing a dark iron helmet with a neck guard and blackened scale armour over a dark robe, holding a long spear with a wavy serpent blade, body turned three-quarters toward the right of the frame, standing at ease, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast2",
+  "init": "art/factory/refs/fullbody/soldier.png",
+  "strength": 0.3
+ },
+ {
+  "id": "TK_CAST2_LUBU",
+  "style": "figure_hq",
+  "prompt": "Lu Bu, a tall powerful warrior with a hard handsome face, wearing a bronze helmet crowned with two very long pheasant tail feathers, ornate red and gold lamellar armour and a red cloak, holding a long crescent halberd, body turned three-quarters toward the right of the frame, standing at ease, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast2",
+  "init": "art/factory/refs/fullbody/var/sol_red.png",
+  "strength": 0.3
+ },
+ {
+  "id": "TK_CAST2_SUNQUAN",
+  "style": "figure_hq",
+  "prompt": "Sun Quan, a young broad-faced lord with a square jaw and a short purplish-brown beard, wearing a flat-topped black mian crown with strings of jade beads and a deep purple brocade robe with gold trim, body turned three-quarters toward the right of the frame, standing at ease, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast2",
+  "init": "art/factory/refs/fullbody/var/lord_purple.png",
+  "strength": 0.3
+ },
+ {
+  "id": "TK_CAST2_ZHOUYU",
+  "style": "figure_hq",
+  "prompt": "Zhou Yu, a handsome elegant young commander with a thin moustache, wearing a tall black lacquered official cap and a white robe with a black collar over light armour, a sword at his hip, body turned three-quarters toward the right of the frame, standing at ease, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast2",
+  "init": "art/factory/refs/fullbody/var/off_white.png",
+  "strength": 0.3
+ },
+ {
+  "id": "TK_CAST2_SIMAYI",
+  "style": "figure_hq",
+  "prompt": "Sima Yi, a cold calculating minister with narrow eyes and a long grey-streaked beard, wearing a tall black official cap and a dark purple robe with black trim, body turned three-quarters toward the right of the frame, standing at ease, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast2",
+  "init": "art/factory/refs/fullbody/var/off_purple.png",
+  "strength": 0.3
+ },
+ {
+  "id": "TK_CAST2_DONGZHUO",
+  "style": "figure_hq",
+  "prompt": "Dong Zhuo, a fat heavy-set tyrant with a thick black beard and a scowl, wearing a black mian crown with strings of jade beads and a lavish purple robe with gold brocade straining over his large belly, body turned three-quarters toward the right of the frame, standing at ease, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast2",
+  "init": "art/factory/refs/fullbody/var/lord_purple.png",
+  "strength": 0.3
+ },
+ {
+  "id": "TK_CAST2_YUANSHAO",
+  "style": "figure_hq",
+  "prompt": "Yuan Shao, a proud aristocratic lord with a long black beard, wearing a flat-topped black mian crown with strings of jade beads and a dark navy blue robe with gold trim, body turned three-quarters toward the right of the frame, standing at ease, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast2",
+  "init": "art/factory/refs/fullbody/var/lord_navy.png",
+  "strength": 0.3
+ },
+ {
+  "id": "TK_CAST2_ZHAOYUN",
+  "style": "figure_hq",
+  "prompt": "Zhao Yun, a young handsome clean-shaven general with a calm face, wearing a silver helmet with a tall curved white plume, bright silver fish-scale armour, a white silk scarf at the neck and a white cloak, holding a long spear upright, body turned three-quarters toward the right of the frame, standing at ease, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast2",
+  "init": "art/factory/refs/fullbody/var/sol_silver.png",
+  "strength": 0.3
+ },
+ {
+  "id": "TK_CAST2_XUSHU",
+  "style": "figure_hq",
+  "prompt": "Xu Shu, a lean scholar-swordsman with a short beard, wearing a dark blue cloth headscarf and a plain dark blue robe, a sword at his belt, body turned three-quarters toward the right of the frame, standing at ease, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast2",
+  "init": "art/factory/refs/fullbody/official.png",
+  "strength": 0.3
+ },
+ {
+  "id": "TK_CAST2_SIMAHUI",
+  "style": "figure_hq",
+  "prompt": "Sima Hui, a kindly old hermit sage with long white hair and a long white beard, wearing a white cloth cap and a loose undyed white robe, holding a gnarled wooden walking staff, body turned three-quarters toward the right of the frame, standing at ease, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast2",
+  "init": "art/factory/refs/fullbody/zhuge.png",
+  "strength": 0.3
+ },
+ {
+  "id": "TK_CAST2_SUNCE",
+  "style": "figure_hq",
+  "prompt": "Sun Ce, a bold young warlord with a confident face and no beard, wearing a golden helmet with two long pheasant feathers, red lamellar armour with gold edges and a red cloak, body turned three-quarters toward the right of the frame, standing at ease, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast2",
+  "init": "art/factory/refs/fullbody/var/sol_red.png",
+  "strength": 0.3
+ },
+ {
+  "id": "TK_CAST2_SUNJIAN",
+  "style": "figure_hq",
+  "prompt": "Sun Jian, a rugged warrior lord with a dark beard, wearing a steel helmet with a red tassel, a red scarf at the neck and dark scale armour, a sword at his side, body turned three-quarters toward the right of the frame, standing at ease, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast2",
+  "init": "art/factory/refs/fullbody/soldier.png",
+  "strength": 0.3
+ },
+ {
+  "id": "TK_CAST2_MENGHUO",
+  "style": "figure_hq",
+  "prompt": "Meng Huo, king of the southern Nanman tribes, a powerful dark-skinned man with a thick black beard and fierce eyes, wearing a tall headdress of long brown feathers, a fur mantle over his shoulders, a necklace of bones and animal teeth, leather armour and bare muscular arms, body turned three-quarters toward the right of the frame, standing at ease, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast2",
+  "init": "art/factory/refs/fullbody/soldier.png",
+  "strength": 0.3
+ },
+ {
+  "id": "TK_CAST2_GEN_GENERAL_A",
+  "style": "figure_hq",
+  "prompt": "a seasoned Han dynasty general with a short beard, wearing an iron helmet and dark brown lamellar armour over a dull red robe, a sword at his hip, body turned three-quarters toward the right of the frame, standing at ease, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast2",
+  "init": "art/factory/refs/fullbody/soldier.png",
+  "strength": 0.3
+ },
+ {
+  "id": "TK_CAST2_GEN_GENERAL_B",
+  "style": "figure_hq",
+  "prompt": "a strong Han dynasty officer with his hair in a topknot and a moustache, wearing grey iron scale armour with a dark blue cloak, a sword at his hip, body turned three-quarters toward the right of the frame, standing at ease, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast2",
+  "init": "art/factory/refs/fullbody/soldier.png",
+  "strength": 0.3
+ },
+ {
+  "id": "TK_CAST2_GEN_STRATEGIST_A",
+  "style": "figure_hq",
+  "prompt": "a Han dynasty court advisor with a thin beard, wearing a tall black official cap and a grey-blue robe with a dark sash, holding a bamboo scroll, body turned three-quarters toward the right of the frame, standing at ease, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast2",
+  "init": "art/factory/refs/fullbody/official.png",
+  "strength": 0.3
+ },
+ {
+  "id": "TK_CAST2_GEN_STRATEGIST_B",
+  "style": "figure_hq",
+  "prompt": "a Han dynasty scholar with a goatee, wearing a brown cloth headscarf and a plain brown-ochre robe, hands folded in his sleeves, body turned three-quarters toward the right of the frame, standing at ease, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast2",
+  "init": "art/factory/refs/fullbody/var/off_brown.png",
+  "strength": 0.3
+ },
+ {
+  "id": "TK_CAST2_GEN_LORD",
+  "style": "figure_hq",
+  "prompt": "a Han dynasty regional warlord with a full black beard, wearing a black mian crown with strings of jade beads and a dark green brocade robe with gold trim, body turned three-quarters toward the right of the frame, standing at ease, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast2",
+  "init": "art/factory/refs/fullbody/var/lord_green.png",
+  "strength": 0.3
+ },
+ {
+  "id": "TK_CAST2_GEN_ELDER",
+  "style": "figure_hq",
+  "prompt": "an elderly Han dynasty minister with a long white beard, wearing a black official cap and a muted olive-brown robe, slightly stooped, body turned three-quarters toward the right of the frame, standing at ease, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast2",
+  "init": "art/factory/refs/fullbody/var/off_olive.png",
+  "strength": 0.3
+ },
+ {
+  "id": "TK_CAST2_GEN_LADY",
+  "style": "figure_hq",
+  "prompt": "a Han dynasty noble lady with a graceful face and her hair in an elegant high bun with a gold hairpin, wearing a layered pale rose and grey silk robe with long sleeves, hands folded, body turned three-quarters toward the right of the frame, standing at ease, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast2",
+  "init": "art/factory/refs/fullbody/var/off_rose.png",
+  "strength": 0.3
+ },
+ {
+  "id": "TK_CAST2_GEN_BARBARIAN",
+  "style": "figure_hq",
+  "prompt": "a warrior of the southern tribes with a wild beard, wearing a feathered headband, leather armour, a fur mantle and bead necklaces, holding a short spear, body turned three-quarters toward the right of the frame, standing at ease, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast2",
+  "init": "art/factory/refs/fullbody/soldier.png",
+  "strength": 0.3
+ },
+ {
+  "id": "TK_CAST2_GUARD_HALBERD",
+  "style": "figure_hq",
+  "prompt": "a Han dynasty palace guard in dark lamellar armour over a dull red robe and an iron helmet, holding a tall halberd upright, body turned three-quarters toward the right of the frame, standing at ease, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast2",
+  "init": "art/factory/refs/fullbody/soldier.png",
+  "strength": 0.3
+ },
+ {
+  "id": "TK_CAST2_GUARD_SPEAR",
+  "style": "figure_hq",
+  "prompt": "a Han dynasty soldier in a padded brown coat, a dark lamellar vest and a plain iron helmet, holding a tall spear upright, body turned three-quarters toward the right of the frame, standing at ease, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast2",
+  "init": "art/factory/refs/fullbody/soldier.png",
+  "strength": 0.3
+ },
+ {
+  "id": "TK_CAST2_BANNER",
+  "style": "figure_hq",
+  "prompt": "a Han dynasty standard bearer in lamellar armour and an iron helmet holding a tall pole with a long dark red war banner, body turned three-quarters toward the right of the frame, standing at ease, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast2",
+  "init": "art/factory/refs/fullbody/soldier.png",
+  "strength": 0.3
+ },
+ {
+  "id": "TK_CAST2_ARCHER",
+  "style": "figure_hq",
+  "prompt": "a Han dynasty archer in a padded coat and head cloth with a bow held low and a quiver at the hip, body turned three-quarters toward the right of the frame, standing at ease, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast2",
+  "init": "art/factory/refs/fullbody/messenger.png",
+  "strength": 0.3
+ },
+ {
+  "id": "TK_CAST2_MAID",
+  "style": "figure_hq",
+  "prompt": "a young Han dynasty palace maid with her hair in two buns, wearing layered pale ochre and grey robes, holding a black lacquer tray with a wine cup, body turned three-quarters toward the right of the frame, standing at ease, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast2",
+  "init": "art/factory/refs/fullbody/var/off_olive.png",
+  "strength": 0.3
+ },
+ {
+  "id": "TK_CAST2_SCRIBE",
+  "style": "figure_hq",
+  "prompt": "a young Han dynasty scribe in a plain grey-brown robe and a small black cap holding an open bamboo scroll, body turned three-quarters toward the right of the frame, standing at ease, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast2",
+  "init": "art/factory/refs/fullbody/read.png",
+  "strength": 0.3
+ },
+ {
+  "id": "TK_CAST2_PEASANT",
+  "style": "figure_hq",
+  "prompt": "a Han dynasty peasant man in a patched hemp tunic and a straw hat holding a hoe, body turned three-quarters toward the right of the frame, standing at ease, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast2",
+  "init": "art/factory/refs/fullbody/messenger.png",
+  "strength": 0.3
+ },
+ {
+  "id": "TK_CAST2_SERVANT_BOY",
+  "style": "figure_hq",
+  "prompt": "a young servant boy of about twelve with his hair in a small topknot, wearing a grey hemp tunic with a dark sash, standing politely with his hands together, body turned three-quarters toward the right of the frame, standing at ease, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast2",
+  "init": "art/factory/refs/fullbody/messenger.png",
+  "strength": 0.3
+ },
+ {
+  "id": "TK_CAST2_KNEEL_OFFICIAL",
+  "style": "figure_hq",
+  "prompt": "a Han dynasty official in dark indigo robes and a black court cap kneeling formally on the floor and holding up a bamboo-slip memorial with both hands, body turned three-quarters toward the right of the frame",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast2"
+ },
+ {
+  "id": "TK_CAST2_KNEEL_MESSENGER",
+  "style": "figure_hq",
+  "prompt": "a Han dynasty messenger soldier in a brown coat and head cloth kneeling on one knee and presenting a sealed letter with both hands, body turned three-quarters toward the right of the frame",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast2"
+ }
+]

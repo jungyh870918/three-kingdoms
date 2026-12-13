@@ -1,0 +1,17 @@
+[
+ {
+  "id": "TK_CAST4_VILLAGE_ELDER",
+  "style": "figure_hq",
+  "prompt": "an old village elder of the late Han dynasty, a lean weathered old farmer with a deeply lined kind face, thin white hair tied in a small topknot with a plain cloth band, a long thin white beard, wearing a faded brown hemp robe tied with a rope belt over loose trousers and straw sandals, leaning on a gnarled wooden walking staff held in both hands, body turned three-quarters toward the right of the frame, standing at ease, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   51,
+   52
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast4",
+  "init": "art/factory/refs/fullbody/messenger.png",
+  "strength": 0.3
+ }
+]

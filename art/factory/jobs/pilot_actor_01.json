@@ -1,0 +1,86 @@
+[
+ {
+  "id": "TK_PILOT_ACTOR_030_44",
+  "style": "actor4",
+  "prompt": "Zhuge Liang, a calm scholar strategist with a thin moustache and a small goatee, wearing a white silk scholar's cap with a hanging tail, layered white and pale grey robes with long wide sleeves, holding a white crane feather fan at his chest",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/M030.png",
+  "strength": 0.44,
+  "out": "art/factory/candidates/pilot"
+ },
+ {
+  "id": "TK_PILOT_ACTOR_030_55",
+  "style": "actor4",
+  "prompt": "Zhuge Liang, a calm scholar strategist with a thin moustache and a small goatee, wearing a white silk scholar's cap with a hanging tail, layered white and pale grey robes with long wide sleeves, holding a white crane feather fan at his chest",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/M030.png",
+  "strength": 0.55,
+  "out": "art/factory/candidates/pilot"
+ },
+ {
+  "id": "TK_PILOT_ACTOR_031_44",
+  "style": "actor4",
+  "prompt": "a Han dynasty foot soldier in a round iron helmet, dark iron lamellar armour over a brown tunic tied with a cloth sash, dark baggy trousers, wrapped leggings and leather boots, arms at his sides",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/M031.png",
+  "strength": 0.44,
+  "out": "art/factory/candidates/pilot"
+ },
+ {
+  "id": "TK_PILOT_ACTOR_031_55",
+  "style": "actor4",
+  "prompt": "a Han dynasty foot soldier in a round iron helmet, dark iron lamellar armour over a brown tunic tied with a cloth sash, dark baggy trousers, wrapped leggings and leather boots, arms at his sides",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/M031.png",
+  "strength": 0.55,
+  "out": "art/factory/candidates/pilot"
+ },
+ {
+  "id": "TK_PILOT_ACTOR_033_44",
+  "style": "actor4",
+  "prompt": "a civil official in a black lacquered official's cap, layered blue-grey robes with dark woven borders and a dark sash, hands folded together in front of him",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/M033.png",
+  "strength": 0.44,
+  "out": "art/factory/candidates/pilot"
+ },
+ {
+  "id": "TK_PILOT_ACTOR_033_55",
+  "style": "actor4",
+  "prompt": "a civil official in a black lacquered official's cap, layered blue-grey robes with dark woven borders and a dark sash, hands folded together in front of him",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/M033.png",
+  "strength": 0.55,
+  "out": "art/factory/candidates/pilot"
+ }
+]

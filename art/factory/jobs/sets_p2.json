@@ -1,0 +1,257 @@
+[
+ {
+  "id": "TK_SET_COUNCIL_P2",
+  "style": "stage3",
+  "prompt": "a council chamber in a Han dynasty official residence: tall dark wooden bookshelves stacked with bamboo scrolls and lacquer boxes along the left wall, a paper lattice window, a red lacquered pillar in the far corner, a large folding screen painted with a misty ink landscape against the right wall, a carved cabinet, a bronze candle stand with lit candles, a large dull red patterned carpet with a gold border on the polished dark wooden floor",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   3,
+   4
+  ],
+  "steps": 9,
+  "init": "art/stage/clay/COUNCIL.png",
+  "strength": 0.5,
+  "out": "art/factory/candidates/sets_p2"
+ },
+ {
+  "id": "TK_SET_THRONE_P2",
+  "style": "stage3",
+  "prompt": "the great audience hall of a Han dynasty palace: a raised three-step stone dais in the far left corner holding a gilded throne under a lacquered canopy, a tall red and gold folding screen against the right wall, massive red lacquered pillars on carved stone bases at the edges of the hall, a long red carpet across the polished stone floor, tall bronze lamps with flames, hanging silk banners",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   3,
+   4
+  ],
+  "steps": 9,
+  "init": "art/stage/clay/THRONE.png",
+  "strength": 0.5,
+  "out": "art/factory/candidates/sets_p2"
+ },
+ {
+  "id": "TK_SET_CAMP_P2",
+  "style": "stage3",
+  "prompt": "inside a large military command tent of a Han dynasty army: walls of heavy weathered canvas stretched on wooden poles, a weapon rack with spears and halberds along the left side, wooden supply chests, a red war banner on a pole, oil lamps hanging from the poles, trampled earth floor with straw mats and a worn hide rug in the middle",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   3,
+   4
+  ],
+  "steps": 9,
+  "init": "art/stage/clay/CAMP.png",
+  "strength": 0.5,
+  "out": "art/factory/candidates/sets_p2"
+ },
+ {
+  "id": "TK_SET_BANQUET_P2",
+  "style": "stage3",
+  "prompt": "a banquet hall of a Han dynasty noble house: low red lacquered tables with silk cushions along the left wall, a painted folding screen against the far wall, red pillars, tall bronze lamps, polished light wooden floor with a large patterned rug",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   3,
+   4
+  ],
+  "steps": 9,
+  "init": "art/stage/clay/BANQUET.png",
+  "strength": 0.5,
+  "out": "art/factory/candidates/sets_p2"
+ },
+ {
+  "id": "TK_SET_CHAMBER_P2",
+  "style": "stage3",
+  "prompt": "a private bedchamber in a Han dynasty mansion: a large canopied bed with a red lacquered frame and silk curtains in the far corner, paper lattice windows on the right wall, a low cabinet, a bronze lamp, a patterned rug on the dark wooden floor",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   3,
+   4
+  ],
+  "steps": 9,
+  "init": "art/stage/clay/CHAMBER.png",
+  "strength": 0.5,
+  "out": "art/factory/candidates/sets_p2"
+ },
+ {
+  "id": "TK_SET_STUDY_P2",
+  "style": "stage3",
+  "prompt": "a scholar's study in a Han dynasty residence: tall shelves packed with bamboo scrolls and books along the left wall, paper lattice windows with soft daylight on the right wall, a bonsai on a carved stand, an ink stone and brushes, a patterned rug on the wooden floor",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   3,
+   4
+  ],
+  "steps": 9,
+  "init": "art/stage/clay/STUDY.png",
+  "strength": 0.5,
+  "out": "art/factory/candidates/sets_p2"
+ },
+ {
+  "id": "TK_SET_PRISON_P2",
+  "style": "stage3",
+  "prompt": "a dim stone prison of a Han dynasty fortress: a row of thick wooden cell bars along the back wall enclosing a cell with straw on its floor, damp rough stone walls, worn stone flagstone floor open in front, a low wooden bench by the left wall, iron chains on the wall, a bronze lamp",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   3,
+   4
+  ],
+  "steps": 9,
+  "init": "art/stage/clay/PRISON.png",
+  "strength": 0.5,
+  "out": "art/factory/candidates/sets_p2"
+ },
+ {
+  "id": "TK_SET_GARDEN_P2",
+  "style": "stage3",
+  "prompt": "the garden of a Han dynasty mansion: a small hexagonal pavilion with a dark tiled roof on a stone platform at the back, weeping willow trees with dense hanging leaves, a lotus pond on the right, a flagstone path across the lawn, ornamental scholar's rocks, tufts of grass",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   3,
+   4
+  ],
+  "steps": 9,
+  "init": "art/stage/clay/GARDEN.png",
+  "strength": 0.5,
+  "out": "art/factory/candidates/sets_p2"
+ },
+ {
+  "id": "TK_SET_COTTAGE_P2",
+  "style": "stage3",
+  "prompt": "a secluded thatched cottage in a bamboo grove: an earthen-walled hut with a thick thatched roof in the far corner, a woven bamboo fence with a wicker gate along the back, tall green bamboo and a leafy tree behind the fence, a swept earth yard with patches of grass and pebbles, a small vegetable plot, a green shrub",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   3,
+   4
+  ],
+  "steps": 9,
+  "init": "art/stage/clay/COTTAGE.png",
+  "strength": 0.5,
+  "out": "art/factory/candidates/sets_p2"
+ },
+ {
+  "id": "TK_SET_WALL_P2",
+  "style": "stage3",
+  "prompt": "the top of a Han dynasty city wall: a wide stone walkway of worn grey paving slabs, crenellated battlements along the far edge, a wooden gate tower with a dark tiled roof in the far corner",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   3,
+   4
+  ],
+  "steps": 9,
+  "init": "art/stage/clay/WALL.png",
+  "strength": 0.5,
+  "out": "art/factory/candidates/sets_p2"
+ },
+ {
+  "id": "TK_SET_FIELD_P2",
+  "style": "stage3",
+  "prompt": "an open grassy plain at the edge of a forest: old trees with dense leafy crowns along the back, green shrubs, scattered rocks, tufts of tall grass, wild flowers, a worn dirt track crossing the plain",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   3,
+   4
+  ],
+  "steps": 9,
+  "init": "art/stage/clay/FIELD.png",
+  "strength": 0.5,
+  "out": "art/factory/candidates/sets_p2"
+ },
+ {
+  "id": "TK_SET_RIVER_P2",
+  "style": "stage3",
+  "prompt": "a riverside ferry landing on the Yangtze: a muddy sandy shore with grass tufts and pebbles in front, the wide grey-green river water filling the far side with gentle ripples, a wooden pier of planks on posts reaching out over the water, a moored wooden boat with a reed awning, tall reeds along the bank on the left",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   3,
+   4
+  ],
+  "steps": 9,
+  "init": "art/stage/clay/RIVER.png",
+  "strength": 0.5,
+  "out": "art/factory/candidates/sets_p2"
+ },
+ {
+  "id": "TK_SET_PASS_P2",
+  "style": "stage3",
+  "prompt": "a mountain pass: steep grey rocky cliffs on the left and behind, a fortified stone pass gate with a wooden gatehouse at the back, a gnarled pine tree with dense needles, a rough earth road with pebbles and tufts of grass",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   3,
+   4
+  ],
+  "steps": 9,
+  "init": "art/stage/clay/PASS.png",
+  "strength": 0.5,
+  "out": "art/factory/candidates/sets_p2"
+ },
+ {
+  "id": "TK_SET_STREET_P2",
+  "style": "stage3",
+  "prompt": "a market street of a Han dynasty city: timber shop houses with tiled roofs along the far sides, stalls with goods and cloth awnings, barrels, baskets and jars, a packed earth street with pebbles",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   3,
+   4
+  ],
+  "steps": 9,
+  "init": "art/stage/clay/STREET.png",
+  "strength": 0.5,
+  "out": "art/factory/candidates/sets_p2"
+ },
+ {
+  "id": "TK_SET_SHRINE_P2",
+  "style": "stage3",
+  "prompt": "an ancestral shrine hall: a red lacquered altar with ancestral tablets and two candles in the far corner, red pillars, hanging red banners on the right wall, worn stone flagstone floor",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   3,
+   4
+  ],
+  "steps": 9,
+  "init": "art/stage/clay/SHRINE.png",
+  "strength": 0.5,
+  "out": "art/factory/candidates/sets_p2"
+ },
+ {
+  "id": "TK_SET_VILLAGE_P2",
+  "style": "stage3",
+  "prompt": "a farming village: mud-walled houses with thatched roofs, clay jars and baskets, a low wooden fence, a stone well, an old leafy tree behind the houses, a haystack, packed earth ground with grass tufts and pebbles",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   3,
+   4
+  ],
+  "steps": 9,
+  "init": "art/stage/clay/VILLAGE.png",
+  "strength": 0.5,
+  "out": "art/factory/candidates/sets_p2"
+ },
+ {
+  "id": "TK_SET_COURTYARD_P2",
+  "style": "stage3",
+  "prompt": "the inner courtyard of a Han dynasty government compound: red plastered walls with grey tiled copings, a large wooden gate in the far wall, a leafy tree, a weapon rack, worn grey stone paving with grass in the cracks",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   3,
+   4
+  ],
+  "steps": 9,
+  "init": "art/stage/clay/COURTYARD.png",
+  "strength": 0.5,
+  "out": "art/factory/candidates/sets_p2"
+ }
+]

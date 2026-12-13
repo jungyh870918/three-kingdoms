@@ -1,0 +1,17 @@
+[
+ {
+  "id": "TK_ACT5_B_LIJUE",
+  "style": "actor5_back",
+  "prompt": "Li Jue seen from behind, a brutal warlord of Liang province, wearing a brown cloth head wrap, dark iron scale armour with layered shoulder plates over a brown robe, brown trousers and boots, a sword at his hip",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   2,
+   3
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/B2_LIJUE.png",
+  "strength": 0.22,
+  "out": "art/factory/candidates/actor5"
+ }
+]

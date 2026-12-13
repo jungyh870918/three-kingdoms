@@ -1,0 +1,30 @@
+[
+ {
+  "id": "TK_HIRES_TEST_44",
+  "style": "stage4",
+  "prompt": "the audience hall of a Han dynasty palace: on the far left a raised three-step stone dais with a gilded throne under a carved lacquered canopy hung with silk, a tall folding screen painted with gold clouds behind the throne, massive red lacquered pillars on carved stone bases, heavy carved ceiling beams, hanging embroidered silk banners, tall bronze lamp stands with lit flames, a bronze incense burner with a thread of smoke, a long red carpet with a woven gold key-fret border across the polished dark stone floor, open lattice doors on the right with daylight falling in and a glimpse of palace roofs and misty sky",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   5
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/hires/THRONE_tile_test.png",
+  "strength": 0.44,
+  "out": "art/factory/candidates/pilot"
+ },
+ {
+  "id": "TK_HIRES_TEST_55",
+  "style": "stage4",
+  "prompt": "the audience hall of a Han dynasty palace: on the far left a raised three-step stone dais with a gilded throne under a carved lacquered canopy hung with silk, a tall folding screen painted with gold clouds behind the throne, massive red lacquered pillars on carved stone bases, heavy carved ceiling beams, hanging embroidered silk banners, tall bronze lamp stands with lit flames, a bronze incense burner with a thread of smoke, a long red carpet with a woven gold key-fret border across the polished dark stone floor, open lattice doors on the right with daylight falling in and a glimpse of palace roofs and misty sky",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   5
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/hires/THRONE_tile_test.png",
+  "strength": 0.55,
+  "out": "art/factory/candidates/pilot"
+ }
+]

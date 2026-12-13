@@ -1,0 +1,66 @@
+[
+ {
+  "id": "TK_BFLK_CHULSA",
+  "prompt": "A cinematic key-scene illustration for a premium historical strategy game set in the Three Kingdoms era of ancient China, painted in exactly the look of image 1 (take only its painting style, not its camera or contents): a pristine, polished, semi-realistic digital painting — clean smooth brushwork, crisp sharp detail, rich natural colours with deep blacks and bright highlights, faces painted with lifelike realism. Film-like composition with one strong focal point, real depth, atmosphere and dramatic light. Bright, clear exposure: every face and costume is well lit and easy to read, even at night, where warm firelight or moonlight falls full on the people. The reference people show only how each character looks: keep each one's face, beard, headwear, armour or robes and colours exactly, but pose and light them freshly for this scene. The moment Zhuge Liang (a calm slender strategist in his forties with a thin moustache and a small goatee, wearing a soft white cloth cap with a hanging tail, layered ivory-white robes with grey borders and long wide sleeves, a white crane-feather fan, as in image 2) presents his memorial before marching north. Low camera close behind Zhuge Liang, seen in three-quarter rear view so that his white cloth cap with its hanging tail and his white robes fill the foreground: he kneels on the polished dark stone floor of the great hall at Chengdu, both hands raising a rolled bamboo memorial scroll toward the throne. Far up a long flight of red-carpeted steps the young emperor Liu Shan (a plump soft-faced young emperor with a small goatee, wearing a flat black crown with strings of jade beads and dark imperial robes, as in image 3) sits on a golden throne under a canopy, leaning forward, deeply moved. Rows of ministers and armoured generals along both sides recede into tall shafts of morning light falling through high lattice windows, dust glittering in the beams. Solemn, resolute, grand. Clean image without any lettering, captions, seals or borders.",
+  "refs": [
+   "art/scene_sketch/ref/event018_stage.png",
+   "art/scene_sketch/ref/who/ZHUGELIANG.png",
+   "assets/art/portraits/유선.webp"
+  ],
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   1,
+   2
+  ],
+  "out": "art/factory/candidates/bflk2"
+ },
+ {
+  "id": "TK_BFLK_EUPCHAM",
+  "prompt": "A cinematic key-scene illustration for a premium historical strategy game set in the Three Kingdoms era of ancient China, painted in exactly the look of image 1 (take only its painting style, not its camera or contents): a pristine, polished, semi-realistic digital painting — clean smooth brushwork, crisp sharp detail, rich natural colours with deep blacks and bright highlights, faces painted with lifelike realism. Film-like composition with one strong focal point, real depth, atmosphere and dramatic light. Bright, clear exposure: every face and costume is well lit and easy to read, even at night, where warm firelight or moonlight falls full on the people. The reference people show only how each character looks: keep each one's face, beard, headwear, armour or robes and colours exactly, but pose and light them freshly for this scene. Zhuge Liang (a calm slender strategist in his forties with a thin moustache and a small goatee, wearing a soft white cloth cap with a hanging tail, layered ivory-white robes with grey borders and long wide sleeves, a white crane-feather fan, as in image 2) orders, in tears, the execution of his favourite officer Ma Su (a young officer with a smooth youthful face, a tall black official cap and a white robe, as in image 3). Inside the command tent lit by warm oil lamps: in the left foreground Zhuge Liang stands turned half away, lifting his wide white sleeve to his eyes, his feather fan lowered in the other hand. In the middle ground on the right, clearly lit, Ma Su kneels with his hands bound behind him between two armoured guards who are lifting him to lead him out through the open tent flap into the blue dusk; Ma Su looks back over his shoulder toward Zhuge Liang. Grim generals stand with bowed heads along the tent wall. Heartbreaking, quiet. Clean image without any lettering, captions, seals or borders.",
+  "refs": [
+   "art/scene_sketch/ref/event018_stage.png",
+   "art/scene_sketch/ref/who/ZHUGELIANG.png",
+   "assets/art/portraits/마속.webp"
+  ],
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   1,
+   2
+  ],
+  "out": "art/factory/candidates/bflk2"
+ },
+ {
+  "id": "TK_BFLK_SAMGO",
+  "prompt": "A cinematic key-scene illustration for a premium historical strategy game set in the Three Kingdoms era of ancient China, painted in exactly the look of image 1 (take only its painting style, not its camera or contents): a pristine, polished, semi-realistic digital painting — clean smooth brushwork, crisp sharp detail, rich natural colours with deep blacks and bright highlights, faces painted with lifelike realism. Film-like composition with one strong focal point, real depth, atmosphere and dramatic light. Bright, clear exposure: every face and costume is well lit and easy to read, even at night, where warm firelight or moonlight falls full on the people. The reference people show only how each character looks: keep each one's face, beard, headwear, armour or robes and colours exactly, but pose and light them freshly for this scene. Liu Bei's third visit to the thatched cottage, on a bright snowy morning. Wide cinematic shot from a low angle at the side, big snowflakes drifting: Liu Bei (a kind dignified man with long earlobes and a neat short black beard, wearing an ochre-gold brocade robe, as in image 2) stands humbly at the foot of the cottage's stone steps in the bamboo grove, hands clasped in a respectful bow, snow settling on his shoulders. A few steps behind him Guan Yu (a towering general with a deep red face and a very long flowing black beard, wearing a dark green headscarf and a green robe over dark scale armour, holding a crescent-bladed glaive, as in image 3) waits calmly, and Zhang Fei (a burly fierce general with round glaring eyes and a thick bristling black beard, wearing a dark iron helmet and black scale armour, holding a long serpent-bladed spear, as in image 4), scowling and impatient, grips his spear. Through the half-open wicker door warm golden lamplight spills onto the snow, where a young servant boy peers out. Soft bright white snow light, the warm doorway glowing. Patient, reverent. Clean image without any lettering, captions, seals or borders.",
+  "refs": [
+   "art/scene_sketch/ref/event018_stage.png",
+   "art/scene_sketch/ref/who/LIUBEI.png",
+   "art/scene_sketch/ref/who/GUANYU.png",
+   "art/scene_sketch/ref/who/ZHANGFEI.png"
+  ],
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   1,
+   2
+  ],
+  "out": "art/factory/candidates/bflk2"
+ },
+ {
+  "id": "TK_BFLK_JANGPAN",
+  "prompt": "A cinematic key-scene illustration for a premium historical strategy game set in the Three Kingdoms era of ancient China, painted in exactly the look of image 1 (take only its painting style, not its camera or contents): a pristine, polished, semi-realistic digital painting — clean smooth brushwork, crisp sharp detail, rich natural colours with deep blacks and bright highlights, faces painted with lifelike realism. Film-like composition with one strong focal point, real depth, atmosphere and dramatic light. Bright, clear exposure: every face and costume is well lit and easy to read, even at night, where warm firelight or moonlight falls full on the people. The reference people show only how each character looks: keep each one's face, beard, headwear, armour or robes and colours exactly, but pose and light them freshly for this scene. Zhao Yun's lone breakthrough at Changban. Dynamic low-angle action shot: Zhao Yun (a young handsome clean-shaven general, wearing a silver helmet with a white plume, bright silver scale armour, a white scarf and a white cloak, holding a long spear, as in image 2) on a rearing white horse bursts straight toward the viewer through a wall of enemy cavalry, the swaddled infant prince bound to his chest in a cloth sling, his spear sweeping an enemy rider out of the saddle. Enemy horsemen in dark iron armour under plain black cloth banners close in from both sides, spears and halberds thrusting at him. Churned dust, broken spears; bright afternoon sunlight blazing through the dust behind him. Heroic, furious motion. Clean image without any lettering, captions, seals or borders.",
+  "refs": [
+   "art/scene_sketch/ref/event018_stage.png",
+   "art/scene_sketch/ref/who/ZHAOYUN.png"
+  ],
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   1,
+   2
+  ],
+  "out": "art/factory/candidates/bflk2"
+ }
+]

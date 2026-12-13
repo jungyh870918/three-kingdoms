@@ -1,0 +1,92 @@
+[
+ {
+  "id": "TK_STAGE3_COUNCIL_P35",
+  "style": "stage3",
+  "prompt": "a council chamber in a Han dynasty official residence at night: tall dark wooden bookshelves stacked with bamboo scrolls and lacquer boxes along the left wall, a paper lattice window glowing with moonlight, a red lacquered pillar in the far corner, a large folding screen painted with a misty ink landscape against the right wall, a carved cabinet, a bronze candle stand with lit candles, a large dull red patterned carpet with a gold border on the polished dark wooden floor",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/stage/clay/COUNCIL.png",
+  "strength": 0.35,
+  "out": "art/factory/candidates/stage3_pilot"
+ },
+ {
+  "id": "TK_STAGE3_COUNCIL_P50",
+  "style": "stage3",
+  "prompt": "a council chamber in a Han dynasty official residence at night: tall dark wooden bookshelves stacked with bamboo scrolls and lacquer boxes along the left wall, a paper lattice window glowing with moonlight, a red lacquered pillar in the far corner, a large folding screen painted with a misty ink landscape against the right wall, a carved cabinet, a bronze candle stand with lit candles, a large dull red patterned carpet with a gold border on the polished dark wooden floor",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/stage/clay/COUNCIL.png",
+  "strength": 0.5,
+  "out": "art/factory/candidates/stage3_pilot"
+ },
+ {
+  "id": "TK_PROP3_MAP_TABLE",
+  "style": "prop3",
+  "prompt": "a long low dark lacquered wooden table with carved legs, a large painted military map on silk spread on top, rolled bamboo scrolls, a small bronze candle holder and an ink stone",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/stage/clay/prop_MAP_TABLE.png",
+  "strength": 0.4,
+  "out": "art/factory/candidates/stage3_pilot"
+ },
+ {
+  "id": "TK_ACTOR3_ZHUGELIANG_F",
+  "style": "actor3",
+  "prompt": "Zhuge Liang, a slender calm strategist in his late twenties with a thin moustache and small goatee, wearing a soft white cloth headscarf whose ends hang behind, a layered white robe with grey trim, holding a white crane-feather fan, body turned three-quarters toward the lower left of the frame, facing the viewer's left, standing at ease",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/stage3_pilot"
+ },
+ {
+  "id": "TK_ACTOR3_LIUBEI_B",
+  "style": "actor3",
+  "prompt": "Liu Bei, a dignified lord in his forties, wearing a flat-topped black ceremonial crown with short strings of jade beads hanging front and back, and an ochre-gold brocade robe with a dark sash and wide sleeves, seen from behind in a three-quarter rear view, body turned away toward the upper right of the frame, the back of the robe and the side of the face visible, standing at ease",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/stage3_pilot"
+ },
+ {
+  "id": "TK_FIG3_GUARD_SPEAR_F",
+  "style": "actor3",
+  "prompt": "a Han dynasty soldier in a padded brown coat and dark lamellar vest with a plain iron helmet, holding a tall spear upright, body turned three-quarters toward the lower left of the frame, facing the viewer's left, standing at ease",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/stage3_pilot"
+ },
+ {
+  "id": "TK_SCENE3_SAMGO",
+  "style": "scene3",
+  "prompt": "Liu Bei, Guan Yu and Zhang Fei stand bundled against the cold at the wicker gate of a snow-covered thatched cottage in a bamboo grove at Longzhong, a servant boy bowing at the gate as snow drifts over the bamboo. Liu Bei in an ochre robe with a black crown in front, long-bearded red-faced Guan Yu in a green robe and headscarf, burly black-bearded Zhang Fei in dark armour behind him.",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/stage3_pilot"
+ }
+]

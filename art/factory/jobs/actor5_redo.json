@@ -1,0 +1,142 @@
+[
+ {
+  "id": "TK_ACT5_R_GEN_LADY_22",
+  "style": "actor5_back",
+  "prompt": "a Han dynasty noble lady seen from directly behind, we see the back of her head with her black hair swept up into an elegant high bun with a gold hairpin and the nape of her neck, wearing a layered pale rose pink silk robe with long trailing sleeves and a pink train",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/B3_GEN_LADY.png",
+  "strength": 0.22,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_R_MAID_22",
+  "style": "actor5_back",
+  "prompt": "a young Han dynasty palace maid seen from behind, her black hair gathered in a neat bun at the back of her head with a hairpin, wearing a pale sage green robe with red-orange ribbons and a cream skirt, holding a black lacquer tray with a wine jar and cups",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/B2_MAID.png",
+  "strength": 0.22,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_R_MAID_33",
+  "style": "actor5_back",
+  "prompt": "a young Han dynasty palace maid seen from behind, her black hair gathered in a neat bun at the back of her head with a hairpin, wearing a pale sage green robe with red-orange ribbons and a cream skirt, holding a black lacquer tray with a wine jar and cups",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1,
+   2
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/B2_MAID.png",
+  "strength": 0.33,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_R_MESSENGER_22",
+  "style": "actor5_back",
+  "prompt": "a young messenger seen from behind, with a brown cloth headband tied at the back of his head, wearing a short thigh-length brown tunic with a dark sash over loose dark grey trousers, the lower legs bound with leg wraps, straw sandals",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   3,
+   4
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/B2_MESSENGER.png",
+  "strength": 0.22,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_R_MESSENGER_33",
+  "style": "actor5_back",
+  "prompt": "a young messenger seen from behind, with a brown cloth headband tied at the back of his head, wearing a short thigh-length brown tunic with a dark sash over loose dark grey trousers, the lower legs bound with leg wraps, straw sandals",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1,
+   2
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/B2_MESSENGER.png",
+  "strength": 0.33,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_R_PEASANT_22",
+  "style": "actor5_back",
+  "prompt": "a Han dynasty peasant man seen from behind, wearing a wide conical straw hat, a short patched blue-grey hemp tunic with cream sleeves and a brown belt, loose dark trousers and leg wraps, holding a hoe",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   3,
+   4
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/B2_PEASANT.png",
+  "strength": 0.22,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_R_PEASANT_33",
+  "style": "actor5_back",
+  "prompt": "a Han dynasty peasant man seen from behind, wearing a wide conical straw hat, a short patched blue-grey hemp tunic with cream sleeves and a brown belt, loose dark trousers and leg wraps, holding a hoe",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1,
+   2
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/B2_PEASANT.png",
+  "strength": 0.33,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_R_GEN_ELDER_22",
+  "style": "actor5_back",
+  "prompt": "an elderly Han dynasty minister seen from behind, white hair under a black official cap, wearing a muted olive green robe with patterned borders and wide sleeves, slightly stooped",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/B3_GEN_ELDER.png",
+  "strength": 0.22,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_R_VILLAGE_ELDER_22",
+  "style": "actor5_back",
+  "prompt": "an old village elder seen from behind, white hair tied in a small topknot, wearing a plain grey-brown hemp robe tied with a rope belt over loose trousers, leaning on a gnarled wooden staff",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/B3_VILLAGE_ELDER.png",
+  "strength": 0.22,
+  "out": "art/factory/candidates/actor5"
+ }
+]

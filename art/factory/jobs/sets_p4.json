@@ -1,0 +1,47 @@
+[
+ {
+  "id": "TK_SET_BANQUET_P4",
+  "style": "stage3",
+  "prompt": "a banquet hall of a Han dynasty noble house: a row of low red lacquered tables with silk cushions lined up against the left wall only, a large painted folding screen against the far wall, red pillars, tall bronze lamps, polished light wooden floor; the middle of the hall is an open empty patterned rug with no tables on it",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   7,
+   8
+  ],
+  "steps": 9,
+  "init": "art/stage/clay/BANQUET.png",
+  "strength": 0.55,
+  "out": "art/factory/candidates/sets_p4"
+ },
+ {
+  "id": "TK_SET_THRONE_P4",
+  "style": "stage3",
+  "prompt": "the great audience hall of a Han dynasty palace: in the far left corner a raised three-step stone dais holding a gilded throne under a lacquered canopy, a tall red and gold folding screen against the right wall, massive red lacquered pillars on carved stone bases at the edges of the hall, a long red carpet across the open polished stone floor, tall bronze lamps with flames, hanging silk banners",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   7,
+   8
+  ],
+  "steps": 9,
+  "init": "art/stage/clay/THRONE.png",
+  "strength": 0.6,
+  "out": "art/factory/candidates/sets_p4"
+ },
+ {
+  "id": "TK_SET_WALL_P4",
+  "style": "stage3",
+  "prompt": "the top of a Han dynasty city wall: a wide open stone walkway of worn grey paving slabs, crenellated battlements along the far edge, a wooden gate tower with a dark tiled roof and an empty doorway in the far corner, the walkway clear and empty",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   7,
+   8
+  ],
+  "steps": 9,
+  "init": "art/stage/clay/WALL.png",
+  "strength": 0.55,
+  "out": "art/factory/candidates/sets_p4"
+ }
+]

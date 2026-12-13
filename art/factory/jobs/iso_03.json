@@ -1,0 +1,54 @@
+[
+ {
+  "id": "TK_ISO_HOUSES_B",
+  "style": "iso",
+  "prompt": "a Han dynasty courtyard house enclosed by a low rammed earth wall with a small roofed gateway, two grey tiled halls inside the wall, compact",
+  "w": 1024,
+  "h": 768,
+  "seeds": [
+   71,
+   72
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/iso"
+ },
+ {
+  "id": "TK_ISO_HOUSES_C",
+  "style": "iso",
+  "prompt": "a row of three Han dynasty shop houses side by side under grey tiled roofs, open wooden shop fronts with cloth awnings, clay jars and baskets by the doors, compact",
+  "w": 1024,
+  "h": 768,
+  "seeds": [
+   71,
+   72
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/iso"
+ },
+ {
+  "id": "TK_ISO_HOUSES_D",
+  "style": "iso",
+  "prompt": "a two-storey Han dynasty town hall with a hipped dark tiled roof and a wooden gallery on the upper floor, beside a small single-storey tiled house, compact",
+  "w": 1024,
+  "h": 768,
+  "seeds": [
+   71,
+   72
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/iso"
+ },
+ {
+  "id": "TK_ISO_HOUSES_E",
+  "style": "iso",
+  "prompt": "a Han dynasty granary yard: two round granaries with conical grey tiled roofs beside a long storehouse with a grey tiled roof, compact",
+  "w": 1024,
+  "h": 768,
+  "seeds": [
+   71,
+   72
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/iso"
+ }
+]

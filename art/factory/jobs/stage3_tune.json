@@ -1,0 +1,58 @@
+[
+ {
+  "id": "TK_STAGE3_COUNCIL_T28",
+  "style": "stage3",
+  "prompt": "a council chamber in a Han dynasty official residence at night: tall dark wooden bookshelves stacked with bamboo scrolls and lacquer boxes along the left wall, a paper lattice window glowing with moonlight, a red lacquered pillar in the far corner, a large folding screen painted with a misty ink landscape against the right wall, a carved cabinet, a bronze candle stand with lit candles, a large dull red patterned carpet with a gold border on the polished dark wooden floor",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/stage/clay/COUNCIL.png",
+  "strength": 0.28,
+  "out": "art/factory/candidates/stage3_tune"
+ },
+ {
+  "id": "TK_STAGE3_COUNCIL_T40",
+  "style": "stage3",
+  "prompt": "a council chamber in a Han dynasty official residence at night: tall dark wooden bookshelves stacked with bamboo scrolls and lacquer boxes along the left wall, a paper lattice window glowing with moonlight, a red lacquered pillar in the far corner, a large folding screen painted with a misty ink landscape against the right wall, a carved cabinet, a bronze candle stand with lit candles, a large dull red patterned carpet with a gold border on the polished dark wooden floor",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/stage/clay/COUNCIL.png",
+  "strength": 0.4,
+  "out": "art/factory/candidates/stage3_tune"
+ },
+ {
+  "id": "TK_STAGE3_COUNCIL_R45",
+  "style": "stage3",
+  "prompt": "a council chamber in a Han dynasty official residence at night: tall dark wooden bookshelves stacked with bamboo scrolls and lacquer boxes along the left wall, a paper lattice window glowing with moonlight, a red lacquered pillar in the far corner, a large folding screen painted with a misty ink landscape against the right wall, a carved cabinet, a bronze candle stand with lit candles, a large dull red patterned carpet with a gold border on the polished dark wooden floor",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   2
+  ],
+  "steps": 9,
+  "init": "art/factory/candidates/stage3_pilot/TK_STAGE3_COUNCIL_P50__s1.png",
+  "strength": 0.45,
+  "out": "art/factory/candidates/stage3_tune"
+ },
+ {
+  "id": "TK_PROP3_MAP_TABLE_T35",
+  "style": "prop3",
+  "prompt": "a long low dark lacquered wooden table with carved legs, a large painted military map on silk spread on top, rolled bamboo scrolls, a small bronze candle holder and an ink stone",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/stage/clay/prop_MAP_TABLE.png",
+  "strength": 0.35,
+  "out": "art/factory/candidates/stage3_tune"
+ }
+]

@@ -1,122 +1,171 @@
 [
  {
-  "id": "TK_MAP_TEX_LAND_101",
-  "style": "texture",
-  "prompt": "painted land surface for an antique map seen from above, soft layered washes of ochre, sage green and warm umber on aged paper, gentle mottled brush texture, very subtle, low contrast",
+  "id": "TK_RELIEF_PEAK_SNOW_101",
+  "style": "relief",
+  "prompt": "a single tall mountain peak with a snow-capped summit and blue-grey rock faces, dark green conifers on its lower slopes, broad base",
+  "w": 768,
+  "h": 1024,
+  "seeds": [
+   91,
+   92
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/relief"
+ },
+ {
+  "id": "TK_RELIEF_RIDGE_101",
+  "style": "relief",
+  "prompt": "a short mountain ridge of four sharp grey-green rocky peaks in a row, dark conifers on the slopes, broad base",
+  "w": 1024,
+  "h": 768,
+  "seeds": [
+   91,
+   92
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/relief"
+ },
+ {
+  "id": "TK_RELIEF_HILL_GREEN_101",
+  "style": "relief",
+  "prompt": "a low rounded green hill covered in grass with a few small trees on it",
+  "w": 1024,
+  "h": 768,
+  "seeds": [
+   91,
+   92
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/relief"
+ },
+ {
+  "id": "TK_RELIEF_HILL_OCHRE_101",
+  "style": "relief",
+  "prompt": "a low eroded ochre-yellow loess hill with gullies and sparse dry grass",
+  "w": 1024,
+  "h": 768,
+  "seeds": [
+   91,
+   92
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/relief"
+ },
+ {
+  "id": "TK_RELIEF_ROCK_RED_101",
+  "style": "relief",
+  "prompt": "a craggy reddish-brown sandstone mountain with steep cliffs and a few pines, broad base",
   "w": 1024,
   "h": 1024,
   "seeds": [
-   31,
-   32
+   91,
+   92
   ],
   "steps": 9,
-  "out": "art/factory/candidates/map"
+  "out": "art/factory/candidates/relief"
  },
  {
-  "id": "TK_MAP_TEX_SEA_101",
-  "style": "texture",
-  "prompt": "painted sea surface for an antique map seen from above, muted grey-teal washes with fine horizontal brush strokes and faint stylised wave ripples, low contrast",
+  "id": "TK_RELIEF_KARST_101",
+  "style": "relief",
+  "prompt": "three tall narrow limestone karst pinnacles covered in lush green vegetation, broad base",
+  "w": 768,
+  "h": 1024,
+  "seeds": [
+   91,
+   92
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/relief"
+ },
+ {
+  "id": "TK_RELIEF_FOREST_PINE_101",
+  "style": "relief",
+  "prompt": "a dense round clump of many dark green conifer trees",
+  "w": 1024,
+  "h": 768,
+  "seeds": [
+   91,
+   92
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/relief"
+ },
+ {
+  "id": "TK_RELIEF_FOREST_BROAD_101",
+  "style": "relief",
+  "prompt": "a dense round clump of lush green broadleaf trees",
+  "w": 1024,
+  "h": 768,
+  "seeds": [
+   91,
+   92
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/relief"
+ },
+ {
+  "id": "TK_RELIEF_BAMBOO_101",
+  "style": "relief",
+  "prompt": "a dense clump of tall green bamboo",
+  "w": 768,
+  "h": 768,
+  "seeds": [
+   91,
+   92
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/relief"
+ },
+ {
+  "id": "TK_RELIEF_HAMLET_101",
+  "style": "relief",
+  "prompt": "a tiny farming hamlet of three thatched farmhouses with small vegetable plots and a tree",
+  "w": 1024,
+  "h": 768,
+  "seeds": [
+   91,
+   92
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/relief"
+ },
+ {
+  "id": "TK_MAP_GROUND_MEADOW_101",
+  "style": "mapground",
+  "prompt": "lush green meadow and grassland with darker green patches of shrubs and lighter yellow-green clearings, varied",
   "w": 1024,
   "h": 1024,
   "seeds": [
-   31,
-   32
+   91,
+   92
   ],
   "steps": 9,
-  "out": "art/factory/candidates/map"
+  "out": "art/factory/candidates/mapground"
  },
  {
-  "id": "TK_MAP_MTN_RANGE_101",
-  "style": "mapsprite",
-  "prompt": "a long ridge of steep rocky mountain peaks with pale summits and blue-grey shadowed valleys, wide horizontal mountain range",
-  "w": 1344,
-  "h": 768,
-  "seeds": [
-   41,
-   42,
-   43
-  ],
-  "steps": 9,
-  "out": "art/factory/candidates/map/sprites"
- },
- {
-  "id": "TK_MAP_MTN_PEAKS_101",
-  "style": "mapsprite",
-  "prompt": "a tight cluster of three tall jagged mountain peaks with small pine trees clinging to the slopes",
-  "w": 768,
-  "h": 768,
-  "seeds": [
-   41,
-   42,
-   43
-  ],
-  "steps": 9,
-  "out": "art/factory/candidates/map/sprites"
- },
- {
-  "id": "TK_MAP_MTN_HILLS_101",
-  "style": "mapsprite",
-  "prompt": "a low group of rounded olive-brown hills with a few small trees",
-  "w": 1024,
-  "h": 640,
-  "seeds": [
-   41,
-   42,
-   43
-  ],
-  "steps": 9,
-  "out": "art/factory/candidates/map/sprites"
- },
- {
-  "id": "TK_MAP_CITY_L_101",
-  "style": "mapsprite",
-  "prompt": "a large walled Han dynasty city, square rammed-earth walls with crenellations, a two-storey gate tower with dark grey tiled roof at the front, many small tiled roofs inside the walls",
+  "id": "TK_MAP_GROUND_LOESS_101",
+  "style": "mapground",
+  "prompt": "dry ochre-yellow loess plain with sparse olive grass, dusty patches and faint erosion lines",
   "w": 1024,
   "h": 1024,
   "seeds": [
-   51,
-   52
+   91,
+   92
   ],
   "steps": 9,
-  "out": "art/factory/candidates/map/sprites"
+  "out": "art/factory/candidates/mapground"
  },
  {
-  "id": "TK_MAP_CITY_M_101",
-  "style": "mapsprite",
-  "prompt": "a medium walled town with earthen walls and a single gate tower with dark tiled roof, a few tiled roofs inside",
-  "w": 768,
-  "h": 768,
+  "id": "TK_MAP_GROUND_FARM_101",
+  "style": "mapground",
+  "prompt": "patchwork of small irregular farm fields in green, yellow and brown with thin earthen paths between them",
+  "w": 1024,
+  "h": 1024,
   "seeds": [
-   51,
-   52
+   91,
+   92
   ],
   "steps": 9,
-  "out": "art/factory/candidates/map/sprites"
- },
- {
-  "id": "TK_MAP_CITY_S_101",
-  "style": "mapsprite",
-  "prompt": "a small fortified frontier outpost with a wooden watchtower and a low earthen wall",
-  "w": 768,
-  "h": 768,
-  "seeds": [
-   51,
-   52
-  ],
-  "steps": 9,
-  "out": "art/factory/candidates/map/sprites"
- },
- {
-  "id": "TK_MAP_FOREST_101",
-  "style": "mapsprite",
-  "prompt": "a small dense cluster of dark green pine trees",
-  "w": 768,
-  "h": 768,
-  "seeds": [
-   41,
-   42
-  ],
-  "steps": 9,
-  "out": "art/factory/candidates/map/sprites"
+  "out": "art/factory/candidates/mapground"
  }
 ]

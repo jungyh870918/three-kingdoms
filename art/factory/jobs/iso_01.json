@@ -1,0 +1,288 @@
+[
+ {
+  "id": "TK_ISO_GROUND_GRASS_101",
+  "style": "ground",
+  "prompt": "grassland: short green-olive grass with worn trampled dirt patches, small pebbles and tufts of dry grass, subtle variation",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   71,
+   72
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/iso"
+ },
+ {
+  "id": "TK_ISO_GROUND_FOREST_101",
+  "style": "ground",
+  "prompt": "forest floor: dark green moss, fallen pine needles, ferns, small roots and leaf litter in deep shade",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   71,
+   72
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/iso"
+ },
+ {
+  "id": "TK_ISO_GROUND_ROCK_101",
+  "style": "ground",
+  "prompt": "rocky highland ground: grey-brown rock slabs, gravel and scree with sparse dry grass between the stones",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   71,
+   72
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/iso"
+ },
+ {
+  "id": "TK_ISO_GROUND_WATER_101",
+  "style": "ground",
+  "prompt": "river water: murky green-blue water with soft ripples and faint light reflections, slightly darker in the middle",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   71,
+   72
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/iso"
+ },
+ {
+  "id": "TK_ISO_GROUND_PAVING_101",
+  "style": "ground",
+  "prompt": "old stone paved courtyard: worn grey flagstones of uneven sizes with moss and dirt in the joints",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   71,
+   72
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/iso"
+ },
+ {
+  "id": "TK_ISO_TREE_PINE_101",
+  "style": "iso",
+  "prompt": "a clump of three tall Chinese pine trees with dark green layered needle canopies and reddish trunks, roots and a little grass at the base",
+  "w": 768,
+  "h": 1024,
+  "seeds": [
+   71,
+   72
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/iso"
+ },
+ {
+  "id": "TK_ISO_TREE_BROAD_101",
+  "style": "iso",
+  "prompt": "a clump of two broadleaf elm trees with dense rounded olive-green canopies and short trunks, shrubs at the base",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   71,
+   72
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/iso"
+ },
+ {
+  "id": "TK_ISO_HILL_101",
+  "style": "iso",
+  "prompt": "a low rocky hill: grey-brown boulders and layered rock ledges with grass tufts and a small shrub, wide and low",
+  "w": 1024,
+  "h": 768,
+  "seeds": [
+   71,
+   72
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/iso"
+ },
+ {
+  "id": "TK_ISO_CRAG_101",
+  "style": "iso",
+  "prompt": "a tall jagged limestone crag with steep grey rock faces, a few twisted pines clinging to it, wide base",
+  "w": 768,
+  "h": 1024,
+  "seeds": [
+   71,
+   72
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/iso"
+ },
+ {
+  "id": "TK_ISO_GATE_101",
+  "style": "iso",
+  "prompt": "a Han dynasty city gate: a massive grey brick gate base with one arched gateway and battlements, topped by a two-storey wooden gate tower with dark grey tiled hip roof and red columns, the gate seen from the front-left corner",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   71,
+   72
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/iso"
+ },
+ {
+  "id": "TK_ISO_TOWER_101",
+  "style": "iso",
+  "prompt": "a square corner watchtower of a Han dynasty city wall: tall grey brick base with battlements and a small wooden pavilion with a dark tiled roof on top",
+  "w": 768,
+  "h": 1024,
+  "seeds": [
+   71,
+   72
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/iso"
+ },
+ {
+  "id": "TK_ISO_HOUSES_101",
+  "style": "iso",
+  "prompt": "a cluster of three Han dynasty town houses with grey tiled gable roofs, rammed earth walls and a small courtyard, compact",
+  "w": 1024,
+  "h": 768,
+  "seeds": [
+   71,
+   72
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/iso"
+ },
+ {
+  "id": "TK_ISO_CAMP_101",
+  "style": "iso",
+  "prompt": "a small army field camp: two canvas tents, a weapon rack with spears, a few supply crates and a smouldering campfire",
+  "w": 1024,
+  "h": 768,
+  "seeds": [
+   71,
+   72
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/iso"
+ },
+ {
+  "id": "TK_ISO_WALLFACE_101",
+  "style": "texture",
+  "prompt": "flat frontal orthographic elevation of a long straight section of an ancient Chinese city wall: grey fired brick facing with weathered mortar over rammed earth, a row of square battlements with crenels along the whole top edge, moss and dirt stains at the base, the wall fills the whole frame from left to right edge, viewed straight on",
+  "w": 1344,
+  "h": 448,
+  "seeds": [
+   71,
+   72
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/iso"
+ },
+ {
+  "id": "TK_UNIT_SPEAR_F_101",
+  "style": "unit",
+  "prompt": "a Han dynasty infantryman in brown padded armour and a conical iron helmet holding a long spear upright and a small rectangular wooden shield, standing, body turned three-quarter toward the lower left of the frame",
+  "w": 768,
+  "h": 1024,
+  "seeds": [
+   71,
+   72
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/unit"
+ },
+ {
+  "id": "TK_UNIT_SPEAR_B_101",
+  "style": "unit",
+  "prompt": "a Han dynasty infantryman in brown padded armour and a conical iron helmet holding a long spear upright and a small rectangular wooden shield on his back arm, seen from behind, walking away from the viewer toward the upper right of the frame, his back and shoulder visible",
+  "w": 768,
+  "h": 1024,
+  "seeds": [
+   71,
+   72
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/unit"
+ },
+ {
+  "id": "TK_UNIT_BOW_F_101",
+  "style": "unit",
+  "prompt": "a Han dynasty archer in light leather armour and a cloth cap holding a long recurved bow with a quiver of arrows at his hip, standing, body turned three-quarter toward the lower left of the frame",
+  "w": 768,
+  "h": 1024,
+  "seeds": [
+   71,
+   72
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/unit"
+ },
+ {
+  "id": "TK_UNIT_BOW_B_101",
+  "style": "unit",
+  "prompt": "a Han dynasty archer in light leather armour and a cloth cap holding a long recurved bow, quiver of arrows on his back, seen from behind, walking away from the viewer toward the upper right of the frame",
+  "w": 768,
+  "h": 1024,
+  "seeds": [
+   71,
+   72
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/unit"
+ },
+ {
+  "id": "TK_UNIT_XBOW_F_101",
+  "style": "unit",
+  "prompt": "a Han dynasty crossbowman in dark lamellar armour and iron helmet holding a heavy wooden crossbow at the ready, standing, body turned three-quarter toward the lower left of the frame",
+  "w": 768,
+  "h": 1024,
+  "seeds": [
+   71,
+   72
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/unit"
+ },
+ {
+  "id": "TK_UNIT_XBOW_B_101",
+  "style": "unit",
+  "prompt": "a Han dynasty crossbowman in dark lamellar armour and iron helmet carrying a heavy wooden crossbow, seen from behind, walking away from the viewer toward the upper right of the frame",
+  "w": 768,
+  "h": 1024,
+  "seeds": [
+   71,
+   72
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/unit"
+ },
+ {
+  "id": "TK_UNIT_CAV_F_101",
+  "style": "unit",
+  "prompt": "a Han dynasty cavalryman in lamellar armour and iron helmet riding a brown war horse and holding a long lance, the horse walking toward the lower left of the frame, whole horse and rider inside the frame",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   71,
+   72
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/unit"
+ },
+ {
+  "id": "TK_UNIT_CAV_B_101",
+  "style": "unit",
+  "prompt": "a Han dynasty cavalryman in lamellar armour and iron helmet riding a brown war horse and holding a long lance, seen from behind, the horse walking away from the viewer toward the upper right of the frame, whole horse and rider inside the frame",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   71,
+   72
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/unit"
+ }
+]

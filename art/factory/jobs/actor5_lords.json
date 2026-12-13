@@ -1,0 +1,870 @@
+[
+ {
+  "id": "TK_ACT5_F_GONGSUNZAN",
+  "style": "actor5",
+  "prompt": "Gongsun Zan, a stern handsome warrior lord in his thirties with a short black beard and moustache, wearing a steel helmet with cheek guards, polished silver-grey scale armour, a white silk scarf at the neck and a white cloak, a sword at his hip, body turned three-quarters toward the right",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/F_GONGSUNZAN.png",
+  "strength": 0.66,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_B_GONGSUNZAN",
+  "style": "actor5_back",
+  "prompt": "Gongsun Zan seen from behind, a stern handsome warrior lord in his thirties, wearing a steel helmet with cheek guards, polished silver-grey scale armour, a white silk scarf at the neck and a white cloak, a sword at his hip",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/B2_GONGSUNZAN.png",
+  "strength": 0.22,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_F_LIUZHANG",
+  "style": "actor5",
+  "prompt": "Liu Zhang, a plump soft-faced lord with a round face, a thin moustache and a small goatee, wearing a flat-topped black mian crown with strings of jade beads and a teal green brocade robe with gold patterned trim, body turned three-quarters toward the right",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/F_LIUZHANG.png",
+  "strength": 0.66,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_B_LIUZHANG",
+  "style": "actor5_back",
+  "prompt": "Liu Zhang seen from behind, a plump soft-faced lord, wearing a flat-topped black mian crown with strings of jade beads and a teal green brocade robe with gold patterned trim",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/B2_LIUZHANG.png",
+  "strength": 0.22,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_F_ZHANGLU",
+  "style": "actor5",
+  "prompt": "Zhang Lu, a lean Daoist master with a long thin greying beard and calm narrow eyes, wearing a tall black Daoist cap and a mustard-yellow robe with a dark collar and wide sleeves, body turned three-quarters toward the right",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/F_ZHANGLU.png",
+  "strength": 0.66,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_B_ZHANGLU",
+  "style": "actor5_back",
+  "prompt": "Zhang Lu seen from behind, a lean Daoist master, wearing a tall black Daoist cap and a mustard-yellow robe with a dark collar and wide sleeves",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/B2_ZHANGLU.png",
+  "strength": 0.22,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_F_MATENG",
+  "style": "actor5",
+  "prompt": "Ma Teng, a tall weathered old warrior lord of the western frontier with a long white beard and a hawk nose, wearing a dark iron helmet with a neck guard, dark iron scale armour over a brown robe and a pale grey cloth scarf at the neck, a sword at his hip, body turned three-quarters toward the right",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/F_MATENG.png",
+  "strength": 0.66,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_B_MATENG",
+  "style": "actor5_back",
+  "prompt": "Ma Teng seen from behind, a tall weathered old warrior lord of the western frontier, wearing a dark iron helmet with a neck guard, dark iron scale armour over a brown robe and a pale grey cloth scarf at the neck, a sword at his hip",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/B2_MATENG.png",
+  "strength": 0.22,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_F_LIUBIAO",
+  "style": "actor5",
+  "prompt": "Liu Biao, a dignified elderly scholar-lord with a long white beard and a gentle refined face, wearing a flat-topped black mian crown with strings of jade beads and a dark green brocade robe with gold trim, body turned three-quarters toward the right",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/F_LIUBIAO.png",
+  "strength": 0.66,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_B_LIUBIAO",
+  "style": "actor5_back",
+  "prompt": "Liu Biao seen from behind, a dignified elderly scholar-lord, wearing a flat-topped black mian crown with strings of jade beads and a dark green brocade robe with gold trim",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/B2_LIUBIAO.png",
+  "strength": 0.22,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_F_YUANSHU",
+  "style": "actor5",
+  "prompt": "Yuan Shu, an arrogant heavy-set lord with a fleshy face, a black moustache and a short black beard, wearing a flat-topped black mian crown with strings of jade beads and a lavish golden-yellow brocade robe with a red inner collar, body turned three-quarters toward the right",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/F_YUANSHU.png",
+  "strength": 0.66,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_B_YUANSHU",
+  "style": "actor5_back",
+  "prompt": "Yuan Shu seen from behind, an arrogant heavy-set lord, wearing a flat-topped black mian crown with strings of jade beads and a lavish golden-yellow brocade robe with a red inner collar",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/B2_YUANSHU.png",
+  "strength": 0.22,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_F_SHIXIE",
+  "style": "actor5",
+  "prompt": "Shi Xie, a kindly elderly governor of the far south with a long white beard, wearing a tall black official cap and a teal blue-green robe with a black collar, hands folded, body turned three-quarters toward the right",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/F_SHIXIE.png",
+  "strength": 0.66,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_B_SHIXIE",
+  "style": "actor5_back",
+  "prompt": "Shi Xie seen from behind, a kindly elderly governor of the far south, wearing a tall black official cap and a teal blue-green robe with a black collar, hands folded",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/B2_SHIXIE.png",
+  "strength": 0.22,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_F_GONGSUNKANG",
+  "style": "actor5",
+  "prompt": "Gongsun Kang, a rugged northeastern warlord with a black moustache and a short black beard, wearing a round fur-trimmed cap with a bronze top and a heavy brown fur mantle over dark lamellar armour, body turned three-quarters toward the right",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/F_GONGSUNKANG.png",
+  "strength": 0.66,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_B_GONGSUNKANG",
+  "style": "actor5_back",
+  "prompt": "Gongsun Kang seen from behind, a rugged northeastern warlord, wearing a round fur-trimmed cap with a bronze top and a heavy brown fur mantle over dark lamellar armour",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/B2_GONGSUNKANG.png",
+  "strength": 0.22,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_F_WANGLANG",
+  "style": "actor5",
+  "prompt": "Wang Lang, an elderly scholar-official with a long white beard and a proud face, wearing a tall black official cap and a deep purple robe with a black embroidered collar, body turned three-quarters toward the right",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/F_WANGLANG.png",
+  "strength": 0.66,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_B_WANGLANG",
+  "style": "actor5_back",
+  "prompt": "Wang Lang seen from behind, an elderly scholar-official, wearing a tall black official cap and a deep purple robe with a black embroidered collar",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/B2_WANGLANG.png",
+  "strength": 0.22,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_F_LIJUE",
+  "style": "actor5",
+  "prompt": "Li Jue, a brutal warlord of Liang province with a thick bristling black beard and a fierce snarl, wearing a brown cloth head wrap and a fur-lined brown coat over dark scale armour, a sword at his hip, body turned three-quarters toward the right",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/F_LIJUE.png",
+  "strength": 0.66,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_B_LIJUE",
+  "style": "actor5_back",
+  "prompt": "Li Jue seen from behind, a brutal warlord of Liang province, wearing a brown cloth head wrap and a fur-lined brown coat over dark scale armour, a sword at his hip",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/B2_LIJUE.png",
+  "strength": 0.22,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_F_JINXUAN",
+  "style": "actor5",
+  "prompt": "Jin Xuan, a stern provincial governor with a black moustache and a short black beard, wearing a tall black official cap and a plain brown robe with a dark collar, body turned three-quarters toward the right",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/F_JINXUAN.png",
+  "strength": 0.66,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_B_JINXUAN",
+  "style": "actor5_back",
+  "prompt": "Jin Xuan seen from behind, a stern provincial governor, wearing a tall black official cap and a plain brown robe with a dark collar",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/B2_JINXUAN.png",
+  "strength": 0.22,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_F_TAOQIAN",
+  "style": "actor5",
+  "prompt": "Tao Qian, a frail old governor with a long white beard and a gaunt kindly face, wearing a tall black official cap and a muted olive-brown robe, body turned three-quarters toward the right",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/F_TAOQIAN.png",
+  "strength": 0.66,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_B_TAOQIAN",
+  "style": "actor5_back",
+  "prompt": "Tao Qian seen from behind, a frail old governor, wearing a tall black official cap and a muted olive-brown robe",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/B2_TAOQIAN.png",
+  "strength": 0.22,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_F_KONGRONG",
+  "style": "actor5",
+  "prompt": "Kong Rong, a learned old scholar-official with a long white beard and a cheerful face, wearing a tall black official cap and a white robe with a black collar, body turned three-quarters toward the right",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/F_KONGRONG.png",
+  "strength": 0.66,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_B_KONGRONG",
+  "style": "actor5_back",
+  "prompt": "Kong Rong seen from behind, a learned old scholar-official, wearing a tall black official cap and a white robe with a black collar",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/B2_KONGRONG.png",
+  "strength": 0.22,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_F_LIUYAO",
+  "style": "actor5",
+  "prompt": "Liu Yao, a refined governor in his forties with a thin moustache and a small goatee, wearing a tall black official cap and a dark green robe with a black collar, body turned three-quarters toward the right",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/F_LIUYAO.png",
+  "strength": 0.66,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_B_LIUYAO",
+  "style": "actor5_back",
+  "prompt": "Liu Yao seen from behind, a refined governor in his forties, wearing a tall black official cap and a dark green robe with a black collar",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/B2_LIUYAO.png",
+  "strength": 0.22,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_F_HANSUI",
+  "style": "actor5",
+  "prompt": "Han Sui, a wily old frontier warlord with a long white beard and deep-set eyes, wearing a dark brown cloth hood and a brown robe over a dark leather vest, body turned three-quarters toward the right",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/F_HANSUI.png",
+  "strength": 0.66,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_B_HANSUI",
+  "style": "actor5_back",
+  "prompt": "Han Sui seen from behind, a wily old frontier warlord, wearing a dark brown cloth hood and a brown robe over a dark leather vest",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/B2_HANSUI.png",
+  "strength": 0.22,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_F_LIUSHAN",
+  "style": "actor5",
+  "prompt": "Liu Shan, a soft-faced young emperor with a thin moustache and a small goatee, wearing a flat-topped black mian crown with strings of jade beads and a brown and gold brocade robe, body turned three-quarters toward the right",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/F_LIUSHAN.png",
+  "strength": 0.66,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_B_LIUSHAN",
+  "style": "actor5_back",
+  "prompt": "Liu Shan seen from behind, a soft-faced young emperor, wearing a flat-topped black mian crown with strings of jade beads and a brown and gold brocade robe",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/B2_LIUSHAN.png",
+  "strength": 0.22,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_F_HANFU",
+  "style": "actor5",
+  "prompt": "Han Fu, a plump anxious governor with a round face, a thin moustache and a small goatee, wearing a tall black official cap and a golden-ochre brocade robe, body turned three-quarters toward the right",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/F_HANFU.png",
+  "strength": 0.66,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_B_HANFU",
+  "style": "actor5_back",
+  "prompt": "Han Fu seen from behind, a plump anxious governor, wearing a tall black official cap and a golden-ochre brocade robe",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/B2_HANFU.png",
+  "strength": 0.22,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_F_LIUDU",
+  "style": "actor5",
+  "prompt": "Liu Du, a sturdy provincial governor with a full black beard, wearing a tall black ornate official cap and a teal green robe with a dark collar, body turned three-quarters toward the right",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/F_LIUDU.png",
+  "strength": 0.66,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_B_LIUDU",
+  "style": "actor5_back",
+  "prompt": "Liu Du seen from behind, a sturdy provincial governor, wearing a tall black ornate official cap and a teal green robe with a dark collar",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/B2_LIUDU.png",
+  "strength": 0.22,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_F_YANBAIHU",
+  "style": "actor5",
+  "prompt": "Yan Baihu, a fierce bandit chief with his hair in a topknot, a thick black beard and glaring eyes, wearing dark iron lamellar armour over a dark red tunic and a red scarf at the neck, a broad sword at his hip, body turned three-quarters toward the right",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/F_YANBAIHU.png",
+  "strength": 0.66,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_B_YANBAIHU",
+  "style": "actor5_back",
+  "prompt": "Yan Baihu seen from behind, a fierce bandit chief with his hair in a topknot, wearing dark iron lamellar armour over a dark red tunic and a red scarf at the neck, a broad sword at his hip",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/B2_YANBAIHU.png",
+  "strength": 0.22,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_F_ZHAOFAN",
+  "style": "actor5",
+  "prompt": "Zhao Fan, a smooth-faced governor with a thin moustache, wearing a tall black official cap and a deep purple robe, body turned three-quarters toward the right",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/F_ZHAOFAN.png",
+  "strength": 0.66,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_B_ZHAOFAN",
+  "style": "actor5_back",
+  "prompt": "Zhao Fan seen from behind, a smooth-faced governor, wearing a tall black official cap and a deep purple robe",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/B2_ZHAOFAN.png",
+  "strength": 0.22,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_F_ZHANGYAN",
+  "style": "actor5",
+  "prompt": "Zhang Yan, the lean agile leader of the Black Mountain bandits with a thin moustache and sharp eyes, wearing a black cloth headscarf, a plain black robe with a dark sash and leather bracers, a sword at his hip, body turned three-quarters toward the right",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/F_ZHANGYAN.png",
+  "strength": 0.66,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_B_ZHANGYAN",
+  "style": "actor5_back",
+  "prompt": "Zhang Yan seen from behind, wearing a black cloth headscarf, a plain black robe with a dark sash and leather bracers, a sword at his hip",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/B2_ZHANGYAN.png",
+  "strength": 0.22,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_F_ZHANGJIAO",
+  "style": "actor5",
+  "prompt": "Zhang Jue, the gaunt Daoist leader of the Yellow Turbans with a very long white beard and stern piercing eyes, wearing a tall black Daoist cap bound with a yellow cloth band and a flowing yellow robe, holding a wooden ritual sword, body turned three-quarters toward the right",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/F_ZHANGJIAO.png",
+  "strength": 0.66,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_B_ZHANGJIAO",
+  "style": "actor5_back",
+  "prompt": "Zhang Jue seen from behind, wearing a tall black Daoist cap bound with a yellow cloth band and a flowing yellow robe, holding a wooden ritual sword",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/B2_ZHANGJIAO.png",
+  "strength": 0.22,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_F_HEJIN",
+  "style": "actor5",
+  "prompt": "He Jin, a heavy-set grand general with a thick black beard and a hot-tempered face, wearing a tall black official cap with a gold ornament and a purple robe with a gold brocade collar, body turned three-quarters toward the right",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/F_HEJIN.png",
+  "strength": 0.66,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_B_HEJIN",
+  "style": "actor5_back",
+  "prompt": "He Jin seen from behind, a heavy-set grand general, wearing a tall black official cap with a gold ornament and a purple robe with a gold brocade collar",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/B2_HEJIN.png",
+  "strength": 0.22,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_F_GONGSUNDU",
+  "style": "actor5",
+  "prompt": "Gongsun Du, a hard northeastern warlord with a full black beard, wearing a round fur cap with a bronze top and a heavy fur mantle over dark lamellar armour, body turned three-quarters toward the right",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/F_GONGSUNDU.png",
+  "strength": 0.66,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_B_GONGSUNDU",
+  "style": "actor5_back",
+  "prompt": "Gongsun Du seen from behind, a hard northeastern warlord, wearing a round fur cap with a bronze top and a heavy fur mantle over dark lamellar armour",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/B2_GONGSUNDU.png",
+  "strength": 0.22,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_F_HANXUAN",
+  "style": "actor5",
+  "prompt": "Han Xuan, a stout bad-tempered governor with a full black beard and a scowl, wearing a tall black official cap and a dark red robe, body turned three-quarters toward the right",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/F_HANXUAN.png",
+  "strength": 0.66,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_B_HANXUAN",
+  "style": "actor5_back",
+  "prompt": "Han Xuan seen from behind, a stout bad-tempered governor, wearing a tall black official cap and a dark red robe",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/B2_HANXUAN.png",
+  "strength": 0.22,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_F_MACHAO",
+  "style": "actor5",
+  "prompt": "Ma Chao, a handsome fierce young warrior with a thin moustache, wearing a silver helmet with a long white plume, ornate silver armour with a lion-face breastplate, a white silk scarf at the neck and a pale grey cloak, holding a long spear upright, body turned three-quarters toward the right",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/F_MACHAO.png",
+  "strength": 0.66,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_B_MACHAO",
+  "style": "actor5_back",
+  "prompt": "Ma Chao seen from behind, a handsome fierce young warrior, wearing a silver helmet with a long white plume, ornate silver armour, a white silk scarf at the neck and a pale grey cloak, holding a long spear upright",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/B2_MACHAO.png",
+  "strength": 0.22,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_F_CAOPI",
+  "style": "actor5",
+  "prompt": "Cao Pi, a cold elegant young emperor with a thin moustache, wearing a flat-topped black mian crown with strings of jade beads and a deep red robe with a gold patterned collar, body turned three-quarters toward the right",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/F_CAOPI.png",
+  "strength": 0.66,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_B_CAOPI",
+  "style": "actor5_back",
+  "prompt": "Cao Pi seen from behind, a cold elegant young emperor, wearing a flat-topped black mian crown with strings of jade beads and a deep red robe with a gold patterned collar",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/B2_CAOPI.png",
+  "strength": 0.22,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_F_CAORUI",
+  "style": "actor5",
+  "prompt": "Cao Rui, a stern young emperor with a short black beard and moustache, wearing a flat-topped black mian crown with strings of jade beads and a deep purple brocade robe, body turned three-quarters toward the right",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/F_CAORUI.png",
+  "strength": 0.66,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_B_CAORUI",
+  "style": "actor5_back",
+  "prompt": "Cao Rui seen from behind, a stern young emperor, wearing a flat-topped black mian crown with strings of jade beads and a deep purple brocade robe",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/B2_CAORUI.png",
+  "strength": 0.22,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_F_SIMASHI",
+  "style": "actor5",
+  "prompt": "Sima Shi, a grim hard-faced regent with a black moustache and a short black beard, wearing a tall black official cap and a black robe with a dark grey collar, body turned three-quarters toward the right",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/F_SIMASHI.png",
+  "strength": 0.66,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_B_SIMASHI",
+  "style": "actor5_back",
+  "prompt": "Sima Shi seen from behind, a grim hard-faced regent, wearing a tall black official cap and a black robe with a dark grey collar",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/B2_SIMASHI.png",
+  "strength": 0.22,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_F_GUANQIUJIAN",
+  "style": "actor5",
+  "prompt": "Guanqiu Jian, a hardened veteran general with a black beard and a grim face, wearing a round steel helmet and dark iron lamellar armour, a sword at his hip, body turned three-quarters toward the right",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/F_GUANQIUJIAN.png",
+  "strength": 0.66,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_B_GUANQIUJIAN",
+  "style": "actor5_back",
+  "prompt": "Guanqiu Jian seen from behind, a hardened veteran general, wearing a round steel helmet and dark iron lamellar armour, a sword at his hip",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/B2_GUANQIUJIAN.png",
+  "strength": 0.22,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_F_LUKANG",
+  "style": "actor5",
+  "prompt": "Lu Kang, a calm upright young commander with a thin moustache and a small goatee, wearing a tall black official cap and a dark green robe with a black collar, body turned three-quarters toward the right",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/F_LUKANG.png",
+  "strength": 0.66,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_B_LUKANG",
+  "style": "actor5_back",
+  "prompt": "Lu Kang seen from behind, a calm upright young commander, wearing a tall black official cap and a dark green robe with a black collar",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/B2_LUKANG.png",
+  "strength": 0.22,
+  "out": "art/factory/candidates/actor5"
+ }
+]

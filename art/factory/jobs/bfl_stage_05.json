@@ -1,0 +1,64 @@
+[
+ {
+  "id": "TK_BFL5_THRONE",
+  "prompt": "Repaint image 1 as a finished scene: keep its exact camera angle, framing and perspective, and every wall, pillar, piece of furniture, doorway and the open floor in exactly the same place and size. Match the look of images 2 and 3 (ignore the people in image 2) exactly: a pristine, polished, semi-realistic digital painting for a premium historical strategy game — clean smooth brushwork, crisp sharp edges, spotless well-kept surfaces, gleaming lacquer, polished floorboards and smooth stone, clear natural colours with deep blacks and bright highlights, warm golden candle light balanced by cool blue-grey daylight. Paint the great audience hall of a Han dynasty palace: at the back, a little left of the middle, a raised three-step stone dais holding a gilded throne under a lacquered canopy, a tall red and gold folding screen against the right wall, massive red lacquered pillars on carved stone bases at the edges of the hall, a long red carpet across the open polished stone floor, tall bronze lamps with flames, hanging silk banners. The stepped dais with the throne stands at the top of the picture just left of the middle, exactly where image 1 has it, fully in view. The open floor in the middle stays clear. The place is empty of people. Clean image without any lettering.",
+  "refs": [
+   "assets/art/sets/THRONE.webp",
+   "art/scene_sketch/ref/event018_stage.png",
+   "art/chatgpt-archive/TK_STAGE_STRATEGY_ROOM_001_CANDIDATE_A_review/images/004.png"
+  ],
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   4,
+   5
+  ],
+  "out": "art/factory/candidates/bfl5"
+ },
+ {
+  "id": "TK_BFL5_FIELD",
+  "prompt": "Repaint image 1 as a finished scene: keep its exact camera angle, framing and perspective, and every wall, building, tree, rock, fence and the open ground in exactly the same place and size. Match the look of images 2 and 3 (ignore the people in image 2) exactly: a pristine, polished, semi-realistic digital painting for a premium historical strategy game — clean smooth brushwork, crisp sharp edges, well-kept surfaces, fresh lively foliage, clear natural colours with deep shadows and bright highlights, soft warm sunlight with cool blue sky light. Paint an open grassy plain at the edge of a forest: old trees with dense leafy crowns along the back, green shrubs, scattered rocks, tufts of tall grass, wild flowers, a dirt track crossing the flat open ground. Seen from high above at exactly the same steep downward angle as image 1: the ground fills the whole picture right up to the top edge, the tree line runs along the top edge, and no sky is visible. The open ground in the middle stays clear. The place is empty of people. Clean image without any lettering.",
+  "refs": [
+   "assets/art/sets/FIELD.webp",
+   "art/scene_sketch/ref/event018_stage.png",
+   "art/chatgpt-archive/TK_STAGE_LIBRARY_MASTER_INTEGRATION_HANDOFF/images/002.png"
+  ],
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   4,
+   5
+  ],
+  "out": "art/factory/candidates/bfl5"
+ },
+ {
+  "id": "TK_BFL5_PASS",
+  "prompt": "Repaint image 1 as a finished scene: keep its exact camera angle, framing and perspective, and every wall, building, tree, rock, fence and the open ground in exactly the same place and size. Match the look of images 2 and 3 (ignore the people in image 2) exactly: a pristine, polished, semi-realistic digital painting for a premium historical strategy game — clean smooth brushwork, crisp sharp edges, well-kept surfaces, fresh lively foliage, clear natural colours with deep shadows and bright highlights, soft warm sunlight with cool blue sky light. Paint a mountain pass: steep grey rocky cliffs on the left and behind, a fortified stone pass gate with a wooden gatehouse at the back, a gnarled pine tree with dense needles, a flat packed earth road with pebbles and tufts of grass. Seen from high above at exactly the same steep downward angle as image 1: the ground, the cliffs and the gate building fill the whole picture right up to the top edge, and no sky is visible. The open ground in the middle stays clear. The place is empty of people. Clean image without any lettering.",
+  "refs": [
+   "assets/art/sets/PASS.webp",
+   "art/scene_sketch/ref/event018_stage.png",
+   "art/chatgpt-archive/TK_STAGE_LIBRARY_MASTER_INTEGRATION_HANDOFF/images/002.png"
+  ],
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   4,
+   5
+  ],
+  "out": "art/factory/candidates/bfl5"
+ },
+ {
+  "id": "TK_BFL5_STUDY_EDIT",
+  "prompt": "Edit image 1: remove the large carved wooden desk standing on the rug in the middle right, together with everything on it, and paint the empty patterned rug and the polished floorboards where it stood, continuing the rug's border pattern. Keep everything else exactly as it is: the same camera, framing, lighting, colours, bookshelves, windows, small bench and every other object.",
+  "refs": [
+   "art/factory/candidates/bfl4/TK_BFL4_STUDY__s1.png"
+  ],
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   1,
+   2
+  ],
+  "out": "art/factory/candidates/bfl5"
+ }
+]

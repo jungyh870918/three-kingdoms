@@ -1,0 +1,67 @@
+[
+ {
+  "id": "TK_FG_PILLAR_101",
+  "style": "fg",
+  "prompt": "a tall dark red lacquered wooden pillar with a heavy hanging dark indigo silk curtain gathered beside it, seen very close, vertical, filling the height of the frame",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   71,
+   72
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/fg"
+ },
+ {
+  "id": "TK_FG_RAILING_101",
+  "style": "fg",
+  "prompt": "a long dark carved wooden balustrade railing with square posts and lattice panels, horizontal, seen slightly from above",
+  "w": 1344,
+  "h": 512,
+  "seeds": [
+   71,
+   72
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/fg"
+ },
+ {
+  "id": "TK_FG_CANDLE_101",
+  "style": "fg",
+  "prompt": "a tall bronze floor candle stand with three lit candles and a round drip tray, vertical",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   71,
+   72
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/fg"
+ },
+ {
+  "id": "TK_FG_BRANCH_101",
+  "style": "fg",
+  "prompt": "a gnarled pine branch with clusters of dark green needles reaching in from the top left, isolated",
+  "w": 1152,
+  "h": 768,
+  "seeds": [
+   71,
+   72
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/fg"
+ },
+ {
+  "id": "TK_FG_REEDS_101",
+  "style": "fg",
+  "prompt": "a dense clump of tall river reeds and wild grasses with feathery tops, isolated",
+  "w": 1152,
+  "h": 768,
+  "seeds": [
+   71,
+   72
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/fg"
+ }
+]

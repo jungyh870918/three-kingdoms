@@ -1,0 +1,272 @@
+[
+ {
+  "id": "TK_SKETCH_JEOKBYEOK",
+  "style": "scene3",
+  "prompt": "A colossal battle on a broad river deep in a black night. In the left foreground, at the prow of a small fire-ship packed with blazing straw, stands the old general Huang Gai (a weathered old warrior with a long flowing white beard, a bronze helmet with a red plume and a red cloak over dark lamellar armour), raising his sword and shouting as the strong wind drives his boat forward. Ahead of him, filling the middle and far distance, an immense fleet of hundreds of tall war junks lashed together with iron chains is engulfed in a single sea of fire, flames and black smoke towering into the night sky, the river reflecting the blaze like molten gold, tiny soldiers leaping from the burning decks into the water. Towering red cliffs on the right glow orange in the firelight. No people standing on the shore, no banners with writing.",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/JEOKBYEOK.png",
+  "strength": 0.33,
+  "out": "art/factory/candidates/sketch2"
+ },
+ {
+  "id": "TK_SKETCH_CHEONGMAE",
+  "style": "scene3",
+  "prompt": "In a small private pavilion in a quiet rear garden beneath gathering black storm clouds, only two men alone, no guards and no servants: Cao Cao (a shrewd man with a sharp upturned waxed moustache and small pointed chin beard, wearing a black mian crown with jade bead strings and a deep red robe with a gold brocade collar) sits on the right and points across a low table at Liu Bei (a kind dignified man with long earlobes and a neat short black beard, wearing a flat black mian crown with strings of jade beads and an ochre-gold brocade robe) sitting on the left, who has just dropped his chopsticks in alarm as a bolt of lightning flashes over the garden. On the table a plate of small green plums and a small bronze wine pot with two little bronze cups. No glassware, no banners, no flags, no writing anywhere.",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/CHEONGMAE.png",
+  "strength": 0.33,
+  "out": "art/factory/candidates/sketch2"
+ },
+ {
+  "id": "TK_SKETCH_DONGTAK_DEAD",
+  "style": "scene3",
+  "prompt": "Before a palace gate of Chang'an in daylight, Lu Bu (a tall fierce young warrior in a bronze helmet with two very long pheasant tail feathers, ornate red and gold lamellar armour and a red cloak, wielding a long crescent halberd) turns on his own master and drives his halberd down at Dong Zhuo, a huge obese middle-aged tyrant with a heavy full black beard covering his jowls, thick scowling brows and a broad fleshy face, wearing a flat-topped black imperial mian crown with strings of jade beads hanging from its front edge and a purple court robe trimmed in gold; Dong Zhuo has tumbled from his black carriage onto the paving and stares up at Lu Bu in terror. Lu Bu faces Dong Zhuo, armoured palace guards close in around the fallen tyrant, and an old official holds a tightly rolled-up scroll in his fist. No banners, no flags, no signboards anywhere; the gate plaque is plain.",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/DONGTAK_DEAD.png",
+  "strength": 0.33,
+  "out": "art/factory/candidates/sketch2"
+ },
+ {
+  "id": "TK_SKETCH_HWAUNG",
+  "style": "scene3",
+  "prompt": "Inside a large coalition command tent lit by braziers, seen from the side: Guan Yu (a tall imposing general with a deep ruddy dark-red face, narrow phoenix eyes and an extremely long flowing black beard that reaches down to his belt, wearing a dark green headscarf and a green robe over dark scale armour, a crescent-bladed glaive held upright in his left hand) has just stridden in through the open tent flap on the left, mid-step, and with his right hand flings a cloth-wrapped bundle onto the ground in front of a long low lacquered table. On the right, five warlords in armour and robes sit on mats behind the table and lean back in astonishment, all turned toward him; on the table stands a small bronze tripod wine cup, still steaming. No glassware, no banners, no flags, no writing anywhere.",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/HWAUNG.png",
+  "strength": 0.33,
+  "out": "art/factory/candidates/sketch2"
+ },
+ {
+  "id": "TK_SKETCH_SAMYOUNG",
+  "style": "scene3",
+  "prompt": "Before the towering gate fortress of Hulao Pass under a bright sky, dust swirling, a single combat of four horsemen: on the right Lu Bu (a tall fierce warrior in a bronze helmet with two very long pheasant tail feathers, ornate red and gold lamellar armour and a red cloak) rides a huge red horse and swings his long crescent halberd against three brothers who charge at him from the left, all three mounted on horses: in front Zhang Fei (a burly general with a wild bristling black beard and round glaring eyes, wearing a dark iron helmet and blackened scale armour) thrusts a long spear with a wavy serpent blade; behind him Guan Yu (a tall general with a deep ruddy dark-red face and an extremely long flowing black beard reaching his belt, wearing a dark green headscarf and a green robe over dark scale armour) swings a long-poled crescent-bladed glaive; and Liu Bei (a kind dignified man with a neat short black beard, wearing a dark head cloth and an ochre-gold brocade robe) raises a sword in each hand. Two armies watch from far away. No banners with writing, the gate plaque is plain.",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/SAMYOUNG.png",
+  "strength": 0.33,
+  "out": "art/factory/candidates/sketch2"
+ },
+ {
+  "id": "TK_SKETCH_CHEOLLIHANG",
+  "style": "scene3",
+  "prompt": "On a dusty road through a steep rocky mountain pass in daylight, Guan Yu (a tall imposing general with a deep ruddy dark-red face, narrow phoenix eyes and an extremely long flowing black beard reaching down to his belt, wearing a dark green headscarf and a green robe over dark scale armour, holding a long-poled crescent-bladed glaive) rides a dark horse alongside a covered carriage pulled by a single ox; through the carriage's open side two noble ladies in pale silk robes sit inside, looking out anxiously. Behind them the gate of a fortified mountain pass stands open, and two or three defeated gate guards lie fallen on the road. No escort troops, no banners, no flags, no writing, no seal stamps anywhere.",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/CHEOLLIHANG.png",
+  "strength": 0.33,
+  "out": "art/factory/candidates/sketch2"
+ },
+ {
+  "id": "TK_SKETCH_GWANDO",
+  "style": "scene3",
+  "prompt": "Deep in a black winter night at Wuchao, snow on the ground: a vast grain depot of dozens of round thatched-roof granary silos, mountains of stacked grain sacks and long lines of supply carts all engulfed in one enormous wall of roaring fire, orange flames towering into the black sky and lighting the falling snowflakes. Torch-bearing cavalry gallop between the burning silos and enemy guards flee in confusion. In the right foreground Cao Cao (a shrewd man with a sharp upturned waxed moustache and a small pointed chin beard, in black lamellar armour and a long red cloak, a small black topknot crown) sits on a dark horse and watches the fire with a cold satisfied smile, his face lit orange by the blaze. No palace buildings, no banners, no flags, no writing anywhere.",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/GWANDO.png",
+  "strength": 0.33,
+  "out": "art/factory/candidates/sketch2"
+ },
+ {
+  "id": "TK_SKETCH_WANSEONG",
+  "style": "scene3",
+  "prompt": "Deep at night, in pitch darkness lit only by roaring orange flames of burning tents, a narrow wooden camp gate: in the middle of the gateway stands Dian Wei alone, a hulking giant bodyguard twice as broad as any other man, with wild unkempt hair flying loose, a thick bristling black beard and a roaring open mouth, his dark iron armour pierced by a dozen arrows, swinging a heavy iron double-crescent halberd in each fist. A flood of enemy soldiers charges at him from the foreground with spears and swords, seen from behind, and fallen attackers are heaped at his feet. Black smoke and sparks fill the night sky. No banners, no flags, no writing anywhere.",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/WANSEONG.png",
+  "strength": 0.33,
+  "out": "art/factory/candidates/sketch2"
+ },
+ {
+  "id": "TK_SKETCH_HAPBI",
+  "style": "scene3",
+  "prompt": "At dawn near Hefei under a hazy amber sky: from the left, Zhang Liao (a fierce bearded general in an iron helmet and dark scale armour, wielding a long halberd) gallops at the head of a small band of horsemen in a furious charge straight into a vast enemy army on the right, whose foot soldiers break and scatter in panic before him, dust swirling under the hooves; on a low hill at the right edge the young lord Sun Quan, in a purple robe and a black mian crown, watches in alarm among a few guards. No banners with writing, no signboards, no text anywhere.",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/HAPBI.png",
+  "strength": 0.33,
+  "out": "art/factory/candidates/sketch2"
+ },
+ {
+  "id": "TK_SKETCH_NAKYANG",
+  "style": "scene3",
+  "prompt": "A vast wide view from a high angle at night: the great walled capital Luoyang burns, its palace halls and gate towers engulfed in towering flames and black smoke under a blood-red sky, embers swirling over everything. Along the road in the foreground a long column of weeping commoners, old men, women carrying children and families pushing handcarts and leading ox-carts piled with belongings, is driven away from the burning city by mounted soldiers in dark armour who whip them onward. The burning city fills the background; the people are small against it.",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/NAKYANG.png",
+  "strength": 0.33,
+  "out": "art/factory/candidates/sketch2"
+ },
+ {
+  "id": "TK_SKETCH_OKSAE",
+  "style": "scene3",
+  "prompt": "At night among the burned-out ruins of the Luoyang palace, charred black beams, collapsed roofs and smouldering rubble all around, a few soldiers hold up lanterns over an old stone well from which a faint glow rises. Sun Jian, a rugged bearded warrior lord in a gilded bronze helmet with a red tassel, dark lamellar armour and a red scarf, lifts a small brocade box holding a square jade seal with a coiled-dragon knob, gazing at it, his face lit from below. No banners or flags anywhere.",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/OKSAE.png",
+  "strength": 0.33,
+  "out": "art/factory/candidates/sketch2"
+ },
+ {
+  "id": "TK_SKETCH_YEONHWAN",
+  "style": "scene3",
+  "prompt": "A quiet moonlit night in the secluded rear garden of a mansion, only two people in the whole scene: the young beauty Diaochan in flowing pale silk robes with her hair in an elegant bun kneels alone at a small incense table beside a pond and a little pavilion, her hands pressed together, praying to the full moon, incense smoke curling up; half hidden behind the trunk of a weeping willow in the shadows, the old minister Wang Yun with a long white beard, a black official cap and a dark red robe secretly watches her. Silver moonlight on the water, no soldiers, no other people, no banners or flags.",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/YEONHWAN.png",
+  "strength": 0.33,
+  "out": "art/factory/candidates/sketch2"
+ },
+ {
+  "id": "TK_SKETCH_BAEKUI",
+  "style": "scene3",
+  "prompt": "At night on a river, soldiers disguised in plain white merchant robes beach laden trading boats below a riverside beacon tower and silently overpower its garrison before the signal fire can be lit. No banners with writing, no signboards, no text anywhere.",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/BAEKUI.png",
+  "strength": 0.33,
+  "out": "art/factory/candidates/sketch2"
+ },
+ {
+  "id": "TK_SKETCH_IRYEONG",
+  "style": "scene3",
+  "prompt": "At night a fire attack sweeps through a long chain of wooden stockade camps strung along wooded riverside hills, flames leaping from tree to tree as soldiers flee, plain banners burning. No banners with writing, no signboards, no text anywhere.",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/IRYEONG.png",
+  "strength": 0.33,
+  "out": "art/factory/candidates/sketch2"
+ },
+ {
+  "id": "TK_SKETCH_BAEKJE",
+  "style": "scene3",
+  "prompt": "In a dim candlelit palace chamber, the dying Liu Bei, pale and gaunt with a short black beard, lies on his sickbed under silk curtains and clasps the hand of Zhuge Liang (a calm slender strategist with a thin moustache and small goatee, wearing a soft white cloth cap and a white robe with grey trim, holding a white crane-feather fan), who kneels weeping beside the bed, two young princes standing behind. No banners with writing, no signboards, no text anywhere.",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/BAEKJE.png",
+  "strength": 0.33,
+  "out": "art/factory/candidates/sketch2"
+ },
+ {
+  "id": "TK_SKETCH_CHULSA",
+  "style": "scene3",
+  "prompt": "Seen from the side inside the great palace hall at Chengdu, red lacquered pillars and a long red carpet: on the right, up on a raised throne dais, sits the young emperor Liu Shan, a plump youth with a wispy beard in a black mian crown and an ochre robe; in the left foreground Zhuge Liang (a calm slender strategist with a thin moustache and small goatee, wearing a soft white cloth cap and a white robe with grey trim) kneels on the floor facing the throne and holds up an opened memorial scroll in both hands; behind him on the left, rows of officials in dark grey robes stand in silence. No banners with writing, no signboards, no text anywhere.",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/CHULSA.png",
+  "strength": 0.33,
+  "out": "art/factory/candidates/sketch2"
+ },
+ {
+  "id": "TK_SKETCH_EUPCHAM",
+  "style": "scene3",
+  "prompt": "In the command tent, Zhuge Liang (a calm slender strategist with a thin moustache and small goatee, wearing a soft white cloth cap and a white robe with grey trim, holding a white crane-feather fan) turns his face away and wipes his tears with his sleeve, as guards drag the young bound officer Ma Su in a white robe out toward execution, officers bowing their heads in silence. No banners with writing, no signboards, no text anywhere.",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/EUPCHAM.png",
+  "strength": 0.33,
+  "out": "art/factory/candidates/sketch2"
+ },
+ {
+  "id": "TK_SKETCH_OJANGWON",
+  "style": "scene3",
+  "prompt": "On a cold night at Wuzhang Plains, the gravely ill Zhuge Liang (a gaunt pale strategist with a thin moustache and small goatee, wearing a soft white cloth cap and a white robe with grey trim, holding a white crane-feather fan) sits wrapped in a robe in his lamp-lit tent, handing a bundle of bamboo military books to the young general Jiang Wei in a steel helmet and dark armour, as a great star falls across the night sky beyond the open tent flap. No banners with writing, no signboards, no text anywhere.",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/OJANGWON.png",
+  "strength": 0.33,
+  "out": "art/factory/candidates/sketch2"
+ }
+]

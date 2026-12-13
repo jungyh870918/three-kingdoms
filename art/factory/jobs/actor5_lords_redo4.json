@@ -1,0 +1,32 @@
+[
+ {
+  "id": "TK_ACT5_B_GONGSUNZAN_n30",
+  "style": "actor5_back",
+  "prompt": "Gongsun Zan seen from behind, three-quarter back view, a warrior lord wearing a polished silver-grey steel helmet, polished silver-grey lamellar scale armour, a long white cloak hanging down his back to the calves, a white silk scarf at the neck, dark charcoal grey baggy trousers and dark armoured boots, a sword at his hip, no face visible",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1,
+   2
+  ],
+  "steps": 9,
+  "init": "art/factory/candidates/actor5/TK_ACT5_B_MATENG__s1.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_B_GONGSUNZAN_n36",
+  "style": "actor5_back",
+  "prompt": "Gongsun Zan seen from behind, three-quarter back view, a warrior lord wearing a polished silver-grey steel helmet, polished silver-grey lamellar scale armour, a long white cloak hanging down his back to the calves, a white silk scarf at the neck, dark charcoal grey baggy trousers and dark armoured boots, a sword at his hip, no face visible",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1,
+   2
+  ],
+  "steps": 9,
+  "init": "art/factory/candidates/actor5/TK_ACT5_B_MATENG__s1.png",
+  "strength": 0.36,
+  "out": "art/factory/candidates/actor5"
+ }
+]

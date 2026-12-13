@@ -1,0 +1,158 @@
+[
+ {
+  "id": "TK_STAGE2_BANQUET_201",
+  "style": "stage2",
+  "prompt": "a corner of a Han lord's feast hall: two low lacquered tables with bronze wine vessels, cups and dishes along the left and the back, a polished wooden floor open in the centre, a red lacquered pillar, a hanging paper lantern, a zither on a stand at the right, warm lamplight",
+  "w": 1344,
+  "h": 768,
+  "seeds": [
+   21,
+   22
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/stage2"
+ },
+ {
+  "id": "TK_STAGE2_CAMP_201",
+  "style": "stage2",
+  "prompt": "inside a military command tent: canvas walls and a timber tent pole, a low command table with a map and tally tokens at the back left, a rack of halberds at the right, a war banner on a pole, a bronze brazier with glowing coals, the tent flap open at the rear showing camp fires at dusk",
+  "w": 1344,
+  "h": 768,
+  "seeds": [
+   21,
+   22
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/stage2"
+ },
+ {
+  "id": "TK_STAGE2_GARDEN_201",
+  "style": "stage2",
+  "prompt": "a corner of a Han mansion garden: a paved stone terrace open in the centre, the edge of a lotus pond behind a low stone balustrade at the left, an ornamental rock and a willow tree, part of a pavilion with red columns and upturned eaves at the rear, a round moon gate in a white plastered wall",
+  "w": 1344,
+  "h": 768,
+  "seeds": [
+   21,
+   22
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/stage2"
+ },
+ {
+  "id": "TK_STAGE2_COTTAGE_201",
+  "style": "stage2",
+  "prompt": "the front yard of a thatched hermit cottage: the cottage porch with a thatched roof, a doorway and a low bench at the rear, a brushwood gate and a woven fence at the left, a stone path, bamboo stalks around, a small stream with a plank at the right, misty air",
+  "w": 1344,
+  "h": 768,
+  "seeds": [
+   21,
+   22
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/stage2"
+ },
+ {
+  "id": "TK_STAGE2_WALL_201",
+  "style": "stage2",
+  "prompt": "at the foot of a walled Han city gate: the lower part of a massive rammed-earth and brick wall filling the rear, a heavy timber gate door half open in the background, a few stone steps, a banner pole and a weapon rack at the side, packed earth ground open in the foreground",
+  "w": 1344,
+  "h": 768,
+  "seeds": [
+   21,
+   22
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/stage2"
+ },
+ {
+  "id": "TK_STAGE2_FIELD_201",
+  "style": "stage2",
+  "prompt": "a patch of battlefield after a clash: trampled grass and churned earth open in the centre, a broken spear and a fallen banner in the foreground left, a war drum on a wooden stand at the right, a low earth rampart and a few tents behind under a heavy sky",
+  "w": 1344,
+  "h": 768,
+  "seeds": [
+   21,
+   22
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/stage2"
+ },
+ {
+  "id": "TK_STAGE2_RIVER_201",
+  "style": "stage2",
+  "prompt": "the end of a wooden pier on the Yangtze river: wide weathered planks open in the centre, mooring posts with ropes, the hull and batten sail of a moored war junk at the rear right, reeds at the left, the wide misty river and far cliffs behind",
+  "w": 1344,
+  "h": 768,
+  "seeds": [
+   21,
+   22
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/stage2"
+ },
+ {
+  "id": "TK_STAGE2_PASS_201",
+  "style": "stage2",
+  "prompt": "a narrow stone road inside a mountain pass: worn paving open in the centre, a steep cliff face at the left with a twisted pine, the base of a fortified gate tower with a timber gate at the rear, a wooden barricade at the right, drifting mist",
+  "w": 1344,
+  "h": 768,
+  "seeds": [
+   21,
+   22
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/stage2"
+ },
+ {
+  "id": "TK_STAGE2_STREET_201",
+  "style": "stage2",
+  "prompt": "a short stretch of a Han city market street: packed earth open in the centre, a shop front with a cloth awning and stalls of pottery and cloth at the left, a stone well at the right, tiled eaves and a hanging lantern above, wooden signboards without writing",
+  "w": 1344,
+  "h": 768,
+  "seeds": [
+   21,
+   22
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/stage2"
+ },
+ {
+  "id": "TK_STAGE2_SHRINE_201",
+  "style": "stage2",
+  "prompt": "in front of an ancestral temple hall: stone steps and red lacquered doors of the hall at the rear, a bronze ding cauldron with rising incense smoke at the right, stone paving open in the centre, an old cypress at the left, white mourning streamers",
+  "w": 1344,
+  "h": 768,
+  "seeds": [
+   21,
+   22
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/stage2"
+ },
+ {
+  "id": "TK_STAGE2_VILLAGE_201",
+  "style": "stage2",
+  "prompt": "the yard of a farmhouse in a river village: beaten earth yard open in the centre, a thatched mud-walled farmhouse with a doorway at the rear, a woven fence and farm tools at the left, a wooden waterwheel by a channel at the right, a willow tree",
+  "w": 1344,
+  "h": 768,
+  "seeds": [
+   21,
+   22
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/stage2"
+ },
+ {
+  "id": "TK_STAGE2_COURTYARD_201",
+  "style": "stage2",
+  "prompt": "a corner of a government office training yard: packed earth open in the centre, straw archery targets and a weapon rack with spears at the right, the steps and red columns of a hall at the rear, a flagpole with a pennant at the left",
+  "w": 1344,
+  "h": 768,
+  "seeds": [
+   21,
+   22
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/stage2"
+ }
+]

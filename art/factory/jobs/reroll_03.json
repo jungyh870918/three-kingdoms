@@ -1,0 +1,31 @@
+[
+ {
+  "id": "TK_RR_IRYEONG_R33",
+  "style": "scene3",
+  "prompt": "At night at Yiling, Lu Xun's fire attack sweeps through Shu's long chain of wooden stockade camps strung along the wooded riverside hills, flames leaping from tree to tree and palisade to palisade under a sky full of smoke and sparks. In the foreground the defeated Shu emperor Liu Bei, a dignified middle-aged man with long earlobes, a thin moustache and short black beard, in gilded lamellar armour and a red cloak, sits on a white horse and looks back in despair at his burning camps, while two loyal guards grip his bridle and drag his horse away; Shu soldiers stream past him in flight, some burned and stumbling, carrying the wounded. Red fire against blue-black night, dramatic and tragic. No banners or flags anywhere, no text.",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   33,
+   34
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/IRYEONG.png",
+  "strength": 0.33,
+  "out": "art/factory/candidates/reroll"
+ },
+ {
+  "id": "TK_RR_IRYEONG_R22",
+  "style": "scene3",
+  "prompt": "At night at Yiling, Lu Xun's fire attack sweeps through Shu's long chain of wooden stockade camps strung along the wooded riverside hills, flames leaping from tree to tree and palisade to palisade under a sky full of smoke and sparks. In the foreground the defeated Shu emperor Liu Bei, a dignified middle-aged man with long earlobes, a thin moustache and short black beard, in gilded lamellar armour and a red cloak, sits on a white horse and looks back in despair at his burning camps, while two loyal guards grip his bridle and drag his horse away; Shu soldiers stream past him in flight, some burned and stumbling, carrying the wounded. Red fire against blue-black night, dramatic and tragic. No banners or flags anywhere, no text.",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   31
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/IRYEONG.png",
+  "strength": 0.22,
+  "out": "art/factory/candidates/reroll"
+ }
+]

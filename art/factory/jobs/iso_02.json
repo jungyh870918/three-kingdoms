@@ -1,0 +1,28 @@
+[
+ {
+  "id": "TK_ISO_BOULDER_101",
+  "style": "iso",
+  "prompt": "a cluster of three weathered grey-brown boulders of different sizes with small grass tufts between them, standing alone",
+  "w": 1024,
+  "h": 768,
+  "seeds": [
+   71,
+   72
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/iso"
+ },
+ {
+  "id": "TK_ISO_REEDS_101",
+  "style": "iso",
+  "prompt": "a clump of tall green river reeds and cattails, standing alone",
+  "w": 768,
+  "h": 768,
+  "seeds": [
+   71,
+   72
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/iso"
+ }
+]

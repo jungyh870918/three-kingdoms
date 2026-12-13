@@ -1,0 +1,30 @@
+[
+ {
+  "id": "TK_FIX_DONGTAK_DEAD_44",
+  "style": "scene3",
+  "prompt": "Before a palace gate of Chang'an in daylight, Lu Bu (a tall fierce young warrior in a bronze helmet with two very long pheasant tail feathers, ornate red and gold lamellar armour and a red cloak, wielding a long crescent halberd) turns on his own master and drives his halberd down at Dong Zhuo, a huge obese middle-aged tyrant with a heavy full black beard covering his jowls, thick scowling brows and a broad fleshy face, wearing a small black court cap and a purple court robe trimmed in gold; Dong Zhuo has tumbled from his plain black carriage with a smooth lacquered roof onto the paving and stares up at Lu Bu in terror. Lu Bu faces Dong Zhuo, armoured palace guards close in around the fallen tyrant, and an old official holds a tightly rolled-up scroll in his fist. No banners, no flags, no signboards anywhere; the gate plaque is plain.",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   31
+  ],
+  "steps": 9,
+  "init": "art/factory/candidates/fix/DONGTAK_DEAD_patch.png",
+  "strength": 0.44,
+  "out": "art/factory/candidates/fix"
+ },
+ {
+  "id": "TK_FIX_DONGTAK_DEAD_55",
+  "style": "scene3",
+  "prompt": "Before a palace gate of Chang'an in daylight, Lu Bu (a tall fierce young warrior in a bronze helmet with two very long pheasant tail feathers, ornate red and gold lamellar armour and a red cloak, wielding a long crescent halberd) turns on his own master and drives his halberd down at Dong Zhuo, a huge obese middle-aged tyrant with a heavy full black beard covering his jowls, thick scowling brows and a broad fleshy face, wearing a small black court cap and a purple court robe trimmed in gold; Dong Zhuo has tumbled from his plain black carriage with a smooth lacquered roof onto the paving and stares up at Lu Bu in terror. Lu Bu faces Dong Zhuo, armoured palace guards close in around the fallen tyrant, and an old official holds a tightly rolled-up scroll in his fist. No banners, no flags, no signboards anywhere; the gate plaque is plain.",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   31
+  ],
+  "steps": 9,
+  "init": "art/factory/candidates/fix/DONGTAK_DEAD_patch.png",
+  "strength": 0.55,
+  "out": "art/factory/candidates/fix"
+ }
+]

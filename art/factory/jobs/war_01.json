@@ -1,0 +1,119 @@
+[
+ {
+  "id": "TK_WAR_SPEAR_101",
+  "style": "warunit",
+  "prompt": "a Han dynasty spearman in black lacquered lamellar armour with crimson cloth trim, a crimson sash and a small crimson tassel on the iron helmet, holding a long spear levelled forward with both hands, a round shield slung on his back, striding forward",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   101,
+   102
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/war"
+ },
+ {
+  "id": "TK_WAR_BOW_101",
+  "style": "warunit",
+  "prompt": "a Han dynasty archer in brown leather and lamellar armour with crimson cloth trim, a crimson sash and a small crimson tassel on the iron helmet, drawing a long recurve bow aimed forward, a quiver of arrows at the hip",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   101,
+   102
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/war"
+ },
+ {
+  "id": "TK_WAR_XBOW_101",
+  "style": "warunit",
+  "prompt": "a Han dynasty crossbowman in black lacquered lamellar armour with crimson cloth trim, a crimson sash and a small crimson tassel on the iron helmet, aiming a heavy crossbow forward at shoulder height, knees slightly bent",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   101,
+   102
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/war"
+ },
+ {
+  "id": "TK_WAR_CAV_101",
+  "style": "warunit",
+  "prompt": "a Han dynasty heavy cavalryman in black lacquered lamellar armour with crimson cloth trim, a crimson sash and a small crimson tassel on the iron helmet, riding a galloping brown warhorse with a crimson saddle cloth, levelling a long lance forward",
+  "w": 1152,
+  "h": 896,
+  "seeds": [
+   101,
+   102
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/war"
+ },
+ {
+  "id": "TK_WARBG_PLAIN_101",
+  "style": "warbg",
+  "prompt": "a vast trampled grassland plain with dust drifting in the air, broken spears stuck in the ground at the edges, distant blue mountains and a dramatic sky with warm sun rays",
+  "w": 1344,
+  "h": 768,
+  "seeds": [
+   101,
+   102
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/war"
+ },
+ {
+  "id": "TK_WARBG_FOREST_101",
+  "style": "warbg",
+  "prompt": "a wide flat clearing at the edge of a dense ancient forest, tall pines and broadleaf trees framing both sides, shafts of light through the canopy, fallen leaves on the ground",
+  "w": 1344,
+  "h": 768,
+  "seeds": [
+   101,
+   102
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/war"
+ },
+ {
+  "id": "TK_WARBG_MOUNTAIN_101",
+  "style": "warbg",
+  "prompt": "a wide flat valley floor in a rugged mountain pass, steep rocky cliffs and jagged peaks on both sides, scattered boulders, mist in the distance",
+  "w": 1344,
+  "h": 768,
+  "seeds": [
+   101,
+   102
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/war"
+ },
+ {
+  "id": "TK_WARBG_RIVER_101",
+  "style": "warbg",
+  "prompt": "a wide shallow river ford with flat sandy and grassy banks in the foreground, reeds at the edges, the river spreading across the middle distance, green hills beyond, glittering water",
+  "w": 1344,
+  "h": 768,
+  "seeds": [
+   101,
+   102
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/war"
+ },
+ {
+  "id": "TK_WARBG_CASTLE_101",
+  "style": "warbg",
+  "prompt": "the wide open flat ground in front of a massive rammed-earth fortress wall with a tall wooden gate tower, siege ladders leaning against the wall, smoke rising from fires, plain red pennants on the battlements",
+  "w": 1344,
+  "h": 768,
+  "seeds": [
+   101,
+   102
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/war"
+ }
+]

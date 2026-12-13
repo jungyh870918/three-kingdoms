@@ -1,0 +1,77 @@
+[
+ {
+  "id": "TK_SET_COTTAGE_P5",
+  "style": "stage3",
+  "prompt": "a secluded thatched cottage in a bamboo grove: an earthen-walled hut with a thick thatched roof in the far corner only, a woven bamboo fence with a wicker gate along the back, tall green bamboo and a leafy tree behind the fence, a small vegetable plot at the right edge, a green shrub; the swept earth yard in front of the hut is wide, flat and empty with only grass patches and pebbles, no other buildings, no roofs in the foreground, no pots or furniture in the yard",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   9,
+   10
+  ],
+  "steps": 9,
+  "init": "art/stage/clay/COTTAGE.png",
+  "strength": 0.6,
+  "out": "art/factory/candidates/sets_p5"
+ },
+ {
+  "id": "TK_SET_VILLAGE_P5",
+  "style": "stage3",
+  "prompt": "a farming village: mud-walled houses with thatched roofs set back along the far side and the left side, a haystack against the left house, a stone well, clay jars and baskets against the house walls, an old leafy tree behind the houses; a wide flat open village square of packed earth with grass tufts and pebbles fills the middle and the front, no roofs in the foreground, nothing standing in the open square",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   9,
+   10
+  ],
+  "steps": 9,
+  "init": "art/stage/clay/VILLAGE.png",
+  "strength": 0.6,
+  "out": "art/factory/candidates/sets_p5"
+ },
+ {
+  "id": "TK_SET_STREET_P5",
+  "style": "stage3",
+  "prompt": "a market street of a Han dynasty city: timber shop houses with grey tiled roofs along the far side and the left side, open shop fronts with goods under cloth awnings set back against the houses, barrels and baskets against the walls; a wide flat packed earth street with pebbles and cart ruts fills the middle and the front, nothing standing in the open street, no roofs in the foreground",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   9,
+   10
+  ],
+  "steps": 9,
+  "init": "art/stage/clay/STREET.png",
+  "strength": 0.6,
+  "out": "art/factory/candidates/sets_p5"
+ },
+ {
+  "id": "TK_SET_SHRINE_P5",
+  "style": "stage3",
+  "prompt": "an ancestral shrine hall: a red lacquered altar with ancestral tablets and two candles against the far left wall, red pillars standing only against the walls, hanging red banners on the right wall, a wide flat worn stone flagstone floor at one level, the middle of the hall open and empty",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   9,
+   10
+  ],
+  "steps": 9,
+  "init": "art/stage/clay/SHRINE.png",
+  "strength": 0.6,
+  "out": "art/factory/candidates/sets_p5"
+ },
+ {
+  "id": "TK_SET_WALL_P5",
+  "style": "stage3",
+  "prompt": "the top of a Han dynasty city wall: crenellated battlements along the far edge, a wooden gate tower with a dark tiled roof and an empty doorway in the far left corner, a wide open stone walkway of worn grey paving slabs, the walkway completely clear and empty, no vases, no jars, no furniture, no stands on the walkway",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   9,
+   10
+  ],
+  "steps": 9,
+  "init": "art/stage/clay/WALL.png",
+  "strength": 0.6,
+  "out": "art/factory/candidates/sets_p5"
+ }
+]

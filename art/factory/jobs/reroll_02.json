@@ -1,0 +1,31 @@
+[
+ {
+  "id": "TK_RR_BAEKUI_R33",
+  "style": "scene3",
+  "prompt": "At night on the great river under a thin moon, a tense surprise raid: Lu Meng, a stern bearded Wu general wearing a plain white merchant robe over hidden lamellar armour, leaps from a beached covered trading boat onto the muddy bank, a drawn sword in his hand; behind him soldiers in the same plain white robes throw off the cargo mats and pull out hidden swords and spears; at the foot of a tall wooden riverside beacon tower the startled enemy garrison in dark armour is seized and pinned down, one guard grabbed from behind while reaching for the unlit beacon torch. One small torch lights the faces, cold blue moonlight on the water, dynamic and urgent. No banners or flags anywhere, no text.",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   33,
+   34
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/BAEKUI.png",
+  "strength": 0.33,
+  "out": "art/factory/candidates/reroll"
+ },
+ {
+  "id": "TK_RR_BAEKUI_R22",
+  "style": "scene3",
+  "prompt": "At night on the great river under a thin moon, a tense surprise raid: Lu Meng, a stern bearded Wu general wearing a plain white merchant robe over hidden lamellar armour, leaps from a beached covered trading boat onto the muddy bank, a drawn sword in his hand; behind him soldiers in the same plain white robes throw off the cargo mats and pull out hidden swords and spears; at the foot of a tall wooden riverside beacon tower the startled enemy garrison in dark armour is seized and pinned down, one guard grabbed from behind while reaching for the unlit beacon torch. One small torch lights the faces, cold blue moonlight on the water, dynamic and urgent. No banners or flags anywhere, no text.",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   31
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/BAEKUI.png",
+  "strength": 0.22,
+  "out": "art/factory/candidates/reroll"
+ }
+]

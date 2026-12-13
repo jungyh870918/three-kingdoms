@@ -1,0 +1,184 @@
+[
+ {
+  "id": "TK_PROP3_MAP_TABLE",
+  "style": "prop3",
+  "prompt": "a long low dark lacquered wooden table with carved legs, a large painted military map on silk spread on top, rolled bamboo scrolls, a small bronze candle holder and an ink stone",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/stage/clay/prop_MAP_TABLE.png",
+  "strength": 0.35,
+  "out": "art/factory/candidates/props3"
+ },
+ {
+  "id": "TK_PROP3_DESK",
+  "style": "prop3",
+  "prompt": "a low writing desk of dark wood with bamboo scrolls, an ink stone, brushes in a holder and a small bronze lamp",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/stage/clay/prop_DESK.png",
+  "strength": 0.35,
+  "out": "art/factory/candidates/props3"
+ },
+ {
+  "id": "TK_PROP3_BRAZIER",
+  "style": "prop3",
+  "prompt": "a bronze brazier on three legs filled with glowing coals",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/stage/clay/prop_BRAZIER.png",
+  "strength": 0.35,
+  "out": "art/factory/candidates/props3"
+ },
+ {
+  "id": "TK_PROP3_CANDLE",
+  "style": "prop3",
+  "prompt": "a tall bronze candle stand with a round base and a lit candle",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/stage/clay/prop_CANDLE.png",
+  "strength": 0.35,
+  "out": "art/factory/candidates/props3"
+ },
+ {
+  "id": "TK_PROP3_WINE_TABLE",
+  "style": "prop3",
+  "prompt": "a low red lacquered banquet table with bronze wine vessels, cups and dishes of food",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/stage/clay/prop_WINE_TABLE.png",
+  "strength": 0.35,
+  "out": "art/factory/candidates/props3"
+ },
+ {
+  "id": "TK_PROP3_SICKBED",
+  "style": "prop3",
+  "prompt": "a low wooden sickbed with white bedding and a pillow",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/stage/clay/prop_SICKBED.png",
+  "strength": 0.35,
+  "out": "art/factory/candidates/props3"
+ },
+ {
+  "id": "TK_PROP3_WEAPON_RACK",
+  "style": "prop3",
+  "prompt": "a wooden weapon rack holding spears, a halberd and a crescent glaive",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/stage/clay/prop_WEAPON_RACK.png",
+  "strength": 0.35,
+  "out": "art/factory/candidates/props3"
+ },
+ {
+  "id": "TK_PROP3_BANNER_STAND",
+  "style": "prop3",
+  "prompt": "a tall war banner of dark red silk on a wooden pole set in a stone base",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/stage/clay/prop_BANNER_STAND.png",
+  "strength": 0.35,
+  "out": "art/factory/candidates/props3"
+ },
+ {
+  "id": "TK_PROP3_INCENSE",
+  "style": "prop3",
+  "prompt": "a red lacquered offering table with a bronze incense burner and rising smoke",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/stage/clay/prop_INCENSE.png",
+  "strength": 0.35,
+  "out": "art/factory/candidates/props3"
+ },
+ {
+  "id": "TK_PROP3_SCREEN",
+  "style": "prop3",
+  "prompt": "a four-panel folding screen painted with a misty ink landscape",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/stage/clay/prop_SCREEN.png",
+  "strength": 0.35,
+  "out": "art/factory/candidates/props3"
+ },
+ {
+  "id": "TK_PROP3_CHEST",
+  "style": "prop3",
+  "prompt": "a red lacquered chest with bronze fittings",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/stage/clay/prop_CHEST.png",
+  "strength": 0.35,
+  "out": "art/factory/candidates/props3"
+ },
+ {
+  "id": "TK_PROP3_CART",
+  "style": "prop3",
+  "prompt": "a wooden hand cart loaded with sacks of grain",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/stage/clay/prop_CART.png",
+  "strength": 0.35,
+  "out": "art/factory/candidates/props3"
+ },
+ {
+  "id": "TK_PROP3_STOOL_ROW",
+  "style": "prop3",
+  "prompt": "a row of three square silk cushions on the floor",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/stage/clay/prop_STOOL_ROW.png",
+  "strength": 0.35,
+  "out": "art/factory/candidates/props3"
+ }
+]

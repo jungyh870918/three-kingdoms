@@ -1,0 +1,30 @@
+[
+ {
+  "id": "TK_FIX_SAMYOUNG_C55",
+  "style": "scene3",
+  "prompt": "Before the towering gate fortress of Hulao Pass under a bright sky, dust swirling, a single combat of four horsemen: on the right Lu Bu (a tall fierce warrior in a bronze helmet with two very long pheasant tail feathers, ornate red and gold lamellar armour and a red cloak) rides a huge red horse and swings his long crescent halberd against three brothers who charge at him from the left, all three mounted on horses: in front Zhang Fei (a burly general with a wild bristling black beard and round glaring eyes, wearing a dark iron helmet and blackened scale armour) thrusts a long spear with a wavy serpent blade; behind him Guan Yu (a tall general with a deep ruddy dark-red face and an extremely long flowing black beard reaching his belt, wearing a dark green headscarf and a green robe over dark scale armour) swings a long-poled crescent-bladed glaive; and Liu Bei (a kind dignified man with a neat short black beard, wearing a dark head cloth and an ochre-gold brocade robe) raises a sword in each hand. Two armies watch from far away. No banners with writing, the gate plaque is plain. All four warriors are on horseback, nobody fights on foot.",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   31
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/SAMYOUNG_C.png",
+  "strength": 0.55,
+  "out": "art/factory/candidates/fix"
+ },
+ {
+  "id": "TK_FIX_SAMYOUNG_C66",
+  "style": "scene3",
+  "prompt": "Before the towering gate fortress of Hulao Pass under a bright sky, dust swirling, a single combat of four horsemen: on the right Lu Bu (a tall fierce warrior in a bronze helmet with two very long pheasant tail feathers, ornate red and gold lamellar armour and a red cloak) rides a huge red horse and swings his long crescent halberd against three brothers who charge at him from the left, all three mounted on horses: in front Zhang Fei (a burly general with a wild bristling black beard and round glaring eyes, wearing a dark iron helmet and blackened scale armour) thrusts a long spear with a wavy serpent blade; behind him Guan Yu (a tall general with a deep ruddy dark-red face and an extremely long flowing black beard reaching his belt, wearing a dark green headscarf and a green robe over dark scale armour) swings a long-poled crescent-bladed glaive; and Liu Bei (a kind dignified man with a neat short black beard, wearing a dark head cloth and an ochre-gold brocade robe) raises a sword in each hand. Two armies watch from far away. No banners with writing, the gate plaque is plain. All four warriors are on horseback, nobody fights on foot.",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   31
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/SAMYOUNG_C.png",
+  "strength": 0.66,
+  "out": "art/factory/candidates/fix"
+ }
+]

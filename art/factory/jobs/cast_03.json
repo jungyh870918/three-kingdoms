@@ -1,0 +1,58 @@
+[
+ {
+  "id": "TK_CAST3_GEN_LADY",
+  "style": "figure_hq_woman",
+  "prompt": "a graceful young noble lady of the late Han dynasty, long glossy black hair gathered in an elegant high bun with gold hairpins and a jade comb, wearing a layered pale rose and dove grey silk robe with long flowing sleeves and a trailing hem, an embroidered silk sash, hands folded softly in front at the waist, standing gracefully, body turned three-quarters toward the right of the frame, whole figure inside the frame",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   41,
+   42,
+   43
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast3"
+ },
+ {
+  "id": "TK_CAST3_MAID",
+  "style": "figure_hq_woman",
+  "prompt": "a young palace maid servant of the late Han dynasty, a slender young woman, black hair in two simple looped buns with a plain ribbon, wearing a modest layered olive green and cream servant dress with narrow sleeves, holding a red lacquer tray with a wine ewer and cup in both hands, standing politely, body turned three-quarters toward the right of the frame, whole figure inside the frame",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   41,
+   42,
+   43
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast3"
+ },
+ {
+  "id": "TK_CAST3_SERVANT_BOY",
+  "style": "figure_hq_child",
+  "prompt": "a ten-year-old servant boy of a Han dynasty scholar's house, a small boy with a round innocent face and hair tied in two small tufts on top of his head, wearing a short undyed hemp tunic tied with a cord over loose trousers and straw sandals, hands clasped politely in front, standing, body turned three-quarters toward the right of the frame, whole figure inside the frame",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   41,
+   42,
+   43
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast3"
+ },
+ {
+  "id": "TK_CAST3_KNEEL_MESSENGER",
+  "style": "figure_hq",
+  "prompt": "one single Han dynasty army messenger alone, kneeling on one knee with the other foot forward, head bowed, raising a sealed bamboo letter tube in both hands, wearing a dusty brown riding coat over light lamellar armour, a dark head cloth, leg wraps and boots, a short sword at his hip, no other people, body turned three-quarters toward the right of the frame, whole figure inside the frame",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   41,
+   42,
+   43
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cast3"
+ }
+]

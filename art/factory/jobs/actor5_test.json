@@ -1,0 +1,170 @@
+[
+ {
+  "id": "TK_ACT5_F_ZHUGELIANG_66",
+  "style": "actor5",
+  "prompt": "Zhuge Liang, a calm young scholar strategist with a thin moustache and a small goatee, wearing a soft white silk scholar's cap with a hanging tail, layered ivory white robes with pale grey borders and long wide sleeves, holding a white crane feather fan, body turned three-quarters toward the right",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/F_ZHUGELIANG.png",
+  "strength": 0.66,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_B_ZHUGELIANG_33",
+  "style": "actor5_back",
+  "prompt": "Zhuge Liang, a calm young scholar strategist with a thin moustache and a small goatee, wearing a soft white silk scholar's cap with a hanging tail, layered ivory white robes with pale grey borders and long wide sleeves, holding a white crane feather fan",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/B_ZHUGELIANG.png",
+  "strength": 0.33,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_B_ZHUGELIANG_44",
+  "style": "actor5_back",
+  "prompt": "Zhuge Liang, a calm young scholar strategist with a thin moustache and a small goatee, wearing a soft white silk scholar's cap with a hanging tail, layered ivory white robes with pale grey borders and long wide sleeves, holding a white crane feather fan",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/B_ZHUGELIANG.png",
+  "strength": 0.44,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_F_OFFICIAL_66",
+  "style": "actor5",
+  "prompt": "a civil official with a thin moustache and short beard, wearing a black lacquered official's cap, layered muted slate grey-blue robes with dark woven borders and a black sash, hands folded together in front of him, body turned three-quarters toward the right",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/F_OFFICIAL.png",
+  "strength": 0.66,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_B_OFFICIAL_33",
+  "style": "actor5_back",
+  "prompt": "a civil official with a thin moustache and short beard, wearing a black lacquered official's cap, layered muted slate grey-blue robes with dark woven borders and a black sash, hands folded together in front of him",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/B_OFFICIAL.png",
+  "strength": 0.33,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_B_OFFICIAL_44",
+  "style": "actor5_back",
+  "prompt": "a civil official with a thin moustache and short beard, wearing a black lacquered official's cap, layered muted slate grey-blue robes with dark woven borders and a black sash, hands folded together in front of him",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/B_OFFICIAL.png",
+  "strength": 0.44,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_F_GUANYU_66",
+  "style": "actor5",
+  "prompt": "Guan Yu, a tall imposing general with a deep red face, long phoenix eyes and a very long flowing black beard reaching his chest, wearing a dark green cloth headscarf, a green brocade robe over dark iron scale armour, holding a long glaive with a crescent blade upright, body turned three-quarters toward the right",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/F_GUANYU.png",
+  "strength": 0.66,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_B_GUANYU_33",
+  "style": "actor5_back",
+  "prompt": "Guan Yu, a tall imposing general with a deep red face, long phoenix eyes and a very long flowing black beard reaching his chest, wearing a dark green cloth headscarf, a green brocade robe over dark iron scale armour, holding a long glaive with a crescent blade upright",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/B_GUANYU.png",
+  "strength": 0.33,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_B_GUANYU_44",
+  "style": "actor5_back",
+  "prompt": "Guan Yu, a tall imposing general with a deep red face, long phoenix eyes and a very long flowing black beard reaching his chest, wearing a dark green cloth headscarf, a green brocade robe over dark iron scale armour, holding a long glaive with a crescent blade upright",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/B_GUANYU.png",
+  "strength": 0.44,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_F_LIUBEI_66",
+  "style": "actor5",
+  "prompt": "Liu Bei, a gentle dignified lord in his early forties with a kind face, long earlobes and a neat short black beard and moustache, wearing a flat-topped black mian crown with strings of jade beads hanging at the front and back, a rich ochre-gold brocade robe with dark trim and a dark sash, a sword at his hip, body turned three-quarters toward the right",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/F_LIUBEI.png",
+  "strength": 0.66,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_B_LIUBEI_33",
+  "style": "actor5_back",
+  "prompt": "Liu Bei, a gentle dignified lord in his early forties with a kind face, long earlobes and a neat short black beard and moustache, wearing a flat-topped black mian crown with strings of jade beads hanging at the front and back, a rich ochre-gold brocade robe with dark trim and a dark sash, a sword at his hip",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/B_LIUBEI.png",
+  "strength": 0.33,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_B_LIUBEI_44",
+  "style": "actor5_back",
+  "prompt": "Liu Bei, a gentle dignified lord in his early forties with a kind face, long earlobes and a neat short black beard and moustache, wearing a flat-topped black mian crown with strings of jade beads hanging at the front and back, a rich ochre-gold brocade robe with dark trim and a dark sash, a sword at his hip",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/B_LIUBEI.png",
+  "strength": 0.44,
+  "out": "art/factory/candidates/actor5"
+ }
+]

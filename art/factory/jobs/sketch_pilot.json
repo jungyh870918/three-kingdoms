@@ -1,0 +1,92 @@
+[
+ {
+  "id": "TK_SKETCH_JEOKRO_A",
+  "style": "scene3",
+  "prompt": "Seen from the side under a grey stormy sky: a white horse with a dark blaze on its forehead, carrying Liu Bei (a kind dignified man with long earlobes and a neat short black beard, wearing a flat black mian crown with strings of jade beads and an ochre-gold brocade robe streaming behind him), is in mid-air at the peak of a tremendous leap, all four hooves far off the ground, flying across a deep rocky gorge from the left cliff edge to the right one, with a foaming white torrent far below. On the left cliff top behind him a small group of pursuing horsemen with bows rein in their horses in astonishment. Liu Bei is alone in the air. No banners, no flags, no buildings, no writing anywhere.",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/JEOKRO.png",
+  "strength": 0.33,
+  "out": "art/factory/candidates/sketch1"
+ },
+ {
+  "id": "TK_SKETCH_JEOKRO_B",
+  "style": "scene3",
+  "prompt": "Seen from the side under a grey stormy sky: a white horse with a dark blaze on its forehead, carrying Liu Bei (a kind dignified man with long earlobes and a neat short black beard, wearing a flat black mian crown with strings of jade beads and an ochre-gold brocade robe streaming behind him), is in mid-air at the peak of a tremendous leap, all four hooves far off the ground, flying across a deep rocky gorge from the left cliff edge to the right one, with a foaming white torrent far below. On the left cliff top behind him a small group of pursuing horsemen with bows rein in their horses in astonishment. Liu Bei is alone in the air. No banners, no flags, no buildings, no writing anywhere.",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/JEOKRO.png",
+  "strength": 0.44,
+  "out": "art/factory/candidates/sketch1"
+ },
+ {
+  "id": "TK_SKETCH_BAEKMUN_A",
+  "style": "scene3",
+  "prompt": "On the wooden platform atop the White Gate Tower of Xiapi under a grey overcast sky. In the centre foreground Lu Bu, a tall powerful warrior in his bronze helmet with two very long pheasant tail feathers, ornate red and gold lamellar armour and a torn red cloak, kneels on the planks with thick ropes binding his arms tightly to his body, straining forward and pleading desperately with an open mouth. On the right Cao Cao (a shrewd man with a sharp upturned moustache and small chin beard, wearing a black mian crown with jade bead strings and a deep red robe with a gold brocade collar) sits in a dark wooden chair, coldly weighing him. Standing just behind Cao Cao's chair, Liu Bei (a kind dignified man with long earlobes and a neat short black beard, in a flat black mian crown with strings of jade beads and an ochre-gold brocade robe) looks down at Lu Bu without pity. An armoured guard with a spear stands on the left. No banners, no flags, no writing anywhere.",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/BAEKMUN.png",
+  "strength": 0.33,
+  "out": "art/factory/candidates/sketch1"
+ },
+ {
+  "id": "TK_SKETCH_BAEKMUN_B",
+  "style": "scene3",
+  "prompt": "On the wooden platform atop the White Gate Tower of Xiapi under a grey overcast sky. In the centre foreground Lu Bu, a tall powerful warrior in his bronze helmet with two very long pheasant tail feathers, ornate red and gold lamellar armour and a torn red cloak, kneels on the planks with thick ropes binding his arms tightly to his body, straining forward and pleading desperately with an open mouth. On the right Cao Cao (a shrewd man with a sharp upturned moustache and small chin beard, wearing a black mian crown with jade bead strings and a deep red robe with a gold brocade collar) sits in a dark wooden chair, coldly weighing him. Standing just behind Cao Cao's chair, Liu Bei (a kind dignified man with long earlobes and a neat short black beard, in a flat black mian crown with strings of jade beads and an ochre-gold brocade robe) looks down at Lu Bu without pity. An armoured guard with a spear stands on the left. No banners, no flags, no writing anywhere.",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/BAEKMUN.png",
+  "strength": 0.44,
+  "out": "art/factory/candidates/sketch1"
+ },
+ {
+  "id": "TK_SKETCH_JEOKBYEOK_A",
+  "style": "scene3",
+  "prompt": "A colossal battle on a broad river deep in a black night. In the left foreground, at the prow of a small fire-ship packed with blazing straw, stands the old general Huang Gai (a weathered old warrior with a long flowing white beard, a bronze helmet with a red plume and a red cloak over dark lamellar armour), raising his sword and shouting as the strong wind drives his boat forward. Ahead of him, filling the middle and far distance, an immense fleet of hundreds of tall war junks lashed together with iron chains is engulfed in a single sea of fire, flames and black smoke towering into the night sky, the river reflecting the blaze like molten gold, tiny soldiers leaping from the burning decks into the water. Towering red cliffs on the right glow orange in the firelight. No people standing on the shore, no banners with writing.",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/JEOKBYEOK.png",
+  "strength": 0.33,
+  "out": "art/factory/candidates/sketch1"
+ },
+ {
+  "id": "TK_SKETCH_JEOKBYEOK_B",
+  "style": "scene3",
+  "prompt": "A colossal battle on a broad river deep in a black night. In the left foreground, at the prow of a small fire-ship packed with blazing straw, stands the old general Huang Gai (a weathered old warrior with a long flowing white beard, a bronze helmet with a red plume and a red cloak over dark lamellar armour), raising his sword and shouting as the strong wind drives his boat forward. Ahead of him, filling the middle and far distance, an immense fleet of hundreds of tall war junks lashed together with iron chains is engulfed in a single sea of fire, flames and black smoke towering into the night sky, the river reflecting the blaze like molten gold, tiny soldiers leaping from the burning decks into the water. Towering red cliffs on the right glow orange in the firelight. No people standing on the shore, no banners with writing.",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   31,
+   32
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/JEOKBYEOK.png",
+  "strength": 0.44,
+  "out": "art/factory/candidates/sketch1"
+ }
+]

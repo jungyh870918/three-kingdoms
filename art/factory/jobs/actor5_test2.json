@@ -1,0 +1,62 @@
+[
+ {
+  "id": "TK_ACT5_B2_ZHUGELIANG_22",
+  "style": "actor5_back",
+  "prompt": "Zhuge Liang, a scholar strategist seen from behind, wearing a soft white silk scholar's cap with a hanging tail down the back, layered ivory white robes with pale grey borders and long wide sleeves",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1,
+   2
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/B2_ZHUGELIANG.png",
+  "strength": 0.22,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_B2_ZHUGELIANG_33",
+  "style": "actor5_back",
+  "prompt": "Zhuge Liang, a scholar strategist seen from behind, wearing a soft white silk scholar's cap with a hanging tail down the back, layered ivory white robes with pale grey borders and long wide sleeves",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1,
+   2
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/B2_ZHUGELIANG.png",
+  "strength": 0.33,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_B2_GUANYU_22",
+  "style": "actor5_back",
+  "prompt": "Guan Yu, a tall imposing general seen from behind, wearing a dark green cloth headscarf with its tails hanging down the back of the neck, a green brocade robe over dark iron scale armour, holding a long glaive with a crescent blade upright at his side",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1,
+   2
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/B2_GUANYU.png",
+  "strength": 0.22,
+  "out": "art/factory/candidates/actor5"
+ },
+ {
+  "id": "TK_ACT5_B2_GUANYU_33",
+  "style": "actor5_back",
+  "prompt": "Guan Yu, a tall imposing general seen from behind, wearing a dark green cloth headscarf with its tails hanging down the back of the neck, a green brocade robe over dark iron scale armour, holding a long glaive with a crescent blade upright at his side",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   1,
+   2
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/B2_GUANYU.png",
+  "strength": 0.33,
+  "out": "art/factory/candidates/actor5"
+ }
+]

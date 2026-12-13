@@ -1,0 +1,60 @@
+[
+ {
+  "id": "TK_BFL3_THRONE",
+  "prompt": "Repaint image 1 as a finished scene: keep its exact camera angle, framing and perspective, and every wall, pillar, piece of furniture, doorway and the open floor in exactly the same place and size. Match the look of images 2 and 3 (ignore the people in image 2) exactly: a pristine, polished, semi-realistic digital painting for a premium historical strategy game — clean smooth brushwork, crisp sharp edges, spotless well-kept surfaces, gleaming lacquer, polished floorboards and smooth stone, clear natural colours with deep blacks and bright highlights, warm golden candle light balanced by cool blue-grey daylight. Paint the great audience hall of a Han dynasty palace: in the far left corner a raised three-step stone dais holding a gilded throne under a lacquered canopy, a tall red and gold folding screen against the right wall, massive red lacquered pillars on carved stone bases at the edges of the hall, a long red carpet across the open polished stone floor, tall bronze lamps with flames, hanging silk banners. The open floor in the middle stays clear. The place is empty of people. Clean image without any lettering.",
+  "refs": [
+   "assets/art/sets/THRONE.webp",
+   "art/scene_sketch/ref/event018_stage.png",
+   "art/chatgpt-archive/TK_STAGE_STRATEGY_ROOM_001_CANDIDATE_A_review/images/004.png"
+  ],
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   1
+  ],
+  "out": "art/factory/candidates/bfl3"
+ },
+ {
+  "id": "TK_BFL3_THRONE_E",
+  "prompt": "Repaint image 1 as a finished scene: keep its exact camera angle, framing and perspective, and every wall, pillar, piece of furniture, doorway and the open floor in exactly the same place and size. Match the look of image 2 (ignore the people in it) exactly: a pristine, polished, semi-realistic digital painting for a premium historical strategy game — clean smooth brushwork, crisp sharp edges, spotless well-kept surfaces, gleaming lacquer, polished floorboards and smooth stone, clear natural colours with deep blacks and bright highlights, warm golden candle light balanced by cool blue-grey daylight. Paint the great audience hall of a Han dynasty palace: in the far left corner a raised three-step stone dais holding a gilded throne under a lacquered canopy, a tall red and gold folding screen against the right wall, massive red lacquered pillars on carved stone bases at the edges of the hall, a long red carpet across the open polished stone floor, tall bronze lamps with flames, hanging silk banners. The open floor in the middle stays clear. The place is empty of people. Clean image without any lettering.",
+  "refs": [
+   "assets/art/sets/THRONE.webp",
+   "art/scene_sketch/ref/event018_stage.png"
+  ],
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   1
+  ],
+  "out": "art/factory/candidates/bfl3"
+ },
+ {
+  "id": "TK_BFL3_COUNCIL",
+  "prompt": "Repaint image 1 as a finished scene: keep its exact camera angle, framing and perspective, and every wall, pillar, piece of furniture, doorway and the open floor in exactly the same place and size. Match the look of images 2 and 3 (ignore the people in image 2) exactly: a pristine, polished, semi-realistic digital painting for a premium historical strategy game — clean smooth brushwork, crisp sharp edges, spotless well-kept surfaces, gleaming lacquer, polished floorboards and smooth stone, clear natural colours with deep blacks and bright highlights, warm golden candle light balanced by cool blue-grey daylight. Paint a council chamber in a Han dynasty official residence: tall dark wooden bookshelves stacked with bamboo scrolls and lacquer boxes along the left wall, a paper lattice window, a red lacquered pillar in the far corner, a large folding screen painted with a misty ink landscape against the right wall, a carved cabinet, a bronze candle stand with lit candles, a large dull red patterned carpet with a gold border on the polished dark wooden floor. The open floor in the middle stays clear. The place is empty of people. Clean image without any lettering.",
+  "refs": [
+   "assets/art/sets/COUNCIL.webp",
+   "art/scene_sketch/ref/event018_stage.png",
+   "art/chatgpt-archive/TK_STAGE_STRATEGY_ROOM_001_CANDIDATE_A_review/images/004.png"
+  ],
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   1
+  ],
+  "out": "art/factory/candidates/bfl3"
+ },
+ {
+  "id": "TK_BFL3_COUNCIL_E",
+  "prompt": "Repaint image 1 as a finished scene: keep its exact camera angle, framing and perspective, and every wall, pillar, piece of furniture, doorway and the open floor in exactly the same place and size. Match the look of image 2 (ignore the people in it) exactly: a pristine, polished, semi-realistic digital painting for a premium historical strategy game — clean smooth brushwork, crisp sharp edges, spotless well-kept surfaces, gleaming lacquer, polished floorboards and smooth stone, clear natural colours with deep blacks and bright highlights, warm golden candle light balanced by cool blue-grey daylight. Paint a council chamber in a Han dynasty official residence: tall dark wooden bookshelves stacked with bamboo scrolls and lacquer boxes along the left wall, a paper lattice window, a red lacquered pillar in the far corner, a large folding screen painted with a misty ink landscape against the right wall, a carved cabinet, a bronze candle stand with lit candles, a large dull red patterned carpet with a gold border on the polished dark wooden floor. The open floor in the middle stays clear. The place is empty of people. Clean image without any lettering.",
+  "refs": [
+   "assets/art/sets/COUNCIL.webp",
+   "art/scene_sketch/ref/event018_stage.png"
+  ],
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   1
+  ],
+  "out": "art/factory/candidates/bfl3"
+ }
+]

@@ -1,0 +1,17 @@
+[
+ {
+  "id": "TK_SET_COTTAGE_P6",
+  "style": "stage3",
+  "prompt": "a secluded thatched cottage in a bamboo grove: an earthen-walled hut with a thick thatched roof and a plain wooden door standing at the far back, a woven bamboo fence with a wicker gate along the back, tall green bamboo and a leafy tree behind the fence, a green shrub at the left; the swept earth yard in front of the hut is wide, flat and empty with only grass patches and pebbles, no veranda, no porch, no deck, no railing in the yard, no other buildings, no roofs in the foreground",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   11,
+   12
+  ],
+  "steps": 9,
+  "init": "art/stage/clay/COTTAGE.png",
+  "strength": 0.6,
+  "out": "art/factory/candidates/sets_p6"
+ }
+]

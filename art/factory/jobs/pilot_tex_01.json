@@ -1,0 +1,86 @@
+[
+ {
+  "id": "TK_PILOT_THRONE_TEX_44",
+  "style": "stage4",
+  "prompt": "the audience hall of a Han dynasty palace: on the far left a raised three-step stone dais with a gilded throne under a carved lacquered canopy hung with silk, a tall folding screen painted with gold clouds behind the throne, massive red lacquered pillars on carved stone bases, heavy carved ceiling beams, hanging embroidered silk banners, tall bronze lamp stands with lit flames, a bronze incense burner with a thread of smoke, a long red carpet with a woven gold key-fret border across the polished dark stone floor, open lattice doors on the right with daylight falling in and a glimpse of palace roofs and misty sky",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   3
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/textured/THRONE_t.png",
+  "strength": 0.44,
+  "out": "art/factory/candidates/pilot"
+ },
+ {
+  "id": "TK_PILOT_THRONE_TEX_55",
+  "style": "stage4",
+  "prompt": "the audience hall of a Han dynasty palace: on the far left a raised three-step stone dais with a gilded throne under a carved lacquered canopy hung with silk, a tall folding screen painted with gold clouds behind the throne, massive red lacquered pillars on carved stone bases, heavy carved ceiling beams, hanging embroidered silk banners, tall bronze lamp stands with lit flames, a bronze incense burner with a thread of smoke, a long red carpet with a woven gold key-fret border across the polished dark stone floor, open lattice doors on the right with daylight falling in and a glimpse of palace roofs and misty sky",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   3
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/textured/THRONE_t.png",
+  "strength": 0.55,
+  "out": "art/factory/candidates/pilot"
+ },
+ {
+  "id": "TK_PILOT_COUNCIL_TEX_44",
+  "style": "stage4",
+  "prompt": "a council chamber in a Han dynasty official residence: tall dark wooden bookshelves stacked with bamboo scrolls and lacquer boxes along the left wall, a paper lattice window, a red lacquered pillar in the far corner, a large folding screen painted with a misty ink landscape against the right wall, a carved cabinet, a bronze candle stand with lit candles, a large dull red patterned carpet with a gold border on the polished dark wooden floor, a woven rug with a key-fret border, bamboo scroll baskets, an open side looking onto a balcony railing and misty mountains in daylight",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   3
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/textured/COUNCIL_t.png",
+  "strength": 0.44,
+  "out": "art/factory/candidates/pilot"
+ },
+ {
+  "id": "TK_PILOT_COUNCIL_TEX_55",
+  "style": "stage4",
+  "prompt": "a council chamber in a Han dynasty official residence: tall dark wooden bookshelves stacked with bamboo scrolls and lacquer boxes along the left wall, a paper lattice window, a red lacquered pillar in the far corner, a large folding screen painted with a misty ink landscape against the right wall, a carved cabinet, a bronze candle stand with lit candles, a large dull red patterned carpet with a gold border on the polished dark wooden floor, a woven rug with a key-fret border, bamboo scroll baskets, an open side looking onto a balcony railing and misty mountains in daylight",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   3
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/textured/COUNCIL_t.png",
+  "strength": 0.55,
+  "out": "art/factory/candidates/pilot"
+ },
+ {
+  "id": "TK_PILOT_CHULSA_TEX_44",
+  "style": "scene4",
+  "prompt": "Inside the vast throne hall of Chengdu at dawn, seen from a low camera angle behind and to the left of Zhuge Liang (a calm scholar strategist with a thin moustache and a small goatee, a white silk scholar's cap with a hanging tail, layered white and pale grey robes, a white crane feather fan tucked in his sash), who kneels on one knee at the foot of a long flight of stone steps and holds up the unrolled memorial scroll with both hands; high above at the top of the steps the young emperor Liu Shan (a soft plump young man in an orange-gold imperial robe and a tall black crown) sits on the throne under a lacquered canopy and leans forward, moved; tall shafts of golden morning light fall through high lattice windows across the hall, rows of armoured generals and robed ministers stand in silence along both sides receding into the haze, incense smoke drifts through the light beams, massive red pillars frame the near foreground",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   3
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/textured/CHULSA_t.png",
+  "strength": 0.44,
+  "out": "art/factory/candidates/pilot"
+ },
+ {
+  "id": "TK_PILOT_CHULSA_TEX_55",
+  "style": "scene4",
+  "prompt": "Inside the vast throne hall of Chengdu at dawn, seen from a low camera angle behind and to the left of Zhuge Liang (a calm scholar strategist with a thin moustache and a small goatee, a white silk scholar's cap with a hanging tail, layered white and pale grey robes, a white crane feather fan tucked in his sash), who kneels on one knee at the foot of a long flight of stone steps and holds up the unrolled memorial scroll with both hands; high above at the top of the steps the young emperor Liu Shan (a soft plump young man in an orange-gold imperial robe and a tall black crown) sits on the throne under a lacquered canopy and leans forward, moved; tall shafts of golden morning light fall through high lattice windows across the hall, rows of armoured generals and robed ministers stand in silence along both sides receding into the haze, incense smoke drifts through the light beams, massive red pillars frame the near foreground",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   3
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/textured/CHULSA_t.png",
+  "strength": 0.55,
+  "out": "art/factory/candidates/pilot"
+ }
+]

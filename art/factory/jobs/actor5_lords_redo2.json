@@ -1,0 +1,17 @@
+[
+ {
+  "id": "TK_ACT5_B_GONGSUNZAN",
+  "style": "actor5_back",
+  "prompt": "Gongsun Zan seen from behind, a stern handsome warrior lord in his thirties, wearing a steel helmet with cheek guards, polished silver-grey scale armour, a white silk scarf at the neck and a white cloak, a sword at his hip",
+  "w": 736,
+  "h": 1104,
+  "seeds": [
+   2,
+   3
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/actor_tilt/B2_GONGSUNZAN.png",
+  "strength": 0.22,
+  "out": "art/factory/candidates/actor5"
+ }
+]

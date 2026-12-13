@@ -1,0 +1,31 @@
+[
+ {
+  "id": "TK_PROP_JI_44",
+  "style": "prop3",
+  "prompt": "the head of a Chinese fangtian ji halberd lying sideways, pointing left: a long straight double-edged steel spear point, behind it two crescent moon shaped steel blades, one above and one below the pole, their backs fixed to the pole and their sharp horns curving outward, a brass collar and a red horsehair tassel, on a dark lacquered wooden pole, side view",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/parts/ji_head_init.png",
+  "strength": 0.44,
+  "out": "art/factory/candidates/fix"
+ },
+ {
+  "id": "TK_PROP_JI_55",
+  "style": "prop3",
+  "prompt": "the head of a Chinese fangtian ji halberd lying sideways, pointing left: a long straight double-edged steel spear point, behind it two crescent moon shaped steel blades, one above and one below the pole, their backs fixed to the pole and their sharp horns curving outward, a brass collar and a red horsehair tassel, on a dark lacquered wooden pole, side view",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/parts/ji_head_init.png",
+  "strength": 0.55,
+  "out": "art/factory/candidates/fix"
+ }
+]

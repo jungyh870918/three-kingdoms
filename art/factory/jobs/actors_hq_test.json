@@ -1,0 +1,162 @@
+[
+ {
+  "id": "TK_ACTORHQ_GUANYU_A",
+  "style": "figure_hq",
+  "prompt": "Guan Yu, a tall imposing general with a deep red face and a very long flowing black beard down to his chest, wearing a dark green headscarf, a green robe over dark scale armour, holding a long glaive with a crescent blade upright, standing at ease, body turned three-quarter toward the left of the frame, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   11
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/actor_hq_test"
+ },
+ {
+  "id": "TK_ACTORHQ_GUANYU_B",
+  "style": "figure_hq",
+  "prompt": "Guan Yu, a tall imposing general with a deep red face and a very long flowing black beard down to his chest, wearing a dark green headscarf, a green robe over dark scale armour, holding a long glaive with a crescent blade upright, standing at ease, body turned three-quarter toward the left of the frame, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   11
+  ],
+  "steps": 9,
+  "init": "art/factory/refs/fullbody/soldier.png",
+  "strength": 0.42,
+  "out": "art/factory/candidates/actor_hq_test"
+ },
+ {
+  "id": "TK_ACTORHQ_GUANYU_C",
+  "style": "figure_hq",
+  "prompt": "Guan Yu, a tall imposing general with a deep red face and a very long flowing black beard down to his chest, wearing a dark green headscarf, a green robe over dark scale armour, holding a long glaive with a crescent blade upright, standing at ease, body turned three-quarter toward the left of the frame, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   11
+  ],
+  "steps": 9,
+  "init": "art/factory/refs/fullbody/soldier.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/actor_hq_test"
+ },
+ {
+  "id": "TK_ACTORHQ_LIUBEI_A",
+  "style": "figure_hq",
+  "prompt": "Liu Bei, a gentle dignified lord in his forties with a neat short beard, wearing a flat-topped black ceremonial crown with short strings of jade beads hanging front and back, and an ochre-gold brocade robe with a dark sash, standing at ease, body turned three-quarter toward the left of the frame, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   11
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/actor_hq_test"
+ },
+ {
+  "id": "TK_ACTORHQ_LIUBEI_B",
+  "style": "figure_hq",
+  "prompt": "Liu Bei, a gentle dignified lord in his forties with a neat short beard, wearing a flat-topped black ceremonial crown with short strings of jade beads hanging front and back, and an ochre-gold brocade robe with a dark sash, standing at ease, body turned three-quarter toward the left of the frame, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   11
+  ],
+  "steps": 9,
+  "init": "art/factory/refs/fullbody/caocao.png",
+  "strength": 0.42,
+  "out": "art/factory/candidates/actor_hq_test"
+ },
+ {
+  "id": "TK_ACTORHQ_LIUBEI_C",
+  "style": "figure_hq",
+  "prompt": "Liu Bei, a gentle dignified lord in his forties with a neat short beard, wearing a flat-topped black ceremonial crown with short strings of jade beads hanging front and back, and an ochre-gold brocade robe with a dark sash, standing at ease, body turned three-quarter toward the left of the frame, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   11
+  ],
+  "steps": 9,
+  "init": "art/factory/refs/fullbody/caocao.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/actor_hq_test"
+ },
+ {
+  "id": "TK_ACTORHQ_GEN_LADY_A",
+  "style": "figure_hq",
+  "prompt": "a Han dynasty noble lady with her hair in an elegant high bun with a hairpin, wearing a layered pale rose and grey silk robe with long sleeves, standing at ease, body turned three-quarter toward the left of the frame, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   11
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/actor_hq_test"
+ },
+ {
+  "id": "TK_ACTORHQ_GEN_LADY_B",
+  "style": "figure_hq",
+  "prompt": "a Han dynasty noble lady with her hair in an elegant high bun with a hairpin, wearing a layered pale rose and grey silk robe with long sleeves, standing at ease, body turned three-quarter toward the left of the frame, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   11
+  ],
+  "steps": 9,
+  "init": "art/factory/refs/fullbody/official.png",
+  "strength": 0.42,
+  "out": "art/factory/candidates/actor_hq_test"
+ },
+ {
+  "id": "TK_ACTORHQ_GEN_LADY_C",
+  "style": "figure_hq",
+  "prompt": "a Han dynasty noble lady with her hair in an elegant high bun with a hairpin, wearing a layered pale rose and grey silk robe with long sleeves, standing at ease, body turned three-quarter toward the left of the frame, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   11
+  ],
+  "steps": 9,
+  "init": "art/factory/refs/fullbody/official.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/actor_hq_test"
+ },
+ {
+  "id": "TK_ACTORHQ_ZHANGFEI_A",
+  "style": "figure_hq",
+  "prompt": "Zhang Fei, a burly fierce general with wild bristling black beard and round glaring eyes, wearing a dark iron helmet and blackened scale armour, holding a long serpent spear, standing at ease, body turned three-quarter toward the left of the frame, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   11
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/actor_hq_test"
+ },
+ {
+  "id": "TK_ACTORHQ_ZHANGFEI_B",
+  "style": "figure_hq",
+  "prompt": "Zhang Fei, a burly fierce general with wild bristling black beard and round glaring eyes, wearing a dark iron helmet and blackened scale armour, holding a long serpent spear, standing at ease, body turned three-quarter toward the left of the frame, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   11
+  ],
+  "steps": 9,
+  "init": "art/factory/refs/fullbody/soldier.png",
+  "strength": 0.42,
+  "out": "art/factory/candidates/actor_hq_test"
+ },
+ {
+  "id": "TK_ACTORHQ_ZHANGFEI_C",
+  "style": "figure_hq",
+  "prompt": "Zhang Fei, a burly fierce general with wild bristling black beard and round glaring eyes, wearing a dark iron helmet and blackened scale armour, holding a long serpent spear, standing at ease, body turned three-quarter toward the left of the frame, both hands visible",
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   11
+  ],
+  "steps": 9,
+  "init": "art/factory/refs/fullbody/soldier.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/actor_hq_test"
+ }
+]

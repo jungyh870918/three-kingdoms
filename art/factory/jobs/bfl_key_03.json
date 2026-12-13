@@ -1,0 +1,311 @@
+[
+ {
+  "id": "TK_BFLK_SAMYOUNG",
+  "prompt": "A cinematic key-scene illustration for a premium historical strategy game set in the Three Kingdoms era of ancient China, painted in exactly the look of image 1 (take only its painting style, not its camera or contents): a pristine, polished, semi-realistic digital painting — clean smooth brushwork, crisp sharp detail, rich natural colours with deep blacks and bright highlights, faces painted with lifelike realism. Film-like composition with one strong focal point, real depth, atmosphere and dramatic light. Bright, clear exposure: every face and costume is well lit and easy to read. The reference people show only how each character looks: keep each one's face, beard, headwear, armour or robes and colours exactly, but pose and light them freshly for this scene. Three heroes against Lu Bu (a tall fierce warrior in a bronze helmet with two very long pheasant tail plumes, ornate red and gold lamellar armour and a red cloak, wielding a crescent-bladed halberd, as in image 2) before Hulao Pass. Wide dynamic battle shot from a low angle: in the centre Lu Bu on a huge red horse swings his crescent-bladed halberd, his long pheasant tail plumes streaming; Zhang Fei (a burly fierce general with round glaring eyes and a thick bristling black beard, wearing a dark iron helmet and black scale armour, holding a long serpent-bladed spear, as in image 4) charges him from the left with his serpent spear and Guan Yu (a towering general with a deep red face and a very long flowing black beard, wearing a dark green headscarf and a green robe over dark scale armour, holding a crescent-bladed glaive, as in image 3) from the right with his crescent glaive, horses colliding in a storm of dust; Liu Bei rides in behind with twin swords. The towering gate fortress of Hulao Pass rises behind under a bright sky, two great armies watching from the flanks. Epic, explosive. Clean image without any lettering, captions, seals or borders.",
+  "refs": [
+   "art/scene_sketch/ref/event018_stage.png",
+   "art/scene_sketch/ref/who/LUBU.png",
+   "art/scene_sketch/ref/who/GUANYU.png",
+   "art/scene_sketch/ref/who/ZHANGFEI.png"
+  ],
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   1,
+   2
+  ],
+  "out": "art/factory/candidates/bflk3"
+ },
+ {
+  "id": "TK_BFLK_BAEKMUN",
+  "prompt": "A cinematic key-scene illustration for a premium historical strategy game set in the Three Kingdoms era of ancient China, painted in exactly the look of image 1 (take only its painting style, not its camera or contents): a pristine, polished, semi-realistic digital painting — clean smooth brushwork, crisp sharp detail, rich natural colours with deep blacks and bright highlights, faces painted with lifelike realism. Film-like composition with one strong focal point, real depth, atmosphere and dramatic light. Bright, clear exposure: every face and costume is well lit and easy to read. The reference people show only how each character looks: keep each one's face, beard, headwear, armour or robes and colours exactly, but pose and light them freshly for this scene. The fall of Lu Bu (a tall fierce warrior in a bronze helmet with two very long pheasant tail plumes, ornate red and gold lamellar armour and a red cloak, wielding a crescent-bladed halberd, as in image 2) at the White Gate Tower. Medium shot on the windswept tower top under a heavy grey sky: Lu Bu, bound tightly with ropes, kneels in the foreground seen from the side, straining toward Cao Cao (a shrewd compact lord with a sharp upturned moustache and a small chin beard, wearing a crimson and black brocade robe, as in image 3) and pleading. Cao Cao sits in a chair with chin on hand, weighing his fate, and turns his eyes toward Liu Bei (a kind dignified man with long earlobes and a neat short black beard, wearing an ochre-gold brocade robe, as in image 4), who stands beside him with a cold, unreadable face. Guards with halberds and fluttering plain banners behind. Tense, fateful. Clean image without any lettering, captions, seals or borders.",
+  "refs": [
+   "art/scene_sketch/ref/event018_stage.png",
+   "art/scene_sketch/ref/who/LUBU.png",
+   "art/scene_sketch/ref/who/CAOCAO.png",
+   "art/scene_sketch/ref/who/LIUBEI.png"
+  ],
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   1,
+   2
+  ],
+  "out": "art/factory/candidates/bflk3"
+ },
+ {
+  "id": "TK_BFLK_CHEONGMAE",
+  "prompt": "A cinematic key-scene illustration for a premium historical strategy game set in the Three Kingdoms era of ancient China, painted in exactly the look of image 1 (take only its painting style, not its camera or contents): a pristine, polished, semi-realistic digital painting — clean smooth brushwork, crisp sharp detail, rich natural colours with deep blacks and bright highlights, faces painted with lifelike realism. Film-like composition with one strong focal point, real depth, atmosphere and dramatic light. Bright, clear exposure: every face and costume is well lit and easy to read. The reference people show only how each character looks: keep each one's face, beard, headwear, armour or robes and colours exactly, but pose and light them freshly for this scene. Cao Cao (a shrewd compact lord with a sharp upturned moustache and a small chin beard, wearing a crimson and black brocade robe, as in image 2) and Liu Bei (a kind dignified man with long earlobes and a neat short black beard, wearing an ochre-gold brocade robe, as in image 3) discuss the heroes of the age over green plums and warm wine. Medium shot inside a small garden pavilion as a storm breaks: Cao Cao leans across the low table pointing first at Liu Bei and then at himself, a knowing smile; Liu Bei, startled, drops his chopsticks as a jagged bolt of lightning splits the black sky outside, its white flash lighting both faces. Plates of green plums and a steaming wine jar on the table, wind tearing at the hanging curtains. Charged, suspenseful. Clean image without any lettering, captions, seals or borders.",
+  "refs": [
+   "art/scene_sketch/ref/event018_stage.png",
+   "art/scene_sketch/ref/who/CAOCAO.png",
+   "art/scene_sketch/ref/who/LIUBEI.png"
+  ],
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   1,
+   2
+  ],
+  "out": "art/factory/candidates/bflk3"
+ },
+ {
+  "id": "TK_BFLK_HWAUNG",
+  "prompt": "A cinematic key-scene illustration for a premium historical strategy game set in the Three Kingdoms era of ancient China, painted in exactly the look of image 1 (take only its painting style, not its camera or contents): a pristine, polished, semi-realistic digital painting — clean smooth brushwork, crisp sharp detail, rich natural colours with deep blacks and bright highlights, faces painted with lifelike realism. Film-like composition with one strong focal point, real depth, atmosphere and dramatic light. Bright, clear exposure: every face and costume is well lit and easy to read. The reference people show only how each character looks: keep each one's face, beard, headwear, armour or robes and colours exactly, but pose and light them freshly for this scene. Guan Yu (a towering general with a deep red face and a very long flowing black beard, wearing a dark green headscarf and a green robe over dark scale armour, holding a crescent-bladed glaive, as in image 2) returns from slaying Hua Xiong while the wine is still warm. Low camera at the entrance of the coalition command tent: Guan Yu strides in through the tent flap out of the bright daylight, a towering silhouette with his crescent glaive, and tosses a cloth-wrapped trophy onto the ground. At the long table Cao Cao (a shrewd compact lord with a sharp upturned moustache and a small chin beard, wearing a crimson and black brocade robe, as in image 3) rises, holding out the cup of wine he poured, still steaming; the seated warlords stare in astonishment. Light blasting in from behind Guan Yu. Triumphant, awe-struck. Clean image without any lettering, captions, seals or borders.",
+  "refs": [
+   "art/scene_sketch/ref/event018_stage.png",
+   "art/scene_sketch/ref/who/GUANYU.png",
+   "art/scene_sketch/ref/who/CAOCAO.png"
+  ],
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   1,
+   2
+  ],
+  "out": "art/factory/candidates/bflk3"
+ },
+ {
+  "id": "TK_BFLK_DONGTAK_DEAD",
+  "prompt": "A cinematic key-scene illustration for a premium historical strategy game set in the Three Kingdoms era of ancient China, painted in exactly the look of image 1 (take only its painting style, not its camera or contents): a pristine, polished, semi-realistic digital painting — clean smooth brushwork, crisp sharp detail, rich natural colours with deep blacks and bright highlights, faces painted with lifelike realism. Film-like composition with one strong focal point, real depth, atmosphere and dramatic light. Bright, clear exposure: every face and costume is well lit and easy to read. The reference people show only how each character looks: keep each one's face, beard, headwear, armour or robes and colours exactly, but pose and light them freshly for this scene. Lu Bu (a tall fierce warrior in a bronze helmet with two very long pheasant tail plumes, ornate red and gold lamellar armour and a red cloak, wielding a crescent-bladed halberd, as in image 2) strikes down Dong Zhuo (a huge corpulent tyrant with a bushy black beard, in rich purple brocade robes, as in image 3) before the palace gate of Chang'an. Dramatic diagonal action shot: Lu Bu lunges forward driving his crescent-bladed halberd, his pheasant plumes whipping; Dong Zhuo, huge and richly robed, topples backward out of his ornate black carriage, his face frozen in shock. Courtiers scatter, a dropped rolled edict tumbles to the ground, guards stand stunned. Bright cold daylight on the red palace walls. Sudden, violent. Clean image without any lettering, captions, seals or borders.",
+  "refs": [
+   "art/scene_sketch/ref/event018_stage.png",
+   "art/scene_sketch/ref/who/LUBU.png",
+   "art/scene_sketch/ref/who/DONGZHUO.png"
+  ],
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   1,
+   2
+  ],
+  "out": "art/factory/candidates/bflk3"
+ },
+ {
+  "id": "TK_BFLK_OKSAE",
+  "prompt": "A cinematic key-scene illustration for a premium historical strategy game set in the Three Kingdoms era of ancient China, painted in exactly the look of image 1 (take only its painting style, not its camera or contents): a pristine, polished, semi-realistic digital painting — clean smooth brushwork, crisp sharp detail, rich natural colours with deep blacks and bright highlights, faces painted with lifelike realism. Film-like composition with one strong focal point, real depth, atmosphere and dramatic light. Bright, clear exposure: every face and costume is well lit and easy to read. The reference people show only how each character looks: keep each one's face, beard, headwear, armour or robes and colours exactly, but pose and light them freshly for this scene. Sun Jian (a rugged bearded general in an iron helmet with a red crest, dark lamellar armour and a red scarf, as in image 2) finds the imperial jade seal in the ruins of Luoyang. Close medium shot at night in the burned-out palace courtyard: Sun Jian, kneeling by an old stone well, lifts the gleaming carved jade seal in both hands, its pale green glow lighting his face from below. Soldiers holding lanterns lean in around him, their faces caught in wonder; smoke drifts through the blackened beams behind. Mysterious, ominous. Clean image without any lettering, captions, seals or borders.",
+  "refs": [
+   "art/scene_sketch/ref/event018_stage.png",
+   "art/scene_sketch/ref/who/SUNJIAN.png"
+  ],
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   1,
+   2
+  ],
+  "out": "art/factory/candidates/bflk3"
+ },
+ {
+  "id": "TK_BFLK_WANSEONG",
+  "prompt": "A cinematic key-scene illustration for a premium historical strategy game set in the Three Kingdoms era of ancient China, painted in exactly the look of image 1 (take only its painting style, not its camera or contents): a pristine, polished, semi-realistic digital painting — clean smooth brushwork, crisp sharp detail, rich natural colours with deep blacks and bright highlights, faces painted with lifelike realism. Film-like composition with one strong focal point, real depth, atmosphere and dramatic light. Bright, clear exposure: every face and costume is well lit and easy to read. The reference people show only how each character looks: keep each one's face, beard, headwear, armour or robes and colours exactly, but pose and light them freshly for this scene. Dian Wei's last stand at the camp gate of Wancheng. Low-angle shot at night: the giant Dian Wei (a giant bodyguard with wild hair and a thick black beard, in dark iron armour, as in image 2) stands alone in the narrow gateway of a burning camp, his dark armour bristling with arrows, a heavy halberd in each hand, roaring as enemy soldiers recoil before him. Fire and sparks swirl behind him, the gate posts ablaze, fallen spears at his feet. Unyielding, tragic. Clean image without any lettering, captions, seals or borders.",
+  "refs": [
+   "art/scene_sketch/ref/event018_stage.png",
+   "assets/art/portraits/전위.webp"
+  ],
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   1,
+   2
+  ],
+  "out": "art/factory/candidates/bflk3"
+ },
+ {
+  "id": "TK_BFLK_GWANDO",
+  "prompt": "A cinematic key-scene illustration for a premium historical strategy game set in the Three Kingdoms era of ancient China, painted in exactly the look of image 1 (take only its painting style, not its camera or contents): a pristine, polished, semi-realistic digital painting — clean smooth brushwork, crisp sharp detail, rich natural colours with deep blacks and bright highlights, faces painted with lifelike realism. Film-like composition with one strong focal point, real depth, atmosphere and dramatic light. Bright, clear exposure: every face and costume is well lit and easy to read. The reference people show only how each character looks: keep each one's face, beard, headwear, armour or robes and colours exactly, but pose and light them freshly for this scene. Cao Cao's night raid on the grain depot at Wuchao. Wide shot from a low rise: Cao Cao (a shrewd compact lord with a sharp upturned moustache and a small chin beard, wearing a crimson and black brocade robe, as in image 2) on a black horse in the foreground, cloak streaming, raises his sword as his torch-bearing cavalry pour down into a vast depot of round granaries; the granaries go up in towering walls of flame that turn the winter night orange, enemy guards fleeing. Sparks rising into the dark sky. Decisive, blazing. Clean image without any lettering, captions, seals or borders.",
+  "refs": [
+   "art/scene_sketch/ref/event018_stage.png",
+   "art/scene_sketch/ref/who/CAOCAO.png"
+  ],
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   1,
+   2
+  ],
+  "out": "art/factory/candidates/bflk3"
+ },
+ {
+  "id": "TK_BFLK_CHEOLLIHANG",
+  "prompt": "A cinematic key-scene illustration for a premium historical strategy game set in the Three Kingdoms era of ancient China, painted in exactly the look of image 1 (take only its painting style, not its camera or contents): a pristine, polished, semi-realistic digital painting — clean smooth brushwork, crisp sharp detail, rich natural colours with deep blacks and bright highlights, faces painted with lifelike realism. Film-like composition with one strong focal point, real depth, atmosphere and dramatic light. Bright, clear exposure: every face and costume is well lit and easy to read. The reference people show only how each character looks: keep each one's face, beard, headwear, armour or robes and colours exactly, but pose and light them freshly for this scene. Guan Yu's thousand-li journey. Wide cinematic shot through a narrow mountain pass at golden hour: Guan Yu (a towering general with a deep red face and a very long flowing black beard, wearing a dark green headscarf and a green robe over dark scale armour, holding a crescent-bladed glaive, as in image 2) on a red horse rides beside a covered ox-carriage carrying his two sisters-in-law, his crescent glaive held upright, his long beard and green robe stirring in the wind; ahead a fortified pass gate looms, its guards drawing back. Long shadows, warm dust in the air. Loyal, unstoppable. Clean image without any lettering, captions, seals or borders.",
+  "refs": [
+   "art/scene_sketch/ref/event018_stage.png",
+   "art/scene_sketch/ref/who/GUANYU.png"
+  ],
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   1,
+   2
+  ],
+  "out": "art/factory/candidates/bflk3"
+ },
+ {
+  "id": "TK_BFLK_JEOKRO",
+  "prompt": "A cinematic key-scene illustration for a premium historical strategy game set in the Three Kingdoms era of ancient China, painted in exactly the look of image 1 (take only its painting style, not its camera or contents): a pristine, polished, semi-realistic digital painting — clean smooth brushwork, crisp sharp detail, rich natural colours with deep blacks and bright highlights, faces painted with lifelike realism. Film-like composition with one strong focal point, real depth, atmosphere and dramatic light. Bright, clear exposure: every face and costume is well lit and easy to read. The reference people show only how each character looks: keep each one's face, beard, headwear, armour or robes and colours exactly, but pose and light them freshly for this scene. Liu Bei (a kind dignified man with long earlobes and a neat short black beard, wearing an ochre-gold brocade robe, as in image 2) leaps the Tan torrent on the horse Dilu. Dramatic low-angle shot from the rushing water: Liu Bei on a white horse with a dark blaze soars across the gap of a steep-banked torrent in mid-leap, his robes and crown strings flying; spray explodes from the rocks below. On the far bank enemy archers and riders pull up in astonishment under a stormy sky. Miraculous, breathless. Clean image without any lettering, captions, seals or borders.",
+  "refs": [
+   "art/scene_sketch/ref/event018_stage.png",
+   "art/scene_sketch/ref/who/LIUBEI.png"
+  ],
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   1,
+   2
+  ],
+  "out": "art/factory/candidates/bflk3"
+ },
+ {
+  "id": "TK_BFLK_JEOKBYEOK",
+  "prompt": "A cinematic key-scene illustration for a premium historical strategy game set in the Three Kingdoms era of ancient China, painted in exactly the look of image 1 (take only its painting style, not its camera or contents): a pristine, polished, semi-realistic digital painting — clean smooth brushwork, crisp sharp detail, rich natural colours with deep blacks and bright highlights, faces painted with lifelike realism. Film-like composition with one strong focal point, real depth, atmosphere and dramatic light. Bright, clear exposure: every face and costume is well lit and easy to read. The reference people show only how each character looks: keep each one's face, beard, headwear, armour or robes and colours exactly, but pose and light them freshly for this scene. The fire attack at the Red Cliffs. Epic wide shot at night on the Yangtze: Zhou Yu (a handsome elegant young commander with a thin moustache, a black official cap and a white robe over silver armour, as in image 2) stands on the prow of his command ship in the foreground, seen from behind and the side, his cloak blown forward by the wind, watching. Ahead, burning fire-ships driven by the southeast wind smash into a vast fleet of war junks chained together; the whole river and the towering red cliffs blaze orange, sails and masts collapsing in flame. Apocalyptic, grand. Clean image without any lettering, captions, seals or borders.",
+  "refs": [
+   "art/scene_sketch/ref/event018_stage.png",
+   "art/scene_sketch/ref/who/ZHOUYU.png"
+  ],
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   1,
+   2
+  ],
+  "out": "art/factory/candidates/bflk3"
+ },
+ {
+  "id": "TK_BFLK_HAPBI",
+  "prompt": "A cinematic key-scene illustration for a premium historical strategy game set in the Three Kingdoms era of ancient China, painted in exactly the look of image 1 (take only its painting style, not its camera or contents): a pristine, polished, semi-realistic digital painting — clean smooth brushwork, crisp sharp detail, rich natural colours with deep blacks and bright highlights, faces painted with lifelike realism. Film-like composition with one strong focal point, real depth, atmosphere and dramatic light. Bright, clear exposure: every face and costume is well lit and easy to read. The reference people show only how each character looks: keep each one's face, beard, headwear, armour or robes and colours exactly, but pose and light them freshly for this scene. Zhang Liao's charge at Hefei. Explosive action shot at dawn: Zhang Liao (a stern bearded general in a rounded iron helmet with cheek guards, a dark blue scarf and dark scale armour, as in image 2) at the head of eight hundred riders crashes into a vast enemy camp, his horse leaping a toppled barricade toward the viewer, his spear levelled, enemy soldiers scattering and plain banners falling. Low golden sunlight through the dust and spray of churned mud. Fearless, overwhelming. Clean image without any lettering, captions, seals or borders.",
+  "refs": [
+   "art/scene_sketch/ref/event018_stage.png",
+   "assets/art/portraits/장료.webp"
+  ],
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   1,
+   2
+  ],
+  "out": "art/factory/candidates/bflk3"
+ },
+ {
+  "id": "TK_BFLK_BAEKUI",
+  "prompt": "A cinematic key-scene illustration for a premium historical strategy game set in the Three Kingdoms era of ancient China, painted in exactly the look of image 1 (take only its painting style, not its camera or contents): a pristine, polished, semi-realistic digital painting — clean smooth brushwork, crisp sharp detail, rich natural colours with deep blacks and bright highlights, faces painted with lifelike realism. Film-like composition with one strong focal point, real depth, atmosphere and dramatic light. Bright, clear exposure: every face and costume is well lit and easy to read. The reference people show only how each character looks: keep each one's face, beard, headwear, armour or robes and colours exactly, but pose and light them freshly for this scene. Lu Meng's men in white take the riverside beacon towers. Night shot on the riverbank: from merchant boats run up on the shore, soldiers in plain white merchant robes throw off their cloaks to reveal armour and blades, silently overpowering the sleeping watchmen; Lu Meng (a broad-faced bearded general in a rounded iron helmet, a dark teal scarf and dark scale armour, as in image 2) stands in the leading boat directing them with a raised hand. A beacon tower stands dark against the moonlit sky, its fire never lit. Stealthy, cold. Clean image without any lettering, captions, seals or borders.",
+  "refs": [
+   "art/scene_sketch/ref/event018_stage.png",
+   "assets/art/portraits/여몽.webp"
+  ],
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   1,
+   2
+  ],
+  "out": "art/factory/candidates/bflk3"
+ },
+ {
+  "id": "TK_BFLK_IRYEONG",
+  "prompt": "A cinematic key-scene illustration for a premium historical strategy game set in the Three Kingdoms era of ancient China, painted in exactly the look of image 1 (take only its painting style, not its camera or contents): a pristine, polished, semi-realistic digital painting — clean smooth brushwork, crisp sharp detail, rich natural colours with deep blacks and bright highlights, faces painted with lifelike realism. Film-like composition with one strong focal point, real depth, atmosphere and dramatic light. Bright, clear exposure: every face and costume is well lit and easy to read. The reference people show only how each character looks: keep each one's face, beard, headwear, armour or robes and colours exactly, but pose and light them freshly for this scene. Lu Xun's fire attack at Yiling. Wide shot at night from a wooded hilltop: the young commander Lu Xun (a young clean-shaven scholarly commander with a fine delicate face, a tall black official cap and a white robe with a black collar, as in image 2) stands calm in the foreground beside a plain war banner, watching as a chain of wooden stockade camps strung along the river valley below bursts into flame camp after camp, fire leaping from tree to tree, soldiers fleeing in the red light. Strategic, devastating. Clean image without any lettering, captions, seals or borders.",
+  "refs": [
+   "art/scene_sketch/ref/event018_stage.png",
+   "assets/art/portraits/육손.webp"
+  ],
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   1,
+   2
+  ],
+  "out": "art/factory/candidates/bflk3"
+ },
+ {
+  "id": "TK_BFLK_BAEKJE",
+  "prompt": "A cinematic key-scene illustration for a premium historical strategy game set in the Three Kingdoms era of ancient China, painted in exactly the look of image 1 (take only its painting style, not its camera or contents): a pristine, polished, semi-realistic digital painting — clean smooth brushwork, crisp sharp detail, rich natural colours with deep blacks and bright highlights, faces painted with lifelike realism. Film-like composition with one strong focal point, real depth, atmosphere and dramatic light. Bright, clear exposure: every face and costume is well lit and easy to read. The reference people show only how each character looks: keep each one's face, beard, headwear, armour or robes and colours exactly, but pose and light them freshly for this scene. Liu Bei (a kind dignified man with long earlobes and a neat short black beard, wearing an ochre-gold brocade robe, as in image 2) entrusts his son and his realm to Zhuge Liang (a calm slender strategist in his forties with a thin moustache and a small goatee, wearing a soft white cloth cap with a hanging tail, layered ivory-white robes with grey borders and long wide sleeves, a white crane-feather fan, as in image 3) at Baidi. Intimate close shot in a dim candlelit chamber: the dying Liu Bei, pale and gaunt, half-raised on his sickbed under heavy silk curtains, grips Zhuge Liang's hand with both of his; Zhuge Liang kneels at the bedside, head bowed, tears in his eyes. A single candle flame lights their faces; the young prince and ministers wait in the shadows by the door. Tender, grave. Clean image without any lettering, captions, seals or borders.",
+  "refs": [
+   "art/scene_sketch/ref/event018_stage.png",
+   "art/scene_sketch/ref/who/LIUBEI.png",
+   "art/scene_sketch/ref/who/ZHUGELIANG.png"
+  ],
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   1,
+   2
+  ],
+  "out": "art/factory/candidates/bflk3"
+ },
+ {
+  "id": "TK_BFLK_OJANGWON",
+  "prompt": "A cinematic key-scene illustration for a premium historical strategy game set in the Three Kingdoms era of ancient China, painted in exactly the look of image 1 (take only its painting style, not its camera or contents): a pristine, polished, semi-realistic digital painting — clean smooth brushwork, crisp sharp detail, rich natural colours with deep blacks and bright highlights, faces painted with lifelike realism. Film-like composition with one strong focal point, real depth, atmosphere and dramatic light. Bright, clear exposure: every face and costume is well lit and easy to read. The reference people show only how each character looks: keep each one's face, beard, headwear, armour or robes and colours exactly, but pose and light them freshly for this scene. Zhuge Liang's last night at Wuzhang Plains. Quiet wide shot outside the command tent under a vast starry night sky: the gravely ill Zhuge Liang (a calm slender strategist in his forties with a thin moustache and a small goatee, wearing a soft white cloth cap with a hanging tail, layered ivory-white robes with grey borders and long wide sleeves, a white crane-feather fan, as in image 2), wrapped in a white cloak, is supported by a young officer as he gazes up at a great star streaking down across the sky; inside the open tent behind them a ring of seven lamps flickers on the ground. Cold blue night, a single warm glow. Elegiac, cosmic. Clean image without any lettering, captions, seals or borders.",
+  "refs": [
+   "art/scene_sketch/ref/event018_stage.png",
+   "art/scene_sketch/ref/who/ZHUGELIANG.png"
+  ],
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   1,
+   2
+  ],
+  "out": "art/factory/candidates/bflk3"
+ },
+ {
+  "id": "TK_BFLK_CHILJONG",
+  "prompt": "A cinematic key-scene illustration for a premium historical strategy game set in the Three Kingdoms era of ancient China, painted in exactly the look of image 1 (take only its painting style, not its camera or contents): a pristine, polished, semi-realistic digital painting — clean smooth brushwork, crisp sharp detail, rich natural colours with deep blacks and bright highlights, faces painted with lifelike realism. Film-like composition with one strong focal point, real depth, atmosphere and dramatic light. Bright, clear exposure: every face and costume is well lit and easy to read. The reference people show only how each character looks: keep each one's face, beard, headwear, armour or robes and colours exactly, but pose and light them freshly for this scene. Meng Huo (a massive southern chieftain with a wild black beard, a feathered headdress and a spotted fur cape over bronze armour, as in image 3) submits after his seventh capture. Low camera behind Meng Huo's shoulder in a jungle camp clearing: the great southern chieftain Meng Huo, his bonds just cut, drops to one knee and bows his feathered head; facing him Zhuge Liang (a calm slender strategist in his forties with a thin moustache and a small goatee, wearing a soft white cloth cap with a hanging tail, layered ivory-white robes with grey borders and long wide sleeves, a white crane-feather fan, as in image 2) sits calmly under a canopy at the top of a few wooden steps, feather fan resting in his lap, a gentle look. Rows of soldiers and tribal warriors watch; shafts of sunlight pierce the humid jungle canopy. Honourable, conclusive. Clean image without any lettering, captions, seals or borders.",
+  "refs": [
+   "art/scene_sketch/ref/event018_stage.png",
+   "art/scene_sketch/ref/who/ZHUGELIANG.png",
+   "art/scene_sketch/ref/who/MENGHUO.png"
+  ],
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   1,
+   2
+  ],
+  "out": "art/factory/candidates/bflk3"
+ },
+ {
+  "id": "TK_BFLK_HWANGEON",
+  "prompt": "A cinematic key-scene illustration for a premium historical strategy game set in the Three Kingdoms era of ancient China, painted in exactly the look of image 1 (take only its painting style, not its camera or contents): a pristine, polished, semi-realistic digital painting — clean smooth brushwork, crisp sharp detail, rich natural colours with deep blacks and bright highlights, faces painted with lifelike realism. Film-like composition with one strong focal point, real depth, atmosphere and dramatic light. Bright, clear exposure: every face and costume is well lit and easy to read. The reference people show only how each character looks: keep each one's face, beard, headwear, armour or robes and colours exactly, but pose and light them freshly for this scene. Zhang Jue (a gaunt old Taoist with a very long white beard and fierce eyes, a black cloth cap and yellow robes, as in image 2) raises the Yellow Turbans. Low-angle shot from inside the crowd at blood-red dusk: on a raised earthen altar the gaunt old Taoist Zhang Jue in yellow robes thrusts his staff to the sky, his long white beard blowing; below him a sea of peasants in yellow headscarves raise hoes, pitchforks and spears, plain yellow banners whipping in the wind. Fervent, menacing. Clean image without any lettering, captions, seals or borders.",
+  "refs": [
+   "art/scene_sketch/ref/event018_stage.png",
+   "assets/art/portraits/장각.webp"
+  ],
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   1,
+   2
+  ],
+  "out": "art/factory/candidates/bflk3"
+ },
+ {
+  "id": "TK_BFLK_NAKYANG",
+  "prompt": "A cinematic key-scene illustration for a premium historical strategy game set in the Three Kingdoms era of ancient China, painted in exactly the look of image 1 (take only its painting style, not its camera or contents): a pristine, polished, semi-realistic digital painting — clean smooth brushwork, crisp sharp detail, rich natural colours with deep blacks and bright highlights, faces painted with lifelike realism. Film-like composition with one strong focal point, real depth, atmosphere and dramatic light. Bright, clear exposure: every face and costume is well lit and easy to read. The reference people show only how each character looks: keep each one's face, beard, headwear, armour or robes and colours exactly, but pose and light them freshly for this scene. Dong Zhuo (a huge corpulent tyrant with a bushy black beard, in rich purple brocade robes, as in image 2) burns Luoyang. Wide shot at night: Dong Zhuo, huge and armoured, sits on a heavy horse on a rise in the foreground with his back half to us, watching the capital burn; below him the palace halls and gate towers of Luoyang go up in a sea of flame under a red sky, while soldiers drive long columns of weeping commoners and ox-carts westward. Ruthless, catastrophic. Clean image without any lettering, captions, seals or borders.",
+  "refs": [
+   "art/scene_sketch/ref/event018_stage.png",
+   "art/scene_sketch/ref/who/DONGZHUO.png"
+  ],
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   1,
+   2
+  ],
+  "out": "art/factory/candidates/bflk3"
+ },
+ {
+  "id": "TK_BFLK_YEONHWAN",
+  "prompt": "A cinematic key-scene illustration for a premium historical strategy game set in the Three Kingdoms era of ancient China, painted in exactly the look of image 1 (take only its painting style, not its camera or contents): a pristine, polished, semi-realistic digital painting — clean smooth brushwork, crisp sharp detail, rich natural colours with deep blacks and bright highlights, faces painted with lifelike realism. Film-like composition with one strong focal point, real depth, atmosphere and dramatic light. Bright, clear exposure: every face and costume is well lit and easy to read. The reference people show only how each character looks: keep each one's face, beard, headwear, armour or robes and colours exactly, but pose and light them freshly for this scene. The chain stratagem begins. Moonlit night in a mansion garden: the young beauty Diaochan in flowing pale rose silk kneels at an incense table beside a lotus pond, praying to the full moon, incense smoke curling silver in the moonlight; from the shadow of a pavilion behind her the old minister Wang Yun (an elderly minister with a long grey beard, a tall black official cap and a deep red robe, as in image 2) watches, his face torn between hope and guilt. Willow branches, still water reflecting the moon. Hushed, fateful. Clean image without any lettering, captions, seals or borders.",
+  "refs": [
+   "art/scene_sketch/ref/event018_stage.png",
+   "assets/art/portraits/왕윤.webp"
+  ],
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   1,
+   2
+  ],
+  "out": "art/factory/candidates/bflk3"
+ }
+]

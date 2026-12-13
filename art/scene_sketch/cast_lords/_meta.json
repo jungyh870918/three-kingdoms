@@ -1,0 +1,95 @@
+{
+ "CAOPI": {
+  "top": 0.0073
+ },
+ "CAORUI": {
+  "top": 0.0073
+ },
+ "GONGSUNDU": {
+  "top": 0.0323
+ },
+ "GONGSUNKANG": {
+  "top": 0.0344
+ },
+ "GONGSUNZAN": {
+  "top": 0.0448
+ },
+ "GUANQIUJIAN": {
+  "top": 0.0271
+ },
+ "HANFU": {
+  "top": 0.0104
+ },
+ "HANSUI": {
+  "top": 0.0198
+ },
+ "HANXUAN": {
+  "top": 0.0115
+ },
+ "HEJIN": {
+  "top": 0.0094
+ },
+ "JINXUAN": {
+  "top": 0.0042
+ },
+ "KONGRONG": {
+  "top": 0.0063
+ },
+ "LIJUE": {
+  "top": 0.0271
+ },
+ "LIUBIAO": {
+  "top": 0.0083
+ },
+ "LIUDU": {
+  "top": 0.0104
+ },
+ "LIUSHAN": {
+  "top": 0.0083
+ },
+ "LIUYAO": {
+  "top": 0.0083
+ },
+ "LIUZHANG": {
+  "top": 0.0063
+ },
+ "LUKANG": {
+  "top": 0.0094
+ },
+ "MACHAO": {
+  "top": 0.051
+ },
+ "MATENG": {
+  "top": 0.0323
+ },
+ "SHIXIE": {
+  "top": 0.0094
+ },
+ "SIMASHI": {
+  "top": 0.0042
+ },
+ "TAOQIAN": {
+  "top": 0.0052
+ },
+ "WANGLANG": {
+  "top": 0.0042
+ },
+ "YANBAIHU": {
+  "top": 0.0406
+ },
+ "YUANSHU": {
+  "top": 0.0094
+ },
+ "ZHANGJIAO": {
+  "top": 0.0063
+ },
+ "ZHANGLU": {
+  "top": 0.0104
+ },
+ "ZHANGYAN": {
+  "top": 0.0167
+ },
+ "ZHAOFAN": {
+  "top": 0.0052
+ }
+}

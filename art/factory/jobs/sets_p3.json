@@ -1,0 +1,92 @@
+[
+ {
+  "id": "TK_SET_COTTAGE_P3",
+  "style": "stage3",
+  "prompt": "a secluded thatched cottage in a bamboo grove: an earthen-walled hut with a thick thatched roof in the far corner, a woven bamboo fence with a wicker gate along the back, tall green bamboo and a leafy tree behind the fence, a swept earth yard with patches of grass and pebbles, a small vegetable plot, a green shrub",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   5,
+   6
+  ],
+  "steps": 9,
+  "init": "art/stage/clay/COTTAGE.png",
+  "strength": 0.5,
+  "out": "art/factory/candidates/sets_p3"
+ },
+ {
+  "id": "TK_SET_VILLAGE_P3",
+  "style": "stage3",
+  "prompt": "a farming village: mud-walled houses with thatched roofs, clay jars and baskets, a low wooden fence, a stone well, an old leafy tree behind the houses, a haystack, packed earth ground with grass tufts and pebbles",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   5,
+   6
+  ],
+  "steps": 9,
+  "init": "art/stage/clay/VILLAGE.png",
+  "strength": 0.5,
+  "out": "art/factory/candidates/sets_p3"
+ },
+ {
+  "id": "TK_SET_FIELD_P3",
+  "style": "stage3",
+  "prompt": "an open grassy plain at the edge of a forest: old trees with dense leafy crowns along the back, green shrubs, scattered rocks, tufts of tall grass, wild flowers, a worn dirt track crossing the flat open ground",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   5,
+   6
+  ],
+  "steps": 9,
+  "init": "art/stage/clay/FIELD.png",
+  "strength": 0.5,
+  "out": "art/factory/candidates/sets_p3"
+ },
+ {
+  "id": "TK_SET_PASS_P3",
+  "style": "stage3",
+  "prompt": "a mountain pass: steep grey rocky cliffs on the left and behind, a fortified stone pass gate with a wooden gatehouse at the back, a gnarled pine tree with dense needles, a flat rough earth road with pebbles and tufts of grass",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   5,
+   6
+  ],
+  "steps": 9,
+  "init": "art/stage/clay/PASS.png",
+  "strength": 0.5,
+  "out": "art/factory/candidates/sets_p3"
+ },
+ {
+  "id": "TK_SET_STREET_P3",
+  "style": "stage3",
+  "prompt": "a market street of a Han dynasty city: timber shop houses with grey tiled roofs along the far sides, open shop fronts and stalls with goods under cloth awnings, barrels, baskets and clay jars, a flat packed earth street with pebbles and cart ruts",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   5,
+   6
+  ],
+  "steps": 9,
+  "init": "art/stage/clay/STREET.png",
+  "strength": 0.5,
+  "out": "art/factory/candidates/sets_p3"
+ },
+ {
+  "id": "TK_SET_SHRINE_P3",
+  "style": "stage3",
+  "prompt": "an ancestral shrine hall: a red lacquered altar with ancestral tablets and two candles against the far wall, red pillars, hanging red banners on the right wall, a flat worn stone flagstone floor at one level",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   5,
+   6
+  ],
+  "steps": 9,
+  "init": "art/stage/clay/SHRINE.png",
+  "strength": 0.5,
+  "out": "art/factory/candidates/sets_p3"
+ }
+]

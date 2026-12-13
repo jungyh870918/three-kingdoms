@@ -43,5 +43,97 @@
   "mapsprite": {
     "pre": "single isolated miniature landscape element for a hand-painted strategy game map of ancient China, painterly 2D illustration with oil brush texture and fine ink accents, seen from an elevated three-quarter view about 35 degrees above, muted earthy palette of umber, grey-brown, ochre and olive with blue-grey shadows, soft light from the upper left, centred on a plain flat light grey background with generous margin",
     "post": "nothing else in frame, no ground plane, no people, no text, no letters, no watermark, no border"
+  },
+  "iso": {
+    "pre": "single isolated element for an isometric 2.5D battlefield of a historical strategy game set in late Eastern Han China, polished painterly 2D game art with oil brush texture and fine detail, seen from an elevated isometric three-quarter view about 30 degrees above the ground, soft daylight from the upper left with gentle form shadows, muted natural palette of umber, olive, grey-brown and slate, centred on a plain flat light grey background with generous margin",
+    "post": "nothing else in frame, no ground plane, no people, no text, no letters, no watermark, no border"
+  },
+  "unit": {
+    "pre": "single tiny soldier sprite for an isometric 2.5D battlefield of a historical strategy game set in late Eastern Han China, polished painterly 2D game art, semi-realistic proportions, whole body from head to feet inside the frame with margin, seen from an elevated three-quarter view about 30 degrees above, clear readable silhouette, muted earthy colours of brown, grey iron and dull ochre, standing on a plain flat light grey background, soft even light",
+    "post": "single figure only, nothing else in frame, no flag, no text, no watermark"
+  },
+  "ground": {
+    "pre": "seamless hand-painted ground texture for an isometric strategy game battlefield, ancient China, seen from directly above, orthographic top-down, painterly oil brush texture with fine natural detail, evenly lit by soft daylight, muted natural palette",
+    "post": "no objects standing up, no buildings, no people, no shadows of objects, no perspective, no horizon, no text, no grid, no watermark, no border"
+  },
+  "fg": {
+    "pre": "single isolated foreground element for a 2.5D event stage of a historical game set in late Eastern Han China, very close to the camera, polished painterly 2D game art with oil brush texture, low-key warm light, dark rich colours of lacquered wood, bronze and dull red, centred on a plain flat light grey background with margin",
+    "post": "nothing else in frame, no people, no text, no letters, no watermark"
+  },
+  "stage2": {
+    "pre": "empty location set for an event scene of a 2D historical strategy game, late Eastern Han dynasty China, close medium shot of one small acting area, elevated three-quarter view looking down at about 30 degrees, gentle perspective without wide-angle distortion, the open floor in front is only about six metres wide, doors, walls, furniture and props at true human scale and large in the frame so that an adult standing in the middle of the floor would be about one third of the image height, a clear open floor area in the centre and right of the frame where actors can stand, distinct foreground, midground and background layers, polished 2D painterly game illustration with dense oil brush texture and rich detail, believable architecture and furnishings of the Han period, low-key dramatic lighting with warm pools of light and deep soft shadows, restrained muted palette of umber, grey-brown, dark lacquered wood, dull red, indigo and olive",
+    "post": "no people, no figures, no characters, no animals, no text, no letters, no calligraphy, no watermark, no UI, no stage platform"
+  },
+  "relief": {
+    "pre": "single isolated terrain element for a painted strategic overworld map of a historical strategy game set in late Eastern Han China, polished painterly 2D game art with oil brush texture and rich fine detail, seen from a high oblique bird's-eye view about 50 degrees above the ground, soft daylight from the upper left with clear form shadows on the lower right, natural saturated palette of olive green, ochre, umber and slate",
+    "post": "nothing else in frame, no ground plane, no base, no pedestal, no people, no buildings unless described, no text, no letters, no watermark, no border, centred on a plain flat light grey background with generous margin"
+  },
+  "mapground": {
+    "pre": "seamless hand-painted terrain texture for a strategic overworld map, ancient China, seen from directly above, orthographic top-down, painterly oil brush texture with rich natural detail at small scale, evenly lit by soft daylight",
+    "post": "no objects standing up, no buildings, no people, no perspective, no horizon, no text, no grid, no watermark, no border"
+  },
+  "warunit": {
+    "pre": "single full-body soldier for a side-view battle scene of a historical strategy game set in late Eastern Han China, polished painterly 2D game art with oil brush texture and crisp fine detail, seen from the side at eye level, facing and moving toward the right of the frame, soft daylight from the upper left with clear form shadows, muted palette of black lacquer, umber, bronze and deep crimson",
+    "post": "only one figure, nothing else in frame, no ground plane, no text, no letters, no watermark, no border, centred on a plain flat light grey background with generous margin"
+  },
+  "warbg": {
+    "pre": "wide cinematic painted battlefield background for the side-view battle scene of a historical strategy game set in late Eastern Han China, polished painterly 2D game art with oil brush texture and rich atmospheric detail, camera low about 15 degrees above the ground looking across a wide empty flat ground that fills the lower half of the image, deep atmospheric perspective",
+    "post": "no people, no soldiers, no horses, no animals, no text, no letters, no watermark, no border"
+  },
+  "figure_hq": {
+    "pre": "full-body character art for a premium historical strategy game event scene, late Eastern Han dynasty China, semi-realistic painterly illustration with fine ink linework under rich layered oil-paint rendering, like high-end historical drama concept art, realistic adult anatomy about eight heads tall, realistic East Asian face with detailed natural features and skin texture, intricate layered hanfu with visible silk and linen weave, embroidered borders and damask patterns, worn leather and metal with fine detail, three-quarter view, whole body from head to feet with margin, plain warm light grey background, soft directional light from the upper left, faint shadow under the feet",
+    "post": "single figure only, no text, no watermark, serious mature realism, not cartoon, not anime, not chibi, not a storybook illustration"
+  },
+  "stage3": {
+    "pre": "a richly detailed semi-realistic historical painting with confident dark ink outlines under thick layered oil paint, visible brush strokes and canvas grain, painterly texture on every surface, like high-end historical drama concept art painted by hand, an empty place in late Eastern Han dynasty China with nobody present seen from a high camera angle looking down at about 35 degrees, true human scale architecture and furnishings with intricate carved wood, lacquer, bronze, silk, bamboo and paper, aged lived-in surfaces with scratches, stains and wear, low-key chiaroscuro lighting with warm pools of lamp light and cool daylight from the upper left, deep warm umber shadows, restrained palette of umber, dark lacquered wood, dull red, indigo, olive and aged gold, the open floor in the middle left clear",
+    "post": "no people, no figures, no characters, no animals, no text, no letters, no calligraphy, no watermark, no UI, no border, not cartoon, not anime, not cel shaded, not a 3D render, not a miniature, not a storybook illustration, not a children's book, no theatre stage, no raised wooden platform, no deck in the middle"
+  },
+  "actor3": {
+    "pre": "single full-body character for the isometric event stage of a premium historical strategy game, late Eastern Han dynasty China, seen from a high camera angle looking down at about 35 degrees so the top of the head and the shoulders are visible and the figure is slightly foreshortened, semi-realistic painterly illustration with fine ink linework under rich layered oil paint, like high-end historical drama concept art, realistic adult anatomy about eight heads tall, realistic East Asian face with natural features, intricate layered Han dynasty costume with visible silk and hemp weave, embroidered borders, worn leather and metal with fine detail, whole body from head to feet inside the frame with margin, plain warm light grey background, warm light from the upper left, soft contact shadow under the feet",
+    "post": "single figure only, nothing else in frame, no text, no watermark, serious mature realism, not cartoon, not anime, not chibi, not a storybook illustration, not a children's book"
+  },
+  "prop3": {
+    "pre": "a richly detailed semi-realistic historical painting with confident dark ink outlines under thick layered oil paint, visible brush strokes and canvas grain, painterly texture on every surface, like high-end historical drama concept art painted by hand, a single isolated piece of furniture or object from late Eastern Han dynasty China seen from a high camera angle looking down at about 35 degrees, intricate carved wood, lacquer, bronze, silk and paper with aged texture, wear and patina, centred on a plain warm light grey background with generous margin, warm light from the upper left",
+    "post": "nothing else in frame, no people, no hands, no text, no letters, no watermark, no cast shadow on the background, not cartoon, not anime, not cel shaded, not a 3D render, not a miniature, not a storybook illustration, not a children's book"
+  },
+  "scene3": {
+    "pre": "cinematic key moment painting for a premium historical strategy game, late Eastern Han and Three Kingdoms China, semi-realistic painterly illustration with fine ink linework under rich layered oil paint, like high-end historical drama concept art and film keyframes, realistic adult anatomy and realistic East Asian faces with natural expressions, historically grounded Han period robes, lamellar armour, weapons and architecture with fine material detail, dramatic cinematic composition with the main characters large and clear in the middle ground, atmospheric depth, low-key dramatic light with one controlled accent colour, restrained muted earth palette, a candid dramatic moment caught in mid-action, the figures absorbed in the scene and turned toward each other, never posing for the viewer",
+    "post": "no text, no letters, no watermark, no UI, no border, serious mature realism, not cartoon, not anime, not chibi, not a storybook illustration, not a children's book, every banner, flag, sign and scroll is plain blank cloth or paper without any writing, no Chinese characters"
+  },
+  "figure_hq_child": {
+    "pre": "full-body character art for a premium historical strategy game event scene, late Eastern Han dynasty China, semi-realistic painterly illustration with fine ink linework under rich layered oil-paint rendering, like high-end historical drama concept art, a real child about ten years old with true child anatomy about five and a half heads tall, small and slight, a round young face, realistic East Asian child face with detailed natural features and skin texture, intricate layered hanfu with visible silk and linen weave, embroidered borders and damask patterns, worn leather and metal with fine detail, three-quarter view, whole body from head to feet with margin, plain warm light grey background, soft directional light from the upper left, faint shadow under the feet",
+    "post": "single figure only, no text, no watermark, serious mature realism, not cartoon, not anime, not chibi, not a storybook illustration"
+  },
+  "figure_hq_woman": {
+    "pre": "full-body character art for a premium historical strategy game event scene, late Eastern Han dynasty China, semi-realistic painterly illustration with fine ink linework under rich layered oil-paint rendering, like high-end historical drama concept art, a real adult woman with slender feminine anatomy about seven and a half heads tall, a beautiful realistic East Asian woman's face with soft feminine features, no beard, no moustache and skin texture, intricate layered hanfu with visible silk and linen weave, embroidered borders and damask patterns, worn leather and metal with fine detail, three-quarter view, whole body from head to feet with margin, plain warm light grey background, soft directional light from the upper left, faint shadow under the feet",
+    "post": "single figure only, no text, no watermark, serious mature realism, not cartoon, not anime, not chibi, not a storybook illustration, not a man, no facial hair"
+  },
+  "scene3_quiet": {
+    "pre": "cinematic key moment painting for a premium historical strategy game, late Eastern Han and Three Kingdoms China, semi-realistic painterly illustration with fine ink linework under rich layered oil paint, like high-end historical drama concept art and film keyframes, realistic adult anatomy and realistic East Asian faces with natural expressions, historically grounded Han period silk robes, gardens and architecture with fine material detail, dramatic cinematic composition with the main characters large and clear in the middle ground, atmospheric depth, low-key dramatic light with one controlled accent colour, restrained muted earth palette, a quiet intimate moment caught unawares, the figures absorbed in the scene and turned toward each other, never posing for the viewer",
+    "post": "no text, no letters, no watermark, no UI, no border, serious mature realism, not cartoon, not anime, not chibi, not a storybook illustration, not a children's book, every banner, flag, sign and scroll is plain blank cloth or paper without any writing, no Chinese characters, nobody wears armour"
+  },
+  "stage4": {
+    "pre": "a richly detailed historical illustration painted by the same hand as the character art: confident fine dark ink outlines on every edge, opaque gouache and oil colour laid in mottled dry-brush layers over coarse handmade paper, visible paper grain and fibre texture everywhere, delicate patterned detail on carved wood, lacquer, bronze, silk and bamboo, an empty place in late Eastern Han dynasty China with nobody present, seen from a high camera angle looking down at about 35 degrees, dense lived-in set dressing along the walls and in the corners, dark carved wooden railing and lattice framing the lower corners in the near foreground, warm pools of candle light and soft daylight from openings, rich warm umber shadows, restrained palette of umber, dark lacquered wood, dull red, indigo, olive and aged gold, the open floor in the middle left clear for people to stand",
+    "post": "no people, no figures, no characters, no animals, no text, no letters, no calligraphy, no watermark, no UI, no border, not cartoon, not anime, not cel shaded, not a 3D render, not a miniature, not a storybook illustration, not a children's book, no theatre stage, no raised wooden platform, no deck in the middle"
+  },
+  "actor4": {
+    "pre": "single full-body character for the event scene of a premium historical strategy game, late Eastern Han dynasty China, seen from a high camera angle looking down at about 35 degrees so the top of the head and the tops of the shoulders are visible, the face seen slightly from above, the body foreshortened toward the feet, the hem of the clothes seen from above as a curve on the floor, painted in exactly the same hand as the reference: fine dark ink outlines, opaque gouache in mottled dry-brush layers over coarse handmade paper, visible paper grain, intricate woven patterns on the cloth, realistic adult proportions, realistic East Asian face, standing on a plain black background",
+    "post": "nothing else in frame, no text, no letters, no watermark, no floor, no shadow shapes, not cartoon, not anime, not cel shaded, not a 3D render"
+  },
+  "scene4": {
+    "pre": "epic cinematic key art for a premium Three Kingdoms historical strategy game, painted in the same hand as the character art: confident fine dark ink outlines, opaque gouache and oil laid in mottled dry-brush layers over coarse handmade paper with visible grain, late Eastern Han dynasty China, a dramatic cinematic camera angle with strong depth and a dynamic diagonal composition, figures placed at different depths with dark framing shapes in the near foreground, volumetric shafts of light, atmospheric haze, drifting smoke and dust motes, strong chiaroscuro with warm key light and cool shadows, rim light on the heroes, rich intricate detail, heroic grandeur and emotional weight, realistic adult anatomy, realistic East Asian faces",
+    "post": "no text, no letters, no calligraphy, no banners with writing, no watermark, no border, not a portrait, not a posed group photo, not flat frontal, not cartoon, not anime, not cel shaded, not a 3D render"
+  },
+  "actor5": {
+    "pre": "single full-body character for the event scene of a premium historical strategy game, late Eastern Han dynasty China, seen from a high camera angle looking down at about 35 degrees so the top of the head and the tops of the shoulders are visible, the body foreshortened toward the feet, the hem of the clothes seen from above as a curve, a clean, polished, semi-realistic digital painting with crisp sharp detail, smooth clean brushwork, rich natural colours, finely patterned cloth, soft warm light from the upper left, realistic adult proportions, realistic East Asian face seen slightly from above, standing on a plain black background",
+    "post": "nothing else in frame"
+  },
+  "actor5_back": {
+    "pre": "single full-body character for the event scene of a premium historical strategy game, late Eastern Han dynasty China, seen from a high camera angle looking down at about 35 degrees so the top of the head and the tops of the shoulders are visible, the body foreshortened toward the feet, the hem of the clothes seen from above as a curve, a clean, polished, semi-realistic digital painting with crisp sharp detail, smooth clean brushwork, rich natural colours, finely patterned cloth, soft warm light from the upper left, realistic adult proportions, three-quarter back view: the figure stands turned away from the viewer, facing into the picture toward the upper left, we see the back of the head, the hair knot and the back of the headwear, the face hidden, only a sliver of cheek and beard visible, the back and shoulders of the robe, standing on a plain black background",
+    "post": "nothing else in frame"
+  },
+  "facefix": {
+    "pre": "close-up detail of a pristine, polished, semi-realistic digital painting, clean smooth brushwork, crisp sharp detail, rich natural colours, lifelike face,",
+    "post": "clean image"
   }
 }

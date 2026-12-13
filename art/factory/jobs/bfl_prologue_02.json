@@ -1,0 +1,30 @@
+[
+ {
+  "id": "TK_PRO_p196",
+  "prompt": "A cinematic key-scene illustration for a premium historical strategy game set in the Three Kingdoms era of ancient China, painted in exactly the look of image 1 (take only its painting style, not its camera or contents): a pristine, polished, semi-realistic digital painting — clean smooth brushwork, crisp sharp detail, rich natural colours with deep blacks and bright highlights, faces painted with lifelike realism. Film-like composition with one strong focal point, real depth, atmosphere and dramatic light. Bright, clear exposure: every face and costume is well lit and easy to read. Autumn of 196: the young Han emperor returns to the ruined capital Luoyang. Wide shot: a small, battered imperial procession — a worn carriage with a faded yellow canopy, a few ragged court officials on foot and thin weary guards — passes through the ruins of a Chinese palace city overgrown with tall autumn grass: collapsed timber halls with curved tiled roofs, charred red-lacquered wooden pillars, broken rammed-earth walls and scattered roof tiles. On the low hill ahead a disciplined army in red armour stands in perfect ranks under plain red banners, its cavalry riding down to escort the carriage. Soft golden afternoon light, falling yellow leaves. Clean image without any lettering, captions, seals or borders.",
+  "refs": [
+   "art/scene_sketch/ref/event018_stage.png"
+  ],
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   1,
+   2
+  ],
+  "out": "art/factory/candidates/prologue"
+ },
+ {
+  "id": "TK_PRO_p207",
+  "prompt": "A cinematic key-scene illustration for a premium historical strategy game set in the Three Kingdoms era of ancient China, painted in exactly the look of image 1 (take only its painting style, not its camera or contents): a pristine, polished, semi-realistic digital painting — clean smooth brushwork, crisp sharp detail, rich natural colours with deep blacks and bright highlights, faces painted with lifelike realism. Film-like composition with one strong focal point, real depth, atmosphere and dramatic light. Bright, clear exposure: every face and costume is well lit and easy to read. Jingzhou, the first spring of 207. A serene, majestic landscape: misty green mountains of Longzhong, one long, low wooded ridge stretching through the clouds; terraced fields, bamboo groves and a winding river with a small ferry; far below, the walled city of Xiangyang beside the broad Han river. A lone scholar in white robes stands tiny on a rock above the mist, gazing out over the land. Soft dawn light breaking through the clouds, white plum blossoms in the foreground. Clean image without any lettering, captions, seals or borders.",
+  "refs": [
+   "art/scene_sketch/ref/event018_stage.png"
+  ],
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   1,
+   2
+  ],
+  "out": "art/factory/candidates/prologue"
+ }
+]

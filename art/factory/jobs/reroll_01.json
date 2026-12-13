@@ -1,0 +1,47 @@
+[
+ {
+  "id": "TK_RR_YEONHWAN_R33",
+  "style": "scene3",
+  "prompt": "A quiet moonlit night in the secluded rear garden of a mansion, only two people in the whole scene: the young beauty Diaochan in flowing pale silk robes with her hair in an elegant bun kneels alone at a small incense table beside a pond and a little pavilion, her hands pressed together, praying to the full moon, incense smoke curling up; half hidden behind the trunk of a weeping willow in the shadows, the old minister Wang Yun with a long white beard, a black official cap and a long dark red scholar's robe with wide sleeves (no armour at all) secretly watches her. Silver moonlight on the water, no soldiers, no other people, no banners or flags. Painted with rich layered oil brushwork and soft moonlit chiaroscuro, not flat cel shading.",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   33,
+   34
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/YEONHWAN.png",
+  "strength": 0.33,
+  "out": "art/factory/candidates/reroll"
+ },
+ {
+  "id": "TK_RR_YEONHWAN_R22",
+  "style": "scene3",
+  "prompt": "A quiet moonlit night in the secluded rear garden of a mansion, only two people in the whole scene: the young beauty Diaochan in flowing pale silk robes with her hair in an elegant bun kneels alone at a small incense table beside a pond and a little pavilion, her hands pressed together, praying to the full moon, incense smoke curling up; half hidden behind the trunk of a weeping willow in the shadows, the old minister Wang Yun with a long white beard, a black official cap and a long dark red scholar's robe with wide sleeves (no armour at all) secretly watches her. Silver moonlight on the water, no soldiers, no other people, no banners or flags. Painted with rich layered oil brushwork and soft moonlit chiaroscuro, not flat cel shading.",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   31,
+   33
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/YEONHWAN.png",
+  "strength": 0.22,
+  "out": "art/factory/candidates/reroll"
+ },
+ {
+  "id": "TK_RR_NAKYANG",
+  "style": "scene3",
+  "prompt": "A vast wide view from a high angle at night: the great walled capital Luoyang burns, its palace halls and gate towers engulfed in towering flames and black smoke under a blood-red sky, embers swirling over everything. Along the road in the foreground a long column of weeping commoners, old men, women carrying children and families pushing handcarts and leading ox-carts piled with belongings, is driven away from the burning city by mounted soldiers in dark armour who whip them onward; the commoners weep and look back in grief at their burning homes, nobody is calm. The burning city fills the background; the people are small against it.",
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   33,
+   34
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/NAKYANG.png",
+  "strength": 0.33,
+  "out": "art/factory/candidates/reroll"
+ }
+]

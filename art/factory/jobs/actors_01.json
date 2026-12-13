@@ -1,0 +1,314 @@
+[
+ {
+  "id": "TK_ACTOR_ZHUGELIANG_101",
+  "style": "figure",
+  "prompt": "Zhuge Liang, a slender calm strategist in his late twenties with a thin moustache and small goatee, wearing a soft white cloth headscarf whose ends hang behind, a plain white robe with grey trim, holding a white crane-feather fan in one hand, standing at ease, body turned three-quarter toward the left of the frame, both hands visible",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   81,
+   82
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/actor"
+ },
+ {
+  "id": "TK_ACTOR_LIUBEI_101",
+  "style": "figure",
+  "prompt": "Liu Bei, a gentle dignified lord in his forties with a neat short beard, wearing a flat-topped black ceremonial crown with short strings of jade beads hanging front and back, and an ochre-gold brocade robe with a dark sash, standing at ease, body turned three-quarter toward the left of the frame, both hands visible",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   81,
+   82
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/actor"
+ },
+ {
+  "id": "TK_ACTOR_CAOCAO_101",
+  "style": "figure",
+  "prompt": "Cao Cao, a shrewd compact lord in his forties with a sharp upturned moustache and small chin beard, wearing a flat-topped black ceremonial crown with strings of jade beads, and a deep red robe with gold brocade collar and wide sleeves, standing at ease, body turned three-quarter toward the left of the frame, both hands visible",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   81,
+   82
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/actor"
+ },
+ {
+  "id": "TK_ACTOR_GUANYU_101",
+  "style": "figure",
+  "prompt": "Guan Yu, a tall imposing general with a deep red face and a very long flowing black beard down to his chest, wearing a dark green headscarf, a green robe over dark scale armour, holding a long glaive with a crescent blade upright, standing at ease, body turned three-quarter toward the left of the frame, both hands visible",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   81,
+   82
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/actor"
+ },
+ {
+  "id": "TK_ACTOR_ZHANGFEI_101",
+  "style": "figure",
+  "prompt": "Zhang Fei, a burly fierce general with wild bristling black beard and round glaring eyes, wearing a dark iron helmet and blackened scale armour, holding a long serpent spear, standing at ease, body turned three-quarter toward the left of the frame, both hands visible",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   81,
+   82
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/actor"
+ },
+ {
+  "id": "TK_ACTOR_LUBU_101",
+  "style": "figure",
+  "prompt": "Lu Bu, a tall powerful warrior with a hard handsome face, wearing a bronze helmet crowned with two very long pheasant tail feathers, ornate red and gold lamellar armour and a red cloak, holding a long halberd, standing at ease, body turned three-quarter toward the left of the frame, both hands visible",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   81,
+   82
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/actor"
+ },
+ {
+  "id": "TK_ACTOR_SUNQUAN_101",
+  "style": "figure",
+  "prompt": "Sun Quan, a young broad-faced lord with a short purplish-brown beard, wearing a flat-topped black ceremonial crown with strings of jade beads and a purple brocade robe, standing at ease, body turned three-quarter toward the left of the frame, both hands visible",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   81,
+   82
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/actor"
+ },
+ {
+  "id": "TK_ACTOR_ZHOUYU_101",
+  "style": "figure",
+  "prompt": "Zhou Yu, a handsome elegant young commander with a thin moustache, wearing a tall black official cap and a white robe over light armour, a sword at his hip, standing at ease, body turned three-quarter toward the left of the frame, both hands visible",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   81,
+   82
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/actor"
+ },
+ {
+  "id": "TK_ACTOR_SIMAYI_101",
+  "style": "figure",
+  "prompt": "Sima Yi, a cold calculating minister with a long grey-streaked beard and narrow eyes, wearing a tall black official cap and a dark purple robe with black trim, standing at ease, body turned three-quarter toward the left of the frame, both hands visible",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   81,
+   82
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/actor"
+ },
+ {
+  "id": "TK_ACTOR_DONGZHUO_101",
+  "style": "figure",
+  "prompt": "Dong Zhuo, a fat heavy-set tyrant with a thick black beard and scowl, wearing a black ceremonial crown with strings of jade beads and a lavish purple robe with gold brocade over his large belly, standing at ease, body turned three-quarter toward the left of the frame, both hands visible",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   81,
+   82
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/actor"
+ },
+ {
+  "id": "TK_ACTOR_YUANSHAO_101",
+  "style": "figure",
+  "prompt": "Yuan Shao, a proud aristocratic lord with a long black beard, wearing a flat-topped black ceremonial crown with strings of jade beads and a dark navy blue robe with gold trim, standing at ease, body turned three-quarter toward the left of the frame, both hands visible",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   81,
+   82
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/actor"
+ },
+ {
+  "id": "TK_ACTOR_ZHAOYUN_101",
+  "style": "figure",
+  "prompt": "Zhao Yun, a young handsome general with a calm face, wearing a silver helmet with a small plume, bright silver scale armour, a white scarf at the neck and a white cloak, holding a long spear, standing at ease, body turned three-quarter toward the left of the frame, both hands visible",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   81,
+   82
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/actor"
+ },
+ {
+  "id": "TK_ACTOR_XUSHU_101",
+  "style": "figure",
+  "prompt": "Xu Shu, a lean scholar-swordsman with a short beard, wearing a dark blue cloth headscarf and a plain dark blue robe, a sword at his belt, standing at ease, body turned three-quarter toward the left of the frame, both hands visible",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   81,
+   82
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/actor"
+ },
+ {
+  "id": "TK_ACTOR_SIMAHUI_101",
+  "style": "figure",
+  "prompt": "Sima Hui, a kindly old hermit sage with long white hair and a long white beard, wearing a white cloth cap and a loose white robe, holding a wooden walking staff, standing at ease, body turned three-quarter toward the left of the frame, both hands visible",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   81,
+   82
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/actor"
+ },
+ {
+  "id": "TK_ACTOR_SUNCE_101",
+  "style": "figure",
+  "prompt": "Sun Ce, a bold young warlord with a confident grin, wearing a golden helmet with two pheasant feathers, red lamellar armour and a red cloak, standing at ease, body turned three-quarter toward the left of the frame, both hands visible",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   81,
+   82
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/actor"
+ },
+ {
+  "id": "TK_ACTOR_SUNJIAN_101",
+  "style": "figure",
+  "prompt": "Sun Jian, a rugged warrior lord with a dark beard, wearing a steel helmet with a red plume, a red scarf and dark scale armour, a sword at his side, standing at ease, body turned three-quarter toward the left of the frame, both hands visible",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   81,
+   82
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/actor"
+ },
+ {
+  "id": "TK_ACTOR_GEN_GENERAL_A_101",
+  "style": "figure",
+  "prompt": "a seasoned Han dynasty general with a short beard, wearing an iron helmet and dark brown lamellar armour over a dull red robe, a sword at his hip, standing at ease, body turned three-quarter toward the left of the frame, both hands visible",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   81,
+   82
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/actor"
+ },
+ {
+  "id": "TK_ACTOR_GEN_GENERAL_B_101",
+  "style": "figure",
+  "prompt": "a strong Han dynasty officer with his hair in a topknot and a moustache, wearing grey iron scale armour with a dark blue cloak, holding a spear upright, standing at ease, body turned three-quarter toward the left of the frame, both hands visible",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   81,
+   82
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/actor"
+ },
+ {
+  "id": "TK_ACTOR_GEN_STRATEGIST_A_101",
+  "style": "figure",
+  "prompt": "a Han dynasty court advisor with a thin beard, wearing a tall black official cap and a grey-blue robe with a dark sash, holding a bamboo scroll, standing at ease, body turned three-quarter toward the left of the frame, both hands visible",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   81,
+   82
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/actor"
+ },
+ {
+  "id": "TK_ACTOR_GEN_STRATEGIST_B_101",
+  "style": "figure",
+  "prompt": "a Han dynasty scholar with a goatee, wearing a brown cloth headscarf and a plain brown-ochre robe, hands folded in his sleeves, standing at ease, body turned three-quarter toward the left of the frame, both hands visible",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   81,
+   82
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/actor"
+ },
+ {
+  "id": "TK_ACTOR_GEN_LORD_101",
+  "style": "figure",
+  "prompt": "a Han dynasty regional warlord with a full beard, wearing a black ceremonial crown with strings of jade beads and a dark crimson brocade robe, standing at ease, body turned three-quarter toward the left of the frame, both hands visible",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   81,
+   82
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/actor"
+ },
+ {
+  "id": "TK_ACTOR_GEN_ELDER_101",
+  "style": "figure",
+  "prompt": "an elderly Han dynasty minister with a long white beard, wearing a black official cap and a muted olive-brown robe, slightly stooped, standing at ease, body turned three-quarter toward the left of the frame, both hands visible",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   81,
+   82
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/actor"
+ },
+ {
+  "id": "TK_ACTOR_GEN_LADY_101",
+  "style": "figure",
+  "prompt": "a Han dynasty noble lady with her hair in an elegant high bun with a hairpin, wearing a layered pale rose and grey silk robe with long sleeves, standing at ease, body turned three-quarter toward the left of the frame, both hands visible",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   81,
+   82
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/actor"
+ },
+ {
+  "id": "TK_ACTOR_GEN_BARBARIAN_101",
+  "style": "figure",
+  "prompt": "a chieftain of the southern tribes with a wild beard and bare muscular arms, wearing a fur mantle, bone and bead necklaces, a feathered headdress and leather armour, standing at ease, body turned three-quarter toward the left of the frame, both hands visible",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   81,
+   82
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/actor"
+ }
+]

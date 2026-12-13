@@ -1,0 +1,19 @@
+[
+ {
+  "id": "TK_FACEFIX_JANGPAN",
+  "style": "facefix",
+  "prompt": "the face of a youthful handsome young Chinese general, completely clean-shaven with a smooth bare upper lip and a smooth bare chin, smooth youthful skin, calm determined eyes, closed lips, wearing a polished silver helmet with cheek guards and a white scarf, bright daylight from above",
+  "w": 768,
+  "h": 768,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "steps": 9,
+  "init": "art/scene_sketch/facefix/JANGPAN_s1_face.png",
+  "strength": 0.42,
+  "out": "art/factory/candidates/facefix"
+ }
+]

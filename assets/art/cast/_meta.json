@@ -1,0 +1,413 @@
+{
+ "AIDE": {
+  "top": 0.0385
+ },
+ "AIDE@back": {
+  "top": 0.0625
+ },
+ "ARCHER": {
+  "top": 0.024
+ },
+ "CAOCAO": {
+  "top": 0.0125
+ },
+ "CAOCAO@back": {
+  "top": 0.0063
+ },
+ "CAOPI": {
+  "top": 0.0063
+ },
+ "CAOPI@back": {
+  "top": 0.0042
+ },
+ "CAORUI": {
+  "top": 0.0083
+ },
+ "CAORUI@back": {
+  "top": 0.0021
+ },
+ "DONGZHUO": {
+  "top": 0.0094
+ },
+ "DONGZHUO@back": {
+  "top": 0.0083
+ },
+ "GEN_BARBARIAN": {
+  "top": 0.06
+ },
+ "GEN_BARBARIAN@back": {
+  "top": 0.07
+ },
+ "GEN_ELDER": {
+  "top": 0.0063
+ },
+ "GEN_ELDER@back": {
+  "top": 0.0073
+ },
+ "GEN_GENERAL_A": {
+  "top": 0.0542
+ },
+ "GEN_GENERAL_A@back": {
+  "top": 0.0417
+ },
+ "GEN_GENERAL_B": {
+  "top": 0.0427
+ },
+ "GEN_GENERAL_B@back": {
+  "top": 0.0365
+ },
+ "GEN_LADY": {
+  "k": 0.95,
+  "top": 0.0156
+ },
+ "GEN_LADY@back": {
+  "k": 0.95,
+  "top": 0.0688
+ },
+ "GEN_LORD": {
+  "top": 0.0083
+ },
+ "GEN_LORD@back": {
+  "top": 0.0063
+ },
+ "GEN_STRATEGIST_A": {
+  "top": 0.0042
+ },
+ "GEN_STRATEGIST_A@back": {
+  "top": 0.0042
+ },
+ "GEN_STRATEGIST_B": {
+  "top": 0.0052
+ },
+ "GEN_STRATEGIST_B@back": {
+  "top": 0.0083
+ },
+ "GONGSUNDU": {
+  "top": 0.0385
+ },
+ "GONGSUNDU@back": {
+  "top": 0.0362
+ },
+ "GONGSUNKANG": {
+  "top": 0.0323
+ },
+ "GONGSUNKANG@back": {
+  "top": 0.0427
+ },
+ "GONGSUNZAN": {
+  "top": 0.0479
+ },
+ "GONGSUNZAN@back": {
+  "top": 0.0531
+ },
+ "GUANQIUJIAN": {
+  "top": 0.0302
+ },
+ "GUANQIUJIAN@back": {
+  "top": 0.0385
+ },
+ "GUANYU": {
+  "top": 0.0146
+ },
+ "GUANYU@back": {
+  "top": 0.0094
+ },
+ "GUARD_HALBERD": {
+  "top": 0.0792
+ },
+ "GUARD_SPEAR": {
+  "top": 0.0656
+ },
+ "HANFU": {
+  "top": 0.0156
+ },
+ "HANFU@back": {
+  "top": 0.0063
+ },
+ "HANSUI": {
+  "top": 0.0104
+ },
+ "HANSUI@back": {
+  "top": 0.0406
+ },
+ "HANXUAN": {
+  "top": 0.0115
+ },
+ "HANXUAN@back": {
+  "top": 0.0104
+ },
+ "HEJIN": {
+  "top": 0.0115
+ },
+ "HEJIN@back": {
+  "top": 0.0135
+ },
+ "JINXUAN": {
+  "top": 0.0073
+ },
+ "JINXUAN@back": {
+  "top": 0.0094
+ },
+ "KNEEL_OFFICIAL": {
+  "k": 0.64,
+  "top": 0.0464
+ },
+ "KONGRONG": {
+  "top": 0.0073
+ },
+ "KONGRONG@back": {
+  "top": 0.0063
+ },
+ "LIJUE": {
+  "top": 0.0344
+ },
+ "LIJUE@back": {
+  "top": 0.0323
+ },
+ "LIUBEI": {
+  "top": 0.0073
+ },
+ "LIUBEI@back": {
+  "top": 0.0042
+ },
+ "LIUBIAO": {
+  "top": 0.0083
+ },
+ "LIUBIAO@back": {
+  "top": 0.001
+ },
+ "LIUDU": {
+  "top": 0.0115
+ },
+ "LIUDU@back": {
+  "top": 0.0052
+ },
+ "LIUSHAN": {
+  "top": 0.0073
+ },
+ "LIUSHAN@back": {
+  "top": 0.0031
+ },
+ "LIUYAO": {
+  "top": 0.0083
+ },
+ "LIUYAO@back": {
+  "top": 0.0052
+ },
+ "LIUZHANG": {
+  "top": 0.0083
+ },
+ "LIUZHANG@back": {
+  "top": 0.0031
+ },
+ "LUBU": {
+  "top": 0.07
+ },
+ "LUBU@back": {
+  "top": 0.13
+ },
+ "LUKANG": {
+  "top": 0.0104
+ },
+ "LUKANG@back": {
+  "top": 0.0104
+ },
+ "MACHAO": {
+  "top": 0.05
+ },
+ "MACHAO@back": {
+  "top": 0.0469
+ },
+ "MAID": {
+  "k": 0.93,
+  "top": 0.0115
+ },
+ "MAID@back": {
+  "k": 0.93,
+  "top": 0.0302
+ },
+ "MATENG": {
+  "top": 0.0365
+ },
+ "MATENG@back": {
+  "top": 0.0375
+ },
+ "MENGHUO": {
+  "top": 0.085
+ },
+ "MENGHUO@back": {
+  "top": 0.14
+ },
+ "MESSENGER": {
+  "top": 0.0125
+ },
+ "MESSENGER@back": {
+  "top": 0.0292
+ },
+ "OFFICIAL": {
+  "top": 0.0021
+ },
+ "OFFICIAL@back": {
+  "top": 0.0104
+ },
+ "PEASANT": {
+  "top": 0.0156
+ },
+ "PEASANT@back": {
+  "top": 0.0219
+ },
+ "SCRIBE": {
+  "top": 0.0219
+ },
+ "SCRIBE@back": {
+  "top": 0.0156
+ },
+ "SERVANT_BOY": {
+  "k": 0.74,
+  "top": 0.0083
+ },
+ "SERVANT_BOY@back": {
+  "k": 0.74,
+  "top": 0.0229
+ },
+ "SHIXIE": {
+  "top": 0.0094
+ },
+ "SHIXIE@back": {
+  "top": 0.0063
+ },
+ "SIMAHUI": {
+  "top": 0.0063
+ },
+ "SIMAHUI@back": {
+  "top": 0.0042
+ },
+ "SIMASHI": {
+  "top": 0.0042
+ },
+ "SIMASHI@back": {
+  "top": 0.0052
+ },
+ "SIMAYI": {
+  "top": 0.0052
+ },
+ "SIMAYI@back": {
+  "top": 0.024
+ },
+ "SOLDIER": {
+  "top": 0.0177
+ },
+ "SOLDIER@back": {
+  "top": 0.0333
+ },
+ "SUNCE": {
+  "top": 0.065
+ },
+ "SUNCE@back": {
+  "top": 0.085
+ },
+ "SUNJIAN": {
+  "top": 0.0406
+ },
+ "SUNJIAN@back": {
+  "top": 0.0573
+ },
+ "SUNQUAN": {
+  "top": 0.0073
+ },
+ "SUNQUAN@back": {
+  "top": 0.0021
+ },
+ "TAOQIAN": {
+  "top": 0.0042
+ },
+ "TAOQIAN@back": {
+  "top": 0.0063
+ },
+ "VILLAGE_ELDER": {
+  "k": 0.96,
+  "top": 0.0292
+ },
+ "VILLAGE_ELDER@back": {
+  "k": 0.96,
+  "top": 0.0344
+ },
+ "WANGLANG": {
+  "top": 0.0063
+ },
+ "WANGLANG@back": {
+  "top": 0.0083
+ },
+ "XUSHU": {
+  "top": 0.0073
+ },
+ "XUSHU@back": {
+  "top": 0.0135
+ },
+ "YANBAIHU": {
+  "top": 0.0312
+ },
+ "YANBAIHU@back": {
+  "top": 0.0365
+ },
+ "YUANSHAO": {
+  "top": 0.0073
+ },
+ "YUANSHAO@back": {
+  "top": 0.0031
+ },
+ "YUANSHU": {
+  "top": 0.0104
+ },
+ "YUANSHU@back": {
+  "top": 0.0052
+ },
+ "ZHANGFEI": {
+  "top": 0.0625
+ },
+ "ZHANGFEI@back": {
+  "top": 0.0271
+ },
+ "ZHANGJIAO": {
+  "top": 0.0083
+ },
+ "ZHANGJIAO@back": {
+  "top": 0.0167
+ },
+ "ZHANGLU": {
+  "top": 0.0104
+ },
+ "ZHANGLU@back": {
+  "top": 0.0083
+ },
+ "ZHANGYAN": {
+  "top": 0.0167
+ },
+ "ZHANGYAN@back": {
+  "top": 0.024
+ },
+ "ZHAOFAN": {
+  "top": 0.0052
+ },
+ "ZHAOFAN@back": {
+  "top": 0.0094
+ },
+ "ZHAOYUN": {
+  "top": 0.0604
+ },
+ "ZHAOYUN@back": {
+  "top": 0.0469
+ },
+ "ZHOUYU": {
+  "top": 0.0323
+ },
+ "ZHOUYU@back": {
+  "top": 0.0063
+ },
+ "ZHUGELIANG": {
+  "top": 0.0063
+ },
+ "ZHUGELIANG@back": {
+  "top": 0.0115
+ }
+}
