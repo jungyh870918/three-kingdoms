@@ -173,7 +173,7 @@ const Game = (() => {
       while (!end) {
         const avail = c.gens.filter(n => !st.gens[n].acted);
         UI.face(c.governor, c.governor === p.ruler);
-        const prompt = `${UI.gr(p.ruler)}님, ${UI.yl(cname(cid))}에 명령을(0-9)?`;
+        const prompt = `${UI.gr(p.ruler)}님, ${UI.yl(cname(cid))}에 명령을${UI.TOUCH ? '' : '(0-9)'}?`;   /* 손가락이면 번호 안내는 뺀다 */
         const cmd = await UI.topCommand(prompt, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
         if (cmd === null) continue;
         if (typeof cmd === 'object') {          // 지도 클릭 → 정보만 표시
@@ -212,6 +212,18 @@ const Game = (() => {
 
   const sleep = ms => new Promise(r => setTimeout(r, ms));
 
+  /* 명령 장면(js/council.js)의 사람들 — 윗사람: 군주가 이 도시에 있으면 군주, 아니면 태수.
+   *  책사: 윗사람을 뺀 이 도시 무장 가운데 지력이 가장 높은 사람 */
+  function leadOf(cid, fallback) {
+    const c = st.cities[cid], r = player().ruler;
+    return c.gens.includes(r) ? r : (c.governor || fallback);
+  }
+  function advisorOf(cid, lead) {
+    const rest = st.cities[cid].gens.filter(n => n !== lead);
+    return rest.length ? rest.slice().sort((a, b) => S(b)[1] - S(a)[1])[0] : null;
+  }
+  const council = (k, o) => (typeof Council !== 'undefined' ? Council[k](o) : null);
+
   /* 행동할 무장 고르기 */
   async function chooseActor(cid, prompt, sortKey) {
     const c = st.cities[cid];
@@ -246,7 +258,8 @@ const Game = (() => {
       c.loyal = clamp(c.loyal - Math.ceil(n / 2500), 0, 100);
       c.train = Math.floor(c.train * (c.troops - got) / Math.max(1, c.troops));
       st.gens[actor].acted = true;
-      await UI.anyKey(`${UI.gr(actor)}가 병사 ${UI.yl(got)}명을 모았습니다`);
+      await council('drill', { lead: leadOf(cid, actor), actor, kind: 'draft', n: got });
+      UI.msg(`${UI.gr(actor)}가 병사 ${UI.yl(got)}명을 모았습니다`);
     } else if (i === 1) {
       const actor = await chooseActor(cid, '누가 훈련하겠습니까?', 4);
       if (!actor) return;
@@ -254,7 +267,8 @@ const Game = (() => {
       c.train = clamp(c.train + up, 0, 100);
       c.rice -= Math.floor(c.troops / 40);
       st.gens[actor].acted = true;
-      await UI.anyKey(`${UI.gr(actor)}가 병사를 훈련했습니다. 훈련도 ${UI.yl(c.train)}`);
+      await council('drill', { lead: leadOf(cid, actor), actor, kind: 'train', train: c.train });
+      UI.msg(`${UI.gr(actor)}가 병사를 훈련했습니다. 훈련도 ${UI.yl(c.train)}`);
     } else if (i === 2) {
       await doMarch(cid);
     } else {
@@ -276,7 +290,7 @@ const Game = (() => {
     }
     const avail = c.gens.filter(n => !st.gens[n].acted);
     const rows = avail.map(n => ({ name: n, loyal: st.gens[n].loyal }));
-    const chosen = await UI.pickGeneral(st, `출진할 무장을 고르시오 (최대 5)`, rows, { multi: true });
+    const chosen = await UI.pickGeneral(st, `출진할 무장을 고르시오 (최대 5)`, rows, { multi: true, max: 5 });
     if (!chosen || !chosen.length) return;
     const units = chosen.slice(0, 5);
     const maxT = Math.min(c.troops - 500, units.length * 30000);
@@ -288,7 +302,22 @@ const Game = (() => {
         `상대 ${cname(tgt)} 병사 <b>${n0(st.cities[tgt].troops)}</b>`],
     });
     if (!n) return;
+    /* 가져갈 군량 — 병사 25명이 하루 1석. 떨어지면 그 자리에서 무너진다(js/battle.js) */
+    const perDay = Math.ceil(n / 25), riceMax = Math.min(c.rice, perDay * 20);   // 싸움은 길어야 스무 날
+    if (riceMax < perDay * 5) { await UI.anyKey(UI.rd(`군량이 부족합니다 — 닷새치(${n0(perDay * 5)}석)는 있어야 합니다`)); return; }
+    const rice = await UI.pickNum('가져갈 군량', perDay * 5, riceMax, Math.min(riceMax, perDay * 15), {
+      unit: '석',
+      hint: v => [`<b>${Math.floor(v / perDay)}</b>일 버틴다 · 하루 ${n0(perDay)}석`,
+        `성에 남는 군량 <b>${n0(c.rice - v)}</b>`,
+        `${cname(tgt)}의 군량 <b>${n0(st.cities[tgt].rice)}</b> · 병사 ${n0(st.cities[tgt].troops)}`],
+    });
+    if (!rice) return;
 
+    {                                   // 전략 회의 — 출진 전에 무대에서
+      const lead = leadOf(cid, units[0]);
+      await council('march', { lead, advisor: advisorOf(cid, lead), vanguard: units.find(u => u !== lead) || units[0],
+        from: cname(cid), to: cname(tgt), mine: n, foe: st.cities[tgt].troops, foeGen: st.cities[tgt].governor });
+    }
     st.marchArrow = [cid, tgt];
     Render.now();
     await UI.anyKey(`${UI.yl(cname(cid))} 군이 ${UI.yl(cname(tgt))}로 진군합니다`);
@@ -300,8 +329,8 @@ const Game = (() => {
       bonus: st.gens[nm].bonus || null,
     }));
     units.forEach(nm => { st.gens[nm].acted = true; });
-    c.troops -= n;
-    await resolveWar(st.playerClan, cid, tgt, atkUnits, 'A');
+    c.troops -= n; c.rice -= rice;
+    await resolveWar(st.playerClan, cid, tgt, atkUnits, 'A', rice);
   }
 
   function pickWeapon(c, k) {
@@ -314,7 +343,7 @@ const Game = (() => {
   }
 
   /* 전투 실행 + 결과 반영 */
-  async function resolveWar(atkClan, fromCity, toCity, atkUnits, playerSide) {
+  async function resolveWar(atkClan, fromCity, toCity, atkUnits, playerSide, atkRice) {
     const d = st.cities[toCity];
     const defClan = d.clan;
     const dgens = d.gens.slice(0, 5);
@@ -328,6 +357,7 @@ const Game = (() => {
     if (!defUnits.length && d.troops < 1500) {     // 무혈입성
       await UI.anyKey(`${UI.yl(cname(toCity))}은 비어 있었습니다. 무혈입성!`);
       captureCity(atkClan, toCity, atkUnits.reduce((s, u) => s + u.troops, 0), atkUnits.map(u => u.name), []);
+      if (atkRice) d.rice += atkRice;
       return { winner: 'A' };
     }
     if (!defUnits.length) {
@@ -336,8 +366,10 @@ const Game = (() => {
 
     const res = await Battle.run(st, {
       atkClan, defClan, fromCity, toCity, atkUnits, defUnits,
+      atkRice: atkRice != null ? atkRice : null, defRice: d.rice, defGov: d.governor,
       playerSide: playerSide || (defClan === st.playerClan ? 'D' : null),
     });
+    if (res.riceD != null) d.rice = res.riceD;           // 성 안에서 먹은 군량
 
     /* 사상자 반영 */
     const survA = res.survivors.A, survD = res.survivors.D;
@@ -349,6 +381,7 @@ const Game = (() => {
       const dead = res.dead.D, cap = res.captured;
       res.dead.A.forEach(nm => killGen(nm));
       captureCity(atkClan, toCity, backTroops, survA.map(u => u.name), cap, dead);
+      if (res.riceA) d.rice += res.riceA;                  // 남은 군량은 새 성의 곳간으로
       st.hist.push([st.year, st.month, `${st.clans[atkClan].ruler} 군이 ${cname(toCity)}를 함락`]);
       const lines = [`${UI.yl(cname(toCity))} 함락! ${UI.gr(st.clans[atkClan].ruler)} 군이 성을 차지했습니다`];
       if (cap.length) lines.push(`${UI.og(cap.join('  '))} 를 포로로 잡았습니다`);
@@ -357,7 +390,7 @@ const Game = (() => {
     } else {
       // 공격 실패 → 생존군 귀환
       const f = st.cities[fromCity];
-      if (f.clan === atkClan) f.troops += backTroops;
+      if (f.clan === atkClan) { f.troops += backTroops; if (res.riceA) f.rice += res.riceA; }
       const sparedA = spare(res.dead.A, atkClan), sparedD = spare(res.dead.D, d.clan);
       res.dead.A.forEach(nm => killGen(nm));
       res.dead.D.forEach(nm => killGen(nm));
@@ -563,7 +596,8 @@ const Game = (() => {
       if (pool.length && Math.random() < chance) {
         const f = pool[rnd(pool.length)];
         f.found = true;
-        await UI.speech(f.name, `${UI.mg(f.name)}(이)라는 인물을 찾았습니다.\n등용해 보시겠습니까?`, `${actor} 보고`);
+        if (typeof Council !== 'undefined') await council('found', { lead: leadOf(cid, actor), actor, who: f.name, city: cname(cid) });
+        else await UI.speech(f.name, `${UI.mg(f.name)}(이)라는 인물을 찾았습니다.\n등용해 보시겠습니까?`, `${actor} 보고`);
       } else {
         await UI.anyKey(`${UI.gr(actor)}는 아무도 찾지 못했습니다`);
       }
@@ -588,9 +622,11 @@ const Game = (() => {
         tg.clan = st.playerClan; tg.city = cid; tg.acted = true; tg.found = false;
         tg.loyal = clamp(55 + S(who)[6] * 2 + rr(0, 10), 40, 90);
         c.gens.push(who); assignOfficers(cid);
-        await UI.speech(who, `이 한 몸 ${UI.gr(p.ruler)}님께 바치겠습니다`, `${who} 등용`);
+        if (typeof Council !== 'undefined') await council('recruit', { actor, who, ruler: p.ruler, prisoner: isPri, ok: true });
+        else await UI.speech(who, `이 한 몸 ${UI.gr(p.ruler)}님께 바치겠습니다`, `${who} 등용`);
       } else {
-        await UI.speech(who, isPri ? '차라리 죽여 주시오' : '아직 때가 아닌 것 같습니다', `${who} 말하길`);
+        if (typeof Council !== 'undefined') await council('recruit', { actor, who, ruler: p.ruler, prisoner: isPri, ok: false });
+        else await UI.speech(who, isPri ? '차라리 죽여 주시오' : '아직 때가 아닌 것 같습니다', `${who} 말하길`);
       }
     } else if (i === 2) {                                 // 이동
       const actor = await chooseActor(cid, '누가 이동합니까?');
@@ -688,6 +724,8 @@ const Game = (() => {
   }
 
   /* ── 4. 정보 ────────────────────────────────────────────────────── */
+  /* 일람표의 군주 칸 — 지도 영토와 같은 세력색 인장을 이름 앞에 */
+  const sealed = (cl, txt) => `<i class="csw" style="--c:${cl.color}"></i>${txt === undefined ? cl.ruler : txt}`;
   async function cmdInfo(cid) {
     const i = await UI.menu([
       { label: '1 도시일람' }, { label: '2 무장일람' }, { label: '3 세력일람' },
@@ -698,7 +736,7 @@ const Game = (() => {
     if (i === 0) {
       const rows = CITIES.map(d => {
         const c = st.cities[d.id];
-        const cl = c.clan >= 0 ? st.clans[c.clan].ruler : '－';
+        const cl = c.clan >= 0 ? sealed(st.clans[c.clan]) : '－';
         return [cname(d.id), cl, c.pop, c.gold, c.rice, c.troops, c.gens.length, c.loyal];
       });
       await UI.table('도시 일람', [['도시', 'l'], ['군주', 'l'], ['인구'], ['금'], ['군량'], ['병사'], ['장수'], ['민충']], rows);
@@ -709,7 +747,7 @@ const Game = (() => {
         const b = g.bonus || {};
         const f = (v, k) => b[k] ? `${v + b[k]}${UI.og('*')}` : v;
         const s = S(g.name);
-        return [g.name, st.clans[g.clan].ruler, cname(g.city),
+        return [g.name, sealed(st.clans[g.clan]), cname(g.city),
           f(s[0], 'w'), f(s[1], 'i'), s[2], s[3], f(s[4], 'l'), f(s[5], 'n'), g.loyal];
       });
       while (true) {
@@ -721,13 +759,13 @@ const Game = (() => {
       const rows = st.clans.filter(c => c.alive).map(cl => {
         const cs = clanCities(cl.id);
         const g = clanGens(cl.id);
-        return [cl.ruler + (cl.emperor ? '(황제)' : ''), cs.length, g.length,
+        return [sealed(cl, cl.ruler + (cl.emperor ? '(황제)' : '')), cs.length, g.length,
           cs.reduce((s, x) => s + st.cities[x].troops, 0),
           cs.reduce((s, x) => s + st.cities[x].gold, 0),
           cs.reduce((s, x) => s + st.cities[x].rice, 0),
           cl.id === st.playerClan ? '자기' : (player().allies[cl.id] ? '동맹' : (player().truce[cl.id] ? '정전' : ''))];
       }).sort((a, b) => b[1] - a[1]);
-      await UI.table(`세력 일람   난이도 ${diff().key}`,
+      await UI.table(`세력 일람<span class="tsub">난이도 ${diff().key}</span>`,
         [['군주', 'l'], ['도시'], ['장수'], ['병사'], ['금'], ['군량'], ['관계', 'l']], rows);
     } else if (i === 3) {
       const rows = clanCities(st.playerClan).map(id => {
@@ -791,7 +829,8 @@ const Game = (() => {
     const before = c[key];
     c[key] = clamp(c[key] + up, 0, 100);
     if (key === 'agri' || key === 'comm') c.pop += rr(200, 900);
-    await UI.anyKey(`${UI.gr(actor)}의 ${nm}으로 ${nm === '순찰' ? '민충' : nm}이 ${UI.yl(before)} → ${UI.yl(c[key])}`);
+    await council('develop', { lead: leadOf(cid, actor), actor, what: nm, label: nm === '순찰' ? '민충' : nm, before, after: c[key] });
+    UI.msg(`${UI.gr(actor)}의 ${nm}으로 ${nm === '순찰' ? '민충' : nm}이 ${UI.yl(before)} → ${UI.yl(c[key])}`);
   }
 
   /* ── 6. 계략 ────────────────────────────────────────────────────── */
@@ -1091,13 +1130,15 @@ const Game = (() => {
     const atkUnits = gens.map((nm, k) => ({
       name: nm, troops: per, weapon: pickWeapon(c, k), train: c.train, bonus: st.gens[nm].bonus || null }));
     c.troops -= send;
+    const perDay = Math.ceil(send / 25), rice = Math.max(perDay * 6, Math.min(Math.floor(c.rice * .5), perDay * 16));
+    c.rice = Math.max(0, c.rice - rice);                 // 컴퓨터도 군량을 지고 간다 (모자라면 엿새치는 빚을 내듯 긁어모은다)
 
     if (d.clan === st.playerClan) {
       st.marchArrow = [from, to]; st.cursorCity = to;
       UI.cityPane(st, to); Render.now();
       await UI.anyKey(`${UI.rd(cl.ruler + ' 군')}이 ${UI.yl(cname(to))}로 공격해 옵니다!`);
       st.marchArrow = null; UI.cityPane(st, null);
-      await resolveWar(cl.id, from, to, atkUnits, 'D');
+      await resolveWar(cl.id, from, to, atkUnits, 'D', rice);
       return;
     }
     /* AI vs AI : 자동 판정 */
@@ -1110,6 +1151,7 @@ const Game = (() => {
       const cap = d.gens.filter(n => !dead.includes(n) && Math.random() < 0.35);
       const wasPlayerNeighbor = false;
       captureCity(cl.id, to, surv, gens, cap, dead);
+      st.cities[to].rice += Math.floor(rice * .4);
       cap.forEach(nm => {                       // AI 는 절반쯤 등용
         if (Math.random() < 0.45 && st.gens[nm]) {
           const i2 = st.cities[to].prisoners.indexOf(nm);
@@ -1123,6 +1165,7 @@ const Game = (() => {
       if (!wasPlayerNeighbor) { /* 조용히 진행 */ }
     } else {
       c.troops += Math.floor(send * (0.25 + Math.random() * 0.3));
+      c.rice += Math.floor(rice * .3);
       d.troops = Math.floor(d.troops * (0.5 + Math.random() * 0.3));
     }
     checkClanDeath();

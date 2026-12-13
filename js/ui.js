@@ -13,37 +13,87 @@ const UI = (() => {
   const stage = $('#stage');
   const center = $('#center');
 
+  /* ── 손가락 조작 ─────────────────────────────────────────────────
+   *  터치 기기를 감지하면 누르는 것들을 키운다. 우클릭이 없으므로
+   *  닫기 · 결정 버튼은 늘 화면 안에 있다(이제는 마우스에도 보인다).
+   *  ?touch=1 · ?touch=0 으로 강제, ?phone=1 이면 폰 가로 배치를 강제(개발용).
+   * ---------------------------------------------------------------- */
+  const QS = (() => { try { return new URLSearchParams(location.search); } catch (e) { return new URLSearchParams(); } })();
+  const TOUCH = QS.get('touch') === '1' || QS.get('phone') === '1' ? true : QS.get('touch') === '0' ? false :
+    (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) ||
+    ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
+  if (TOUCH) document.documentElement.classList.add('touch');
+
   /* ── 화면 맞춤 ──────────────────────────────────────────────────────
-   *  스테이지(1280x800)를 화면에 꽉 채우고 정중앙에 놓는다.
-   *  세로 화면(폰)에서는 90도 돌려서 채운다 — 원작이 가로 비율이라 그대로
-   *  두면 위아래로 검은 여백만 남는다.
+   *  스테이지를 화면에 꽉 채우고 정중앙에 놓는다. 세로로 들면 90도 돌려 가로로 쓴다.
+   *    보통        1280 × 800 고정 (데스크톱 · 태블릿)
+   *    폰 가로     높이 540 · 너비는 화면 비율대로(1066–1400) — html.phone
+   *                1280×800 을 0.49 배로 줄이면 글자가 9px 가 되고 양옆이 빈다.
+   *                높이를 540 으로 낮추면 390 높이 폰에서 0.72 배 — 본문 14px · 대화 17px 안팎,
+   *                누르는 곳 62 → 45px (손가락 기준 44px 이상). 남는 너비는 지도가 쓴다.
+   *                16:9 처럼 덜 긴 폰은 너비 1066 을 지키려고 높이를 늘린다(667×375 → 600) —
+   *                그보다 좁으면 군주 고르기 · 전투 띠 · HUD 가 무너진다.
+   *  크기가 바뀌면 'stagesize' 이벤트 — 지도 · 전장이 캔버스를 다시 잡는다.
    * ------------------------------------------------------------------ */
-  const view = { s: 1, tx: 0, ty: 0, rot: false };
+  const view = { s: 1, tx: 0, ty: 0, rot: false, w: 1280, h: 800, phone: false };
+  const PHONE_H = 540, PHONE_WMIN = 1066;
+
+  /* 노치 · 카메라 홈 — viewport-fit=cover 라 가로로 든 아이폰은 한쪽이 가린다. 왼쪽 · 오른쪽 · 위 여백만 비킨다
+   * (아래 홈 막대 자리는 비키지 않는다 — 높이가 아까운 데다 거기엔 누를 것이 없다) */
+  let probe = null;
+  function safe() {
+    if (!probe) {
+      probe = document.createElement('div');
+      probe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;' +
+        'padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)';
+      document.body.appendChild(probe);
+    }
+    const cs = getComputedStyle(probe);
+    return { l: parseFloat(cs.paddingLeft) || 0, r: parseFloat(cs.paddingRight) || 0, t: parseFloat(cs.paddingTop) || 0 };
+  }
 
   function fit() {
-    const vv = window.visualViewport;
-    const vw = Math.round(vv ? vv.width : window.innerWidth);
-    const vh = Math.round(vv ? vv.height : window.innerHeight);
+    const vv = window.visualViewport, sa = safe();
+    const vw = Math.round((vv ? vv.width : window.innerWidth) - sa.l - sa.r);
+    const vh = Math.round((vv ? vv.height : window.innerHeight) - sa.t);
+    const lw = Math.max(vw, vh), lh = Math.min(vw, vh);
+    const phone = QS.get('phone') === '1' || (QS.get('phone') !== '0' && TOUCH && lh <= 560 && lw / lh >= 1.6);
+    const H = phone ? Math.max(PHONE_H, Math.round(PHONE_WMIN * lh / lw)) : 800;
+    const W = phone ? Math.round(Math.min(1400, Math.max(PHONE_WMIN, H * lw / lh))) : 1280;
+    if (W !== view.w || H !== view.h || phone !== view.phone) {
+      view.w = W; view.h = H; view.phone = phone;
+      stage.style.width = W + 'px'; stage.style.height = H + 'px';
+      const ds = document.documentElement.style;
+      ds.setProperty('--sw', W + 'px'); ds.setProperty('--sh', H + 'px');
+      document.documentElement.classList.toggle('phone', phone);
+      document.documentElement.classList.toggle('narrow', phone && W < 1240);
+      BAR = phone ? 64 : TOUCH ? 72 : 56;
+      RAIL_GAP = phone ? 206 : TOUCH ? 124 : 106;
+      window.dispatchEvent(new CustomEvent('stagesize', { detail: { w: W, h: H, phone } }));
+    }
 
-    const sFlat = Math.min(vw / 1280, vh / 800);
-    const sRot = Math.min(vw / 800, vh / 1280);
+    const sFlat = Math.min(vw / W, vh / H);
+    const sRot = Math.min(vw / H, vh / W);
     const rot = sRot > sFlat;                      /* 세로 화면이면 돌린다 */
     const s = rot ? sRot : sFlat;
 
     if (rot) {
       /* rotate(90deg) 뒤 (x,y) → (-y, x) 이므로 오른쪽 위를 원점으로 잡는다 */
-      view.tx = (vw + 800 * s) / 2;
-      view.ty = (vh - 1280 * s) / 2;
+      view.tx = (vw + H * s) / 2 + sa.l;
+      view.ty = (vh - W * s) / 2 + sa.t;
       stage.style.transform =
         `translate(${view.tx}px,${view.ty}px) rotate(90deg) scale(${s})`;
     } else {
-      view.tx = (vw - 1280 * s) / 2;
-      view.ty = (vh - 800 * s) / 2;
+      view.tx = (vw - W * s) / 2 + sa.l;
+      view.ty = (vh - H * s) / 2 + sa.t;
       stage.style.transform = `translate(${view.tx}px,${view.ty}px) scale(${s})`;
     }
     view.s = s;
     view.rot = rot;
   }
+  /* HUD 높이 — CSS 의 #mapwrap top 과 반드시 같아야 한다 (지도 클릭 좌표의 기준). 폰 가로는 fit() 이 바꾼다 */
+  let BAR = TOUCH ? 72 : 56;
+  let RAIL_GAP = TOUCH ? 124 : 106;
 
   /* 화면 좌표 → 스테이지 내부 좌표(1280x800 기준) */
   function toStage(cx, cy) {
@@ -83,32 +133,69 @@ const UI = (() => {
     if (overlay) { if (['Escape', 'Enter', ' ', 'Backspace'].includes(e.key)) overlay.close(); return; }
     send({ t: 'key', k: e.key });
   });
-  let touched = 0, tStart = null;
+  let touched = 0, tStart = null, mDrag = null;
+  /* 지도를 훑는다 — 회화 지형(2차)은 화면보다 커서 끌어 옮긴다. 끌었으면 누른 것으로 치지 않는다 */
+  const onMap = t => !!(t && t.closest && t.closest('#mapwrap')) && typeof GameMap !== 'undefined' && GameMap.scrollable();
   stage.addEventListener('mousedown', e => {
     if (Date.now() - touched < 700) return;        /* 터치가 만든 가짜 클릭 */
     if (e.button !== 0) return;
     if (isLocal(e.target)) return;
     if (overlay) { overlay.close(); return; }
     const p = toStage(e.clientX, e.clientY);
+    if (onMap(e.target)) { mDrag = { x: p.x, y: p.y, lx: p.x, ly: p.y, moved: false, target: e.target }; return; }
     send({ t: 'click', x: p.x, y: p.y, target: e.target });
   });
+  window.addEventListener('mousemove', e => {
+    if (!mDrag) return;
+    const p = toStage(e.clientX, e.clientY);
+    if (!mDrag.moved && Math.hypot(p.x - mDrag.x, p.y - mDrag.y) > 6) { mDrag.moved = true; stage.classList.add('panning'); }
+    if (mDrag.moved) { GameMap.pan(p.x - mDrag.lx, p.y - mDrag.ly); mDrag.lx = p.x; mDrag.ly = p.y; }
+  });
+  window.addEventListener('mouseup', () => {
+    const d = mDrag; mDrag = null; stage.classList.remove('panning');
+    if (d && !d.moved) send({ t: 'click', x: d.x, y: d.y, target: d.target });
+  });
+  stage.addEventListener('wheel', e => {
+    if (!onMap(e.target)) return;
+    e.preventDefault();
+    const p = toStage(e.clientX, e.clientY);
+    GameMap.zoomAt(p.x, p.y - BAR, e.deltaY);
+  }, { passive: false });
   /* 손가락은 «뗄 때» 누른 것으로 친다 — 목록을 밀어 올리다 잘못 고르지 않도록 */
   stage.addEventListener('touchstart', e => {
     touched = Date.now();
     const t = e.changedTouches[0];
     if (!t) return;
     const tg = t.target || e.target;
-    const scroller = tg.closest && tg.closest('.sc, .ls');
+    const scroller = tg.closest && tg.closest('.sc, .ls, .menu, #citypane');   /* 폰 가로는 메뉴 · 도시 카드도 안에서 민다 */
     if (!scroller) e.preventDefault();
     if (isLocal(tg)) { tStart = null; return; }
     tStart = { x: t.clientX, y: t.clientY, target: tg, moved: false };
   }, { passive: false });
+  /* 두 손가락으로 지도를 당기고 민다 (회화 지형일 때) — 벌린 비율을 바퀴 값으로 바꿔 zoomAt 에 넘긴다 */
+  let pinch = null;
+  const pinchOf = e => {
+    const [a, b] = [e.touches[0], e.touches[1]], p = toStage((a.clientX + b.clientX) / 2, (a.clientY + b.clientY) / 2);
+    return { d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), x: p.x, y: p.y };
+  };
   stage.addEventListener('touchmove', e => {
+    if (e.touches.length === 2 && onMap(e.touches[0].target)) {
+      const q = pinchOf(e);
+      if (pinch && q.d > 0 && pinch.d > 0) GameMap.zoomAt(q.x, q.y - BAR, -Math.log(q.d / pinch.d) / .0016);
+      pinch = q; if (tStart) tStart.moved = true;
+      return;
+    }
+    pinch = null;
     const t = e.changedTouches[0];
     if (tStart && t && Math.hypot(t.clientX - tStart.x, t.clientY - tStart.y) > 12) tStart.moved = true;
+    if (tStart && t && tStart.moved && onMap(tStart.target)) {
+      const p = toStage(t.clientX, t.clientY), q = toStage(tStart.lx ?? tStart.x, tStart.ly ?? tStart.y);
+      GameMap.pan(p.x - q.x, p.y - q.y); tStart.lx = t.clientX; tStart.ly = t.clientY;
+    }
   }, { passive: true });
   stage.addEventListener('touchend', e => {
     touched = Date.now();
+    if (e.touches.length < 2) pinch = null;
     const s = tStart; tStart = null;
     if (!s || s.moved) return;
     if (e.cancelable) e.preventDefault();
@@ -125,24 +212,7 @@ const UI = (() => {
   const isCancel = ev => ev.t === 'key' && ['Escape', 'Backspace', 'x', 'X'].includes(ev.k);
   const isOk = ev => ev.t === 'key' && ['Enter', ' ', 'z', 'Z'].includes(ev.k);
 
-  /* ── 손가락 조작 ─────────────────────────────────────────────────
-   *  터치 기기를 감지하면 누르는 것들을 키운다. 우클릭이 없으므로
-   *  닫기 · 결정 버튼은 늘 화면 안에 있다(이제는 마우스에도 보인다).
-   * ---------------------------------------------------------------- */
-  const TOUCH = (() => {
-    try {
-      if (new URLSearchParams(location.search).get('touch') === '1') return true;
-      if (new URLSearchParams(location.search).get('touch') === '0') return false;
-    } catch (e) { /* noop */ }
-    return (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) ||
-      ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
-  })();
-  if (TOUCH) document.documentElement.classList.add('touch');
-
-  /* HUD 높이 — CSS 의 #mapwrap top 과 반드시 같아야 한다 (지도 클릭 좌표의 기준) */
-  const BAR = TOUCH ? 72 : 56;
   const HIT = TOUCH ? 30 : 16;      /* 지도에서 도시를 잡는 반경 */
-  const RAIL_GAP = TOUCH ? 124 : 106;
 
   /* 손가락일 때는 목록을 한 번 눌러 고르고 다시 눌러 결정한다 (오조작 방지) */
   const twoTap = () => TOUCH;
@@ -281,7 +351,8 @@ const UI = (() => {
       </div>
       <div class="sp"></div>
       <button class="hbtn wide" data-local="mkt" title="시세">${ico('scales')}<span>시세</span></button>
-      <button class="hbtn" data-local="log" title="지난 기록">${ico('scroll')}</button>`;
+      <button class="hbtn" data-local="log" title="지난 기록">${ico('scroll')}</button>
+      <button class="hbtn sysb" data-cmd="9" title="기능 — 저장 · 불러오기">${ico('gear')}</button>`;
     if ($('#mktpop')) renderMarket();
   }
   /* 시세 — HUD 단추를 누르면 펼쳐지는 작은 판. 게임 흐름은 건드리지 않는다 */
@@ -318,7 +389,7 @@ const UI = (() => {
     else if (k === 'mkt') toggleMarket();
     else if (k === 'fold') {
       const p = $('#citypane'); p.classList.toggle('folded');
-      try { localStorage.setItem('sgk3_fold', p.classList.contains('folded') ? '1' : '0'); } catch (x) { /* noop */ }
+      try { localStorage.setItem(FOLD_KEY(), p.classList.contains('folded') ? '1' : '0'); } catch (x) { /* noop */ }
     }
   });
 
@@ -346,7 +417,7 @@ const UI = (() => {
     bar.classList.remove('gone');
     bar.innerHTML = RAIL_ORDER.map(i => i === 'sep' ? '<div class="sep"></div>' :
       `<div class="ci ${active === i ? 'on' : ''} ${i === 0 ? 'rest' : ''} ${i === 9 ? 'sys' : ''}" data-cmd="${i}" title="${i}.${CMDS[i]}">
-        ${cmdIcon(i)}<span class="l">${CMDS[i]}</span><span class="n">${i}</span></div>`).join('');
+        ${cmdIcon(i)}<span class="l">${CMDS[i]}</span>${i === 0 ? '<span class="sub">이 도시 마침 ▸</span>' : ''}<span class="n">${i}</span></div>`).join('');
   }
 
   /* ── 대화창 ─────────────────────────────────────────────────────── */
@@ -396,8 +467,11 @@ const UI = (() => {
   /* ── 도시 카드 ──────────────────────────────────────────────────── */
   const gauge = (v, max, cls) =>
     `<div class="bar"><i class="${cls || ''}" style="width:${Math.max(2, Math.min(100, v / max * 100))}%"></i></div>`;
-  let folded = false;
-  try { folded = localStorage.getItem('sgk3_fold') === '1'; } catch (e) { /* noop */ }
+  /* 접힘은 PC · 폰 따로 기억한다. 폰은 처음엔 접어 둔다 — 지도가 화면의 주인이다 */
+  const FOLD_KEY = () => view.phone ? 'sgk3_fold_p' : 'sgk3_fold';
+  function foldPref() {
+    try { const v = localStorage.getItem(FOLD_KEY()); return v === null ? view.phone : v === '1'; } catch (e) { return view.phone; }
+  }
 
   function cityPane(st, id) {
     const p = $('#citypane');
@@ -407,7 +481,7 @@ const UI = (() => {
     const mine = clan && c.clan === st.playerClan;
     const wasHidden = p.classList.contains('hidden');
     p.classList.remove('hidden');
-    if (wasHidden) p.classList.toggle('folded', folded);
+    if (wasHidden) p.classList.toggle('folded', foldPref());
     const gens = c.gens || [];
     const ready = gens.filter(n => st.gens[n] && !st.gens[n].acted).length;
     const off = (cls, role, nm) => `<div class="o ${cls}">${nm ? faceSlot(nm, clan && nm === clan.ruler) : ''}
@@ -421,7 +495,12 @@ const UI = (() => {
       <div class="hd">${crestOfClan(clan, 'lg')}
         <div class="t"><div class="nm">${d.name}<small>${id}</small></div>
           <div class="ow">${clan ? `<b class="${mine ? 'me' : ''}">${clan.ruler} 군</b>${mine ? ' · 아군' : ''}` : '주인 없는 땅'}</div></div>
-        <button class="fold" data-local="fold" title="접기">${ico('up')}</button>
+        <button class="fold" data-local="fold" title="접기"><span class="fl"></span>${ico('up')}</button>
+      </div>
+      <div class="mini">
+        <span>${ico('helmet')}<b>${fmt(c.troops)}</b></span><span>${ico('coin')}<b>${fmt(c.gold)}</b></span>
+        <span>${ico('rice')}<b>${fmt(c.rice)}</b></span><span>${ico('heart')}<b>${c.loyal}</b></span>
+        <em>태수 ${c.governor || '－'} · 장수 ${gens.length}${mine ? ` · 행동 <b>${ready}</b>` : ''}</em>
       </div>
       <div class="off">${off('gov', '태수', c.governor)}${off('adv', '군사', c.advisorName)}</div>
       <div class="st">
@@ -515,7 +594,7 @@ const UI = (() => {
       const bar = $('#cmdbar');
       el.style.right = RAIL_GAP + 'px';
       const top = bar.offsetTop + railEl.offsetTop - 10;
-      el.style.top = Math.max(BAR + 10, Math.min(800 - el.offsetHeight - 12, top)) + 'px';
+      el.style.top = Math.max(BAR + 16, Math.min(view.h - el.offsetHeight - 24, top)) + 'px';   /* 창틀이 바깥으로 7px 나간다 */
     } else {
       el.style.left = '50%'; el.style.top = (opt.y && opt.y > 400 ? 58 : 50) + '%';
     }
@@ -560,7 +639,7 @@ const UI = (() => {
       while (true) {
         const ev = await nextInput();
         if (ev.t === 'click') {
-          const t = ev.target.closest && ev.target.closest('.ci');
+          const t = ev.target.closest && ev.target.closest('[data-cmd]');      // 레일 · 폰 HUD 의 톱니(기능)
           if (t) { const i = +t.dataset.cmd; if (!allowed || allowed.includes(i)) { if (i) cmdbar(i); return i; } }
           if (ev.target.closest && ev.target.closest('#mapwrap')) {
             const cid = GameMap.at(ev.x, ev.y - BAR, HIT);
@@ -627,7 +706,7 @@ const UI = (() => {
           `<button class="btn sm" data-q="${q}">${l}</button>`).join('')}</div>
         <div class="pv"></div>
       </div>
-      <div class="mft"><span class="hint"><b>숫자</b> 입력 · <b>←→</b> ±${fmt(step)} · <b>↑↓</b> 끝으로</span>
+      <div class="mft"><span class="hint">${TOUCH ? '막대를 끌거나 단추로 고른다' : `<b>숫자</b> 입력 · <b>←→</b> ±${fmt(step)} · <b>↑↓</b> 끝으로`}</span>
         <button class="btn" data-key="Escape">취소 <span class="kbd">Esc</span></button>
         <button class="btn primary" data-key="Enter">${ico('check')}결정 <span class="kbd">Enter</span></button></div>`);
     const big = el.querySelector('.big'), sl = el.querySelector('.sl');
@@ -769,9 +848,11 @@ const UI = (() => {
         <div class="lst"><div class="th"></div><div class="sc"></div></div>
         <div class="side"></div>
       </div>
-      <div class="mft"><span class="hint">${opt.multi ? '<b>Space</b> 고르기 · <b>Enter</b> 결정' : '<b>↑↓</b> 고르기 · <b>Enter</b> 결정'} · <b>머리글</b>을 누르면 줄 세우기</span>
+      <div class="mft"><span class="hint">${TOUCH
+          ? (opt.multi ? '줄을 누르면 넣고 뺀다' : '한 번 누르면 살펴보고, 한 번 더 누르면 결정')
+          : (opt.multi ? '<b>Space</b> 고르기 · <b>Enter</b> 결정' : '<b>↑↓</b> 고르기 · <b>Enter</b> 결정')} · <b>머리글</b>을 누르면 줄 세우기</span>
         <button class="btn" data-key="Escape">닫기 <span class="kbd">Esc</span></button>
-        ${opt.multi || twoTap() ? `<button class="btn primary" data-key="Enter">${ico('check')}결정 <span class="kbd">Enter</span></button>` : ''}</div>`);
+        ${opt.multi || twoTap() ? `<button class="btn primary" data-key="Enter">${ico('check')}결정<span class="bn"></span> <span class="kbd">Enter</span></button>` : ''}</div>`);
     const th = el.querySelector('.th'), sc = el.querySelector('.sc'), side = el.querySelector('.side');
     let order = gens.map((g, i) => i);
     let sortCol = null;
@@ -817,8 +898,13 @@ const UI = (() => {
         </div>`;
       }).join('');
       fillFaces(sc);
-      const cnt = el.querySelector('.cnt');
-      if (cnt) cnt.innerHTML = `선택 <b>${chosen.size}</b>명`;
+      count();
+    };
+    /* 고른 수 — 머리 오른쪽과 결정 단추에 (최대가 있으면 «2 / 5») */
+    const count = () => {
+      const cnt = el.querySelector('.cnt'), bn = el.querySelector('.bn');
+      if (cnt) cnt.innerHTML = `선택 <b>${chosen.size}</b>${opt.max ? ` / ${opt.max}` : ''}명`;
+      if (bn) bn.textContent = opt.multi && chosen.size ? ` · ${chosen.size}명` : '';
     };
     /* 줄만 바꿀 때는 초상을 다시 그리지 않는다 */
     const mark = () => {
@@ -827,8 +913,7 @@ const UI = (() => {
         r.classList.toggle('sel', i === sel);
         r.classList.toggle('on', chosen.has(order[i]));
       });
-      const cnt = el.querySelector('.cnt');
-      if (cnt) cnt.innerHTML = `선택 <b>${chosen.size}</b>명`;
+      count();
       const cur = sc.querySelector('.row.sel');
       if (cur) cur.scrollIntoView({ block: 'nearest' });
       renderSide();
@@ -838,7 +923,17 @@ const UI = (() => {
       const r = e.target.closest && e.target.closest('.row');
       if (r && +r.dataset.i !== sel) { sel = +r.dataset.i; mark(); }
     });
-    const toggle = i => { const gi = order[i]; chosen.has(gi) ? chosen.delete(gi) : chosen.add(gi); };
+    /* 최대를 넘으면 넣지 않고 수를 깜빡인다 */
+    const toggle = i => {
+      const gi = order[i];
+      if (chosen.has(gi)) { chosen.delete(gi); return; }
+      if (opt.max && chosen.size >= opt.max) {
+        const c = el.querySelector('.cnt');
+        if (c) { c.classList.remove('full'); void c.offsetWidth; c.classList.add('full'); }
+        return;
+      }
+      chosen.add(gi);
+    };
     const result = () => opt.multi
       ? [...chosen].sort((a, b) => a - b).map(i => gens[i].name)
       : gens[order[sel]].name;
@@ -887,7 +982,8 @@ const UI = (() => {
       <div class="mhd"><div><div class="t">${title}</div><div class="s">${rows.length}개${opt.pick ? ' · 줄을 누르면 열전' : ''}</div></div>
         <span class="sp"></span><button class="btn ghost icon" data-key="Escape">${ico('x')}</button></div>
       <div class="sc"><table><thead><tr></tr></thead><tbody></tbody></table></div>
-      <div class="mft"><span class="hint">${opt.pick ? '<b>↑↓</b> 고르기 · <b>Enter</b> 열전 · ' : '<b>↑↓</b> 넘기기 · '}<b>←→</b> 한 쪽씩 · <b>머리글</b>로 줄 세우기</span>
+      <div class="mft"><span class="hint">${TOUCH ? (opt.pick ? '줄을 누르면 열전 · ' : '') + '<b>머리글</b>을 누르면 줄 세우기'
+          : (opt.pick ? '<b>↑↓</b> 고르기 · <b>Enter</b> 열전 · ' : '<b>↑↓</b> 넘기기 · ') + '<b>←→</b> 한 쪽씩 · <b>머리글</b>로 줄 세우기'}</span>
         <button class="btn" data-key="Escape">닫기 <span class="kbd">Esc</span></button></div>`);
     if (opt.w) el.style.width = Math.min(1220, Math.max(760, Math.round(opt.w * 1.15))) + 'px';
     const sc = el.querySelector('.sc'), thr = el.querySelector('thead tr'), tb = el.querySelector('tbody');
@@ -980,10 +1076,10 @@ const UI = (() => {
   /* ── 이벤트 무대 (art/BIBLE.md §2 — 무대 · 초상 · 대화창) ─────────────
    *  scene({ img, kind, title }) 로 무대를 깔고 scene(null) 로 걷는다.
    *  무대가 깔려 있는 동안 speech 는 «큰 초상 + 아래 대화창» 으로 바뀐다. */
-  let sceneEl = null, sceneOn = false;
+  let sceneEl = null, sceneOn = false, sceneSpec = null;
   function scene(spec) {
     if (!spec || !spec.img) {
-      sceneOn = false;
+      sceneOn = false; sceneSpec = null; cast.length = 0;
       if (sceneEl) {
         const el = sceneEl; sceneEl = null;
         el.classList.add('out');
@@ -991,25 +1087,304 @@ const UI = (() => {
       }
       return;
     }
-    sceneOn = true;
+    sceneOn = true; sceneSpec = spec; cast.length = 0; lastTalker = null;
     if (!sceneEl) {
       sceneEl = document.createElement('div');
       sceneEl.id = 'evstage';
-      sceneEl.innerHTML = '<div class="set"><div class="cam"><img class="bg" alt=""><div class="figs"></div></div></div><div class="vig"></div>';
+      sceneEl.innerHTML = '<div class="set"><div class="cam"><img class="bg" alt=""><div class="lights"></div>' +
+        '<div class="figs"></div><canvas class="motes"></canvas></div><div class="fgl"></div></div><div class="vig"></div>';
       stage.insertBefore(sceneEl, center);
+      camT0 = 0;
     }
-    sceneEl.className = spec.kind || '';
+    sceneEl.className = (spec.kind || '') + (spec.theater ? ' th' + (spec.inside ? ' in' : '') : '');
+    /* 배우를 무대 빛에 맞춘다 — 어두운 실내에서 흰 옷이 떠 보이지 않게 (STAGE_LOOK.lum · warm) */
+    sceneEl.style.setProperty('--lum', spec.lum || 1);
+    sceneEl.style.setProperty('--warm', spec.warm == null ? .06 : spec.warm);
     const im = sceneEl.querySelector('img.bg'), set = sceneEl.querySelector('.set');
     /* 무대 그림을 화면에 «덮어» 깔되, 단역이 바닥에 붙어 있도록 그림과 같은 틀(.set)에 함께 둔다 */
     const fit = () => {
-      const r = im.naturalWidth / im.naturalHeight, R = 1280 / 800;
-      const w = r >= R ? 800 * r : 1280, h = r >= R ? 800 : 1280 / r;
-      Object.assign(set.style, { width: w + 'px', height: h + 'px', left: (1280 - w) / 2 + 'px', top: (800 - h) / 2 + 'px' });
+      const VW = view.w, VH = view.h, r = im.naturalWidth / im.naturalHeight, R = VW / VH;
+      const w = r >= R ? VH * r : VW, h = r >= R ? VH : VW / r;
+      /* 폰 가로는 위아래가 잘린다 — 무대는 배우가 선 아래쪽을 살리려 위를 더 자르고(대화창이 발을 덮지 않게),
+       *  명장면 한 장은 얼굴이 많은 위쪽을 살린다 */
+      Object.assign(set.style, { width: w + 'px', height: h + 'px', left: (VW - w) / 2 + 'px', top: (VH - h) * (!view.phone ? .5 : spec.theater ? .8 : .35) + 'px' });
+      const c = sceneEl && sceneEl.querySelector('canvas.motes');
+      if (c) { c.width = Math.round(w); c.height = Math.round(h); motes.length = 0; }
     };
     if (im.getAttribute('src') !== spec.img) { im.onload = fit; im.src = spec.img; } else if (im.naturalWidth) fit();
-    sceneEl.querySelector('.figs').innerHTML = (spec.extras || []).map(e =>
-      `<div class="fig" style="left:${e.x * 100}%;top:${(e.y - e.h) * 100}%;height:${e.h * 100}%">` +
-      `<i class="sh"></i><img src="${e.img}" alt="" draggable="false"${e.flip ? ' class="flip"' : ''}></div>`).join('');
+    if (spec.theater) theaterDress(spec.theater);
+    else {
+      sceneEl.querySelector('.figs').innerHTML = (spec.extras || []).map(e => figHtml(e.img, e.x, e.y, e.h, e.flip, 'extra')).join('');
+      sceneEl.querySelectorAll('.fig.extra').forEach((el, i) => relightFig(el, spec.extras[i].img, !!spec.extras[i].flip, spec.extras[i]));
+    }
+    /* 앞가림 — 카메라에 가장 가까운 기둥 · 난간 · 가지. 흐리고 어둡게, 시차는 크게 */
+    sceneEl.querySelector('.fgl').innerHTML = (spec.fg || []).map(f =>
+      `<img class="fg${f.flip ? ' flip' : ''}" src="${f.img}" alt="" draggable="false" style="left:${f.x * 100}%;top:${(f.y - f.h) * 100}%;height:${f.h * 100}%">`).join('');
+    /* 불빛 — 촛불 · 화로 자리에서 숨 쉬듯 흔들리는 따뜻한 빛 */
+    sceneEl.querySelector('.lights').innerHTML = (spec.lights || []).map((l, i) =>
+      `<i style="left:${l.x * 100}%;top:${l.y * 100}%;width:${(l.r || .12) * 200}%;--d:${(2.6 + (i % 3) * .7).toFixed(1)}s;--o:${l.o || .55}"></i>`).join('') +
+      /* 빛줄기 — 창으로 비스듬히 드는 빛 (색: 낮은 따뜻하게, 달빛은 푸르게) */
+      (spec.rays || []).map(r =>
+      `<b class="ray${r.moon ? ' moon' : ''}" style="left:${r.x * 100}%;top:${r.y * 100}%;width:${r.w * 100}%;height:${r.h * 100}%;transform:rotate(${r.rot || 0}deg);--o:${r.o || .35}"></b>`).join('');
+    motes.length = 0;
+    if (!camRaf) camRaf = requestAnimationFrame(camLoop);
+    /* 막이 오를 때 이미 서 있는 사람들 — 아직 말하지 않으니 모두 듣는 쪽 */
+    (spec.cast || []).forEach(n => castActor(n, true));
+  }
+  /* 무대 빛으로 다시 칠한 몸 (js/relight.js) — 그림자는 주광 반대쪽으로 눕는다.
+   *  칠하는 동안은 원래 그림이 서 있고, 다 되면 바꿔 끼운다. 그새 돌아섰으면 버린다 */
+  function relightFig(el, src, flip, sp) {
+    if (typeof Relight === 'undefined' || !sceneSpec || /\bs\b/.test(sceneEl.className)) return;
+    const L = Relight.lightsFor(sceneSpec, sp);
+    el.style.setProperty('--sk', Relight.shadowSide(L) > 0 ? '-42deg' : '42deg');
+    const want = src + '|' + flip;
+    el.dataset.want = want;
+    Relight.url(src, flip, L).then(u => {
+      if (el.dataset.want !== want) return;
+      const b = el.querySelector('img.body');
+      b.src = u; b.classList.remove('flip'); b.classList.add('lit');
+    }).catch(() => { /* 원래 그림 그대로 */ });
+  }
+  /* 무대 위 사람 하나 — 발끝(x, y)에 키 h (무대 그림 기준 비). 접지 그림자 + 바닥에 눕힌 그림자 */
+  const figHtml = (src, x, y, h, flip, cls, H) => (H && (h = H),
+    `<div class="fig ${cls || ''}" style="left:${x * 100}%;top:${(y - h) * 100}%;height:${h * 100}%;z-index:${Math.round(y * 1000)}">` +
+    `<img class="cast${flip ? ' flip' : ''}" src="${src}" alt="" draggable="false"><i class="sh"></i>` +
+    `<img class="body${flip ? ' flip' : ''}" src="${src}" alt="" draggable="false"></div>`);
+
+  /* ── 배우 — 말하는 사람이 처음 입을 열 때 무대에 들어선다 ───────────
+   *  전신 그림: 주요 인물은 PAINT.actors[영문키], 나머지는 역할별 공용 몸(장수 · 책사 · 군주 · 원로 …).
+   *  자리는 무대마다 STAGE_LOOK.spots, 서로 마주 보게 돌려 세운다. */
+  const cast = [];
+  const ACTOR_KEY = {
+    '제갈량': 'ZHUGELIANG', '유비': 'LIUBEI', '조조': 'CAOCAO', '관우': 'GUANYU', '장비': 'ZHANGFEI', '여포': 'LUBU',
+    '손권': 'SUNQUAN', '주유': 'ZHOUYU', '사마의': 'SIMAYI', '동탁': 'DONGZHUO', '원소': 'YUANSHAO', '조운': 'ZHAOYUN',
+    '서서': 'XUSHU', '사마휘': 'SIMAHUI', '손책': 'SUNCE', '손견': 'SUNJIAN',
+  };
+  const LORDS = new Set(['원술', '유표', '유장', '공손찬', '마등', '장로', '도겸', '공손도', '한복', '장수', '공융', '유언', '한수', '사섭', '유요', '왕랑', '엄백호', '헌제', '조비', '유선', '손호', '조예', '사마염']);
+  const SOUTH = new Set(['맹획', '맹우', '축융', '올돌골', '타사대왕', '목록대왕', '사마가', '대래동주', '아회남', '동도나']);
+  const LADIES = new Set(['초선', '손상향', '대교', '소교', '견씨', '채문희', '황월영', '축융부인', '미부인', '감부인', '번씨', '변씨']);
+  const ROLE_FIG = [[/전령|사자|파발|급보/, 'MESSENGER'], [/병사|군사|장졸|수문|파수|문지기/, 'GUARD_SPEAR'],
+    [/백성|농부|노인|촌로|상인|아이/, 'PEASANT'], [/시녀|궁녀/, 'MAID'], [/서기|사관|관리/, 'SCRIBE']];
+  function actorArt(name) {
+    if (typeof PAINT === 'undefined') return null;
+    const A = PAINT.actors || {}, F = PAINT.figures || {};
+    if (ACTOR_KEY[name] && A[ACTOR_KEY[name]]) return A[ACTOR_KEY[name]];
+    if (LADIES.has(name) && A.GEN_LADY) return A.GEN_LADY;
+    if (SOUTH.has(name) && A.GEN_BARBARIAN) return A.GEN_BARBARIAN;
+    const s = typeof GENERALS !== 'undefined' && GENERALS[name];
+    if (!s) {
+      for (const [re, f] of ROLE_FIG) if (re.test(name) && F[f]) return F[f];
+      return A.GEN_STRATEGIST_B || null;
+    }
+    if (LORDS.has(name) && A.GEN_LORD) return A.GEN_LORD;
+    const h = [...name].reduce((a, c) => a + c.charCodeAt(0), 0);
+    const pick = ks => { const have = ks.filter(k => A[k]); return have.length ? A[have[h % have.length]] : null; };
+    if (s[0] >= s[1]) return pick(['GEN_GENERAL_A', 'GEN_GENERAL_B']);
+    return pick(['GEN_STRATEGIST_A', 'GEN_STRATEGIST_B', 'GEN_ELDER']);
+  }
+  function castActor(name, quiet) {
+    if (!sceneEl || !sceneSpec || /\bs\b/.test(sceneEl.className)) return;
+    if (sceneSpec.theater) return stageActor(name, quiet);
+    let a = cast.find(c => c.name === name);
+    if (!a) {
+      const src = actorArt(name), spots = sceneSpec.spots || [];
+      if (!src || !spots.length) return;
+      const used = new Set(cast.map(c => c.spot));
+      let spot = spots.findIndex((_, i) => !used.has(i));
+      if (spot < 0) {                                   // 자리가 다 찼으면 가장 오래 말하지 않은 사람이 물러난다
+        const old = cast.slice().sort((p, q) => p.last - q.last)[0];
+        old.el.classList.add('leave'); setTimeout(() => old.el.remove(), 500);
+        cast.splice(cast.indexOf(old), 1); spot = old.spot;
+      }
+      const sp = spots[spot], wrap = document.createElement('div');
+      wrap.innerHTML = figHtml(src, sp.x, sp.y, sp.h, false, 'actor enter');
+      const el = wrap.firstChild;
+      sceneEl.querySelector('.figs').appendChild(el);
+      a = { name, spot, el, x: sp.x, sp, src, last: 0 };
+      cast.push(a);
+      setTimeout(() => el.classList.remove('enter'), 30);
+    }
+    a.last = Date.now();
+    /* 서로 마주 보게 — 다른 배우가 있으면 가장 가까운 쪽으로, 혼자면 무대 가운데 쪽으로.
+     *  전신 그림은 모두 «왼쪽을 보고» 그렸다 → 오른쪽을 보면 뒤집는다 */
+    for (const c of cast) {
+      const others = cast.filter(o => o !== c);
+      const tx = others.length ? others.reduce((m, o) => Math.abs(o.x - c.x) < Math.abs(m - c.x) ? o.x : m, others[0].x) : .5;
+      const right = tx > c.x;
+      c.el.querySelectorAll('img').forEach(i => { if (!i.classList.contains('lit')) i.classList.toggle('flip', right); });
+      c.el.classList.toggle('talk', c === a && !quiet);
+      if (c.el.dataset.want !== c.src + '|' + right) relightFig(c.el, c.src, right, c.sp);
+    }
+  }
+
+  /* ── 무대 틀(js/theater.js) — 한 카메라 · 한 배율의 무대 ─────────────
+   *  배우 그림은 정본 전신(MASTER 029~039)과 그것을 밑그림으로 그린 것(assets/art/cast) —
+   *  모두 «오른쪽을 향한 3/4». 상대가 왼쪽이면 뒤집는다. 키는 어느 무대에서나 같다(THEATER.F.man).
+   *  소품 · 단역 · 배우는 발끝(바닥에 닿는 점)의 깊이 순서로 겹친다. */
+  let lastTalker = null;
+  const CAST_KEY = Object.assign({}, ACTOR_KEY, { '맹획': 'MENGHUO' }, {
+    /* 군주 31 — 시작 컷씬(js/openings.js)의 주인공. 그림이 없으면 예전처럼 공용 군주 몸(GEN_LORD)으로 내려온다 */
+    '공손찬': 'GONGSUNZAN', '유장': 'LIUZHANG', '장로': 'ZHANGLU', '마등': 'MATENG', '유표': 'LIUBIAO', '원술': 'YUANSHU',
+    '사섭': 'SHIXIE', '공손강': 'GONGSUNKANG', '왕랑': 'WANGLANG', '이각': 'LIJUE', '김선': 'JINXUAN', '도겸': 'TAOQIAN',
+    '공융': 'KONGRONG', '유요': 'LIUYAO', '한수': 'HANSUI', '유선': 'LIUSHAN', '한복': 'HANFU', '유도': 'LIUDU',
+    '엄백호': 'YANBAIHU', '조범': 'ZHAOFAN', '장연': 'ZHANGYAN', '장각': 'ZHANGJIAO', '하진': 'HEJIN', '공손탁': 'GONGSUNDU',
+    '한현': 'HANXUAN', '마초': 'MACHAO', '조비': 'CAOPI', '조예': 'CAORUI', '사마사': 'SIMASHI', '관구검': 'GUANQIUJIAN', '육항': 'LUKANG',
+  });
+  const ROLE_CAST = [[/전령|사자|파발|급보/, 'MESSENGER'], [/병사|군사|장졸|수문|파수|문지기/, 'SOLDIER'],
+    [/아이|동자/, 'SERVANT_BOY'], [/노인|촌로|노옹/, 'VILLAGE_ELDER'], [/백성|농부|노인|촌로|상인/, 'PEASANT'], [/시녀|궁녀/, 'MAID'], [/서기|사관|관리|문관/, 'AIDE']];
+  const castArt = k => (typeof PAINT !== 'undefined' && PAINT.cast && PAINT.cast[k]) || null;
+  /* 이름 → 배우 그림 열쇠. 같은 공용 몸이 한 무대에 둘 서지 않게 이미 선 것은 피한다 */
+  function castKey(name, taken) {
+    const ok = k => castArt(k) && !(taken || []).includes(k) ? k : null;
+    const pool = ks => { const have = ks.filter(ok); return have.length ? have[[...name].reduce((s, c) => s + c.charCodeAt(0), 0) % have.length] : null; };
+    if (CAST_KEY[name] && castArt(CAST_KEY[name])) return CAST_KEY[name];
+    if (LADIES.has(name)) return pool(['GEN_LADY']);
+    if (SOUTH.has(name)) return pool(['GEN_BARBARIAN', 'MENGHUO']);
+    const s = typeof GENERALS !== 'undefined' && GENERALS[name];
+    if (!s) {
+      for (const [re, f] of ROLE_CAST) if (re.test(name) && ok(f)) return f;
+      return pool(['OFFICIAL', 'AIDE', 'GEN_STRATEGIST_B']);
+    }
+    if (LORDS.has(name)) return pool(['GEN_LORD']) || pool(['OFFICIAL']);
+    if (s[0] >= s[1]) return pool(['GEN_GENERAL_A', 'GEN_GENERAL_B']) || pool(['SOLDIER']);
+    return pool(['GEN_STRATEGIST_A', 'GEN_STRATEGIST_B', 'GEN_ELDER', 'OFFICIAL', 'AIDE']);
+  }
+  /* 그림의 키 — 머리 위로 솟은 창 · 깃 · 깃대는 키에 넣지 않는다(meta.top: 몸이 시작하는 높이 비) */
+  function castH(key) {
+    const M = PAINT.castMeta || {}, m = M[key] || M[key.split('@')[0]] || {};   // 뒷모습(@back)은 제 키를 따로 잰다
+    return sceneSpec.theater.man * (m.k || 1) / (1 - (m.top || 0));
+  }
+  /* 말하는 사람은 «설명» 자세가 있으면 그것으로 (정본 POSE: 지휘 · 설명 · 보고 읽기 · 생각 · 문서 올리기 · 듣기) */
+  const poseOf = (key, talking) => (talking && castArt(key + '@explain')) ? key + '@explain' : key;
+  const propHtml = p => `<img class="prop" src="${p.img}" alt="" draggable="false" ` +
+    `style="left:${p.x * 100}%;top:${(p.y - p.ay * p.h) * 100}%;height:${p.h * 100}%;z-index:${Math.round(p.y * 1000) - 1}">`;
+  function theaterDress(T) {
+    const figs = sceneEl.querySelector('.figs');
+    const props = T.props.filter(p => PAINT.props && PAINT.props[p.k]).map(p => Object.assign({ img: PAINT.props[p.k] }, p));
+    const taken = [];
+    const extras = T.extras.map(e => { const k = castArt(e.fig) && !taken.includes(e.fig) ? e.fig : null; if (k) taken.push(k); return k && Object.assign({ key: k }, e); }).filter(Boolean);
+    T.busy = extras.map(e => e.k); T.busyKeys = extras.map(e => e.key);
+    figs.innerHTML = props.map(propHtml).join('') +
+      extras.map(e => figHtml(castArt(e.key), e.x, e.y, 0, e.x > .64, 'extra th', castH(e.key))).join('');
+  }
+  /* 개발용 — 무대 위에 자리(mark)를 점으로 찍는다:  UI.marks() */
+  function marks() {
+    const T = sceneSpec && sceneSpec.theater; if (!T) return;
+    sceneEl.querySelector('.figs').insertAdjacentHTML('beforeend', Object.values(T.pos).map(p =>
+      `<i class="mk" style="left:${p.x * 100}%;top:${p.y * 100}%"><b>${p.k}</b></i>`).join(''));
+  }
+  /* 등을 보이는가 — 무대 카메라는 45° 돌아 있어 사람은 네 대각선(앞-오른 · 앞-왼 · 뒤-왼 · 뒤-오른) 중 하나로 선다.
+   *  상대가 무대 안쪽(화면 위)으로 «옆으로 떨어진 만큼의 BACK 배 이상» 깊이 있으면 등을 보인다 — 견본 018 의 전령.
+   *  옆으로 마주 선 둘(L · R)은 앞모습 그대로: 무대 연기처럼 객석 쪽으로 몸을 연다. 발끝 좌표(단 높이는 뺀다)로 잰다 */
+  const BACK = .4, FU = .0768, FV = .0706;
+  const facesAway = (c, t) => {
+    const side = Math.abs(t.x - c.x) / FU, deep = (c.y - (t.y != null ? t.y : c.y)) / FV;
+    return deep > .15 && deep > side * BACK;
+  };
+  function stageActor(name, quiet) {
+    const T = sceneSpec.theater;
+    let a = cast.find(c => c.name === name);
+    if (!a) {
+      const key = castKey(name, cast.map(c => c.key).concat(T.busyKeys || []));
+      if (!key) return;
+      const used = new Set(cast.map(c => c.mark).concat(T.busy || []));
+      let mk = (sceneSpec.reserve || {})[name];
+      if (!mk || used.has(mk)) mk = T.order.find(k => !used.has(k));
+      if (!mk) {                                        // 자리가 다 찼으면 가장 오래 말하지 않은 사람이 물러난다
+        const old = cast.filter(c => c.mark !== T.lead).sort((p, q) => p.last - q.last)[0];
+        if (!old) return;
+        old.el.classList.add('leave'); setTimeout(() => old.el.remove(), 500);
+        cast.splice(cast.indexOf(old), 1); mk = old.mark;
+      }
+      const p = T.pos[mk], wrap = document.createElement('div');
+      wrap.innerHTML = figHtml(castArt(key), p.x, p.y, 0, false, 'actor th enter', castH(key));
+      const el = wrap.firstChild;
+      sceneEl.querySelector('.figs').appendChild(el);
+      a = { name, key, mark: mk, el, x: p.x, y: p.y + (p.z || 0) * T.man / 1.75, last: 0 };
+      cast.push(a);
+      setTimeout(() => el.classList.remove('enter'), 30);
+    }
+    a.last = Date.now();
+    const talker = quiet ? null : a;
+    /* 바라보기 — 말하는 사람은 앞서 말한 사람(없으면 윗사람 · 가장 가까운 사람)을, 나머지는 말하는 사람을 본다.
+     *  막이 오를 때(quiet)는 윗사람이 모두를, 모두가 윗사람을 본다 */
+    const lead = cast.find(c => c.mark === T.lead);
+    for (const c of cast) {
+      const others = cast.filter(o => o !== c);
+      let t = null;
+      if (talker && c !== talker) t = talker;
+      else if (talker) t = (lastTalker && lastTalker !== c && cast.includes(lastTalker)) ? lastTalker : (lead && lead !== c ? lead : null);
+      else t = lead && lead !== c ? lead : null;
+      if (!t && others.length) t = others.reduce((m, o) => Math.abs(o.x - c.x) < Math.abs(m.x - c.x) ? o : m, others[0]);
+      const tx = t ? t.x : .64;
+      const talking = c === talker;
+      const img = c.el.querySelector('img.body'), sh = c.el.querySelector('img.cast');
+      const back = t && facesAway(c, t) && castArt(c.key + '@back');
+      const pose = back ? c.key + '@back' : poseOf(c.key, talking);
+      const src = castArt(pose);
+      if (img.getAttribute('src') !== src) { img.src = src; sh.src = src; c.el.style.height = (castH(pose) * 100) + '%'; }
+      const left = tx < c.x - .005;
+      const flip = back ? !left : left;                 // 뒷모습은 «왼쪽 위를 향한 3/4 뒤» 로 그렸다
+      img.classList.toggle('flip', flip); sh.classList.toggle('flip', flip);
+      c.el.classList.toggle('talk', talking);
+    }
+    if (talker) lastTalker = talker;
+  }
+
+  /* ── 카메라 · 공기 — 무대가 깔려 있는 동안만 도는 한 고리 ──────────
+   *  층마다 시차가 다르다: 무대 0.5 · 사람 0.75 · 앞가림 1.8. 열릴 때 살짝 밀고 들어간다 */
+  let camRaf = 0, camT0 = 0, camLast = 0;
+  const mouse = { x: 0, y: 0 }, motes = [];
+  stage.addEventListener('mousemove', e => {
+    if (!sceneOn) return;
+    const p = toStage(e.clientX, e.clientY);
+    mouse.x = clamp01(p.x / view.w) * 2 - 1; mouse.y = clamp01(p.y / view.h) * 2 - 1;
+  });
+  const clamp01 = v => Math.max(0, Math.min(1, v));
+  const cmx = { x: 0, y: 0 };
+  function camLoop(t) {
+    if (!sceneEl) { camRaf = 0; return; }
+    if (!camT0) camT0 = t;
+    const e = (t - camT0) / 1000, dt = camLast ? Math.min(.05, (t - camLast) / 1000) : .016; camLast = t;
+    cmx.x += (mouse.x - cmx.x) * Math.min(1, dt * 2.2); cmx.y += (mouse.y - cmx.y) * Math.min(1, dt * 2.2);
+    const push = Math.pow(Math.max(0, 1 - e / 1.8), 2) * .06;
+    const z = 1.025 + .01 * Math.sin(e * .19) + push;
+    const dx = Math.sin(e * .11) * 9 + cmx.x * 16, dy = Math.cos(e * .15) * 4 + cmx.y * 8;
+    const st = sceneEl.style;
+    st.setProperty('--z', z.toFixed(4)); st.setProperty('--dx', dx.toFixed(2)); st.setProperty('--dy', dy.toFixed(2));
+    stepMotes(dt);
+    camRaf = requestAnimationFrame(camLoop);
+  }
+  /* 먼지(실내) · 꽃가루(낮 바깥) · 반딧불(밤 바깥) · 눈 · 불티 */
+  function stepMotes(dt) {
+    const c = sceneEl.querySelector('canvas.motes'); if (!c || !c.width) return;
+    const g = c.getContext('2d'), W = c.width, H = c.height, k = (sceneSpec && sceneSpec.atmo) || '';
+    if (!k) { g.clearRect(0, 0, W, H); return; }
+    const N = { dust: 46, pollen: 30, firefly: 22, snow: 120, ember: 50 }[k] || 0;
+    while (motes.length < N) motes.push(newMote(k, W, H, motes.length < N * .9 && !motes.seeded));
+    motes.seeded = true;
+    g.clearRect(0, 0, W, H);
+    for (const m of motes) {
+      m.t += dt; m.x += (m.vx + Math.sin(m.t * m.w + m.p) * m.sw) * dt; m.y += m.vy * dt;
+      const life = m.t / m.life;
+      if (life >= 1 || m.y > H + 10 || m.y < -20 || m.x < -20 || m.x > W + 20) { Object.assign(m, newMote(k, W, H)); continue; }
+      const a = Math.sin(Math.min(1, life) * Math.PI) * m.a;
+      if (k === 'snow') { g.fillStyle = `rgba(240, 244, 250, ${a})`; g.beginPath(); g.arc(m.x, m.y, m.r, 0, 7); g.fill(); continue; }
+      const col = k === 'ember' ? `255, ${150 + (m.p * 30 | 0)}, 70` : k === 'firefly' ? '226, 240, 150' : k === 'pollen' ? '250, 236, 196' : '255, 226, 176';
+      const gr = g.createRadialGradient(m.x, m.y, 0, m.x, m.y, m.r * 3);
+      gr.addColorStop(0, `rgba(${col}, ${a})`); gr.addColorStop(1, `rgba(${col}, 0)`);
+      g.fillStyle = gr; g.fillRect(m.x - m.r * 3, m.y - m.r * 3, m.r * 6, m.r * 6);
+    }
+  }
+  function newMote(k, W, H, seed) {
+    const R = Math.random;
+    const m = { t: 0, p: R() * 6.28, w: .5 + R(), x: R() * W, y: R() * H };
+    if (k === 'snow') Object.assign(m, { y: seed ? R() * H : -10, vx: 8 + R() * 10, vy: 30 + R() * 40, sw: 14, r: .8 + R() * 1.8, a: .5 + R() * .4, life: 40 });
+    else if (k === 'ember') Object.assign(m, { y: seed ? R() * H : H + 5, vx: 6 - R() * 12, vy: -(26 + R() * 40), sw: 18, r: .8 + R() * 1.4, a: .9, life: 6 + R() * 6 });
+    else if (k === 'firefly') Object.assign(m, { vx: R() * 6 - 3, vy: R() * 6 - 3, sw: 10, r: 1.4 + R() * 1.2, a: .85, life: 4 + R() * 5 });
+    else Object.assign(m, { vx: (k === 'pollen' ? 6 : 2) + R() * 4, vy: -2 - R() * 4, sw: 5, r: .7 + R() * 1.3, a: k === 'pollen' ? .5 : .42, life: 6 + R() * 8 });
+    if (seed) m.t = R() * m.life * .8;
+    return m;
   }
 
   /* ── 이벤트 제목 배너 ───────────────────────────────────────────── */
@@ -1018,6 +1393,7 @@ const UI = (() => {
   const SOURCE = {
     annal: ['正史', '정사의 기록', 'src-annal'], renown: ['正史', '인물평 · 열전', 'src-annal'],
     story: ['演義', '연의의 장면', 'src-story'], world: ['世事', '세상의 일', 'src-world'],
+    prologue: ['序', '서막', 'src-world'],
   };
   let evSource = null;
   const source = k => { evSource = k || null; };
@@ -1048,7 +1424,7 @@ const UI = (() => {
         ${items.length ? `<div class="it">${items.map(n => `<span class="chip">${ico('crown')}${n}${TREASURES[n] ? ` · ${TREASURES[n].kind}` : ''}</span>`).join('')}</div>` : ''}
         <div class="ab">${ABIL.map((a, k) => `<div class="a"><em>${a}</em>${gauge(s[k], 100, s[k] >= 90 ? 'g' : 'b')}<b class="${s[k] === top && top >= 80 ? 'top' : ''}">${s[k]}</b></div>`).join('')}</div>
         <div class="sc"><div class="tx">${b[1]}</div>
-          ${(typeof LORE !== 'undefined' && LORE[name]) ? `<div class="lore"><b>정사(正史)에서는</b>${LORE[name]}</div>` : ''}</div>
+          ${(typeof LORE !== 'undefined' && LORE[name]) ? `<div class="lore"><b><i class="seal">正史</i>정사에서는</b>${LORE[name]}</div>` : ''}</div>
       </div>${tapHint()}`);
     fillFaces(el);
     try {
@@ -1088,15 +1464,34 @@ const UI = (() => {
     const same = lastSpeaker === name;
     /* S 급 장면 그림 위에서는 그림 속 인물이 주인공 — 큰 초상을 세우지 않고 창 안의 작은 초상으로 */
     const full = !!(sceneEl && /\bs\b/.test(sceneEl.className));
-    wrap.className = 'vn staged' + (full ? ' full' : src ? ' big' : '') + (same ? ' same' : '');
+    /* 무대 틀 위에서 회화 초상이 없는 사람(촌로 · 전령 같은 역할 이름)은 이미 무대에 몸으로 서 있다 —
+     *  도트 액자를 들이지 않고, 대화창은 초상 있는 사람과 같은 자리에 둔다(말할 때마다 창이 뛰지 않게) */
+    const th = !!(sceneEl && /\bth\b/.test(sceneEl.className));
+    /* S 급 그림 위에서 회화 초상이 없는 사람(동자 · 전령 같은 역할 이름)은 그림 속에 이미 있다 —
+     *  도트 액자를 들이지 않고 이름판만 둔다(반실사 그림 옆 도트 얼굴은 결이 깨진다) */
+    const bare = full && !src;
+    wrap.className = 'vn staged' + (full ? ' full' : src || th ? ' big' : '') + (bare ? ' bare' : '') + (same ? ' same' : '');
     wrap.innerHTML = `<div class="scrim"></div>
       ${src && !full ? `<div class="hero"><img alt="${name}" src="${src}"></div>` : ''}
       <div class="box">${src && full ? `<img class="medal" alt="${name}" src="${src}">` : ''}<div class="plate"><b>${name}</b>${title && strip(title) !== name ? `<small>${title}</small>` : ''}</div>
         <div class="tx">${text}</div>${tapHint()}</div>`;
-    if (!src) wrap.querySelector('.box').appendChild(faceBox(name, 'inbox'));
+    if (!src && !th && !full) wrap.querySelector('.box').appendChild(faceBox(name, 'inbox'));
+    castActor(name);
     center.appendChild(wrap);
     lastSpeaker = name;
     remember(`${strip(title || name)} — ${text}`);
+    try { await nextInput(); } finally { wrap.remove(); }
+  }
+
+  /* 해설 — 시작 컷씬의 서막(js/openings.js). 그림 위 가운데 낮게, 이름판 자리에 연호 · 해 */
+  async function narrate(text, title) {
+    const wrap = document.createElement('div');
+    wrap.className = 'vn staged full bare narr' + (sceneOn ? '' : ' noimg');
+    wrap.innerHTML = `<div class="scrim"></div>
+      <div class="box">${title ? `<div class="plate"><b>${title}</b></div>` : ''}<div class="tx">${text}</div>${tapHint(TOUCH ? '누르면 계속' : '누르면 계속 · Esc 건너뛰기')}</div>`;
+    center.appendChild(wrap);
+    lastSpeaker = null;
+    remember(`${title ? strip(title) + ' — ' : ''}${text}`);
     try { await nextInput(); } finally { wrap.remove(); }
   }
 
@@ -1117,18 +1512,36 @@ const UI = (() => {
       <div class="gg">${items.map((it, i) => it.seen
         ? `<button class="gi" data-i="${i}"><img src="${it.img}" alt="" loading="lazy"><span>${it.title}</span></button>`
         : `<button class="gi locked" data-i="${i}"><i>?</i><span>미견(未見)</span></button>`).join('')}</div>
-      ${tapHint('고르면 펼침 · Esc 닫기')}`);
+      ${tapHint(TOUCH ? '고르면 펼침 · 바깥을 누르면 닫기' : '고르면 펼침 · Esc 닫기')}`);
     const cells = [...el.querySelectorAll('.gi')];
     const mark = () => { cells.forEach((c, i) => c.classList.toggle('sel', i === sel)); cells[sel].scrollIntoView({ block: 'nearest' }); };
     mark();
+    /* 펼침 — 한 폭을 화면 가득. ← → 로 본 장면끼리 넘긴다 */
+    const seenIdx = items.map((it, i) => it.seen ? i : -1).filter(i => i >= 0);
+    const leaf = (v, i) => {
+      const it = items[i], k = seenIdx.indexOf(i) + 1;
+      v.innerHTML = `<div class="gv"><img src="${it.img}" alt=""></div>
+        <div class="cap"><span class="no">畫帖 · 第 ${k} 幅<em>全 ${seenIdx.length}</em></span><b>${it.title}</b></div>
+        ${seenIdx.length > 1 ? '<i class="pg l">‹</i><i class="pg r">›</i>' : ''}${tapHint('← → 넘김 · 누르면 닫기')}`;
+    };
     const open = async i => {
-      const it = items[i];
-      if (!it.seen) return;
+      if (!items[i].seen) return;
       const v = document.createElement('div');
       v.className = 'galview';
-      v.innerHTML = `<img src="${it.img}" alt=""><div class="cap"><b>${it.title}</b></div>${tapHint()}`;
+      leaf(v, i);
       center.appendChild(v);
-      try { await nextInput(); } finally { v.remove(); }
+      try {
+        while (true) {
+          const ev = await nextInput();
+          const t = ev.t === 'click' && ev.target && ev.target.closest && ev.target.closest('.pg');
+          const d = ev.k === 'ArrowRight' || (t && t.classList.contains('r')) ? 1
+            : ev.k === 'ArrowLeft' || (t && t.classList.contains('l')) ? -1 : 0;
+          if (!d) return;
+          const j = seenIdx[(seenIdx.indexOf(i) + d + seenIdx.length) % seenIdx.length];
+          if (j === i) continue;
+          i = j; sel = i; mark(); leaf(v, i);
+        }
+      } finally { v.remove(); }
     };
     try {
       while (true) {
@@ -1222,7 +1635,7 @@ const UI = (() => {
   return {
     fit, cmdbar, msg, anyKey, market, date, face, cityPane, menu, topCommand, pickNum,
     pickCity, pickGeneral, table, speech, confirm, report, nextInput, isCancel, isOk,
-    banner, source, bio, annal, scene, gallery, paintedFace, TOUCH, BAR,
+    banner, source, bio, annal, narrate, scene, gallery, paintedFace, TOUCH, get BAR() { return BAR; }, view, toStage, castActor, actorArt, marks,
     cy, yl, gr, mg, og, rd, $,
     /* 새 화면(main.js)이 같이 쓰는 재료 */
     chrome, hud, ico, crest, crestOfClan, faceBox, fillFaces, faceSlot, modal, tapHint, asKey, fmt, twoTap,

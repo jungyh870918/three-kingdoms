@@ -237,7 +237,8 @@ const GameMap = (() => {
   function paintedMap(season) {
     const A = typeof PAINT !== 'undefined' && PAINT.map;
     if (!A) return null;
-    const src = (A.seasons && A.seasons[season]) || A.base;
+    const R = A.relief;
+    const src = R ? ((R.seasons && R.seasons[season]) || R.base) : ((A.seasons && A.seasons[season]) || A.base);
     if (!src) return null;
     let im = painted[src];
     if (!im) {
@@ -287,12 +288,29 @@ const GameMap = (() => {
       g.beginPath(); g.moveTo(x - 3.2, y - h - 1.2); g.lineTo(x, y - h - 3.6); g.lineTo(x + 3.2, y - h - 1.2); g.fill();
     }
   }
-  function flag(g, x, y, col, glyph, mine) {
+  function flag(g, x, y, col, glyph, mine, t) {
     const fx = x + 1.4, fy = y - 15.5, fw = 9.5, fh = 9.5;
     g.strokeStyle = '#2a1e12'; g.lineWidth = 0.9;
     g.beginPath(); g.moveTo(x + 1.4, y - 4); g.lineTo(x + 1.4, fy - 1); g.stroke();   // 깃대
-    g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(fx + 0.6, fy + 0.6, fw, fh);
-    g.fillStyle = col; g.fillRect(fx, fy, fw, fh);
+    if (t != null) {
+      /* 비단 깃발 — 세로 띠 여섯을 물결로. 깃대 쪽은 묶여 있고 끝으로 갈수록 크게 */
+      const N = 6, sw = fw / N;
+      for (let i = 0; i < N; i++) {
+        const w0 = Math.sin(t / 380 - i * .9 + x) * .55 * (i / N), w1 = Math.sin(t / 380 - (i + 1) * .9 + x) * .55 * ((i + 1) / N);
+        const sh = .86 + .14 * Math.cos(t / 380 - i * .9 + x);
+        g.fillStyle = 'rgba(0,0,0,.28)';
+        g.beginPath(); g.moveTo(fx + i * sw + .6, fy + w0 + .7); g.lineTo(fx + (i + 1) * sw + .6, fy + w1 + .7);
+        g.lineTo(fx + (i + 1) * sw + .6, fy + fh + w1 + .7); g.lineTo(fx + i * sw + .6, fy + fh + w0 + .7); g.fill();
+        g.fillStyle = col; g.globalAlpha = 1;
+        g.beginPath(); g.moveTo(fx + i * sw, fy + w0); g.lineTo(fx + (i + 1) * sw + .15, fy + w1);
+        g.lineTo(fx + (i + 1) * sw + .15, fy + fh + w1); g.lineTo(fx + i * sw, fy + fh + w0); g.fill();
+        g.fillStyle = `rgba(${sh > 1 ? '255,255,255' : '0,0,0'},${Math.abs(1 - sh) * 1.6})`; g.fill();
+      }
+      g.fillStyle = col;
+    } else {
+      g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(fx + 0.6, fy + 0.6, fw, fh);
+      g.fillStyle = col; g.fillRect(fx, fy, fw, fh);
+    }
     g.strokeStyle = mine ? '#f4d27a' : 'rgba(25,18,10,.85)'; g.lineWidth = mine ? 1.1 : 0.6;
     g.strokeRect(fx, fy, fw, fh);
     if (glyph) {
@@ -314,16 +332,237 @@ const GameMap = (() => {
     g.fillText(txt, x, y);
   }
 
-  function drawPainted(g, st, im) {
+  /* ── 카메라 — 2차 회화 지형(PAINT.map.relief)은 화면의 약 3배라 훑어 다닌다 ──────────
+   *  cam.x · cam.y 는 화면 가운데의 논리 좌표(640×378), cam.z 는 배율(1 = 전국이 한 화면).
+   *  도시를 고르면 그 도시로 미끄러지고, 끌면 옮겨 가고, 바퀴로 당기고 민다. */
+  const cam = { x: W / 2, y: H / 2, z: 1, tx: null, ty: null, last: null, arrow: null, init: false };
+  /* 보이는 창(논리 = css/2). 보통은 지도와 같은 640×378, 폰 가로(html.phone)는 #mapwrap 크기를 따른다 —
+   * 창이 지도보다 넓으면 가장 작게 당겨도 지도가 창을 덮도록 ZMIN 을 올린다 */
+  let VW = W, VH = H;
+  const ZMAX = 3;
+  const zmin = () => Math.max(1, VW / W, VH / H);
+  const reliefOn = () => !!(typeof PAINT !== 'undefined' && PAINT.map && PAINT.map.relief);
+  function clampCam() {
+    cam.z = Math.max(zmin(), cam.z);
+    const hw = VW / (2 * cam.z), hh = VH / (2 * cam.z);
+    cam.x = Math.min(W - hw, Math.max(hw, cam.x)); cam.y = Math.min(H - hh, Math.max(hh, cam.y));
+  }
+  /* 논리 좌표 → 화면(css/2 단위 — 1배 지도의 논리 좌표와 같은 눈금) */
+  const S = (x, y) => [(x - cam.x) * cam.z + VW / 2, (y - cam.y) * cam.z + VH / 2];
+  /* 도시를 화면의 이 자리(css)에 — 왼쪽 도시 패널과 오른쪽 명령 줄을 비킨 가운데 */
+  const FOCUS = { x: 800, y: 380 };
+  function focus() {                              // 폰 가로: 도시 카드(왼쪽)와 두 줄 명령 레일(오른쪽) 사이 가운데
+    return VW === W && VH === H ? FOCUS : { x: (384 + VW * 2 - 206) / 2, y: VH + 10 };
+  }
+  function aim(x, y) {
+    const f = focus();
+    cam.tx = x - (f.x / 2 - VW / 2) / cam.z; cam.ty = y - (f.y / 2 - VH / 2) / cam.z;
+  }
+  function pan(dx, dy) { cam.x -= dx / (2 * cam.z); cam.y -= dy / (2 * cam.z); cam.tx = cam.ty = null; clampCam(); }
+  function zoomAt(px, py, dy) {
+    if (!reliefOn()) return;
+    const lx = cam.x + (px - VW) / (2 * cam.z), ly = cam.y + (py - VH) / (2 * cam.z);
+    cam.z = Math.min(ZMAX, Math.max(zmin(), cam.z * Math.exp(-dy * .0016)));
+    cam.x = lx - (px - VW) / (2 * cam.z); cam.y = ly - (py - VH) / (2 * cam.z);
+    cam.tx = cam.ty = null; clampCam();
+  }
+  function follow(st) {
+    if (!cam.init) { cam.init = true; cam.z = 2.5; const c = CITIES[(st.cursorCity || 7) - 1]; aim(c.nx * W, c.ny * H); cam.x = cam.tx; cam.y = cam.ty; clampCam(); }
+    if (st.cursorCity && st.cursorCity !== cam.last) { const c = CITIES[st.cursorCity - 1]; aim(c.nx * W, c.ny * H); }
+    cam.last = st.cursorCity;
+    const ak = st.marchArrow ? st.marchArrow.join('-') : null;
+    if (ak && ak !== cam.arrow) {
+      const A = CITIES[st.marchArrow[0] - 1], B = CITIES[st.marchArrow[1] - 1];
+      aim((A.nx + B.nx) / 2 * W, (A.ny + B.ny) / 2 * H);
+    }
+    cam.arrow = ak;
+    if (cam.tx != null) {
+      cam.x += (cam.tx - cam.x) * .14; cam.y += (cam.ty - cam.y) * .14;
+      clampCam();
+      if (Math.hypot(cam.tx - cam.x, cam.ty - cam.y) < .05) cam.tx = cam.ty = null;
+    }
+  }
+
+  /* 구름 그늘 — 땅 위로 천천히 흐른다 (2.5D 의 공기) */
+  const clouds = Array.from({ length: 9 }, (_, i) => ({ x: (i * 97) % W, y: (i * 61 + 30) % H, r: 26 + (i * 37) % 34, s: .5 + (i % 3) * .18 }));
+  let lastT = 0;
+  function drawClouds(g, t) {
+    const dt = lastT ? Math.min(80, t - lastT) : 16; lastT = t;
+    for (const c of clouds) {
+      c.x += c.s * dt / 1000 * 2.2; if (c.x - c.r > W) { c.x = -c.r; c.y = (c.y * 1.37 + 71) % H; }
+      const [sx, sy] = S(c.x, c.y), r = c.r * cam.z;
+      if (sx + r * 1.6 < 0 || sx - r * 1.6 > VW || sy + r < 0 || sy - r > VH) continue;
+      const gr = g.createRadialGradient(sx, sy, 0, sx, sy, r);
+      gr.addColorStop(0, 'rgba(14,22,30,.13)'); gr.addColorStop(.6, 'rgba(14,22,30,.07)'); gr.addColorStop(1, 'rgba(14,22,30,0)');
+      g.fillStyle = gr; g.save(); g.translate(sx, sy); g.scale(1.6, 1); g.translate(-sx, -sy);
+      g.beginPath(); g.arc(sx, sy, r, 0, 7); g.fill(); g.restore();
+    }
+  }
+
+  /* ── 세력 판도 — 땅마다 가장 가까운 도시의 세력으로 칠하고, 세력이 바뀌는 곳에 경계선 ─────
+   *  안쪽은 옅게, 경계에 다가갈수록 짙게(테두리 빛), 경계 위에는 세력색 선 + 먹 그림자.
+   *  바다 · 강은 회화 지도의 푸른 칸을 읽어 칠하지 않는다. 도시에서 너무 먼 땅은 누구의 것도 아니다.
+   *  주인이 바뀔 때만 다시 계산한다. */
+  const TERR_W = 2560, TERR_REACH = 64, TERR_EDGE = 26, TERR_WARP = 11;
+  let terrKey = null, terrCv = null, seaMask = null, seaSrc = null, cellCity = null;
+  function cityCells(TW, TH, N, sx) {
+    const pts = CITIES.map(c => [c.nx * W, c.ny * H]);
+    /* 경계를 땅결처럼 구불게 — 자리를 노이즈로 비튼 뒤 가장 가까운 도시를 찾는다.
+     *  거친 칸(8)마다 가장 가까운 도시를 먼저 알아 두고, 고운 칸은 둘레 칸들의 후보만 견준다 */
+    const warp = (wx, wy) => [wx + (vnoise(wx * .045, wy * .045) - .5) * 2 * TERR_WARP + (vnoise(wx * .13 + 9, wy * .13) - .5) * TERR_WARP * .6,
+                              wy + (vnoise(wx * .045 + 31, wy * .045 + 17) - .5) * 2 * TERR_WARP + (vnoise(wx * .13, wy * .13 + 9) - .5) * TERR_WARP * .6];
+    const near = (wx, wy, cand) => { let best = 1e9, who = -1; for (const k of cand) { const dx = pts[k][0] - wx, dy = pts[k][1] - wy, dd = dx * dx + dy * dy; if (dd < best) { best = dd; who = k; } } return [who, best]; };
+    const CS = 8, CW = Math.ceil(TW / CS), CH = Math.ceil(TH / CS), all = pts.map((_, k) => k);
+    const coarse = new Int16Array(CW * CH);
+    for (let y = 0; y < CH; y++) for (let x = 0; x < CW; x++) coarse[y * CW + x] = near(...warp((x + .5) * CS * sx, (y + .5) * CS * sx), all)[0];
+    const out = new Int16Array(N).fill(-2);
+    for (let cy = 0; cy < CH; cy++) for (let cx = 0; cx < CW; cx++) {
+      const cand = new Set();
+      for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
+        const xx = cx + dx, yy = cy + dy; if (xx >= 0 && yy >= 0 && xx < CW && yy < CH) cand.add(coarse[yy * CW + xx]);
+      }
+      for (let y = cy * CS; y < Math.min(TH, cy * CS + CS); y++) for (let x = cx * CS; x < Math.min(TW, cx * CS + CS); x++) {
+        const i = y * TW + x;
+        if (seaMask[i]) continue;
+        const [wx, wy] = warp((x + .5) * sx, (y + .5) * sx);
+        const [k, dd] = near(wx, wy, cand);
+        if (dd < TERR_REACH * TERR_REACH) out[i] = k;
+      }
+    }
+    return out;
+  }
+  function territory(st, im) {
+    if (!st.clans || !st.cities) return null;
+    const key = CITIES.map(c => (st.cities[c.id] ? st.cities[c.id].clan : -1)).join(',') + '|' + st.clans.map(c => c ? c.color : '').join(',');
+    if (key === terrKey && terrCv) return terrCv;
+    const TW = TERR_W, TH = Math.round(TERR_W * H / W), N = TW * TH, sx = W / TW;
+    if (seaSrc !== im.src) {                       /* 바다 · 강 — 푸른 기가 도는 칸 */
+      seaSrc = im.src;
+      const c = document.createElement('canvas'); c.width = TW; c.height = TH;
+      const g = c.getContext('2d'); g.drawImage(im, 0, 0, TW, TH);
+      const d = g.getImageData(0, 0, TW, TH).data;
+      seaMask = new Uint8Array(N);
+      for (let i = 0; i < N; i++) { const r = d[i * 4], gg = d[i * 4 + 1], b = d[i * 4 + 2]; seaMask[i] = b > r + 14 && b > gg - 6 ? 1 : 0; }
+      cellCity = null;
+    }
+    /* 칸마다 어느 도시의 땅인가 — 땅 모양은 주인이 바뀌어도 그대로이므로 한 번만 잰다 */
+    if (!cellCity) cellCity = cityCells(TW, TH, N, sx);
+    const clanOf = CITIES.map(c => { const city = st.cities[c.id]; return city ? city.clan : -1; });
+    const own = new Int16Array(N);                /* -2 물 · 빈 땅, -1 주인 없는 도시의 땅, 0~ 세력 */
+    for (let i = 0; i < N; i++) { const k = cellCity[i]; own[i] = k < 0 ? -2 : clanOf[k]; }
+    /* 경계까지의 거리(체임퍼) — 이웃 땅이 다른 주인이면 경계. 물가는 경계로 치지 않는다 */
+    const dist = new Float32Array(N).fill(99);
+    for (let y = 1; y < TH - 1; y++) for (let x = 1; x < TW - 1; x++) {
+      const i = y * TW + x, o = own[i];
+      if (o < 0) continue;
+      for (const j of [i - 1, i + 1, i - TW, i + TW]) { const q = own[j]; if (q !== o && !(q === -2 && seaMask[j])) { dist[i] = 0; break; } }
+    }
+    for (let y = 1; y < TH; y++) for (let x = 1; x < TW - 1; x++) {
+      const i = y * TW + x; if (own[i] < 0) continue;
+      dist[i] = Math.min(dist[i], dist[i - 1] + 1, dist[i - TW] + 1, dist[i - TW - 1] + 1.41, dist[i - TW + 1] + 1.41);
+    }
+    for (let y = TH - 2; y >= 0; y--) for (let x = TW - 2; x > 0; x--) {
+      const i = y * TW + x; if (own[i] < 0) continue;
+      dist[i] = Math.min(dist[i], dist[i + 1] + 1, dist[i + TW] + 1, dist[i + TW + 1] + 1.41, dist[i + TW - 1] + 1.41);
+    }
+    /* 세력색은 안료 빛으로 눌러 두었다 — 황토 지도 위에서 영토가 확실히 갈리도록 영토에만 채도를 올려 쓴다 */
+    const vivid = ([r, gg, b]) => {
+      const mx = Math.max(r, gg, b), mn = Math.min(r, gg, b), m = (mx + mn) / 2;
+      const k = mx - mn < 24 ? 1 : 1.32;            /* 회색 · 연백은 그대로 */
+      return [r, gg, b].map(v => Math.max(0, Math.min(255, m + (v - m) * k)));
+    };
+    const cols = st.clans.map(c => c ? vivid(hex(c.color)) : [0, 0, 0]);
+    const TS = TW / 1920;                          /* 띠 두께는 1920 기준 칸으로 잰다 */
+    const WASH = new Uint8Array(160);              /* 엷어지는 물의 알파 — ¼ 칸 눈금 */
+    for (let j = 0; j < WASH.length; j++) WASH[j] = (.09 + .37 * Math.max(0, 1 - (j / 4 - 4.4) / TERR_EDGE) ** 1.6) * 255;
+    const ramp = (lo, hi, v) => v <= lo ? 0 : v >= hi ? 1 : (v - lo) / (hi - lo) * (v - lo) / (hi - lo) * (3 - 2 * (v - lo) / (hi - lo));
+    const cv = document.createElement('canvas'); cv.width = TW; cv.height = TH;
+    const g = cv.getContext('2d'), img = g.createImageData(TW, TH), px = img.data;
+    for (let i = 0; i < N; i++) {
+      const o = own[i];
+      if (o < 0) continue;
+      const d = dist[i], c3 = cols[o], r = c3[0], gg = c3[1], b = c3[2];
+      /* 경계에서 안으로 : 먹 선 · 세력색 띠 · 그늘 선 · 엷어지는 물 — 층마다 부드러운 비탈로 겹쳐 계단을 지운다 */
+      const e = d / TS;
+      if (e >= 4.9) { const j = i * 4; px[j] = r; px[j + 1] = gg; px[j + 2] = b; px[j + 3] = WASH[Math.min(WASH.length - 1, e * 4 | 0)]; continue; }
+      let a = .09 + .37 * Math.max(0, 1 - (e - 4.4) / TERR_EDGE) ** 1.6, R = r, G = gg, B = b;   /* 물 */
+      const over = (al, cr, cg, cb) => { if (al <= 0) return; const na = al + a * (1 - al);
+        R = (cr * al + R * a * (1 - al)) / na; G = (cg * al + G * a * (1 - al)) / na; B = (cb * al + B * a * (1 - al)) / na; a = na; };
+      over(.5 * ramp(2.6, 3.4, e) * (1 - ramp(4.0, 4.9, e)), r * .3, gg * .3, b * .3);                       /* 그늘 선 */
+      over(.96 * (1 - ramp(2.6, 3.4, e)), Math.min(255, r * 1.06 + 22), Math.min(255, gg * 1.06 + 22), Math.min(255, b * 1.06 + 22));  /* 띠 */
+      over(.74 * (1 - ramp(.55, 1.35, e)), r * .22, gg * .22, b * .22);                                    /* 먹 선 */
+      px[i * 4] = R; px[i * 4 + 1] = G; px[i * 4 + 2] = B; px[i * 4 + 3] = a * 255;
+    }
+    g.putImageData(img, 0, 0);
+    terrKey = key; terrCv = cv;
+    return cv;
+  }
+
+  /* 작은 지도 — 오른쪽 위, 전국과 지금 보는 자리. 누르거나 끌면 그리로 */
+  let mini = null, miniSrc = null, miniBase = null;
+  function minimap(st, im) {
+    const wrap = typeof document !== 'undefined' && document.getElementById('mapwrap');
+    if (!wrap) return;
+    if (!mini) {
+      mini = document.createElement('canvas'); mini.id = 'minimap'; mini.setAttribute('data-local', 'minimap');
+      const RS = Math.min(2, Math.max(1, window.devicePixelRatio || 1));
+      mini.width = 240 * RS; mini.height = Math.round(240 * H / W) * RS;
+      wrap.appendChild(mini);
+      let drag = false;
+      const go = e => {
+        const r = mini.getBoundingClientRect();
+        cam.x = (e.clientX - r.left) / r.width * W; cam.y = (e.clientY - r.top) / r.height * H; cam.tx = cam.ty = null; clampCam();
+      };
+      mini.addEventListener('pointerdown', e => { drag = true; mini.setPointerCapture(e.pointerId); go(e); e.stopPropagation(); });
+      mini.addEventListener('pointermove', e => { if (drag) go(e); });
+      mini.addEventListener('pointerup', () => { drag = false; });
+    }
+    mini.style.display = '';
+    if (miniSrc !== im.src) {
+      miniSrc = im.src;
+      miniBase = document.createElement('canvas'); miniBase.width = mini.width; miniBase.height = mini.height;
+      const b = miniBase.getContext('2d'); b.imageSmoothingQuality = 'high';
+      b.drawImage(im, 0, 0, mini.width, mini.height);
+    }
+    const g = mini.getContext('2d'), kx = mini.width / W, ky = mini.height / H;
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.drawImage(miniBase, 0, 0);
+    const tv = territory(st, im);
+    if (tv) g.drawImage(tv, 0, 0, mini.width, mini.height);
+    for (const c of CITIES) {
+      const city = st.cities[c.id], cl = city && city.clan >= 0 ? st.clans[city.clan] : null;
+      const s2 = (2.2 + c.size * .6) * kx * 2;
+      g.fillStyle = 'rgba(16,12,8,.85)'; g.fillRect(c.nx * W * kx - s2 / 2 - 1, c.ny * H * ky - s2 / 2 - 1, s2 + 2, s2 + 2);
+      g.fillStyle = cl ? cl.color : '#d8cfb8'; g.fillRect(c.nx * W * kx - s2 / 2, c.ny * H * ky - s2 / 2, s2, s2);
+    }
+    const hw = VW / (2 * cam.z), hh = VH / (2 * cam.z);
+    g.strokeStyle = '#f4d27a'; g.lineWidth = 1.5 * kx * 2;
+    g.strokeRect((cam.x - hw) * kx, (cam.y - hh) * ky, hw * 2 * kx, hh * 2 * ky);
+  }
+
+  function drawPainted(g, st, im, k) {
+    const relief = reliefOn();
+    if (relief) follow(st); else { cam.z = 1; cam.x = W / 2; cam.y = H / 2; }
+    const t = typeof performance !== 'undefined' ? performance.now() : 0;
+    const m = 1 + (cam.z - 1) * .28;            // 표식 배율 — 가까이 볼수록 조금 크게
+    g.setTransform(k, 0, 0, k, 0, 0);
     g.imageSmoothingEnabled = true;
     g.imageSmoothingQuality = 'high';
-    g.drawImage(im, 0, 0, W, H);
+    const sc = im.naturalWidth / W, hw = VW / (2 * cam.z), hh = VH / (2 * cam.z);
+    g.drawImage(im, (cam.x - hw) * sc, (cam.y - hh) * sc, hw * 2 * sc, hh * 2 * sc, 0, 0, VW, VH);
+    const tv = territory(st, im);
+    if (tv) { const s2 = tv.width / W; g.drawImage(tv, (cam.x - hw) * s2, (cam.y - hh) * s2, hw * 2 * s2, hh * 2 * s2, 0, 0, VW, VH); }
+    if (relief && cam.z > 1.15) drawClouds(g, t);
+    const on = (x, y, pad) => x > -pad && x < VW + pad && y > -pad && y < VH + pad;
+    const at_ = (x, y, sc2) => g.setTransform(k * sc2, 0, 0, k * sc2, x * k, y * k);
 
     /* 관문 — 작은 먹빛 마름모 */
     PASSES.forEach(p => {
-      const x = p.nx * W, y = p.ny * H;
+      const [x, y] = S(p.nx * W, p.ny * H);
+      if (!on(x, y, 10)) return;
+      at_(x, y, m);
       g.fillStyle = 'rgba(30,22,14,.75)';
-      g.beginPath(); g.moveTo(x, y - 2.6); g.lineTo(x + 2.6, y); g.lineTo(x, y + 2.6); g.lineTo(x - 2.6, y); g.fill();
+      g.beginPath(); g.moveTo(0, -2.6); g.lineTo(2.6, 0); g.lineTo(0, 2.6); g.lineTo(-2.6, 0); g.fill();
       g.strokeStyle = 'rgba(236,222,190,.7)'; g.lineWidth = 0.5; g.stroke();
     });
 
@@ -331,13 +570,14 @@ const GameMap = (() => {
     if (st.marchArrow) {
       const [a, b] = st.marchArrow;
       const A = CITIES[a - 1], B = CITIES[b - 1];
-      const ax = A.nx * W, ay = A.ny * H, bx = B.nx * W, by = B.ny * H;
+      const [ax, ay] = S(A.nx * W, A.ny * H), [bx, by] = S(B.nx * W, B.ny * H);
       const ang = Math.atan2(by - ay, bx - ax), L = Math.hypot(bx - ax, by - ay);
+      g.setTransform(k, 0, 0, k, 0, 0);
       g.save(); g.translate(ax, ay); g.rotate(ang);
-      g.strokeStyle = 'rgba(160,32,20,.9)'; g.lineWidth = 2.4; g.lineCap = 'round';
-      g.beginPath(); g.moveTo(4, 0); g.quadraticCurveTo(L / 2, -L * 0.12, L - 9, 0); g.stroke();
-      g.fillStyle = 'rgba(160,32,20,.95)';
-      g.beginPath(); g.moveTo(L - 4, 0); g.lineTo(L - 11, -4); g.lineTo(L - 9.5, 0); g.lineTo(L - 11, 4); g.fill();
+      g.strokeStyle = 'rgba(160,32,20,.9)'; g.lineWidth = 2.4 * m; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(4 * m, 0); g.quadraticCurveTo(L / 2, -L * 0.12, L - 9 * m, 0); g.stroke();
+      g.fillStyle = 'rgba(160,32,20,.95)'; g.scale(m, m); const Lm = L / m;
+      g.beginPath(); g.moveTo(Lm - 4, 0); g.lineTo(Lm - 11, -4); g.lineTo(Lm - 9.5, 0); g.lineTo(Lm - 11, 4); g.fill();
       g.restore();
     }
 
@@ -346,34 +586,51 @@ const GameMap = (() => {
     /* 세 겹으로 — 성 · 깃발 · 이름. 촘촘한 곳에서도 이름이 이웃 깃발에 가리지 않게 */
     const rows = CITIES.map(c => {
       const city = st.cities[c.id];
-      return { c, x: c.nx * W, y: c.ny * H, cl: city && city.clan >= 0 ? st.clans[city.clan] : null };
-    }).sort((a, b) => a.y - b.y);
+      const [x, y] = S(c.nx * W, c.ny * H);
+      return { c, x, y, cl: city && city.clan >= 0 ? st.clans[city.clan] : null };
+    }).filter(r => on(r.x, r.y, 40)).sort((a, b) => a.y - b.y);
     rows.forEach(({ c, x, y, cl }) => {
+      at_(x, y, m);
       const spr = citySprite(c.size);
-      if (spr) paintedFort(g, x, y, c.size, spr, !!cl);
-      else fort(g, x, y, c.size, cl ? '#2b2116' : '#4a4238');
+      if (spr) paintedFort(g, 0, 0, c.size, spr, !!cl);
+      else fort(g, 0, 0, c.size, cl ? '#2b2116' : '#4a4238');
     });
-    rows.forEach(({ x, y, cl }) =>
-      flag(g, x, y, cl ? cl.color : '#8d8577', cl && typeof surnameGlyph === 'function' ? surnameGlyph(cl.ruler) : '', cl && cl === pcl));
-    rows.forEach(({ c, x, y }) => nameTag(g, c.name, x, y + 2.2, st.cursorCity === c.id));
+    rows.forEach(({ c, x, y, cl }) => {
+      at_(x, y, m);
+      flag(g, 0, 0, cl ? cl.color : '#8d8577', cl && typeof surnameGlyph === 'function' ? surnameGlyph(cl.ruler) : '', cl && cl === pcl, relief ? t + c.id * 157 : null);
+    });
+    rows.forEach(({ c, x, y }) => { at_(x, y, m); nameTag(g, c.name, 0, 2.2, st.cursorCity === c.id); });
 
     /* 선택 — 금빛 고리 */
     if (st.cursorCity) {
       const c = CITIES[st.cursorCity - 1];
-      const x = c.nx * W, y = c.ny * H - 4;
+      const [x, y] = S(c.nx * W, c.ny * H);
+      at_(x, y - 4 * m, m);
       g.strokeStyle = st.blink ? 'rgba(247,220,143,.95)' : 'rgba(247,220,143,.45)';
       g.lineWidth = 1.2;
-      g.beginPath(); g.ellipse(x, y, 13, 11, 0, 0, 7); g.stroke();
+      g.beginPath(); g.ellipse(0, 0, 13, 11, 0, 0, 7); g.stroke();
     }
+    g.setTransform(k, 0, 0, k, 0, 0);
+    if (relief) minimap(st, im);
+    else if (mini) mini.style.display = 'none';
   }
 
   /* ── 전체 그리기 ────────────────────────────────────────────────── */
   function draw(canvas, st) {
     const g = canvas.getContext('2d');
-    const k = canvas.width / W;                   /* 캔버스는 논리 해상도의 k 배 (회화 지도는 2) */
-    g.setTransform(k, 0, 0, k, 0, 0);
     const im = paintedMap(st.seasonIdx || 0);
-    if (im) { drawPainted(g, st, im); return; }
+    const cw = canvas.clientWidth, ch = canvas.clientHeight;
+    const vw = im && reliefOn() && cw ? cw / 2 : W, vh = im && reliefOn() && ch ? ch / 2 : H;
+    if (vw !== VW || vh !== VH) { VW = vw; VH = vh; clampCam(); }
+    if (im && reliefOn()) {                       /* 2차 지형은 가까이 보므로 화면 밀도대로 */
+      const RS = Math.min(2, Math.max(1, window.devicePixelRatio || 1));
+      if (canvas.width !== Math.round(VW * 2 * RS) || canvas.height !== Math.round(VH * 2 * RS)) {
+        canvas.width = Math.round(VW * 2 * RS); canvas.height = Math.round(VH * 2 * RS);
+      }
+    }
+    const k = canvas.width / VW;                  /* 캔버스는 논리 해상도의 k 배 (회화 지도는 2) */
+    g.setTransform(k, 0, 0, k, 0, 0);
+    if (im) { drawPainted(g, st, im, k); return; }
     g.imageSmoothingEnabled = false;
     g.drawImage(terrain(st.seasonIdx), 0, 0);
 
@@ -414,15 +671,17 @@ const GameMap = (() => {
     }
   }
 
-  function at(px, py, tol) {   // 화면(2배) 좌표 → 도시 id (tol 은 스테이지 픽셀 기준 반경)
-    const x = px / 2, y = py / 2;
-    let best = null, bd = (tol === undefined ? 16 : tol) / 2 * 2;
+  function at(px, py, tol) {   // 화면(css) 좌표 → 도시 id (tol 은 스테이지 픽셀 기준 반경)
+    const x = px / 2, y = py / 2, m = 1 + (cam.z - 1) * .28;
+    let best = null, bd = (tol === undefined ? 16 : tol) * Math.max(1, m * 1.15);
     CITIES.forEach(c => {
-      const d = Math.hypot(c.nx * W - x, c.ny * H - y);
+      const [sx, sy] = S(c.nx * W, c.ny * H);
+      const d = Math.hypot(sx - x, sy - 5 * m - y);   // 성 그림 가운데쯤 (기준점은 성 밑동)
       if (d < bd) { bd = d; best = c.id; }
     });
     return best;
   }
+  const scrollable = () => reliefOn() && !!paintedMap(0);
 
-  return { draw, at, W, H, terrain };
+  return { draw, at, W, H, terrain, pan, zoomAt, scrollable };
 })();

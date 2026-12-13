@@ -26,6 +26,39 @@
   /* 개발용 빠른 시작 :  index.html?dev=1&scen=1&clan=0
      자동 조작 스모크 테스트 :  &keys=5,1,Enter,Enter&kdelay=300 */
   const q = new URLSearchParams(location.search);
+  /* 봉화의 불티 — 타이틀이 보일 때만 돈다 */
+  (function titleEmbers() {
+    const t = $('#title'), c = t && t.querySelector('canvas.tmotes');
+    if (!c) return;
+    const g = c.getContext('2d'), W = c.width, H = c.height, R = Math.random, ms = [];
+    const spawn = seed => {
+      const left = R() < .5;
+      return { x: left ? R() * W * .45 : W * .55 + R() * W * .45, y: seed ? H * (.35 + R() * .65) : H + 6,
+        vx: (R() - .5) * 10, vy: -(14 + R() * 26), w: .6 + R(), p: R() * 6.3, r: .7 + R() * 1.5,
+        life: 7 + R() * 7, t: seed ? R() * 6 : 0, hue: 140 + (R() * 50 | 0) };
+    };
+    for (let i = 0; i < 34; i++) ms.push(spawn(true));
+    let last = 0;
+    const loop = now => {
+      if (t.classList.contains('hidden')) { last = 0; setTimeout(() => requestAnimationFrame(loop), 400); return; }
+      const dt = last ? Math.min(.05, (now - last) / 1000) : .016; last = now;
+      g.clearRect(0, 0, W, H);
+      g.globalCompositeOperation = 'lighter';
+      for (let i = 0; i < ms.length; i++) {
+        const m = ms[i];
+        m.t += dt; m.x += (m.vx + Math.sin(m.t * m.w + m.p) * 12) * dt; m.y += m.vy * dt;
+        const life = m.t / m.life;
+        if (life >= 1 || m.y < -10) { ms[i] = spawn(false); continue; }
+        const a = Math.sin(life * Math.PI) * (.55 + .35 * Math.sin(m.t * 7 + m.p));
+        const gr = g.createRadialGradient(m.x, m.y, 0, m.x, m.y, m.r * 3.2);
+        gr.addColorStop(0, `rgba(255, ${m.hue}, 70, ${a})`); gr.addColorStop(1, 'rgba(255, 120, 40, 0)');
+        g.fillStyle = gr; g.fillRect(m.x - m.r * 3.2, m.y - m.r * 3.2, m.r * 6.4, m.r * 6.4);
+      }
+      g.globalCompositeOperation = 'source-over';
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+  })();
   if (q.get('keys')) {
     const seq = q.get('keys').split(',');
     let i = 0;
@@ -44,11 +77,13 @@
   } else if (q.get('dev')) {
     $('#title').classList.add('hidden');
     const st = Game.newGame(+(q.get('scen') || 0), +(q.get('clan') || 0), q.get('diff') !== null ? +q.get('diff') : undefined);
+    /* 시작 컷씬 미리보기 :  &opening=1 */
+    if (q.get('opening')) { begin(st); UI.face(st.clans[st.playerClan].ruler, true); await Openings.play(st); }
     /* 이벤트 미리보기 :  &event=samgo  /  &bio=제갈량 */
     if (q.get('event')) {
       begin(st);
       const ev = Events.STORY.find(e => e.id === q.get('event'));
-      if (ev) await Stages.play(ev, st);
+      if (ev) { const lines = []; await Stages.play(ev, st, lines); if (lines.length) UI.msg(lines.join(' · ')); }
     }
     /* 사람 사이의 일 미리보기 :  &human=sworn  (all 이면 조건이 맞는 것을 모두) */
     if (q.get('human')) {
@@ -85,10 +120,15 @@
       const units = (cc, n) => cc.gens.slice(0, n).map((nm, k) => ({ name: nm, troops: 3000 + k * 400, weapon: W[k % 4], train: 70 }));
       const defUnits = units(d, 5);
       if (!defUnits.length) defUnits.push({ name: null, troops: 4000, weapon: '보병', train: 50, faceless: true });
-      await Battle.run(st, {
+      /* &rice=<날 수> 공격측 군량(기본 15일분) · &side=D 수비로 · &side=none 관전(컴퓨터끼리) */
+      const atkUnits = units(c, 5), days = +q.get('rice') || 15;
+      const side = q.get('side') === 'D' ? 'D' : q.get('side') === 'none' ? null : 'A';
+      const res = await Battle.run(st, {
         atkClan: st.playerClan, defClan: d.clan, fromCity: from, toCity: to,
-        atkUnits: units(c, 5), defUnits, playerSide: 'A',
+        atkUnits, defUnits, playerSide: side,
+        atkRice: Math.ceil(atkUnits.reduce((t, u) => t + u.troops, 0) / 25) * days, defRice: d.rice, defGov: d.governor,
       });
+      window.__battle = res;
     }
     begin(st);
     UI.face(st.clans[st.playerClan].ruler, true);
@@ -260,7 +300,7 @@
         ${i === DIFF_DEFAULT ? '<span class="rec">권장</span>' : ''}
         <div class="lv">${DIFFICULTY.map((x, j) => `<i class="${j <= i ? 'on' : ''}"></i>`).join('')}</div>
         <div class="k">${d.key}</div><div class="d">${d.desc}</div></div>`).join('')}</div>
-      <div class="mft"><span class="hint"><b>←→</b> 고르기 · <b>Enter</b> 시작 · <b>Esc</b> 군주로</span>
+      <div class="mft"><span class="hint">${UI.TOUCH ? '세기를 골라 «천하로»' : '<b>←→</b> 고르기 · <b>Enter</b> 시작 · <b>Esc</b> 군주로'}</span>
         <button class="btn" data-key="Escape">${UI.ico('left')}뒤로</button>
         <button class="btn primary" data-key="Enter">천하로 ${UI.ico('right')} <span class="kbd">Enter</span></button></div>`);
     const show = () => el.querySelectorAll('.dc').forEach(c => c.classList.toggle('sel', +c.dataset.i === sel));
@@ -310,7 +350,9 @@
         const nst = Game.get();
         begin(nst);
         UI.face(cl.ruler, true);
-        await UI.speech(cl.ruler, `${UI.yl(nst.year + '년 ' + SEASONS[nst.seasonIdx])}.\n천하는 지금부터 우리의 것이다!`, `${cl.ruler} 군 출발`);
+        /* 시작 컷씬 — 그 해의 천하(서막) · 그 군주의 막 (js/openings.js) */
+        if (typeof Openings !== 'undefined') await Openings.play(nst);
+        else await UI.speech(cl.ruler, `${UI.yl(nst.year + '년 ' + SEASONS[nst.seasonIdx])}.\n천하는 지금부터 우리의 것이다!`, `${cl.ruler} 군 출발`);
         return true;
       }
       if (preset !== undefined) return false;
