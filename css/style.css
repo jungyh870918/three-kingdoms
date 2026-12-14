@@ -938,7 +938,11 @@ html.touch #warscreen .tbtn:active { background: rgba(217, 181, 108, .25); }
 }
 #warscreen.field #warhud .col { width: auto !important; font-size: 19px; line-height: 1.5; }
 #warscreen.field #warhud .col:last-child { color: var(--tx); align-self: stretch; }
-#fieldplates { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+#fieldplates { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
+/* 글자 층 (js/battle_field.js drawText) — 피해 숫자 · 계략 글자가 이름패 위로. 위 띠 · 차례 줄 · 단추 · 부대 정보 판은 그보다 위 */
+#warfx { position: absolute; left: 0; top: 0; width: 1280px; height: 800px; pointer-events: none; z-index: 1; }
+#warscreen:not(.field) #warfx { display: none; }
+#warscreen.field #warhud { z-index: 2; }
 #warscreen .uplate {
   position: absolute; left: 0; top: 0; display: grid; grid-template-columns: auto auto; grid-template-rows: auto auto;
   column-gap: 5px; align-items: center; padding: 2px 7px 5px 2px; min-width: 0;
@@ -973,6 +977,12 @@ html.touch #warscreen .tbtn:active { background: rgba(217, 181, 108, .25); }
 }
 #evstage.out { animation: stageOut .4s ease both; }
 #evstage .set { position: absolute; left: 0; top: 0; width: 1280px; height: 800px; }
+/* 폰 가로에서 무대를 줄였을 때(js/ui.js phoneFrame) 옆에 남는 곳 — 같은 그림을 흐리고 어둡게 깔고, 무대 끝은 그 안으로 녹인다 */
+#evstage img.fill { display: none; position: absolute; inset: -6%; width: 112%; height: 112%; object-fit: cover;
+  filter: blur(18px) brightness(.4) saturate(.75); pointer-events: none; }
+#evstage.pad img.fill { display: block; }
+#evstage.pad .set { -webkit-mask-image: linear-gradient(90deg, transparent, #000 44px, #000 calc(100% - 44px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 44px, #000 calc(100% - 44px), transparent); }
 #evstage { --z: 1.03; --dx: 0; --dy: 0; }
 /* 층마다 시차가 다르다 (js/ui.js camLoop) — 무대 0.5 · 사람 +0.25 · 앞가림 1.8 */
 #evstage .cam { position: absolute; inset: 0; transform-origin: 50% 58%;
@@ -1080,6 +1090,12 @@ html.touch #warscreen .tbtn:active { background: rgba(217, 181, 108, .25); }
 .vn.staged.same .hero { animation: none; }
 .vn.staged .hero img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; filter: drop-shadow(0 0 30px rgba(0, 0, 0, .6)); }
 @keyframes heroIn { from { opacity: 0; transform: translateX(-26px); } to { opacity: 1; transform: none; } }
+/* 폰 가로 — 무대 높이가 540 이라 750 높이 초상은 위 28%(관 · 투구 · 두건)가 화면 밖으로 나갔다.
+   조금 줄이고(500 → 440) 그림 위끝에 맞춘다: 머리 위 장식까지 들고, 가슴 아래가 화면 아래로 빠진다.
+   대화창은 아래로 붙여(58 → 24) 무대가 쓸 높이를 늘린다 — 무대 틀은 이 자리를 알고 사람을 세운다(js/ui.js phoneFrame) */
+html.phone .vn.staged .hero { top: 0; height: auto; width: 440px; }
+html.phone .vn.staged .hero img { object-position: 50% 0; }
+html.phone .vn.staged:not(.full) .box { bottom: 24px; }
 
 .vn.staged .box {
   position: absolute; left: 372px; right: 96px; bottom: 58px; min-height: 124px;
@@ -1402,7 +1418,7 @@ html.phone #title .hint { margin-top: 30px; height: 64px; }
 html.phone #title .cred { bottom: 16px; font-size: 17px; }
 
 /* 전투 — 원근 전장은 화면 전체(js/battle_field.js viewport), 판만 모서리에 */
-html.phone #warscreen.field #warmap { width: var(--sw); height: var(--sh); }
+html.phone #warscreen.field #warmap, html.phone #warscreen.field #warfx { width: var(--sw); height: var(--sh); }
 html.phone #warscreen.field #warhud { width: 520px; }
 
 
@@ -1597,7 +1613,16 @@ html.phone .wtags { font-size: 17px; }
  * ====================================================================== */
 #warmap { transition: opacity .2s ease; }
 #fieldplates { transition: opacity .18s ease; }
-#warscreen.clash #fieldplates { opacity: .22; }
+#warscreen.clash #fieldplates, #warscreen.focus #fieldplates { opacity: .22; }
+/* 날 바뀜 — 차례 줄 바로 아래 (js/battle_field.js dawn) */
+#warscreen .dayban { position: absolute; left: 50%; width: 440px; height: 68px; margin-left: -220px; z-index: 4; pointer-events: none;
+  display: grid; place-items: center; font: 700 40px/1 var(--serif); color: #f4e2b4; letter-spacing: .04em;
+  text-shadow: 0 0 2px rgba(10, 6, 2, .95), 0 0 6px rgba(10, 6, 2, .8), 0 2px 3px rgba(10, 6, 2, .9);
+  background: linear-gradient(90deg, rgba(10, 8, 5, 0), rgba(10, 8, 5, .8) 30%, rgba(10, 8, 5, .8) 70%, rgba(10, 8, 5, 0));
+  animation: dayban 1.5s ease both; }
+#warscreen .dayban::before, #warscreen .dayban::after { content: ''; position: absolute; left: 80px; right: 80px; height: 1px; background: rgba(232, 200, 120, .8); }
+#warscreen .dayban::before { top: 1px; } #warscreen .dayban::after { bottom: 1px; }
+@keyframes dayban { 0% { opacity: 0; transform: translateY(-8px); } 20%, 70% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-8px); } }
 #warmap.cut { opacity: 0; }
 #warscreen.duel #warhud, #warscreen.duel #warq, #warscreen.duel #waract, #warscreen.duel #unitinfo, #warscreen.duel #fieldplates { opacity: 0; visibility: hidden; transition: opacity .25s, visibility 0s .25s; }
 #duelbar { left: 50%; bottom: 12px; width: 820px; transform: translate(-50%, 16px); opacity: 0; z-index: 90;

@@ -103,6 +103,7 @@ const BattleField = (() => {
   function viewport() {
     const v = typeof UI !== 'undefined' && UI.view, w = v ? v.w : 1280, h = v ? v.h : 800;
     if (w === W && h === H) return;
+    homeNow();
     W = w; H = h; F = F0 * H / 800; CX = W / 2; CY = 402 * H / 800;
     const wide = W / H > 1.7;
     PS = wide ? ' scale(1.12)' : '';
@@ -143,6 +144,82 @@ const BattleField = (() => {
     cv.classList.add('cut'); await sleep(200);
     fn(); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
     cv.classList.remove('cut'); await sleep(220);
+  }
+  /* ── 다가가는 카메라 (폰 가로) ───────────────────────────────────────
+   *  폰은 전장 전체를 한 화면에 담아 부대 · 효과가 작다(육각 한 칸이 손톱만 하다). 공격 · 계략 동안 그 자리로 다가갔다가 돌아온다.
+   *  일기토(camera · cut)처럼 화면을 끊지 않고 미끄러지듯 — 원근 카메라의 배율은 화면에서 2D 확대 하나와 같으니,
+   *  움직이는 동안은 지금 그림(전장 · 이름패 · 글자 층)을 CSS 로 키우고, 다 오면 그 카메라로 바꿔 그린다.
+   *  다가갈 자리의 땅 그림(stat)은 떠나기 전에 만들고, 제자리 땅 그림은 버리지 않는다 — 바꿔 끼울 때 멈칫하지 않게.
+   *  상태: 제자리 / 다가가는 중(카메라는 제자리, CSS 가 키운다) / 다가가 있음(카메라가 그 자리) / 돌아오는 중 */
+  const ZOOM = { max: 1.8, min: 1.15, ms: 300, fy: .46 };
+  const K1 = { s: 1, tx: 0, ty: 0 };
+  let home = null, statHome = null, near = null, atNear = false, glide = null, curK = K1, letGo = 0;
+  let fxc = null, fxg = null, fxDirty = false;             // 글자 층 — 이름패 위 (피해 숫자 · 계략 글자가 패 밑에 깔리지 않게)
+  const zoomOk = () => !!(B && cv && B.playerSide && !camBase && typeof UI !== 'undefined' && UI.view && UI.view.phone);
+  function setCss(k) {
+    const t = k && k !== K1 ? `translate(${k.tx.toFixed(2)}px, ${k.ty.toFixed(2)}px) scale(${k.s.toFixed(4)})` : '';
+    for (const el of [cv, plates, fxc]) if (el && el.style.transform !== t) { el.style.transformOrigin = '0 0'; el.style.transform = t; }
+  }
+  /* 다가가 있으면 카메라를 제자리로 되돌리되, 보이는 것은 그대로(CSS 로 같은 만큼 키워 둔다) */
+  function backHome() {
+    if (!atNear || !home) return;
+    F = home.F; CX = home.CX; CY = home.CY; stat = statHome || null; atNear = false;
+    curK = near.K; setCss(curK);
+  }
+  /* 세계 (X, Y) 를 화면 (W/2, H·fy) 에 두고 z 배로 — 그 카메라 값과, 지금 그림에 걸 같은 크기의 CSS 확대 */
+  function aim(X, Y, z) {
+    const [px, py] = proj(X, Y, .4), qx = W / 2, qy = H * ZOOM.fy;
+    return { F: F * z, CX: qx + (CX - px) * z, CY: qy + (CY - py) * z, K: { s: z, tx: qx - px * z, ty: qy - py * z } };
+  }
+  /* 두 자리(세계)가 함께 들어오게 다가간다 — hold ms 뒤 저절로 돌아온다(release 를 못 받아도) */
+  function focusOn(ax, ay, bx, by, hold) {
+    if (!zoomOk()) return Promise.resolve();
+    clearTimeout(letGo); letGo = setTimeout(release, hold || 4000);
+    backHome();
+    if (!home) { home = { F, CX, CY }; statHome = stat; }
+    const [x0, y0] = proj(ax, ay, .4), [x1, y1] = proj(bx, by, .4);
+    const z = clamp(Math.min(ZOOM.max, W * .62 / (Math.abs(x1 - x0) + 150), H * .44 / (Math.abs(y1 - y0) + 120)), 1, ZOOM.max);
+    if (z < ZOOM.min) { release(); return Promise.resolve(); }
+    const T = aim((ax + bx) / 2, (ay + by) / 2, z);
+    const keep = { F, CX, CY };                               // 다가갈 자리의 땅 그림 — 지금 만들어 둔다
+    F = T.F; CX = T.CX; CY = T.CY; T.stat = buildStatic(); F = keep.F; CX = keep.CX; CY = keep.CY;
+    near = T;
+    const ws = document.getElementById('warscreen'); if (ws) ws.classList.add('focus');
+    return new Promise(res => { glide = { from: curK, to: T.K, t0: performance.now(), ms: ZOOM.ms, arrive: true, res }; kick(); });
+  }
+  /* ms 뒤에 제자리로 */
+  function release(ms) {
+    clearTimeout(letGo);
+    if (ms) { letGo = setTimeout(release, ms); return; }
+    letGo = 0;
+    if (!near && !glide) return;
+    backHome(); near = null;
+    const ws = document.getElementById('warscreen'); if (ws) ws.classList.remove('focus');
+    if (glide && glide.res) glide.res();
+    glide = { from: curK, to: K1, t0: performance.now(), ms: ZOOM.ms, arrive: false }; kick();
+  }
+  /* 곧장 제자리로 — 일기토 · 화면 크기 바뀜 · 싸움 끝 */
+  function homeNow() {
+    clearTimeout(letGo); letGo = 0;
+    if (glide && glide.res) glide.res();
+    if (atNear && home) { F = home.F; CX = home.CX; CY = home.CY; stat = statHome || null; }
+    home = null; statHome = null; near = null; atNear = false; glide = null; curK = K1; setCss(K1);
+    const ws = document.getElementById('warscreen'); if (ws) ws.classList.remove('focus');
+  }
+  /* 매 프레임 — 미끄러지는 중이면 CSS 확대를 옮기고, 다 오면 그 카메라로 바꿔 그린다 */
+  function glideStep(t) {
+    if (!glide) return;
+    const p = clamp((t - glide.t0) / glide.ms, 0, 1), e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+    const a = glide.from, b = glide.to;
+    curK = { s: a.s + (b.s - a.s) * e, tx: a.tx + (b.tx - a.tx) * e, ty: a.ty + (b.ty - a.ty) * e };
+    if (p >= 1) {
+      const g0 = glide; glide = null;
+      if (g0.arrive && near) { F = near.F; CX = near.CX; CY = near.CY; stat = near.stat; atNear = true; }
+      else if (!g0.arrive) home = null;                       // 제자리 — 다음에 다가갈 때 다시 잰다(제자리 땅 그림은 stat 그대로)
+      curK = K1;
+      if (g0.res) g0.res();
+    }
+    setCss(curK);
   }
   /* 화면 흔들림 — 큰 타격 · 돌격이 맞닿는 순간 */
   function shake(amp, ms) { const t = performance.now(); if (amp >= quake.amp * Math.max(0, (quake.until - t) / Math.max(1, quake.until - quake.t0))) quake = { t0: t, until: t + ms, amp }; }
@@ -662,7 +739,7 @@ const BattleField = (() => {
     fx = fx.filter(f => now - f.t0 < f.dur);
     for (const f of fx) {
       const p = (now - f.t0) / f.dur;
-      if (p < 0) continue;
+      if (p < 0 || f.k === 'num') continue;                  // 글자는 이름패 위 글자 층에서 (drawText)
       if (f.k === 'arrow') {
         const at = t => proj(f.x0 + (f.x1 - f.x0) * t, f.y0 + (f.y1 - f.y0) * t, f.z0 + (f.z1 - f.z0) * t + Math.sin(t * Math.PI) * f.arc);
         const t = clamp(p, 0, 1), [x, y] = at(t), [x2, y2] = at(clamp(t - .09, 0, 1));
@@ -745,26 +822,34 @@ const BattleField = (() => {
         const [x, y, s] = proj(f.X, f.Y, .1 + p * 1.6), [r0, g0, b0] = f.col;
         g.save(); g.globalCompositeOperation = 'lighter';
         g.fillStyle = `rgba(${r0}, ${g0}, ${b0}, ${Math.sin(p * Math.PI) * .9})`; g.beginPath(); g.arc(x, y, Math.max(1, s * .035), 0, 7); g.fill(); g.restore();
-      } else if (f.k === 'banner') {                           // 아침 — 날 글자가 떠올랐다 사라진다
-        const a = p < .2 ? p / .2 : p > .7 ? (1 - p) / .3 : 1;
-        g.save(); g.globalAlpha = a; g.textAlign = 'center'; g.textBaseline = 'middle';
-        const y = H * .2 - (1 - a) * 8;
-        const gr = g.createLinearGradient(W / 2 - 220, 0, W / 2 + 220, 0);
-        gr.addColorStop(0, 'rgba(10, 8, 5, 0)'); gr.addColorStop(.5, 'rgba(10, 8, 5, .55)'); gr.addColorStop(1, 'rgba(10, 8, 5, 0)');
-        g.fillStyle = gr; g.fillRect(W / 2 - 220, y - 34, 440, 68);
-        g.fillStyle = 'rgba(232, 200, 120, .8)'; g.fillRect(W / 2 - 140, y - 33, 280, 1); g.fillRect(W / 2 - 140, y + 32, 280, 1);
-        g.font = '700 40px "Noto Serif KR", serif'; g.lineWidth = 5; g.strokeStyle = 'rgba(10, 6, 2, .8)'; g.lineJoin = 'round';
-        g.strokeText(f.text, W / 2, y); g.fillStyle = '#f4e2b4'; g.fillText(f.text, W / 2, y);
-        g.restore();
-      } else if (f.k === 'num') {
-        const [x, y0] = proj(f.X, f.Y, f.Z != null ? f.Z : 1.1), y = y0 - ease(clamp(p * 1.6, 0, 1)) * 26;
-        const pop = p < .08 ? .6 + p / .08 * .7 : p < .16 ? 1.3 - (p - .08) / .08 * .3 : 1;      // 툭 튀어나왔다 가라앉는다
-        g.save(); g.globalAlpha = p < .75 ? 1 : (1 - p) / .25;
-        g.font = `800 ${Math.round((f.big ? 32 : 25) * pop)}px "Noto Serif KR", serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
-        g.lineWidth = 4.5; g.strokeStyle = 'rgba(12, 8, 4, .9)'; g.lineJoin = 'round'; g.strokeText(f.text, x, y);
-        g.fillStyle = f.col || '#ff7a5c'; g.fillText(f.text, x, y);
-        g.restore();
       }
+    }
+  }
+  /* 글자 층 — 피해 숫자 · 계략 글자 · 일기토 자세. 이름패(DOM) 위에 따로 그려 패 밑에 깔리지 않게 (#warfx) */
+  function drawText(ox, oy) {
+    if (!fxg) return;
+    const texts = fx.filter(f => f.k === 'num' && now >= f.t0);
+    if (!texts.length && !fxDirty) return;
+    const g = fxg;
+    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, fxc.width, fxc.height);
+    fxDirty = texts.length > 0;
+    if (!fxDirty) return;
+    g.setTransform(RS, 0, 0, RS, ox * RS, oy * RS);
+    /* 먼저 뜬 글자부터 놓고, 겹치면 나중 글자를 위로 올린다 — 붙어 선 두 부대의 피해 · 반격 숫자가 «−12640» 처럼 붙어 읽히지 않게 */
+    const boxes = [];
+    for (const f of texts.sort((a, b) => a.t0 - b.t0)) {
+      const p = (now - f.t0) / f.dur;
+      const [x, y0] = proj(f.X, f.Y, f.Z != null ? f.Z : 1.1);
+      let y = y0 - ease(clamp(p * 1.6, 0, 1)) * 26;
+      const pop = p < .08 ? .6 + p / .08 * .7 : p < .16 ? 1.3 - (p - .08) / .08 * .3 : 1;      // 툭 튀어나왔다 가라앉는다
+      const fs = (f.big ? 32 : 25), hw = g.measureText ? (g.font = `800 ${fs}px "Noto Serif KR", serif`, g.measureText(f.text).width / 2 + 3) : fs, hh = fs * .62;
+      for (let k = 0; k < 6 && boxes.some(b => Math.abs(b.x - x) < b.hw + hw && Math.abs(b.y - y) < b.hh + hh); k++) y -= hh * 1.15;
+      boxes.push({ x, y, hw, hh });
+      g.save(); g.globalAlpha = p < .75 ? 1 : (1 - p) / .25;
+      g.font = `800 ${Math.round(fs * pop)}px "Noto Serif KR", serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.lineWidth = 4.5; g.strokeStyle = 'rgba(12, 8, 4, .9)'; g.lineJoin = 'round'; g.strokeText(f.text, x, y);
+      g.fillStyle = f.col || '#ff7a5c'; g.fillText(f.text, x, y);
+      g.restore();
     }
   }
   function drawClouds(g, dt) {
@@ -911,7 +996,8 @@ const BattleField = (() => {
     raf = 0;
     if (!B || !cv || !document.getElementById('warscreen').classList.contains('on')) return;
     now = t; const dt = last ? Math.min(60, t - last) : 16;
-    if (!stat) { stat = buildStatic(); buildProps(); buildWalls(); }
+    glideStep(t);                                                // 다가가는 카메라 — 다 왔으면 이번 프레임부터 그 카메라로
+    if (!stat) { stat = buildStatic(); buildProps(); buildWalls(); if (!atNear) statHome = stat; }
     const g = ctx;
     let ox = 0, oy = 0;
     if (t < quake.until) {                                       // 흔들림 — 빠르게 잦아든다
@@ -962,7 +1048,9 @@ const BattleField = (() => {
     drawFx(g);
     drawClouds(g, dt);
     platesUpdate();
-    if (leads.length && !document.getElementById('warscreen').classList.contains('clash')) {
+    drawText(ox, oy);
+    const wsc = document.getElementById('warscreen').classList;
+    if (leads.length && !wsc.contains('clash') && !wsc.contains('focus')) {
       g.setTransform(RS, 0, 0, RS, 0, 0); g.lineCap = 'round';
       for (const l of leads) {
         g.strokeStyle = `rgba(8, 5, 2, ${.7 * l.a})`; g.lineWidth = 3; g.beginPath(); g.moveTo(l.x0, l.y0); g.lineTo(l.x1, l.y1); g.stroke();
@@ -1011,6 +1099,7 @@ const BattleField = (() => {
     const va = squad(a), vd = squad(d);
     /* 막 움직였으면 제자리에 닿을 때까지 */
     for (let i = 0; i < 50; i++) { const [tx, ty] = hexC(a.x, a.y); if (Math.hypot(va.x - tx, va.y - ty) < .06) break; await sleep(30); }
+    if (!o.quick) await focusOn(...hexC(a.x, a.y), ...hexC(d.x, d.y), 6000);     // 폰 — 싸우는 자리로 다가간다
     face(a, d); face(d, a);
     va.lock = vd.lock = true;
     const ws = document.getElementById('warscreen'); if (ws) ws.classList.add('clash');     // 맞붙는 동안 이름표를 옅게
@@ -1076,6 +1165,7 @@ const BattleField = (() => {
     if (o.rd) fx.push({ k: 'num', t0: performance.now() + 120, dur: 1300, X: ax, Y: ay, text: '−' + o.rd, big: o.rd >= 400, col: '#f0b060' });
     va.lock = vd.lock = false;
     if (ws) ws.classList.remove('clash');
+    release(650);                                               // 숫자를 읽을 틈을 두고 제자리로
     await sleep(160 * dur);
   }
   /* 떠오르는 글자 — 부대 위 · 칸 위 */
@@ -1093,6 +1183,7 @@ const BattleField = (() => {
   function cast(u, kind, x, y, ok, from) {
     if (!B) return;
     const [ax, ay] = u._v ? [u._v.x, u._v.y] : hexC(u.x, u.y), [bx, by] = hexC(x, y), t0 = performance.now();
+    { const [fx0, fy0] = from && kind === 'rock' ? hexC(from[0], from[1]) : [ax, ay]; focusOn(fx0, fy0, bx, by, 2300); }
     const col = kind === 'fire' ? [255, 150, 50] : kind === 'confuse' ? [196, 160, 255] : kind === 'taunt' ? [255, 110, 80] : kind === 'rock' ? [200, 160, 110] : [250, 214, 120];
     if (kind === 'rock') {                    // 바위는 빛이 아니라 산비탈 높은 곳에서 튀며 굴러 내려온다
       const [mx, my] = from ? hexC(from[0], from[1]) : [ax, ay];
@@ -1119,7 +1210,19 @@ const BattleField = (() => {
     } else fx.push({ k: 'ring', t0: t0 + 480, dur: 600, X: bx, Y: by, col: [190, 186, 176] });
     kick();
   }
-  function dawn(n) { if (!B) return; fx.push({ k: 'banner', t0: performance.now(), dur: 1500, text: `${n}일째` }); kick(); }
+  /* 날 바뀜 — 캔버스에 그리면 위쪽 띠 · 차례 줄 · 이름패 밑에 깔렸다. 판(DOM)으로 차례 줄 바로 아래에 띄운다 */
+  function dawn(n) {
+    if (!B) return;
+    const ws = document.getElementById('warscreen'); if (!ws) return;
+    ws.querySelectorAll('.dayban').forEach(e => e.remove());
+    const q = document.getElementById('warq'), bar = document.getElementById('warbar');
+    const under = el => el && el.offsetHeight && getComputedStyle(el).display !== 'none' ? el.offsetTop + el.offsetHeight : 0;
+    const el = document.createElement('div');
+    el.className = 'dayban'; el.textContent = `${n}일째`;
+    el.style.top = Math.max(H * .2 - 34, under(q) + 26, under(bar) + 14) + 'px';
+    ws.appendChild(el);
+    setTimeout(() => el.remove(), 1600);
+  }
   /* 다른 곳(일기토 등)에서 병력이 깎일 때의 숫자 */
   function hit(u, n, opts = {}) {
     if (!B || !u._v) return;
@@ -1130,6 +1233,7 @@ const BattleField = (() => {
    *  duelOpen: 나서기 · duelTag: 자세 글자 · duelClash: 한 합(달려들어 챙챙챙, 진 쪽이 밀린다) · duelClose: 쓰러지거나 돌아간다 */
   function duelOpen(a, d) {
     if (!B) return Promise.resolve();
+    homeNow();
     const va = squad(a), vd = squad(d);
     face(a, d); face(d, a);
     const [ax, ay] = hexC(a.x, a.y), [dx, dy] = hexC(d.x, d.y);
@@ -1206,11 +1310,17 @@ const BattleField = (() => {
     cv = document.getElementById('warmap'); ctx = cv.getContext('2d');
     cv.width = W * RS; cv.height = H * RS;
     document.getElementById('warscreen').classList.add('field');
+    homeNow();
     if (camBase) { F = camBase.F; CX = camBase.CX; CY = camBase.CY; }
     stat = null; gcache = null; camBase = null; fx = []; clouds = []; last = 0; duelMark = null; quake = { t0: 0, until: 0, amp: 0 };
     B.units.forEach(u => { u._v = null; });
-    onArt = () => { stat = null; gcache = null; };
+    onArt = () => { stat = null; gcache = null; statHome = null; };
     platesInit();
+    /* 글자 층 — 이름패 바로 위 (화면 판들 아래) */
+    fxc = document.getElementById('warfx');
+    if (!fxc) { fxc = document.createElement('canvas'); fxc.id = 'warfx'; }
+    plates.after(fxc);
+    fxc.width = W * RS; fxc.height = H * RS; fxg = fxc.getContext('2d'); fxDirty = true;
     if (!hoverBound) {
       hoverBound = true;
       document.getElementById('warscreen').addEventListener('mousemove', e => {
@@ -1230,6 +1340,8 @@ const BattleField = (() => {
   }
   function stop() {
     if (raf) cancelAnimationFrame(raf); raf = 0;
+    homeNow();
+    if (fxg) { fxg.setTransform(1, 0, 0, 1, 0, 0); fxg.clearRect(0, 0, fxc.width, fxc.height); }
     const ws = document.getElementById('warscreen'); if (ws) ws.classList.remove('field');
     if (plates) plates.innerHTML = '';
     if (cv) { cv.width = 1280; cv.height = 648; }
@@ -1246,7 +1358,9 @@ const BattleField = (() => {
   /* 싸우는 중에 화면 크기가 바뀌면(폰을 돌리거나 창을 바꿈) 캔버스와 땅을 다시 잡는다 */
   window.addEventListener('stagesize', () => {
     if (!B || !cv) return;
-    viewport(); cv.width = W * RS; cv.height = H * RS; stat = null; kick();
+    viewport(); cv.width = W * RS; cv.height = H * RS; stat = null; statHome = null;
+    if (fxc) { fxc.width = W * RS; fxc.height = H * RS; fxDirty = true; }
+    kick();
   });
   setTimeout(() => { try { ready(); ['m_snow_1', 'm_snow_2', 'm_red_1', 'm_red_2', 'm_karst_1', 'm_ridge_2', 'm_hillg_2', 'm_hillo_1', 'm_hillo_2', 'gate', 'tower', 'camp', ...HOUSES.map(h => h[0])].forEach(img); } catch (e) { /* 그림 없음 */ } }, 1200);
 

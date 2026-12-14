@@ -1142,6 +1142,26 @@ const UI = (() => {
    *  scene({ img, kind, title }) 로 무대를 깔고 scene(null) 로 걷는다.
    *  무대가 깔려 있는 동안 speech 는 «큰 초상 + 아래 대화창» 으로 바뀐다. */
   let sceneEl = null, sceneOn = false, sceneSpec = null;
+  /* 폰 가로의 무대 틀 — 덮어 깔면 무대 그림의 위 · 아래가 잘린다(높이 540 에 그림 730).
+   *  위를 무턱대고 자르면 옥좌의 군주 · 뒷벽의 단역이 머리째 나간다 — 그래서 이 장면에 «설 사람» 으로 잰다:
+   *    가장 높은 머리(윗자리 · 미리 정한 자리 · 단역)는 화면 안에(위 10px),
+   *    마주 선 두 사람(윗자리 · 맞은편)의 발은 대화창 위에(아래 168px — .vn.staged .box 의 폰 자리).
+   *  덮어 깐 크기로 안 들어가면 무대를 줄인다 — 옆에 남는 곳은 흐린 무대 그림(img.fill)이 채운다.
+   *  카메라(.cam)는 58% 높이를 원점으로 1.025~1.035 배 당겨 있으니 그 배율까지 넣어 잰다 */
+  function phoneFrame(spec, r, h, top, VH) {
+    const T = spec.theater, Z = 1.035, O = .58, zs = v => O + (v - O) * Z;
+    const P = k => T.pos[k], face = T.order.find(k => k !== T.lead);
+    const heads = [T.lead, face, ...Object.values(spec.reserve || {})].filter(P).map(k => P(k).y)
+      .concat((T.extras || []).map(e => e.y));
+    const feet = [T.lead, face].filter(P).map(k => P(k).y);
+    if (!heads.length || !feet.length) return { w: h * r, h, top };
+    const head = zs(Math.min(...heads) - T.man * 1.08), foot = zs(Math.max(...feet));   // 1.08 — 관 · 투구는 키 위로 솟는다
+    const hi = 10, lo = VH - 168, span = foot - head;
+    if (h * span > lo - hi) h = (lo - hi) / span;
+    top = Math.min(Math.max(top, hi - h * head), lo - h * foot);
+    top = Math.min(0, Math.max(VH - h, top));                                              // 그림 밖(빈 곳)이 위아래로 드러나지 않게
+    return { w: h * r, h, top };
+  }
   function scene(spec) {
     if (!spec || !spec.img) {
       sceneOn = false; sceneSpec = null; cast.length = 0;
@@ -1156,7 +1176,7 @@ const UI = (() => {
     if (!sceneEl) {
       sceneEl = document.createElement('div');
       sceneEl.id = 'evstage';
-      sceneEl.innerHTML = '<div class="set"><div class="cam"><img class="bg" alt=""><div class="lights"></div>' +
+      sceneEl.innerHTML = '<img class="fill" alt=""><div class="set"><div class="cam"><img class="bg" alt=""><div class="lights"></div>' +
         '<div class="figs"></div><canvas class="motes"></canvas></div><div class="fgl"></div></div><div class="vig"></div>';
       stage.insertBefore(sceneEl, center);
       camT0 = 0;
@@ -1165,18 +1185,21 @@ const UI = (() => {
     /* 배우를 무대 빛에 맞춘다 — 어두운 실내에서 흰 옷이 떠 보이지 않게 (STAGE_LOOK.lum · warm) */
     sceneEl.style.setProperty('--lum', spec.lum || 1);
     sceneEl.style.setProperty('--warm', spec.warm == null ? .06 : spec.warm);
-    const im = sceneEl.querySelector('img.bg'), set = sceneEl.querySelector('.set');
+    const im = sceneEl.querySelector('img.bg'), set = sceneEl.querySelector('.set'), fill = sceneEl.querySelector('img.fill');
     /* 무대 그림을 화면에 «덮어» 깔되, 단역이 바닥에 붙어 있도록 그림과 같은 틀(.set)에 함께 둔다 */
     const fit = () => {
       const VW = view.w, VH = view.h, r = im.naturalWidth / im.naturalHeight, R = VW / VH;
-      const w = r >= R ? VH * r : VW, h = r >= R ? VH : VW / r;
-      /* 폰 가로는 위아래가 잘린다 — 무대는 배우가 선 아래쪽을 살리려 위를 더 자르고(대화창이 발을 덮지 않게),
-       *  명장면 한 장은 얼굴이 많은 위쪽을 살린다 */
-      Object.assign(set.style, { width: w + 'px', height: h + 'px', left: (VW - w) / 2 + 'px', top: (VH - h) * (!view.phone ? .5 : spec.theater ? .8 : .35) + 'px' });
+      let w = r >= R ? VH * r : VW, h = r >= R ? VH : VW / r;
+      /* 폰 가로는 위아래가 잘린다 — 명장면 한 장은 얼굴 · 관이 많은 위쪽을 살린다(위 22 : 아래 78 — 아래는 대화창이 덮는 자리).
+       *  무대 틀은 선 사람이 다 보이게 자리를 고른다(phoneFrame) — 안 들어가면 무대를 줄이고 옆은 흐린 그림이 채운다 */
+      let top = (VH - h) * (!view.phone ? .5 : spec.theater ? .8 : .22);
+      if (view.phone && spec.theater) ({ w, h, top } = phoneFrame(spec, r, h, top, VH));
+      Object.assign(set.style, { width: w + 'px', height: h + 'px', left: (VW - w) / 2 + 'px', top: top + 'px' });
+      sceneEl.classList.toggle('pad', w < VW - 1);
       const c = sceneEl && sceneEl.querySelector('canvas.motes');
       if (c) { c.width = Math.round(w); c.height = Math.round(h); motes.length = 0; }
     };
-    if (im.getAttribute('src') !== spec.img) { im.onload = fit; im.src = spec.img; } else if (im.naturalWidth) fit();
+    if (im.getAttribute('src') !== spec.img) { im.onload = fit; im.src = spec.img; fill.src = spec.img; } else if (im.naturalWidth) fit();
     if (spec.theater) theaterDress(spec.theater);
     else {
       sceneEl.querySelector('.figs').innerHTML = (spec.extras || []).map(e => figHtml(e.img, e.x, e.y, e.h, e.flip, 'extra')).join('');
