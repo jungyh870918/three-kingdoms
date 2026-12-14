@@ -1340,6 +1340,7 @@ const UI = (() => {
   /* 그림의 키 — 머리 위로 솟은 창 · 깃 · 깃대는 키에 넣지 않는다(meta.top: 몸이 시작하는 높이 비) */
   function castH(key) {
     const M = PAINT.castMeta || {}, m = M[key] || M[key.split('@')[0]] || {};   // 뒷모습(@back)은 제 키를 따로 잰다
+    if (m.s) return castH(GEST_RE.test(key) ? key.replace(GEST_RE, (x, b) => b ? '@back' : '') : key.split('@')[0]) * m.s;   // 몸짓 · 앉은 그림 — 바탕 몸 키의 몫
     return sceneSpec.theater.man * (m.k || 1) / (1 - (m.top || 0));
   }
   /* 말하는 사람은 «설명» 자세가 있으면 그것으로 (정본 POSE: 지휘 · 설명 · 보고 읽기 · 생각 · 문서 올리기 · 듣기) */
@@ -1353,7 +1354,7 @@ const UI = (() => {
     const extras = T.extras.map(e => { const k = castArt(e.fig) && !taken.includes(e.fig) ? e.fig : null; if (k) taken.push(k); return k && Object.assign({ key: k }, e); }).filter(Boolean);
     T.busy = extras.map(e => e.k); T.busyKeys = extras.map(e => e.key);
     figs.innerHTML = props.map(propHtml).join('') +
-      extras.map(e => figHtml(castArt(e.key), e.x, e.y, 0, e.x > .64, 'extra th', castH(e.key))).join('');
+      extras.map(e => figHtml(castArt(e.key), e.x, e.y, 0, facing(e, { wx: 0, wy: 0 }, true).flip, 'extra th', castH(e.key))).join('');   // 단역은 무대 가운데를 본다
   }
   /* 개발용 — 무대 위에 자리(mark)를 점으로 찍는다:  UI.marks() */
   function marks() {
@@ -1361,14 +1362,95 @@ const UI = (() => {
     sceneEl.querySelector('.figs').insertAdjacentHTML('beforeend', Object.values(T.pos).map(p =>
       `<i class="mk" style="left:${p.x * 100}%;top:${p.y * 100}%"><b>${p.k}</b></i>`).join(''));
   }
-  /* 등을 보이는가 — 무대 카메라는 45° 돌아 있어 사람은 네 대각선(앞-오른 · 앞-왼 · 뒤-왼 · 뒤-오른) 중 하나로 선다.
-   *  상대가 무대 안쪽(화면 위)으로 «옆으로 떨어진 만큼의 BACK 배 이상» 깊이 있으면 등을 보인다 — 견본 018 의 전령.
-   *  옆으로 마주 선 둘(L · R)은 앞모습 그대로: 무대 연기처럼 객석 쪽으로 몸을 연다. 발끝 좌표(단 높이는 뺀다)로 잰다 */
-  const BACK = .4, FU = .0768, FV = .0706;
-  const facesAway = (c, t) => {
-    const side = Math.abs(t.x - c.x) / FU, deep = (c.y - (t.y != null ? t.y : c.y)) / FV;
-    return deep > .15 && deep > side * BACK;
-  };
+  /* 어느 쪽을 보는가 — 배우 그림 넷(앞 · 앞 뒤집음 · 뒤 · 뒤 뒤집음)은 바닥의 네 축(+x · −y · −x · +y)을 본다(js/theater.js).
+   *  보는 상대 쪽에 가장 가까운 축을 고른다. 얼굴이 보이는 앞모습에 조금 더 점수를 줘(FRONT) 비슷하면 앞으로 —
+   *  등은 상대가 분명히 안쪽에 있을 때만. 윗사람과 뒷모습 그림이 없는 사람(창 · 활 병사 · 엎드린 관리)은 늘 앞으로 */
+  const FRONT = .15;
+  const AXES = [{ back: false, flip: false, v: [1, 0] }, { back: false, flip: true, v: [0, -1] },
+    { back: true, flip: false, v: [-1, 0] }, { back: true, flip: true, v: [0, 1] }];
+  function facing(c, t, noBack) {
+    const dx = t.wx - c.wx, dy = t.wy - c.wy, n = Math.hypot(dx, dy) || 1;
+    let best = AXES[0], bs = -9;
+    for (const a of AXES) {
+      if (a.back && noBack) continue;
+      const sc = (dx * a.v[0] + dy * a.v[1]) / n + (a.back ? 0 : FRONT);
+      if (sc > bs) { bs = sc; best = a; }
+    }
+    return best;
+  }
+  /* 그리기 — 얼굴 방향(c.face) · 말하는가(c.talking) · 몸짓(c.gest)으로 그림 하나를 고른다 */
+  function paint(c, fade) {
+    const f = c.face || AXES[0];
+    let pose = c.seat ? c.key + '@seat' : f.back ? c.key + '@back' : poseOf(c.key, c.talking);
+    if (c.gest && c.gest.n > 0) { const k = gestKey(c, c.gest.g, c.gest.n); if (castArt(k)) pose = k; }
+    const src = castArt(pose), img = c.el.querySelector('img.body'), sh = c.el.querySelector('img.cast');
+    if (img.getAttribute('src') !== src) {
+      /* 몸짓이 바뀔 때는 앞 그림을 잠깐 겹쳐 지운다 — 두 장뿐인 동작이 «툭» 바뀌지 않게 */
+      if (fade && img.getAttribute('src')) {
+        const gh = c.el.cloneNode(true); gh.classList.add('ghost'); gh.classList.remove('enter', 'leave');
+        c.el.after(gh); requestAnimationFrame(() => requestAnimationFrame(() => gh.classList.add('out')));
+        setTimeout(() => gh.remove(), GEST_FADE + 60);
+      }
+      img.src = src; sh.src = src; c.el.style.height = (castH(pose) * 100) + '%';
+    }
+    img.classList.toggle('flip', f.flip); sh.classList.toggle('flip', f.flip);
+  }
+
+  /* ── 몸짓 — 대사에 맞춰 두 장(사이 · 끝)으로 짧게, 아주 낮은 프레임으로 ──────────
+   *  주먹을 불끈 쥐고 들기(fist) · 무릎 꿇고 아뢰기(kneel) · 팔을 아래로 뻗어 명하기(order).
+   *  그림: KEY@fist1 · KEY@fist2 (사이 · 끝), 등을 보일 때는 KEY@back.kneel1 … — 끝 그림이 없으면 선 그대로.
+   *  사이 그림(1)은 없어도 된다 — 그때는 선 모습에서 끝 그림으로 겹쳐 바뀐다(GEST_FADE).
+   *  대사 꼬리표(title)나 말에서 고른다. 끝 장을 대사 동안 붙들고, 대사가 끝나면 거꾸로 되돌린다.
+   *  무릎 꿇은 사람은 다음에 제가 말할 때까지(또는 막이 내릴 때까지) 꿇은 채 윗사람을 본다. 한 장면에 몸짓 하나는 한 번씩 */
+  const GEST_MS = 120, GEST_FADE = 160, GEST_RE = /@(back\.)?(fist|kneel|order)\d$/;
+  const GEST = [
+    ['kneel', c => c.mark !== sceneSpec.theater.lead && cast.some(o => o.mark === sceneSpec.theater.lead),
+      /보고|급보|아뢰|전령|복명/, /아뢰|아룁|급보|보고드|보고합|여쭙|사뢰|복명|분부대로|명을 받들|받들겠/],
+    ['order', c => c.mark === sceneSpec.theater.lead, /명령|군령|하명/,
+      /하라[!.…]|하라$|진군|출진|전군|명한다|명하노라|봉하노라|임명하노라|물러가라|베어라|쳐라|막아라|돌격/],
+    ['fist', () => true, /결의|분노|맹세/,
+      /반드시|맹세|기필코|목을 베|원수|용서하지|용서치|싸우겠|이기겠|맡겨 주|선봉|목숨을 걸|두고 보|끝장|결판|쳐부수/],
+  ];
+  const gestKey = (c, g, n) => `${c.key}@${c.face && c.face.back ? 'back.' : ''}${g}${n}`;
+  function gestTo(c, n, done) {                 // 한 장씩 n 까지
+    clearTimeout(c.gt);
+    const step = () => {
+      if (!cast.includes(c) || !c.gest) return;
+      if (c.gest.n === n) { if (done) done(); return; }
+      do c.gest.n += c.gest.n < n ? 1 : -1;     // 그림이 없는 사이 장은 건너뛴다
+      while (c.gest.n !== n && c.gest.n !== 0 && !castArt(gestKey(c, c.gest.g, c.gest.n)));
+      paint(c, true);
+      c.gt = setTimeout(step, GEST_MS);
+    };
+    step();
+  }
+  function gestEnd(c, then) {
+    if (!c.gest) { if (then) then(); return; }
+    gestTo(c, 0, () => { c.gest = null; paint(c, true); if (then) then(); });
+  }
+  /* 대사 하나가 시작될 때 — 말하는 사람의 몸짓을 고른다 */
+  function gestLine(name, text, title) {
+    const c = sceneSpec && sceneSpec.theater && cast.find(o => o.name === name);
+    if (!c || c.seat) return;                  // 옥좌에 앉은 군주는 앉은 채로 말한다
+    const t = String(text || '').replace(/<[^>]+>/g, ''), l = String(title || '');
+    const g = (GEST.find(([g, who, lre, tre]) => !(c.done || []).includes(g) && who(c)
+      && castArt(gestKey(c, g, 2)) && (lre.test(l) || tre.test(t))) || [])[0];
+    const go = () => {
+      if (!g) return;
+      if (g === 'kneel') {                       // 아뢰는 이는 말을 받는 사람이 아니라 윗사람을 보고 꿇는다
+        const lead = cast.find(o => o.mark === sceneSpec.theater.lead);
+        if (lead) c.face = facing(c, lead, !castArt(c.key + '@back'));
+      }
+      c.gest = { g, n: 0 }; (c.done = c.done || []).push(g); gestTo(c, 2);
+    };
+    if (c.gest) gestEnd(c, go); else go();     // 꿇어 있던 사람이 다시 말하면 먼저 일어선다
+  }
+  /* 대사가 끝날 때 — 주먹 · 명하기는 되돌리고, 무릎은 그대로 */
+  function gestAfter(name) {
+    const c = sceneSpec && sceneSpec.theater && cast.find(o => o.name === name);
+    if (c && c.gest && c.gest.g !== 'kneel') gestEnd(c);
+  }
+
   function stageActor(name, quiet) {
     const T = sceneSpec.theater;
     let a = cast.find(c => c.name === name);
@@ -1384,37 +1466,35 @@ const UI = (() => {
         old.el.classList.add('leave'); setTimeout(() => old.el.remove(), 500);
         cast.splice(cast.indexOf(old), 1); mk = old.mark;
       }
-      const p = T.pos[mk], wrap = document.createElement('div');
+      /* 옥좌 무대의 군주는 앉은 그림(KEY@seat)이 있으면 옥좌에 앉는다 — 없으면 옥좌 곁에 선다 */
+      const seat = mk === T.lead && T.seat && castArt(key + '@seat');
+      const p = seat ? T.seat : T.pos[mk], wrap = document.createElement('div');
       wrap.innerHTML = figHtml(castArt(key), p.x, p.y, 0, false, 'actor th enter', castH(key));
       const el = wrap.firstChild;
       sceneEl.querySelector('.figs').appendChild(el);
-      a = { name, key, mark: mk, el, x: p.x, y: p.y + (p.z || 0) * T.man / 1.75, last: 0 };
+      a = { name, key, mark: mk, el, x: p.x, y: p.y + (p.z || 0) * T.man / 1.75, wx: p.wx, wy: p.wy, last: 0, seat: !!seat };
       cast.push(a);
+      for (const g of ['fist', 'kneel', 'order']) for (const v of ['', 'back.']) for (const n of [1, 2]) {
+        const u = castArt(`${key}@${v}${g}${n}`); if (u) new Image().src = u;     // 몸짓 그림을 미리 받아 둔다 — 바꿔 낄 때 깜박이지 않게
+      }
       setTimeout(() => el.classList.remove('enter'), 30);
     }
     a.last = Date.now();
     const talker = quiet ? null : a;
-    /* 바라보기 — 말하는 사람은 앞서 말한 사람(없으면 윗사람 · 가장 가까운 사람)을, 나머지는 말하는 사람을 본다.
-     *  막이 오를 때(quiet)는 윗사람이 모두를, 모두가 윗사람을 본다 */
-    const lead = cast.find(c => c.mark === T.lead);
+    /* 바라보기 — 말하는 사람은 앞서 말한 사람(없으면 윗사람)을, 나머지는 말하는 사람을 본다.
+     *  막이 오를 때(quiet)는 모두가 윗사람을, 윗사람은 마주 선 사람(짜임의 둘째 자리)을 본다 */
+    const lead = cast.find(c => c.mark === T.lead), face = cast.find(c => c.mark === T.order[1]);
     for (const c of cast) {
       const others = cast.filter(o => o !== c);
       let t = null;
       if (talker && c !== talker) t = talker;
       else if (talker) t = (lastTalker && lastTalker !== c && cast.includes(lastTalker)) ? lastTalker : (lead && lead !== c ? lead : null);
-      else t = lead && lead !== c ? lead : null;
-      if (!t && others.length) t = others.reduce((m, o) => Math.abs(o.x - c.x) < Math.abs(m.x - c.x) ? o : m, others[0]);
-      const tx = t ? t.x : .64;
-      const talking = c === talker;
-      const img = c.el.querySelector('img.body'), sh = c.el.querySelector('img.cast');
-      const back = t && facesAway(c, t) && castArt(c.key + '@back');
-      const pose = back ? c.key + '@back' : poseOf(c.key, talking);
-      const src = castArt(pose);
-      if (img.getAttribute('src') !== src) { img.src = src; sh.src = src; c.el.style.height = (castH(pose) * 100) + '%'; }
-      const left = tx < c.x - .005;
-      const flip = back ? !left : left;                 // 뒷모습은 «왼쪽 위를 향한 3/4 뒤» 로 그렸다
-      img.classList.toggle('flip', flip); sh.classList.toggle('flip', flip);
-      c.el.classList.toggle('talk', talking);
+      else t = c === lead ? face || null : lead || null;
+      if (!t && others.length) t = others.reduce((m, o) => Math.hypot(o.wx - c.wx, o.wy - c.wy) < Math.hypot(m.wx - c.wx, m.wy - c.wy) ? o : m, others[0]);
+      c.talking = c === talker;
+      if (!(c.gest && c.gest.g === 'kneel')) c.face = t ? facing(c, t, c === lead || !castArt(c.key + '@back')) : AXES[0];
+      paint(c);
+      c.el.classList.toggle('talk', c.talking);
     }
     if (talker) lastTalker = talker;
   }
@@ -1565,10 +1645,11 @@ const UI = (() => {
         <div class="tx">${text}</div>${tapHint()}</div>`;
     if (!src && !th && !full) wrap.querySelector('.box').appendChild(faceBox(name, 'inbox'));
     castActor(name);
+    if (th) gestLine(name, text, title);
     center.appendChild(wrap);
     lastSpeaker = name;
     remember(`${strip(title || name)} — ${text}`);
-    try { await nextInput(); } finally { wrap.remove(); }
+    try { await nextInput(); } finally { wrap.remove(); if (th) gestAfter(name); }
   }
 
   /* 해설 — 시작 컷씬의 서막(js/openings.js). 그림 위 가운데 낮게, 이름판 자리에 연호 · 해 */

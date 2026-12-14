@@ -25,6 +25,7 @@ ap.add_argument("--bg", default="dark"); ap.add_argument("--h", type=int, defaul
 ap.add_argument("--top", type=float, default=None)
 ap.add_argument("--keytop", type=float, default=0, help="검은 바탕 원본에서 위에서부터 이만큼(몸 키의 몫, 1=전부)은 밝기로도 오린다 — 검은 관이 잘리거나 옷에 구멍이 날 때")
 ap.add_argument("--out", default=str(ROOT / "assets/art/cast"))
+ap.add_argument("--bbjson", default=None, help="잘라 낸 범위(원본 화소)와 줄인 배율을 적어 둘 JSON — 몸짓 그림을 바탕 몸과 같은 축척으로 맞출 때(art/tools/gesture_export.py)")
 a = ap.parse_args()
 
 im = Image.open(a.src)
@@ -86,6 +87,7 @@ bb = im.getchannel("A").point(lambda v: 255 if v > 20 else 0).getbbox()
 im = im.crop(bb)
 if a.flip: im = im.transpose(Image.FLIP_LEFT_RIGHT)
 if im.height > a.h: im = im.resize((round(im.width * a.h / im.height), a.h), Image.LANCZOS)
+if a.bbjson: Path(a.bbjson).write_text(__import__("json").dumps({"bb": list(bb), "out": list(im.size), "flip": a.flip}))
 Path(a.out).mkdir(parents=True, exist_ok=True)
 dst = Path(a.out) / f"{a.key}.webp"
 im.save(dst, "WEBP", quality=90, method=6)

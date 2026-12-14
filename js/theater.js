@@ -21,64 +21,97 @@ const THEATER = (() => {
   /* 소품 그림(1024², 같은 각도 · 3.4 m 폭) — 무대 높이에 대한 크기, 바닥 원점의 세로 자리 */
   const PROP = { h: 1024 / 301.2 * M, ay: .6445 };
 
-  /* ── 자리 — C 를 기준으로 한 바닥 거리(m). 화면 가로로 마주 서는 둘(L · R)이 기본 ──
-   *  L: 왼쪽에서 오른쪽을 본다   R: 오른쪽에서 왼쪽을 본다 (윗사람 자리)
-   *  B · BL · BR: 뒤 줄(탁자 뒤에 셋이 나란히)   L2 · R2: 앞 줄 양 끝   F: 가장 앞   G1 · G2 · G3: 벽가의 시위 · 단역
-   *  화면에서 서로 몸이 겹치지 않게 자리 사이를 «화면 가로 0.09 이상» 으로 벌려 두었다 (앞뒤로 선 둘은 그만큼 비껴 선다) */
-  const MARKS = {
-    R: [.95, .95], L: [-.95, -.95], B: [-.9, .9], BL: [-1.37, .2], BR: [-.33, 1.37],
-    R2: [2.37, .89], L2: [-.82, -2.31], F: [.9, -.9], G1: [1.8, 2.1], G2: [-1.7, 1.7], G3: [3.96, .28],
+  /* ── 바라보는 방향과 자리 ─────────────────────────────────────────
+   *  배우 그림은 네 가지뿐이다: 앞 3/4 (그대로 · 뒤집음) · 뒤 3/4 (그대로 · 뒤집음).
+   *  카메라가 45° 돌아 있어 이 넷은 바닥의 네 축과 꼭 맞는다 —
+   *    앞 그대로 +x (화면 오른쪽 아래) · 앞 뒤집음 −y (왼쪽 아래) · 뒤 그대로 −x (왼쪽 위) · 뒤 뒤집음 +y (오른쪽 위).
+   *  그래서 마주 보는 둘은 «한 축 위» 에 세운다: 안쪽(화면 위) 사람은 얼굴을, 앞쪽(화면 아래) 사람은 등을 보인다 — 견본 018.
+   *  화면 가로로 나란히 세우면(예전 L · R) 둘 다 객석 쪽으로 45° 비껴 서서 서로를 보지 않는 것처럼 읽혔다.
+   *  윗사람(H · T)은 늘 안쪽 끝에 — 등을 보이지 않는다. 셋째부터는 안쪽 줄(U, 얼굴)을 먼저, 앞쪽 줄(D, 등)은 나중에.
+   *  자리는 C 기준 바닥 거리(m) [dx, dy, 높이 z]. 무대마다 그림 속 가구 · 병풍 · 벽을 1 m 남짓 비켜 고친다(SETS[].fix) */
+  const LAYOUTS = {
+    /* 지도탁(2.3 × 1.2 m, 긴 쪽이 +x) — 윗사람은 탁자 머리(−x 끝)에서 탁자를 따라 내려다보고, 맞은편은 탁자 발에서 등을 보인다 */
+    table: { lead: 'H', order: ['F', 'U1', 'U2', 'D1', 'D2'], side: { lead: ['U1', 'D1'], face: ['U2', 'D2'] },
+      marks: { H: [-1.85, 0], F: [1.85, -.3], U1: [-.55, 1.4], U2: [.64, 1.11], D1: [-.6, -1.45], D2: [.5, -1.5] } },
+    /* 책상 · 찻상 · 향로상(1.5 × .8 m) — 같은 짜임을 좁게 */
+    desk: { lead: 'H', order: ['F', 'U1', 'D1', 'U2'], side: { lead: ['U1', 'D1'], face: ['U2'] },
+      marks: { H: [-1.35, .05], F: [1.4, -.15], U1: [-.3, 1.2], U2: [.8, 1.35], D1: [-.4, -1.25] } },
+    /* 빈 바닥 — 둘이 +x 축 위에서 2 m 남짓 떨어져 마주 선다. 곁사람은 안쪽 오른쪽(U) · 앞쪽(D).
+     *  그림 속 벽가 가구에서 떨어지게 가운데보다 조금 앞(화면 아래)으로 */
+    open: { lead: 'H', order: ['F', 'U1', 'U2', 'D1', 'D2'], side: { lead: ['U1', 'D1'], face: ['U2', 'D2'] },
+      marks: { H: [-.78, -.32], F: [1.35, -.31], U1: [-.92, .88], U2: [.47, 1.47], D1: [-.09, -1.93], D2: [2.57, .29] } },
+    /* 알현(옥좌 무대 하나) — 군주는 단 위, 아뢰는 이는 붉은 깔개 위에서 단을 올려다보고, 신하들은 깔개 오른쪽에 늘어선다 */
+    throne: { lead: 'T', order: ['P', 'U1', 'U2', 'U3', 'D1'], side: { lead: ['U1', 'U2'], face: ['U3', 'D1'] },
+      marks: { T: [-1.37, 1.08, .6], P: [-.75, -1.88], U1: [-.13, -.46], U2: [1.15, -.68], U3: [2.5, -.04], D1: [.35, -2.6] } },
   };
+  /* 벽가의 단역 자리(시위 · 시종) — 사람 자리와 겹치지 않는 둘레 */
+  const GUARDS = { G1: [1.8, 2.1], G2: [-1.7, 1.7], G3: [3.96, .28] };
+  /* 가운데 소품이 자리 짜임을 정한다 */
+  const TABLE = { MAP_TABLE: 'table', DESK: 'desk', WINE_TABLE: 'desk', INCENSE: 'desk' };
 
-  /* ── 무대마다: 기본 소품 · 자리 고침 · 단 높이 ─────────────────────
-   *  props: [소품, dx, dy]   marks: 자리 덮어쓰기 [dx, dy, 높이 z(m)]   lead: 윗사람 자리
-   *  marks 덮어쓰기는 «그림이 그 자리에 가구 · 물을 그려 넣은 곳» 을 비켜 준 것 — 무대 그림을 바꾸면 다시 본다 */
+  /* ── 무대마다: 기본 소품 · 짜임 · 자리 고침 ─────────────────────
+   *  props: [소품, dx, dy]   fix: { '짜임.자리' 또는 '자리': [dx, dy, z] } — 그림 속 가구 · 병풍 · 물을 비켜 준 것.
+   *  무대 그림을 바꾸면 다시 본다(scratchpad 의 survey: 자리 점 · 사람 세워 찍기) */
   const SETS = {
-    COUNCIL:   { props: [['MAP_TABLE', 0, 0], ['CANDLE', 1.7, -.1]], kind: 'council', marks: { G2: [-2.6, -.6] } },
-    STUDY:     { props: [['DESK', 0, .1], ['CANDLE', -3.26, 1.04]], kind: 'meet' },   // 촛대는 B 자리와 겹쳤다 — 기둥 왼쪽 빈 바닥으로
-    THRONE:    { props: [], kind: 'audience', marks: { T: [-2.3, .7, .6], G1: [.8, 1.4], R2: [2.33, .22] }, lead: 'T' },   // R2 는 청동 등잔대 밑동이었다
-    CAMP:      { props: [['MAP_TABLE', 0, 0], ['BRAZIER', 2.0, -.6], ['BANNER_STAND', -2.6, .2]], kind: 'camp', marks: { G1: [3.96, .28], L2: [-.54, -3.1] } },   // L2 는 그림 속 바닥의 두루마리 위였다 — 그 앞으로
-    BANQUET:   { props: [], kind: 'meet', marks: { R: [1.5, -.05], B: [-1.1, .05], R2: [2.7, .2] } },   // 상은 그림에 — 주인은 제 상 앞에
-    CHAMBER:   { props: [['CANDLE', 1.1, 1.6]], kind: 'meet', marks: { L: [-.6, -1.4], B: [-.24, .91] } },   // B 는 침대 옆 모서리였다 — 침대 오른쪽 앞 바닥으로
-    PRISON:    { props: [['BRAZIER', 1.9, -.4]], kind: 'meet' },
-    SHRINE:    { props: [['INCENSE', 0, .2]], kind: 'meet', marks: { B: [-.6, .6] } },   // B 는 제단 앞 모서리였다
-    GARDEN:    { props: [], kind: 'meet', marks: { R2: [1.5, -.6] } },
+    /* 촛대는 탁자 안쪽 왼쪽 모서리(견본 018) — 탁자 발(맞은편 자리)에 서 있었다. U2 는 병풍 앞을 벗어나 맞은편 곁으로 */
+    COUNCIL:   { props: [['MAP_TABLE', 0, 0], ['CANDLE', -1.4, .9]], kind: 'council', fix: { G2: [-2.6, -.6], 'table.U2': [2.4, .57] } },
+    STUDY:     { props: [['DESK', 0, .1], ['CANDLE', -3.26, 1.04]], kind: 'meet' },
+    /* 옥좌 무대 — 시위는 왼쪽 기둥 앞, 관리는 오른쪽 신하 줄 끝. 둘 다 병풍에서 떼었다 */
+    THRONE:    { props: [], kind: 'audience', layout: 'throne', fix: { G1: [-2.15, -3.99], G2: [2.59, .58], D1: [.8, -2.01] },
+                 seat: [-1.85, -.19, .9] },   // 옥좌 방석 앞 발받침 위 — 앉은 그림(KEY@seat)이 있는 군주는 여기 앉는다(js/ui.js)
+    /* 화로는 탁자 발(맞은편 자리) 위에 놓여 있었다 — 오른쪽 궤짝 앞 거적으로. U2 는 궤짝 앞에 붙어 그 아래로 */
+    CAMP:      { props: [['MAP_TABLE', 0, 0], ['BRAZIER', 2.41, .76], ['BANNER_STAND', -2.6, .2]], kind: 'camp',
+      fix: { G1: [3.96, .28], 'table.U1': [-.54, 1.17], 'table.U2': [1.76, .9] } },
+    /* 주인의 상 · 병풍 · 침상 · 정자 · 제단이 화면 위쪽에 크게 그려진 무대 — 자리를 앞(화면 아래)으로 더 끌어낸다.
+     *  1 m 남짓 떨어져도 서 있는 몸이 그림 속 상 · 침상 모서리를 가리면 «붙어 선» 것으로 읽힌다 — 머리까지 비키게 */
+    BANQUET:   { props: [], kind: 'meet', fix: { H: [-.07, -1.4], F: [2.03, -1.4], U1: [-.44, -.15], U2: [1.79, .67], D1: [-.22, -2.41], D2: [2.78, -.83] } },
+    CHAMBER:   { props: [['CANDLE', 1.1, 1.6]], kind: 'meet', fix: { H: [.27, -.86], F: [2.37, -.87], U1: [.08, .55], U2: [2.6, .77], D2: [3.21, -.6] } },
+    PRISON:    { props: [['BRAZIER', 3.4, -.03]], kind: 'meet' },   // 화로가 맞은편 자리에 겹쳐 오른쪽 앞 기둥가로
+    /* 사당 — 그림의 제단에 촛불 · 위패가 있어 바닥 가운데 향로상은 뺐다(사람을 제단에 밀어붙였다) */
+    SHRINE:    { props: [], kind: 'meet', fix: { H: [-.53, -.68], F: [1.58, -.65], U1: [.8, 1.05], U2: [2.22, .65], D2: [-.07, -2.97] } },
+    GARDEN:    { props: [], kind: 'meet', fix: { 'open.H': [-.68, -.93], 'open.F': [1.4, -.88] } },
     COTTAGE:   { props: [], kind: 'meet' },
-    COURTYARD: { props: [], kind: 'meet' },   // 무기대는 그림에 있다
-    WALL:      { props: [['BANNER_STAND', -2.4, .8]], kind: 'camp', marks: { R: [1.2, -.2] } },   // 다섯 시드가 모두 R 에 화병 · 장을 그렸다 — 그 왼쪽 앞으로
-    FIELD:     { props: [], kind: 'camp', marks: { G2: [-3.3, -1.1], B: [-.33, .14] } },   // 깃발대는 그림에 있다. B 는 큰 나무 줄기 뒤였다 — 줄기 앞으로
+    COURTYARD: { props: [], kind: 'meet' },
+    WALL:      { props: [['BANNER_STAND', -2.4, .8]], kind: 'camp' },
+    FIELD:     { props: [], kind: 'camp', fix: { G2: [-3.3, -1.1] } },
     RIVER:     { props: [], kind: 'meet' },
-    PASS:      { props: [], kind: 'camp', marks: { G3: [3.31, 1.2] } },   // G3 는 앞쪽 울타리에 걸렸다
-    STREET:    { props: [], kind: 'meet', marks: { R: [1.3, .6] } },   // R 은 그림 속 술통 앞으로. 수레(2.6, 2.2)는 화면 밖이라 뺐다
+    PASS:      { props: [], kind: 'camp', fix: { G3: [3.31, 1.2] } },
+    STREET:    { props: [], kind: 'meet' },
     VILLAGE:   { props: [], kind: 'meet' },
   };
 
-  /* ── 블로킹 — 사건의 종류마다 «누가 어디에 서는가» ──────────────────
-   *  lead: 윗사람(군주 · 주인)의 자리   order: 나머지가 말한 차례대로 들어설 자리
-   *  extras: 무대를 채우는 단역 [그림, 자리] — 승인된 그림이 있는 것만 선다 */
+  /* ── 사건의 종류 — 무대를 채우는 단역 [그림, 자리] (승인된 그림이 있는 것만 선다) ── */
   const KINDS = {
-    council:  { lead: 'R', order: ['L', 'B', 'L2', 'R2', 'BL'], extras: [['GUARD_SPEAR', 'G1'], ['AIDE', 'G2']] },
-    audience: { lead: 'T', order: ['L', 'L2', 'F', 'R2'], extras: [['GUARD_HALBERD', 'G1'], ['GUARD_SPEAR', 'G3'], ['OFFICIAL', 'BR']] },
-    camp:     { lead: 'R', order: ['L', 'B', 'L2', 'R2', 'BL'], extras: [['SOLDIER', 'G1'], ['ARCHER', 'G2']] },
-    meet:     { lead: 'R', order: ['L', 'L2', 'R2', 'B'], extras: [] },
+    council:  { extras: [['GUARD_SPEAR', 'G1'], ['AIDE', 'G2']] },
+    audience: { extras: [['GUARD_HALBERD', 'G1'], ['GUARD_SPEAR', 'G3'], ['OFFICIAL', 'G2']] },
+    camp:     { extras: [['SOLDIER', 'G1'], ['ARCHER', 'G2']] },
+    meet:     { extras: [] },
   };
 
   /* 무대 하나를 꾸민다 — 자리 좌표 · 소품 · 단역. 이벤트가 고른 종류(kind)가 있으면 그것으로 */
   function dress(stage, kind, opts) {
     const S = SETS[stage] || { props: [], kind: 'meet' };
     const K = KINDS[kind || S.kind] || KINDS.meet;
-    const pos = {};
-    for (const [k, d] of Object.entries(Object.assign({}, MARKS, S.marks || {}))) {
-      const [u, v] = at(d[0], d[1], d[2]); pos[k] = { k, x: u, y: v, z: d[2] || 0 };
+    const propList = (opts && opts.props) || S.props;
+    const mid = propList.find(([k, dx, dy]) => TABLE[k] && Math.abs(dx) < .4 && Math.abs(dy) < .4);
+    const layout = S.layout || (mid ? TABLE[mid[0]] : 'open'), L = LAYOUTS[layout];
+    const fix = {};
+    for (const [k, d] of Object.entries(S.fix || {})) {
+      const [a, b] = k.includes('.') ? k.split('.') : [null, k];
+      if (!a || a === layout) fix[b] = d;
     }
-    const lead = S.lead || K.lead;
-    const order = [lead, ...K.order.filter(k => k !== lead && pos[k])];
-    const props = (opts && opts.props || S.props).map(([k, dx, dy]) => {
+    const pos = {};
+    for (const [k, d] of Object.entries(Object.assign({}, GUARDS, L.marks, fix))) {
+      const [u, v] = at(d[0], d[1], d[2]); pos[k] = { k, x: u, y: v, z: d[2] || 0, wx: d[0], wy: d[1] };
+    }
+    const order = [L.lead, ...L.order.filter(k => pos[k])];
+    const props = propList.map(([k, dx, dy]) => {
       const [u, v] = at(dx, dy); return { k, x: u, y: v, h: PROP.h, ay: PROP.ay };
     });
     const extras = (opts && opts.extras || K.extras).filter(([, m]) => pos[m]).map(([fig, m]) => ({ fig, ...pos[m] }));
-    return { pos, order, lead, props, extras, man: F.man };
+    const seat = S.seat && (([dx, dy, z]) => { const [u, v] = at(dx, dy, z); return { k: 'seat', x: u, y: v, z, wx: dx, wy: dy }; })(S.seat);
+    return { pos, order, lead: L.lead, side: L.side, layout, props, extras, seat, man: F.man };
   }
 
-  return { at, dress, MARKS, SETS, KINDS, F, PROP };
+  return { at, dress, LAYOUTS, GUARDS, SETS, KINDS, F, PROP };
 })();

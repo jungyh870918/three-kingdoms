@@ -412,7 +412,11 @@ const PAINT = {
   "GUANQIUJIAN": "assets/art/cast/GUANQIUJIAN.webp",
   "GUANQIUJIAN@back": "assets/art/cast/GUANQIUJIAN@back.webp",
   "GUANYU": "assets/art/cast/GUANYU.webp",
+  "GUANYU@back.kneel2": "assets/art/cast/GUANYU@back.kneel2.webp",
   "GUANYU@back": "assets/art/cast/GUANYU@back.webp",
+  "GUANYU@fist2": "assets/art/cast/GUANYU@fist2.webp",
+  "GUANYU@kneel2": "assets/art/cast/GUANYU@kneel2.webp",
+  "GUANYU@order2": "assets/art/cast/GUANYU@order2.webp",
   "GUARD_HALBERD": "assets/art/cast/GUARD_HALBERD.webp",
   "GUARD_SPEAR": "assets/art/cast/GUARD_SPEAR.webp",
   "HANFU": "assets/art/cast/HANFU.webp",
@@ -432,6 +436,9 @@ const PAINT = {
   "LIJUE@back": "assets/art/cast/LIJUE@back.webp",
   "LIUBEI": "assets/art/cast/LIUBEI.webp",
   "LIUBEI@back": "assets/art/cast/LIUBEI@back.webp",
+  "LIUBEI@fist2": "assets/art/cast/LIUBEI@fist2.webp",
+  "LIUBEI@order2": "assets/art/cast/LIUBEI@order2.webp",
+  "LIUBEI@seat": "assets/art/cast/LIUBEI@seat.webp",
   "LIUBIAO": "assets/art/cast/LIUBIAO.webp",
   "LIUBIAO@back": "assets/art/cast/LIUBIAO@back.webp",
   "LIUDU": "assets/art/cast/LIUDU.webp",
@@ -509,9 +516,12 @@ const PAINT = {
   "ZHOUYU": "assets/art/cast/ZHOUYU.webp",
   "ZHOUYU@back": "assets/art/cast/ZHOUYU@back.webp",
   "ZHUGELIANG": "assets/art/cast/ZHUGELIANG.webp",
+  "ZHUGELIANG@back.kneel2": "assets/art/cast/ZHUGELIANG@back.kneel2.webp",
   "ZHUGELIANG@back": "assets/art/cast/ZHUGELIANG@back.webp",
   "ZHUGELIANG@command": "assets/art/cast/ZHUGELIANG@command.webp",
   "ZHUGELIANG@explain": "assets/art/cast/ZHUGELIANG@explain.webp",
+  "ZHUGELIANG@kneel2": "assets/art/cast/ZHUGELIANG@kneel2.webp",
+  "ZHUGELIANG@order2": "assets/art/cast/ZHUGELIANG@order2.webp",
   "ZHUGELIANG@read": "assets/art/cast/ZHUGELIANG@read.webp",
   "ZHUGELIANG@think": "assets/art/cast/ZHUGELIANG@think.webp"
  },
@@ -681,6 +691,18 @@ const PAINT = {
   "GUANYU@back": {
    "top": 0.0094
   },
+  "GUANYU@back.kneel2": {
+   "s": 0.7807
+  },
+  "GUANYU@fist2": {
+   "s": 1.0205
+  },
+  "GUANYU@kneel2": {
+   "s": 0.7856
+  },
+  "GUANYU@order2": {
+   "s": 1.0096
+  },
   "GUARD_HALBERD": {
    "top": 0.0792
   },
@@ -738,6 +760,15 @@ const PAINT = {
   },
   "LIUBEI@back": {
    "top": 0.0042
+  },
+  "LIUBEI@fist2": {
+   "s": 1.0053
+  },
+  "LIUBEI@order2": {
+   "s": 1.0063
+  },
+  "LIUBEI@seat": {
+   "s": 0.7447
   },
   "LIUBIAO": {
    "top": 0.0083
@@ -978,6 +1009,15 @@ const PAINT = {
   },
   "ZHUGELIANG@back": {
    "top": 0.0115
+  },
+  "ZHUGELIANG@back.kneel2": {
+   "s": 0.7192
+  },
+  "ZHUGELIANG@kneel2": {
+   "s": 0.7322
+  },
+  "ZHUGELIANG@order2": {
+   "s": 1.0127
   }
  }
 };

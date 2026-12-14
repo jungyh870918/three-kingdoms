@@ -1,0 +1,171 @@
+[
+ {
+  "id": "TK_GEST_GUANYU_order2",
+  "prompt": "Use the character in image 1 exactly: the same person, the same face, hair, headwear, costume, colours, weapon and accessories, the same clean polished semi-realistic digital painting style with crisp detail, the same soft warm light from the upper left, the same camera angle, and the same scale — the head is the same size in the frame as in image 1 and the feet stand on the same line near the bottom. His body is turned three-quarters toward the right of the frame, as in image 1. He gives a command: the glaive still held upright in his right hand, his left arm stretched straight out forward and down at a diagonal toward the floor in front of him, open palm facing down with the fingers together, chest out, chin raised, a stern commanding look, feet planted apart. Single full-body figure from head to feet on a plain pure black background, nothing else in frame, no floor, no cast shadow, no text.",
+  "refs": [
+   "art/factory/refs/gesture/GUANYU.png"
+  ],
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   1,
+   2
+  ],
+  "out": "art/factory/candidates/gesture"
+ },
+ {
+  "id": "TK_GEST_ZHUGELIANG_order2",
+  "prompt": "Use the character in image 1 exactly: the same person, the same face, hair, headwear, costume, colours, weapon and accessories, the same clean polished semi-realistic digital painting style with crisp detail, the same soft warm light from the upper left, the same camera angle, and the same scale — the head is the same size in the frame as in image 1 and the feet stand on the same line near the bottom. His body is turned three-quarters toward the right of the frame, as in image 1. He gives a command: his right arm, holding the white feather fan, stretched straight out forward and down at a diagonal toward the floor in front of him so the fan points the way, his left hand resting behind his back, a calm, decisive look. Single full-body figure from head to feet on a plain pure black background, nothing else in frame, no floor, no cast shadow, no text.",
+  "refs": [
+   "art/factory/refs/gesture/ZHUGELIANG.png"
+  ],
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   1,
+   2
+  ],
+  "out": "art/factory/candidates/gesture"
+ },
+ {
+  "id": "TK_GEST_LIUBEI_order2",
+  "prompt": "Use the character in image 1 exactly: the same person, the same face, hair, headwear, costume, colours, weapon and accessories, the same clean polished semi-realistic digital painting style with crisp detail, the same soft warm light from the upper left, the same camera angle, and the same scale — the head is the same size in the frame as in image 1 and the feet stand on the same line near the bottom. His body is turned three-quarters toward the right of the frame, as in image 1. He gives a command: his right arm stretched straight out forward and down at a diagonal toward the floor in front of him, open palm facing down with the fingers together, his left hand resting on the hilt of the sword at his hip, a resolute commanding look. Single full-body figure from head to feet on a plain pure black background, nothing else in frame, no floor, no cast shadow, no text.",
+  "refs": [
+   "art/factory/refs/gesture/LIUBEI.png"
+  ],
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   1,
+   2
+  ],
+  "out": "art/factory/candidates/gesture"
+ },
+ {
+  "id": "TK_GEST_GUANYU_fist2",
+  "prompt": "Use the character in image 1 exactly: the same person, the same face, hair, headwear, costume, colours, weapon and accessories, the same clean polished semi-realistic digital painting style with crisp detail, the same soft warm light from the upper left, the same camera angle, and the same scale — the head is the same size in the frame as in image 1 and the feet stand on the same line near the bottom. His body is turned three-quarters toward the right of the frame, as in image 1. He swears an oath: his free left hand clenched into a tight fist and raised up beside his head, elbow bent, forearm upright, the glaive still upright in his right hand, a fierce determined look, jaw set. Single full-body figure from head to feet on a plain pure black background, nothing else in frame, no floor, no cast shadow, no text.",
+  "refs": [
+   "art/factory/refs/gesture/GUANYU.png"
+  ],
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   1,
+   2
+  ],
+  "out": "art/factory/candidates/gesture"
+ },
+ {
+  "id": "TK_GEST_LIUBEI_fist2",
+  "prompt": "Use the character in image 1 exactly: the same person, the same face, hair, headwear, costume, colours, weapon and accessories, the same clean polished semi-realistic digital painting style with crisp detail, the same soft warm light from the upper left, the same camera angle, and the same scale — the head is the same size in the frame as in image 1 and the feet stand on the same line near the bottom. His body is turned three-quarters toward the right of the frame, as in image 1. He swears an oath: his right hand clenched into a tight fist and raised up beside his head, elbow bent, forearm upright, his left hand on the hilt of the sword at his hip, an earnest, resolute look. Single full-body figure from head to feet on a plain pure black background, nothing else in frame, no floor, no cast shadow, no text.",
+  "refs": [
+   "art/factory/refs/gesture/LIUBEI.png"
+  ],
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   1,
+   2
+  ],
+  "out": "art/factory/candidates/gesture"
+ },
+ {
+  "id": "TK_GEST_GUANYU_kneel2",
+  "prompt": "Use the character in image 1 exactly: the same person, the same face, hair, headwear, costume, colours, weapon and accessories, the same clean polished semi-realistic digital painting style with crisp detail, the same soft warm light from the upper left, the same camera angle, and the same scale — the head is the same size in the frame as in image 1 and the feet stand on the same line near the bottom. His body is turned three-quarters toward the right of the frame, as in image 1. He kneels on one knee before his lord to report: the right knee on the floor, the left foot planted forward with the knee up, back straight, head slightly bowed, his right hand holding the glaive upright with its butt planted on the floor beside him, his left fist resting on his raised left knee. Single full-body figure from head to feet on a plain pure black background, nothing else in frame, no floor, no cast shadow, no text.",
+  "refs": [
+   "art/factory/refs/gesture/GUANYU.png"
+  ],
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   1,
+   2
+  ],
+  "out": "art/factory/candidates/gesture"
+ },
+ {
+  "id": "TK_GEST_GUANYU_back.kneel2",
+  "prompt": "Use the character in image 1 exactly: the same person, the same face, hair, headwear, costume, colours, weapon and accessories, the same clean polished semi-realistic digital painting style with crisp detail, the same soft warm light from the upper left, the same camera angle, and the same scale — the head is the same size in the frame as in image 1 and the feet stand on the same line near the bottom. He is seen from behind at three-quarters with his back to the camera, facing away toward the upper left of the frame, exactly as in image 1; his face is not visible. He kneels on one knee before his lord to report: the right knee on the floor, the left foot planted forward with the knee up, back straight, head slightly bowed, his right hand holding the glaive upright with its butt planted on the floor beside him, his left fist resting on his raised left knee. His joined hands and face are hidden by his body. Single full-body figure from head to feet on a plain pure black background, nothing else in frame, no floor, no cast shadow, no text.",
+  "refs": [
+   "art/factory/refs/gesture/GUANYU@back.png",
+   "art/factory/refs/gesture/GUANYU.png"
+  ],
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   1,
+   2
+  ],
+  "out": "art/factory/candidates/gesture"
+ },
+ {
+  "id": "TK_GEST_ZHUGELIANG_kneel2",
+  "prompt": "Use the character in image 1 exactly: the same person, the same face, hair, headwear, costume, colours, weapon and accessories, the same clean polished semi-realistic digital painting style with crisp detail, the same soft warm light from the upper left, the same camera angle, and the same scale — the head is the same size in the frame as in image 1 and the feet stand on the same line near the bottom. His body is turned three-quarters toward the right of the frame, as in image 1. He kneels on one knee before his lord to report: the right knee on the floor, the left foot planted forward with the knee up, back straight, head slightly bowed, both hands joined in front of his chest in a respectful salute with the long sleeves hanging down, the white feather fan held upright between his joined hands. Single full-body figure from head to feet on a plain pure black background, nothing else in frame, no floor, no cast shadow, no text.",
+  "refs": [
+   "art/factory/refs/gesture/ZHUGELIANG.png"
+  ],
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   1,
+   2
+  ],
+  "out": "art/factory/candidates/gesture"
+ },
+ {
+  "id": "TK_GEST_ZHUGELIANG_back.kneel2",
+  "prompt": "Use the character in image 1 exactly: the same person, the same face, hair, headwear, costume, colours, weapon and accessories, the same clean polished semi-realistic digital painting style with crisp detail, the same soft warm light from the upper left, the same camera angle, and the same scale — the head is the same size in the frame as in image 1 and the feet stand on the same line near the bottom. He is seen from behind at three-quarters with his back to the camera, facing away toward the upper left of the frame, exactly as in image 1; his face is not visible. He kneels on one knee before his lord to report: the right knee on the floor, the left foot planted forward with the knee up, back straight, head slightly bowed, both hands joined in front of his chest in a respectful salute with the long sleeves hanging down, the white feather fan held upright between his joined hands. His joined hands and face are hidden by his body. Single full-body figure from head to feet on a plain pure black background, nothing else in frame, no floor, no cast shadow, no text.",
+  "refs": [
+   "art/factory/refs/gesture/ZHUGELIANG@back.png",
+   "art/factory/refs/gesture/ZHUGELIANG.png"
+  ],
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   1,
+   2
+  ],
+  "out": "art/factory/candidates/gesture"
+ },
+ {
+  "id": "TK_GEST_LIUBEI_seat",
+  "prompt": "Use the character in image 1 exactly: the same person, the same face, hair, headwear, costume, colours, weapon and accessories, the same clean polished semi-realistic digital painting style with crisp detail, the same soft warm light from the upper left, the same camera angle, and the same scale — the head is the same size in the frame as in image 1 and the feet stand on the same line near the bottom. His body is turned three-quarters toward the right of the frame, as in image 1. He sits upright on a throne as the ruler holding audience: seated on a plain block that is pure black like the background, so the seat is invisible, thighs level, knees slightly apart, both feet flat on the floor in front, back straight, his left hand resting on his knee and his right hand on his thigh near the sword hilt, a calm, dignified, attentive look toward the right. Single full-body figure from head to feet on a plain pure black background, nothing else in frame, no floor, no cast shadow, no text.",
+  "refs": [
+   "art/factory/refs/gesture/LIUBEI.png"
+  ],
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   1,
+   2
+  ],
+  "out": "art/factory/candidates/gesture"
+ },
+ {
+  "id": "TK_SET_THRONE_screenwall",
+  "prompt": "Edit only the red lacquered three-panel folding screen on the right of this throne hall painting: redraw it standing straight up flat against the back wall behind it, parallel to that wall, its panels in one flat line, its top and bottom edges running parallel to the floor tile joints in the same perspective as the throne platform. Fill the floor where it used to stand with the same polished stone tiles. Keep everything else in the painting exactly the same — the throne and canopy, pillars, steps, red carpet, floor tiles, window, banners, lamps, the side table, the lighting, colours, brushwork and the whole composition. ",
+  "refs": [
+   "assets/art/sets/THRONE.webp"
+  ],
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   1,
+   2
+  ],
+  "out": "art/factory/candidates/gesture"
+ },
+ {
+  "id": "TK_SET_THRONE_noscreen",
+  "prompt": "Remove the red lacquered three-panel folding screen on the right of this throne hall painting completely. Paint what was behind it: the same polished stone floor tiles continuing in the same perspective, the low wall and the open window with the hanging banner and the mountain view. Keep everything else in the painting exactly the same — the throne and canopy, pillars, steps, red carpet, floor tiles, window, banners, lamps, the side table, the lighting, colours, brushwork and the whole composition. ",
+  "refs": [
+   "assets/art/sets/THRONE.webp"
+  ],
+  "w": 1664,
+  "h": 1040,
+  "seeds": [
+   1
+  ],
+  "out": "art/factory/candidates/gesture"
+ }
+]

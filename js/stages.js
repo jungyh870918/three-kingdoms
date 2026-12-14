@@ -126,9 +126,8 @@ const Stages = (() => {
     } catch (e) { return []; }
   }
   /* 자리 배정 — 윗사람 자리(head: 주지 않으면 플레이어 세력의 군주, 없으면 첫 화자) · 마주 선 자리(둘째 화자) ·
-   *  나머지는 «한 편끼리» — 윗사람과 마주 선 사람이 다른 세력이면, 셋째부터는 제 편 쪽 앞줄(R2 · L2)에 붙고
-   *  그 쪽이 차면 가운데 뒤(B)로. 같은 세력끼리의 회의 · 군영은 말한 차례대로 */
-  const SIDE = { R: ['R2', 'BR'], L: ['L2', 'BL'] };
+   *  나머지는 «한 편끼리» — 윗사람과 마주 선 사람이 다른 세력이면, 셋째부터는 제 편 곁(짜임의 side)에 붙고
+   *  그 쪽이 차면 남은 자리로. 같은 세력끼리의 회의 · 군영은 말한 차례대로 (js/theater.js LAYOUTS) */
   function reserve(spec, names, st, head) {
     const T = spec.theater, out = {};
     if (!head) {     // 플레이어의 군주 → 무대에 선 다른 세력의 군주(원술 칭제 · 다른 나라 조정) → 첫 화자
@@ -149,9 +148,8 @@ const Stages = (() => {
     const ch = clan(head), cf = clan(face);
     for (const n of others.slice(1)) {
       const c = clan(n);
-      const side = ch !== cf && c !== null ? (c === ch ? 'R' : c === cf ? 'L' : null) : null;
-      const mk = (side && rest.find(k => SIDE[side].includes(k) && free(k))) || (side && rest.find(k => k === 'B' && free(k)))
-        || rest.find(free);
+      const side = ch !== cf && c !== null ? (c === ch ? 'lead' : c === cf ? 'face' : null) : null;
+      const mk = (side && T.side && rest.find(k => T.side[side].includes(k) && free(k))) || rest.find(free);
       if (mk) out[n] = mk;
     }
     return out;

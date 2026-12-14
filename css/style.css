@@ -1042,6 +1042,9 @@ html.touch #warscreen .tbtn:active { background: rgba(217, 181, 108, .25); }
 #evstage .fig.actor { transition: opacity .45s ease, transform .5s cubic-bezier(.2, .7, .2, 1), filter .3s; }
 #evstage .fig.actor.enter { opacity: 0; transform: translateX(calc(-50% + 26px)); }
 #evstage .fig.actor.leave { opacity: 0; }
+/* 몸짓이 바뀔 때 앞 그림을 잠깐 겹쳐 지운다 (js/ui.js paint · GEST_FADE) */
+#evstage .fig.actor.ghost { pointer-events: none; transition: opacity .16s linear; }
+#evstage .fig.actor.ghost.out { opacity: 0; }
 #evstage .fig.actor img.body { transform-origin: 50% 100%; animation: breathe 4.2s ease-in-out infinite; transition: filter .3s; filter: brightness(calc(.66 * var(--lum, 1))) sepia(var(--warm, .06)) saturate(.78) contrast(.98); }
 #evstage .fig.actor img.body.flip { animation-name: breatheF; }
 #evstage .fig.actor.talk img.body { filter: brightness(calc(.98 * var(--lum, 1))) sepia(var(--warm, .06)) saturate(.95) contrast(1.02) drop-shadow(-2px 0 0 rgba(255, 210, 150, .38)) drop-shadow(0 0 10px rgba(255, 220, 170, .12)); }

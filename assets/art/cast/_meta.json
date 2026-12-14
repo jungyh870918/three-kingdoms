@@ -112,6 +112,18 @@
  "GUANYU@back": {
   "top": 0.0094
  },
+ "GUANYU@back.kneel2": {
+  "s": 0.7807
+ },
+ "GUANYU@fist2": {
+  "s": 1.0205
+ },
+ "GUANYU@kneel2": {
+  "s": 0.7856
+ },
+ "GUANYU@order2": {
+  "s": 1.0096
+ },
  "GUARD_HALBERD": {
   "top": 0.0792
  },
@@ -169,6 +181,15 @@
  },
  "LIUBEI@back": {
   "top": 0.0042
+ },
+ "LIUBEI@fist2": {
+  "s": 1.0053
+ },
+ "LIUBEI@order2": {
+  "s": 1.0063
+ },
+ "LIUBEI@seat": {
+  "s": 0.7447
  },
  "LIUBIAO": {
   "top": 0.0083
@@ -409,5 +430,14 @@
  },
  "ZHUGELIANG@back": {
   "top": 0.0115
+ },
+ "ZHUGELIANG@back.kneel2": {
+  "s": 0.7192
+ },
+ "ZHUGELIANG@kneel2": {
+  "s": 0.7322
+ },
+ "ZHUGELIANG@order2": {
+  "s": 1.0127
  }
 }

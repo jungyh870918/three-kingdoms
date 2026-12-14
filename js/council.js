@@ -17,10 +17,10 @@ const Council = (() => {
   const numRo = v => { v = Math.round(Math.abs(+v) || 0); const d = v % 10;
     return v === 0 || (d === 0 ? true : [3, 6].includes(d)) ? '으로' : '로'; };
   /* 같은 무대도 무슨 일이냐에 따라 소품을 바꿔 깐다 — 풍성함은 몸짓이 아니라 무대 · 소품 · 자리 · 대사.
-   *  자리 [dx, dy] 는 js/theater.js 의 자리(mark)를 비켜 둔 곳만 쓴다: 가운데(탁자) · R 앞 · 왼쪽 벽가 · 오른쪽 뒤 */
+   *  자리 [dx, dy] 는 js/theater.js 의 자리(LAYOUTS)를 비켜 둔 곳만 쓴다: 가운데(탁자) · 탁자 안쪽 왼쪽 모서리(촛대) · 왼쪽 벽가 · 오른쪽 뒤 */
   const PROPS = {
-    war:    [['MAP_TABLE', 0, 0], ['CANDLE', 1.7, -.1], ['BANNER_STAND', -.6, 2.4]],
-    ledger: [['DESK', 0, .1], ['CHEST', -2.6, -1.0], ['CANDLE', 1.7, -.1]],
+    war:    [['MAP_TABLE', 0, 0], ['CANDLE', -1.4, .9], ['BANNER_STAND', -.6, 2.4]],
+    ledger: [['DESK', 0, .1], ['CHEST', -2.6, -1.0], ['CANDLE', -1.4, .9]],
     report: [['DESK', 0, .1], ['CANDLE', -2.0, 1.6]],
     tea:    [['WINE_TABLE', 0, 0]],
     muster: [['WEAPON_RACK', -2.6, -1.0], ['CHEST', 1.2, 1.9], ['BANNER_STAND', -.6, 2.4]],

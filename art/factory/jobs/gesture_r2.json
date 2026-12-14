@@ -1,0 +1,128 @@
+[
+ {
+  "id": "TK_GEST_GUANYU_order1",
+  "prompt": "Use the character in image 1 exactly: the same person, the same face, hair, headwear, costume, colours, weapon and accessories, the same clean polished semi-realistic digital painting style with crisp detail, the same soft warm light from the upper left, the same camera angle, and the same scale — the head is the same size in the frame as in image 1 and the feet stand on the same line near the bottom. His body is turned three-quarters toward the right of the frame, as in image 1. Image 2 shows the same man at the end of this gesture — match its clothes, details and scale exactly, but show the moment halfway between his relaxed stance in image 1 and the pose in image 2: the arm lifted from his side to about waist height and starting to swing forward, the elbow still slightly bent. Single full-body figure from head to feet on a plain pure black background, nothing else in frame, no floor, no cast shadow, no text.",
+  "refs": [
+   "art/factory/refs/gesture/GUANYU.png",
+   "art/factory/candidates/gesture/TK_GEST_GUANYU_order2__s2.png"
+  ],
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   1
+  ],
+  "out": "art/factory/candidates/gesture"
+ },
+ {
+  "id": "TK_GEST_ZHUGELIANG_order1",
+  "prompt": "Use the character in image 1 exactly: the same person, the same face, hair, headwear, costume, colours, weapon and accessories, the same clean polished semi-realistic digital painting style with crisp detail, the same soft warm light from the upper left, the same camera angle, and the same scale — the head is the same size in the frame as in image 1 and the feet stand on the same line near the bottom. His body is turned three-quarters toward the right of the frame, as in image 1. Image 2 shows the same man at the end of this gesture — match its clothes, details and scale exactly, but show the moment halfway between his relaxed stance in image 1 and the pose in image 2: the arm lifted from his side to about waist height and starting to swing forward, the elbow still slightly bent. Single full-body figure from head to feet on a plain pure black background, nothing else in frame, no floor, no cast shadow, no text.",
+  "refs": [
+   "art/factory/refs/gesture/ZHUGELIANG.png",
+   "art/factory/candidates/gesture/TK_GEST_ZHUGELIANG_order2__s1.png"
+  ],
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   1
+  ],
+  "out": "art/factory/candidates/gesture"
+ },
+ {
+  "id": "TK_GEST_LIUBEI_order1",
+  "prompt": "Use the character in image 1 exactly: the same person, the same face, hair, headwear, costume, colours, weapon and accessories, the same clean polished semi-realistic digital painting style with crisp detail, the same soft warm light from the upper left, the same camera angle, and the same scale — the head is the same size in the frame as in image 1 and the feet stand on the same line near the bottom. His body is turned three-quarters toward the right of the frame, as in image 1. Image 2 shows the same man at the end of this gesture — match its clothes, details and scale exactly, but show the moment halfway between his relaxed stance in image 1 and the pose in image 2: the arm lifted from his side to about waist height and starting to swing forward, the elbow still slightly bent. Single full-body figure from head to feet on a plain pure black background, nothing else in frame, no floor, no cast shadow, no text.",
+  "refs": [
+   "art/factory/refs/gesture/LIUBEI.png",
+   "art/factory/candidates/gesture/TK_GEST_LIUBEI_order2__s2.png"
+  ],
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   1
+  ],
+  "out": "art/factory/candidates/gesture"
+ },
+ {
+  "id": "TK_GEST_GUANYU_fist1",
+  "prompt": "Use the character in image 1 exactly: the same person, the same face, hair, headwear, costume, colours, weapon and accessories, the same clean polished semi-realistic digital painting style with crisp detail, the same soft warm light from the upper left, the same camera angle, and the same scale — the head is the same size in the frame as in image 1 and the feet stand on the same line near the bottom. His body is turned three-quarters toward the right of the frame, as in image 1. Image 2 shows the same man at the end of this gesture — match its clothes, details and scale exactly, but show the moment halfway between his relaxed stance in image 1 and the pose in image 2: the hand clenched into a fist at chest height and starting to rise, the elbow bent. Single full-body figure from head to feet on a plain pure black background, nothing else in frame, no floor, no cast shadow, no text.",
+  "refs": [
+   "art/factory/refs/gesture/GUANYU.png",
+   "art/factory/candidates/gesture/TK_GEST_GUANYU_fist2__s2.png"
+  ],
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   1
+  ],
+  "out": "art/factory/candidates/gesture"
+ },
+ {
+  "id": "TK_GEST_LIUBEI_fist1",
+  "prompt": "Use the character in image 1 exactly: the same person, the same face, hair, headwear, costume, colours, weapon and accessories, the same clean polished semi-realistic digital painting style with crisp detail, the same soft warm light from the upper left, the same camera angle, and the same scale — the head is the same size in the frame as in image 1 and the feet stand on the same line near the bottom. His body is turned three-quarters toward the right of the frame, as in image 1. Image 2 shows the same man at the end of this gesture — match its clothes, details and scale exactly, but show the moment halfway between his relaxed stance in image 1 and the pose in image 2: the hand clenched into a fist at chest height and starting to rise, the elbow bent. Single full-body figure from head to feet on a plain pure black background, nothing else in frame, no floor, no cast shadow, no text.",
+  "refs": [
+   "art/factory/refs/gesture/LIUBEI.png",
+   "art/factory/candidates/gesture/TK_GEST_LIUBEI_fist2__s2.png"
+  ],
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   1
+  ],
+  "out": "art/factory/candidates/gesture"
+ },
+ {
+  "id": "TK_GEST_GUANYU_kneel1",
+  "prompt": "Use the character in image 1 exactly: the same person, the same face, hair, headwear, costume, colours, weapon and accessories, the same clean polished semi-realistic digital painting style with crisp detail, the same soft warm light from the upper left, the same camera angle, and the same scale — the head is the same size in the frame as in image 1 and the feet stand on the same line near the bottom. His body is turned three-quarters toward the right of the frame, as in image 1. Image 2 shows the same man at the end of this gesture — match its clothes, details and scale exactly, but show the moment halfway between his relaxed stance in image 1 and the pose in image 2: he is lowering himself into the kneel — one foot stepped back, both knees bent, the body halfway down, the hands starting to come together. Single full-body figure from head to feet on a plain pure black background, nothing else in frame, no floor, no cast shadow, no text.",
+  "refs": [
+   "art/factory/refs/gesture/GUANYU.png",
+   "art/factory/candidates/gesture/TK_GEST_GUANYU_kneel2__s1.png"
+  ],
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   1
+  ],
+  "out": "art/factory/candidates/gesture"
+ },
+ {
+  "id": "TK_GEST_GUANYU_back.kneel1",
+  "prompt": "Use the character in image 1 exactly: the same person, the same face, hair, headwear, costume, colours, weapon and accessories, the same clean polished semi-realistic digital painting style with crisp detail, the same soft warm light from the upper left, the same camera angle, and the same scale — the head is the same size in the frame as in image 1 and the feet stand on the same line near the bottom. He is seen from behind at three-quarters with his back to the camera, facing away toward the upper left of the frame, exactly as in image 1; his face is not visible. Image 2 shows the same man at the end of this gesture — match its clothes, details and scale exactly, but show the moment halfway between his relaxed stance in image 1 and the pose in image 2: he is lowering himself into the kneel — one foot stepped back, both knees bent, the body halfway down, the hands starting to come together. Single full-body figure from head to feet on a plain pure black background, nothing else in frame, no floor, no cast shadow, no text.",
+  "refs": [
+   "art/factory/refs/gesture/GUANYU@back.png",
+   "art/factory/candidates/gesture/TK_GEST_GUANYU_back.kneel2__s1.png"
+  ],
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   1
+  ],
+  "out": "art/factory/candidates/gesture"
+ },
+ {
+  "id": "TK_GEST_ZHUGELIANG_kneel1",
+  "prompt": "Use the character in image 1 exactly: the same person, the same face, hair, headwear, costume, colours, weapon and accessories, the same clean polished semi-realistic digital painting style with crisp detail, the same soft warm light from the upper left, the same camera angle, and the same scale — the head is the same size in the frame as in image 1 and the feet stand on the same line near the bottom. His body is turned three-quarters toward the right of the frame, as in image 1. Image 2 shows the same man at the end of this gesture — match its clothes, details and scale exactly, but show the moment halfway between his relaxed stance in image 1 and the pose in image 2: he is lowering himself into the kneel — one foot stepped back, both knees bent, the body halfway down, the hands starting to come together. Single full-body figure from head to feet on a plain pure black background, nothing else in frame, no floor, no cast shadow, no text.",
+  "refs": [
+   "art/factory/refs/gesture/ZHUGELIANG.png",
+   "art/factory/candidates/gesture/TK_GEST_ZHUGELIANG_kneel2__s1.png"
+  ],
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   1
+  ],
+  "out": "art/factory/candidates/gesture"
+ },
+ {
+  "id": "TK_GEST_ZHUGELIANG_back.kneel1",
+  "prompt": "Use the character in image 1 exactly: the same person, the same face, hair, headwear, costume, colours, weapon and accessories, the same clean polished semi-realistic digital painting style with crisp detail, the same soft warm light from the upper left, the same camera angle, and the same scale — the head is the same size in the frame as in image 1 and the feet stand on the same line near the bottom. He is seen from behind at three-quarters with his back to the camera, facing away toward the upper left of the frame, exactly as in image 1; his face is not visible. Image 2 shows the same man at the end of this gesture — match its clothes, details and scale exactly, but show the moment halfway between his relaxed stance in image 1 and the pose in image 2: he is lowering himself into the kneel — one foot stepped back, both knees bent, the body halfway down, the hands starting to come together. Single full-body figure from head to feet on a plain pure black background, nothing else in frame, no floor, no cast shadow, no text.",
+  "refs": [
+   "art/factory/refs/gesture/ZHUGELIANG@back.png",
+   "art/factory/candidates/gesture/TK_GEST_ZHUGELIANG_back.kneel2__s1.png"
+  ],
+  "w": 832,
+  "h": 1248,
+  "seeds": [
+   1
+  ],
+  "out": "art/factory/candidates/gesture"
+ }
+]
