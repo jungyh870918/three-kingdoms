@@ -38,3 +38,6 @@ art/factory/smoke/
 #  ChatGPT 디렉터 방 기록의 사본 —  원본은 저장소 밖(다운로드 폴더)에 있다 (231MB). 요약은 art/chatgpt-archive/DIGEST.md
 art/chatgpt-archive/*
 !art/chatgpt-archive/DIGEST.md
+
+# 스토어 스크린샷 — app/scripts/store_shots.py 로 다시 찍는다 (78MB)
+app/store/screenshots/

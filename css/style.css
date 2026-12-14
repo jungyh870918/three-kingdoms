@@ -782,6 +782,8 @@ html.touch .pickbar { right: 124px; width: 520px; }
 #title .cred { position: absolute; bottom: 64px; font-size: 18px; color: var(--tx-3); }
 #title .keys { position: absolute; bottom: 26px; display: flex; gap: 22px; font-size: 17px; color: var(--tx-3); }
 #title .keys span { display: inline-flex; align-items: center; gap: 8px; }
+#title .pp { position: absolute; right: 28px; bottom: 26px; font-size: 15px; color: var(--tx-3); text-decoration: underline; text-underline-offset: 3px; }
+#title .pp:hover { color: var(--tx-2); }
 html.touch #title .keys { display: none; }
 #title .result { margin-top: 26px; font-family: var(--serif); font-weight: 700; font-size: 38px; color: var(--gold-hi); }
 
@@ -1156,8 +1158,9 @@ html.booting #title *, html.booting #title::before { animation-play-state: pause
     linear-gradient(180deg, rgba(0, 0, 0, .30), transparent 26%, transparent 66%, rgba(0, 0, 0, .82));
 }
 #title.has-art > :not(.art) { position: relative; z-index: 2; }
-#title.has-art > .cred, #title.has-art > .keys { position: absolute; }
+#title.has-art > .cred, #title.has-art > .keys, #title.has-art > .pp { position: absolute; }
 #title.has-art .cred { color: var(--tx-2); text-shadow: 0 1px 3px #000; }
+#title.has-art .pp { color: var(--tx-2); text-shadow: 0 1px 3px #000; }
 @keyframes titledrift { from { transform: scale(1) translate(0, 0); } to { transform: scale(1.06) translate(-1.4%, -.8%); } }
 
 /* 옻칠 바탕 — 판(card) · 레일 · HUD */
@@ -1419,6 +1422,7 @@ html.phone #title .big { margin-top: 10px; font-size: 40px; }
 html.phone #title .orn.b { margin-top: 20px; }
 html.phone #title .hint { margin-top: 30px; height: 64px; }
 html.phone #title .cred { bottom: 16px; font-size: 17px; }
+html.phone #title .pp { bottom: 16px; right: 20px; font-size: 15px; }
 
 /* 전투 — 원근 전장은 화면 전체(js/battle_field.js viewport), 판만 모서리에 */
 html.phone #warscreen.field #warmap, html.phone #warscreen.field #warfx { width: var(--sw); height: var(--sh); }

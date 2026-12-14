@@ -2,7 +2,7 @@
   "name": "samgukji-jeongsa-app",
   "private": true,
   "version": "0.1.0",
-  "description": "삼국지 정사 — 안드로이드 · iOS 앱 껍데기 (Capacitor). 게임 본체는 저장소 뿌리의 정적 웹",
+  "description": "정사 삼국 — 안드로이드 · iOS 앱 껍데기 (Capacitor). 게임 본체는 저장소 뿌리의 정적 웹",
   "type": "module",
   "scripts": {
     "www": "node scripts/build-www.mjs",

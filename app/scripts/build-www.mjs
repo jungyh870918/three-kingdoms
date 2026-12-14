@@ -33,6 +33,8 @@ for (const p of COPY) {
 const FONTS = join(APP, 'fonts');
 if (existsSync(join(FONTS, 'fonts.css'))) {
   cpSync(FONTS, join(WWW, 'fonts'), { recursive: true });
+  /* OFL 1.1 — 글꼴을 함께 배포하면 저작권 고지와 라이선스 전문도 같이 실어야 한다 */
+  cpSync(join(APP, 'FONTS-LICENSE.txt'), join(WWW, 'fonts/LICENSE.txt'));
   let html = readFileSync(join(WWW, 'index.html'), 'utf8');
   html = html
     .replace(/<link rel="preconnect"[^>]*>\n?/g, '')

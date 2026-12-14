@@ -168,7 +168,8 @@ const UI = (() => {
     if (!t) return;
     const tg = t.target || e.target;
     const scroller = tg.closest && tg.closest('.sc, .ls, .menu, #citypane');   /* 폰 가로는 메뉴 · 도시 카드도 안에서 민다 */
-    if (!scroller) e.preventDefault();
+    const link = tg.closest && tg.closest('a[href]');                           /* 바깥 링크(타이틀의 개인정보처리방침)는 브라우저가 연다 */
+    if (!scroller && !link) e.preventDefault();
     if (isLocal(tg)) { tStart = null; return; }
     tStart = { x: t.clientX, y: t.clientY, target: tg, moved: false };
   }, { passive: false });
