@@ -35,6 +35,8 @@ assets/portraits/reports/
 #  후보 —  art/factory/jobs/*.json 의 시드로 다시 뽑을 수 있다 (312MB). 고른 것은 assets/art/ 와 approved/ 에 남는다.
 art/factory/candidates/
 art/factory/smoke/
+#  성 안 밑그림의 반 크기 미리보기 — city_blockout.py --preview 로 다시 찍는다
+art/city/clay/*_preview.png
 #  ChatGPT 디렉터 방 기록의 사본 —  원본은 저장소 밖(다운로드 폴더)에 있다 (231MB). 요약은 art/chatgpt-archive/DIGEST.md
 art/chatgpt-archive/*
 !art/chatgpt-archive/DIGEST.md

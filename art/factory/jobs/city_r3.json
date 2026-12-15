@@ -1,0 +1,32 @@
+[
+ {
+  "id": "TK_CITY3_RIVER",
+  "prompt": "Repaint image 1 as a finished painting: keep its exact camera angle, framing and perspective, and every wall, gate tower, building, compound, street, field, tree, river and moat in exactly the same place and size. Seen from high above at exactly the same downward angle as image 1: the land fills the whole picture right up to the top edge, and no sky is visible. Match the look of images 2 and 3 exactly (ignore the people in the foreground of image 2): a pristine, polished, semi-realistic digital painting for a premium historical strategy game — clean smooth brushwork with rich painterly detail, crisp sharp edges, clear natural colours with deep shadows and bright highlights, soft warm morning sunlight from the upper left with cool blue-grey shadows, a gentle atmospheric haze toward the top of the picture. Paint a bird's-eye view of a walled Han dynasty river port city in the lush Yangtze valley on a late spring morning. Across the whole bottom quarter of the picture flows a broad, calm blue-green river. Along it runs the city's river wall: a massive stone-faced embankment and quay with stone steps down to the water and crenellated parapets on top; at the bottom centre a great water gate — a red-lacquered two-storey gate tower over an arched water channel where boats pass into the city. On the river in the bottom right: a fleet of moored warships — tall multi-deck tower ships with red railings and smaller fast boats — tied to long wooden piers, sailing junks with brown sails and small fishing boats. In the bottom left, on the quay below the river wall, a ferry landing with a wooden pier, a roofed waiting pavilion, saddled horses and a ferry boat. Inside the walls: at the top centre the governor's yamen, a walled courtyard with a grand double-eaved hall of red pillars on a stone terrace, side halls and camphor trees. Top left, the barracks: a wide drill ground with blocks of drilling soldiers, tall coloured banners, weapon racks and long barrack halls. Top right, the granary yard: large storehouses on stone platforms and round granaries with thatched roofs, porters carrying sacks of rice. In the middle, a drum tower on a stone base over the crossroads. Left of centre, a shipyard by an inner canal: a half-built ship on a timber slipway, stacked logs, carpenters and a forge with thin smoke. Right of centre, a busy market street along a canal with arched stone bridges, colourful cloth awnings, fish and silk stalls and crowds. Near the water gate, a two-storey waterside tavern with a red cloth banner on a tall pole and a balcony over the canal. Everywhere else, dense neighbourhoods of southern houses with whitewashed walls, dark grey tiled roofs, small courtyards, bamboo groves and willows, and narrow canals with boats. Along the top, beyond the far wall, bright green flooded rice paddies in neat squares with farmers and water buffalo, bamboo groves and misty green hills. Clean image without any lettering.",
+  "refs": [
+   "art/city/clay/RIVER.png",
+   "assets/art/prologue/p194.webp",
+   "assets/art/prologue/p207.webp"
+  ],
+  "w": 2560,
+  "h": 1440,
+  "seeds": [
+   1
+  ],
+  "out": "art/factory/candidates/city"
+ },
+ {
+  "id": "TK_CITY3_MOUNT",
+  "prompt": "Repaint image 1 as a finished painting: keep its exact camera angle, framing and perspective, and every wall, gate tower, building, compound, street, field, tree, river and moat in exactly the same place and size. Seen from high above at exactly the same downward angle as image 1: the land fills the whole picture right up to the top edge, and no sky is visible. Match the look of images 2 and 3 exactly (ignore the people in the foreground of image 2): a pristine, polished, semi-realistic digital painting for a premium historical strategy game — clean smooth brushwork with rich painterly detail, crisp sharp edges, clear natural colours with deep shadows and bright highlights, soft warm morning sunlight from the upper left with cool blue-grey shadows, a gentle atmospheric haze toward the top of the picture. Paint a bird's-eye view of a walled Han dynasty mountain city in the green mountains of Shu on a late spring morning, built in terraces up a steep hillside that faces the viewer. The whole city climbs from the bottom of the picture to the top: terraced levels held up by tall dry-stone retaining walls, linked by steep stone stairways and switchback paths. The city wall is built of grey fieldstone and follows the ridges, with crenellated parapets and square watchtowers. At the bottom centre, the main gate: a red-lacquered two-storey gate tower in the stone wall, reached by a stone stairway and a switchback road climbing from the valley. Highest of all, at the top centre, the governor's yamen on the uppermost terrace: a walled courtyard with a grand double-eaved hall of red pillars on a tall stone platform with a long stairway, old pines and cypresses. Top left, the barracks on a wide flattened terrace: a stone-paved drill ground with blocks of drilling soldiers and archers, tall coloured banners, weapon racks and long barrack halls. Top right, the granary: stone storehouses built into the hillside and round granaries with thatched roofs on a terrace. In the middle, a drum tower on a stone base on a terrace above the main stairway. Left, a workshop terrace with a forge, charcoal kilns with thin smoke, stacked timber and stone-cutters. Right of centre, a market along a long terrace street with colourful cloth awnings, stalls of tea, salt and herbs, pack mules and crowds. Near the gate, a two-storey tavern with a red cloth banner on a tall pole, overhanging the slope on wooden stilts. Everywhere else, houses with dark grey tiled roofs and earthen walls stacked up the slope, small yards with bamboo and pines. On the right, a mountain stream tumbles down a rocky gully beside the wall in small waterfalls, crossed by stone bridges and tamed by stone weirs and a water channel. At the bottom left, outside the wall, a wooden plank road built along a cliff face leads to a small post station with horses and a mule caravan. At the bottom right, below the wall, green terraced fields in curving steps with farmers. Steep green forested mountain slopes with drifting mist fill the very top of the picture. Clean image without any lettering.",
+  "refs": [
+   "art/city/clay/MOUNT.png",
+   "assets/art/prologue/p194.webp",
+   "assets/art/prologue/p207.webp"
+  ],
+  "w": 2560,
+  "h": 1440,
+  "seeds": [
+   1
+  ],
+  "out": "art/factory/candidates/city"
+ }
+]

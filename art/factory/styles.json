@@ -135,5 +135,9 @@
   "facefix": {
     "pre": "close-up detail of a pristine, polished, semi-realistic digital painting, clean smooth brushwork, crisp sharp detail, rich natural colours, lifelike face,",
     "post": "clean image"
+  },
+  "city": {
+    "pre": "a pristine, polished, semi-realistic digital painting for a premium historical strategy game, a high aerial view of a walled Han dynasty city in late Eastern Han China looking down at about 36 degrees, clean smooth brushwork with rich painterly detail, crisp sharp edges, clear natural colours, dark grey tiled roofs, whitewashed and rammed-earth walls, red-lacquered gate towers, green trees, soft warm morning sunlight from the upper left with cool blue-grey shadows, gentle atmospheric haze toward the top",
+    "post": "the whole walled city and its surrounding countryside in view, no sky, clean image without any lettering"
   }
 }

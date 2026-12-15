@@ -1,0 +1,19 @@
+[
+ {
+  "id": "TK_CITY1_PLAIN",
+  "prompt": "Repaint image 1 as a finished painting: keep its exact camera angle, framing and perspective, and every wall, gate tower, building, compound, street, field, tree, river and moat in exactly the same place and size. Seen from high above at exactly the same downward angle as image 1: the land fills the whole picture right up to the top edge, and no sky is visible. Match the look of images 2 and 3 exactly (ignore the people in the foreground of image 2): a pristine, polished, semi-realistic digital painting for a premium historical strategy game — clean smooth brushwork with rich painterly detail, crisp sharp edges, clear natural colours with deep shadows and bright highlights, soft warm morning sunlight from the upper left with cool blue-grey shadows, a gentle atmospheric haze toward the top of the picture. Paint a bird's-eye view of a walled Han dynasty city on the North China plain on a late spring morning. Tall rammed-earth city walls with crenellated parapets and corner towers; red-lacquered two-storey gate towers with dark grey tiled roofs; a moat with stone bridges. At the top centre the magistrate's yamen: a walled courtyard with a grand double-eaved hall of red pillars on a stone terrace, side halls and pine trees. Top left, the barracks: a wide drill ground with blocks of drilling soldiers, tall coloured banners, weapon racks, archery targets and long barrack halls. Top right, the granary yard: large storehouses on stone platforms and round granaries with conical thatched roofs. In the middle, a drum tower on a rammed-earth base over the crossroads. Right of centre, a busy market square with colourful cloth awnings, stalls, baskets and crowds of shoppers. Left, a workshop yard with brick kilns, chimneys with thin smoke, stacked timber and a forge. Near the south gate, a two-storey tavern with a red cloth banner on a tall pole and an inn courtyard. Near the east gate, a post station with horses and carts. Everywhere else, dense neighbourhoods of courtyard houses with grey tiled roofs, whitewashed walls and trees in the yards, packed-earth streets with townspeople, ox carts and porters. Outside the walls: a patchwork of green and golden wheat and millet fields with farmhouses and field paths in the foreground; on the left a river with a long willow-lined embankment, a small sluice gate and boats; dense forest, a few thatched hamlets and soft green hills along the top. Clean image without any lettering.",
+  "refs": [
+   "art/city/clay/PLAIN.png",
+   "assets/art/prologue/p194.webp",
+   "assets/art/prologue/p207.webp"
+  ],
+  "w": 2560,
+  "h": 1440,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "out": "art/factory/candidates/city"
+ }
+]

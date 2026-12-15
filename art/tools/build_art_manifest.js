@@ -7,7 +7,7 @@ const ls = d => fs.existsSync(path.join(A, d)) ? fs.readdirSync(path.join(A, d))
 const rel = (d, f) => `assets/art/${d}/${f}`;
 const stem = f => f.replace(/\.(webp|png|jpg)$/, '');
 
-const art = { portraits: {}, stages: {}, scenes: {}, map: null, ui: {}, icons: {}, sprites: {}, figures: {}, title: null, battle: {}, iso: {}, actors: {}, fg: {}, field: {}, cast: {}, sets: {}, props: {}, prologue: {}, castMeta: {} };
+const art = { portraits: {}, stages: {}, scenes: {}, map: null, ui: {}, icons: {}, sprites: {}, figures: {}, title: null, battle: {}, iso: {}, actors: {}, fg: {}, field: {}, cast: {}, sets: {}, props: {}, prologue: {}, castMeta: {}, city: {}, cityMeta: {} };
 for (const f of ls('portraits')) art.portraits[stem(f)] = rel('portraits', f);
 for (const f of ls('stages')) art.stages[stem(f)] = rel('stages', f);
 for (const f of ls('scenes')) art.scenes[stem(f)] = rel('scenes', f);
@@ -16,10 +16,13 @@ for (const f of ls('icons')) art.icons[stem(f)] = rel('icons', f);
 for (const f of ls('battle')) art.battle[stem(f)] = rel('battle', f);
 for (const f of ls('sprites')) art.sprites[stem(f)] = rel('sprites', f);
 for (const f of ls('figures')) art.figures[stem(f)] = rel('figures', f);
-for (const d of ['iso', 'actors', 'fg', 'field', 'cast', 'sets', 'props', 'prologue']) for (const f of ls(d)) art[d][stem(f)] = rel(d, f);
+for (const d of ['iso', 'actors', 'fg', 'field', 'cast', 'sets', 'props', 'prologue', 'city']) for (const f of ls(d)) art[d][stem(f)] = rel(d, f);
 /* 무대 배우의 키 재기 (art/tools/cast_export.py) */
 const cm = path.join(A, 'cast/_meta.json');
 if (fs.existsSync(cm)) art.castMeta = JSON.parse(fs.readFileSync(cm, 'utf8'));
+/* 성 안 그림의 누를 자리 · 이름패 자리 (손으로 잡은 다각형, js/cityview.js) */
+const ym = path.join(A, 'city/_meta.json');
+if (fs.existsSync(ym)) art.cityMeta = JSON.parse(fs.readFileSync(ym, 'utf8'));
 const maps = ls('map');
 if (maps.length) {
   const pick = n => maps.find(f => stem(f) === n);

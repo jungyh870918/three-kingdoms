@@ -1,0 +1,32 @@
+[
+ {
+  "id": "TK_CITYBASE_PLAIN_k45",
+  "style": "city",
+  "prompt": "the whole square walled city seen from high above: rammed-earth city walls with crenellations and corner towers, a moat with stone bridges, the magistrate's yamen with a grand double-eaved hall at the top centre, a barracks drill ground with soldiers and banners at the top left, a granary yard with round thatched granaries at the top right, a drum tower over the central crossroads, a busy market square with colourful awnings right of centre, a workshop yard with kilns and smoke on the left, a two-storey tavern near the south gate, a post station with horses near the east gate, dense neighbourhoods of courtyard houses with grey tiled roofs and trees, packed-earth streets with townspeople, green and golden wheat fields with farmhouses in the foreground, a river with a willow-lined embankment on the left, dense forest and green hills along the top",
+  "w": 1792,
+  "h": 1008,
+  "seeds": [
+   1,
+   2
+  ],
+  "steps": 9,
+  "init": "art/city/clay/PLAIN.png",
+  "strength": 0.45,
+  "out": "art/factory/candidates/citybase"
+ },
+ {
+  "id": "TK_CITYBASE_PLAIN_k60",
+  "style": "city",
+  "prompt": "the whole square walled city seen from high above: rammed-earth city walls with crenellations and corner towers, a moat with stone bridges, the magistrate's yamen with a grand double-eaved hall at the top centre, a barracks drill ground with soldiers and banners at the top left, a granary yard with round thatched granaries at the top right, a drum tower over the central crossroads, a busy market square with colourful awnings right of centre, a workshop yard with kilns and smoke on the left, a two-storey tavern near the south gate, a post station with horses near the east gate, dense neighbourhoods of courtyard houses with grey tiled roofs and trees, packed-earth streets with townspeople, green and golden wheat fields with farmhouses in the foreground, a river with a willow-lined embankment on the left, dense forest and green hills along the top",
+  "w": 1792,
+  "h": 1008,
+  "seeds": [
+   1,
+   2
+  ],
+  "steps": 9,
+  "init": "art/city/clay/PLAIN.png",
+  "strength": 0.6,
+  "out": "art/factory/candidates/citybase"
+ }
+]

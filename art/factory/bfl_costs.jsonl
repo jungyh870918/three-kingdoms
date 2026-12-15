@@ -184,3 +184,12 @@
 {"at": "2026-12-14T14:36:22", "id": "TK_GEST_GUANYU_back.kneel1", "seed": 1, "model": "flux-2-pro", "cost": 6.0, "input_mp": 2.0, "output_mp": 0.99}
 {"at": "2026-12-14T14:36:35", "id": "TK_GEST_ZHUGELIANG_kneel1", "seed": 1, "model": "flux-2-pro", "cost": 6.0, "input_mp": 2.0, "output_mp": 0.99}
 {"at": "2026-12-14T14:36:50", "id": "TK_GEST_ZHUGELIANG_back.kneel1", "seed": 1, "model": "flux-2-pro", "cost": 6.0, "input_mp": 2.0, "output_mp": 0.99}
+{"at": "2026-12-15T02:46:50", "id": "TK_CITY1_PLAIN", "seed": 1, "model": "flux-2-pro", "cost": 12.0, "input_mp": 3.0, "output_mp": 3.52}
+{"at": "2026-12-15T02:47:15", "id": "TK_CITY1_PLAIN", "seed": 2, "model": "flux-2-pro", "cost": 12.0, "input_mp": 3.0, "output_mp": 3.52}
+{"at": "2026-12-15T02:47:41", "id": "TK_CITY1_PLAIN", "seed": 3, "model": "flux-2-pro", "cost": 12.0, "input_mp": 3.0, "output_mp": 3.52}
+{"at": "2026-12-16T00:54:29", "id": "TK_CITY2_RIVER", "seed": 1, "model": "flux-2-pro", "cost": 12.0, "input_mp": 3.0, "output_mp": 3.52}
+{"at": "2026-12-16T00:54:54", "id": "TK_CITY2_MOUNT", "seed": 1, "model": "flux-2-pro", "cost": 12.0, "input_mp": 3.0, "output_mp": 3.52}
+{"at": "2026-12-16T01:06:47", "id": "TK_CITY3_RIVER", "seed": 1, "model": "flux-2-pro", "cost": 12.0, "input_mp": 3.0, "output_mp": 3.52}
+{"at": "2026-12-16T01:07:16", "id": "TK_CITY3_MOUNT", "seed": 1, "model": "flux-2-pro", "cost": 12.0, "input_mp": 3.0, "output_mp": 3.52}
+{"at": "2026-12-16T01:09:24", "id": "TK_CITY4_RIVER", "seed": 2, "model": "flux-2-pro", "cost": 12.0, "input_mp": 3.0, "output_mp": 3.52}
+{"at": "2026-12-16T01:10:09", "id": "TK_CITY4_MOUNT", "seed": 2, "model": "flux-2-pro", "cost": 12.0, "input_mp": 3.0, "output_mp": 3.52}

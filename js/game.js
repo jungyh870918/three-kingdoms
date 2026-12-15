@@ -174,8 +174,13 @@ const Game = (() => {
         const avail = c.gens.filter(n => !st.gens[n].acted);
         UI.face(c.governor, c.governor === p.ruler);
         const prompt = `${UI.gr(p.ruler)}님, ${UI.yl(cname(cid))}에 명령을${UI.TOUCH ? '' : '(0-9)'}?`;   /* 손가락이면 번호 안내는 뺀다 */
-        const cmd = await UI.topCommand(prompt, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
+        /* 성 안(js/cityview.js) — 들어가 있으면 건물을 눌러 명령한다. «지도로» 를 누를 때까지 도시마다 이어진다 */
+        const inside = typeof CityView !== 'undefined' && CityView.available();
+        let cmd = inside && CityView.on ? await CityView.open(st, cid, prompt) : await UI.topCommand(prompt, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
         if (cmd === null) continue;
+        if (typeof cmd === 'object' && cmd.inside) { CityView.on = true; continue; }
+        if (typeof cmd === 'object' && cmd.map) { UI.cityPane(st, cid); continue; }
+        if (typeof cmd === 'object' && 'cmd' in cmd) { UI.preselect(cmd.item); cmd = cmd.cmd; }
         if (typeof cmd === 'object') {          // 지도 클릭 → 정보만 표시
           UI.cityPane(st, cmd.city);
           await UI.anyKey(`${UI.yl(cname(cmd.city))}의 상황입니다`);
@@ -190,15 +195,17 @@ const Game = (() => {
         const handler = [null, cmdMilitary, cmdPersonnel, cmdDiplomacy, cmdInfo,
           cmdDevelop, cmdScheme, cmdMerchant, cmdSpecial, cmdSystem][cmd];
         const r = await handler(cid);
+        UI.preselect(null);
         UI.cmdbar(-1);
         refresh(cid);
         if (r === 'endcity') end = true;
-        if (r === 'quit') return 'quit';
+        if (r === 'quit') { if (typeof CityView !== 'undefined') CityView.on = false; return 'quit'; }
         if (st.cities[cid].clan !== st.playerClan) end = true;
       }
       UI.cityPane(st, null);
     }
     st.cursorCity = null;
+    if (typeof CityView !== 'undefined') CityView.hide();     /* 다음 달까지 지도를 보인다 — 들어가 있던 것은 기억한다 */
     return null;
   }
 
@@ -211,6 +218,9 @@ const Game = (() => {
   }
 
   const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+  /* 무장이 이번 달 일을 했다 — 어디서 했는지도 적는다(성 안 그림의 그 건물 이름패에 얼굴이 붙는다, js/cityview.js) */
+  function did(n, where) { const g = st.gens[n]; if (!g) return; g.acted = true; g.did = where || null; }
 
   /* 명령 장면(js/council.js)의 사람들 — 윗사람: 군주가 이 도시에 있으면 군주, 아니면 태수.
    *  책사: 윗사람을 뺀 이 도시 무장 가운데 지력이 가장 높은 사람 */
@@ -257,7 +267,7 @@ const Game = (() => {
       c.troops += got; c.pop -= n; c.gold -= Math.ceil(n / 40);
       c.loyal = clamp(c.loyal - Math.ceil(n / 2500), 0, 100);
       c.train = Math.floor(c.train * (c.troops - got) / Math.max(1, c.troops));
-      st.gens[actor].acted = true;
+      did(actor, 'byeongyeong');
       await council('drill', { lead: leadOf(cid, actor), actor, kind: 'draft', n: got });
       UI.msg(`${UI.gr(actor)}가 병사 ${UI.yl(got)}명을 모았습니다`);
     } else if (i === 1) {
@@ -266,7 +276,7 @@ const Game = (() => {
       const up = Math.floor(4 + S(actor)[4] / 9 + rr(0, 4));
       c.train = clamp(c.train + up, 0, 100);
       c.rice -= Math.floor(c.troops / 40);
-      st.gens[actor].acted = true;
+      did(actor, 'byeongyeong');
       await council('drill', { lead: leadOf(cid, actor), actor, kind: 'train', train: c.train });
       UI.msg(`${UI.gr(actor)}가 병사를 훈련했습니다. 훈련도 ${UI.yl(c.train)}`);
     } else if (i === 2) {
@@ -328,7 +338,7 @@ const Game = (() => {
       name: nm, troops: per, weapon: pickWeapon(c, k), train: c.train,
       bonus: st.gens[nm].bonus || null,
     }));
-    units.forEach(nm => { st.gens[nm].acted = true; });
+    units.forEach(nm => { did(nm, 'seongmun'); });
     c.troops -= n; c.rice -= rice;
     await resolveWar(st.playerClan, cid, tgt, atkUnits, 'A', rice);
   }
@@ -573,7 +583,7 @@ const Game = (() => {
     const actor = await chooseActor(cid, '누가 수송하겠습니까?', 4);
     if (!actor) return;
     c[key] -= n; st.cities[to][key] += n;
-    st.gens[actor].acted = true;
+    did(actor, 'changgo');
     await UI.anyKey(`${UI.gr(actor)}가 ${nm} ${UI.yl(n)}을 ${UI.yl(cname(to))}로 옮겼습니다`);
   }
 
@@ -589,7 +599,7 @@ const Game = (() => {
     if (i === 0) {                                       // 탐색
       const actor = await chooseActor(cid, '누가 인재를 찾겠습니까?', 3);
       if (!actor) return;
-      st.gens[actor].acted = true;
+      did(actor, 'julu');
       c.gold -= 50;
       const pool = freeGensIn(cid).filter(g => !g.found);
       const chance = 0.28 + S(actor)[1] / 400 + S(actor)[3] / 400;
@@ -611,7 +621,7 @@ const Game = (() => {
       if (!who) return;
       const actor = await chooseActor(cid, '누가 설득하겠습니까?', 3);
       if (!actor) return;
-      st.gens[actor].acted = true;
+      did(actor, 'gwanah');
       const tg = st.gens[who], isPri = tg.clan === -3;
       const p = player();
       let ch = 0.18 + S(actor)[3] / 300 + S(p.ruler)[3] / 260 + clanCities(st.playerClan).length / 90
@@ -702,7 +712,7 @@ const Game = (() => {
     const cl = st.clans.find(c => c.ruler === tgt);
     const actor = await chooseActor(cid, '누구를 사자로 보냅니까?', 3);
     if (!actor) return;
-    st.gens[actor].acted = true;
+    did(actor, 'yeokcham');
     const gift = await UI.pickNum('보낼 예물(금)', 0, st.cities[cid].gold, 300, {
       unit: '',
       hint: v => [left('금', st.cities[cid].gold - v), `${cl.ruler}의 우리에 대한 감정 <b>${cl.relation[st.playerClan] || 30}</b>`,
@@ -822,7 +832,7 @@ const Game = (() => {
     if (c.gold < cost) { await UI.anyKey(UI.rd(`금이 부족합니다 (${cost} 필요)`)); return; }
     const actor = await chooseActor(cid, `누가 ${nm}합니까?`, key === 'loyal' ? 3 : 2);
     if (!actor) return;
-    st.gens[actor].acted = true;
+    did(actor, { agri: 'deulyeok', flood: 'haeja', comm: 'sijang', tech: 'gongbang', wall: 'seongbyeok', loyal: 'minga' }[key]);
     c.gold -= cost;
     const stat = key === 'loyal' ? S(actor)[3] : (key === 'tech' ? S(actor)[1] : S(actor)[2]);
     const up = Math.max(1, Math.floor(stat / 14) + rr(-1, 3));
@@ -849,7 +859,7 @@ const Game = (() => {
     if (c.gold < cost) { await UI.anyKey(UI.rd(`금이 부족합니다 (${cost} 필요)`)); return; }
     const actor = await chooseActor(cid, '누가 계략을 씁니까?', 1);
     if (!actor) return;
-    st.gens[actor].acted = true;
+    did(actor, 'mangru');
     c.gold -= cost;
     const oppInt = t.advisorName ? S(t.advisorName)[1] : 50;
     const ch = clamp(0.2 + (S(actor)[1] - oppInt) / 130, 0.05, 0.9);
@@ -899,7 +909,7 @@ const Game = (() => {
       });
       if (!n) return;
       const cost = Math.floor(n / 100 * m.riceBuy * bonus);
-      c.gold -= cost; c.rice += n; st.gens[actor].acted = true;
+      c.gold -= cost; c.rice += n; did(actor, 'sijang');
       await UI.anyKey(`쌀 ${UI.yl(n)}석을 금 ${UI.yl(cost)}에 사들였습니다`);
     } else if (i === 1) {
       if (c.rice < 100) { await UI.anyKey(UI.rd('군량이 부족합니다')); return; }
@@ -909,7 +919,7 @@ const Game = (() => {
       });
       if (!n) return;
       const gain = Math.floor(n / 100 * m.riceSell * (2 - bonus));
-      c.rice -= n; c.gold += gain; st.gens[actor].acted = true;
+      c.rice -= n; c.gold += gain; did(actor, 'sijang');
       await UI.anyKey(`쌀 ${UI.yl(n)}석을 금 ${UI.yl(gain)}에 팔았습니다`);
     } else {
       const [key, nm, price] = [['bows', '노궁', m.bow], ['cbows', '강노', m.cbow], ['horses', '군마', m.horse]][i - 2];
@@ -922,7 +932,7 @@ const Game = (() => {
       });
       if (!n) return;
       const cost = Math.floor(n * unit);
-      c.gold -= cost; c[key] += n; st.gens[actor].acted = true;
+      c.gold -= cost; c[key] += n; did(actor, 'sijang');
       await UI.anyKey(`${nm} ${UI.yl(n)}을 금 ${UI.yl(cost)}에 사들였습니다`);
     }
   }
@@ -951,7 +961,7 @@ const Game = (() => {
     } else if (i === 2) {
       const actor = await chooseActor(cid, '누가 인재를 천거합니까?', 3);
       if (!actor) return;
-      st.gens[actor].acted = true;
+      did(actor, 'gwanah');
       const near = [cid, ...ADJ[cid]];
       const pool = Object.values(st.gens).filter(g => g.clan === -1 && near.includes(g.city));
       if (pool.length && Math.random() < 0.5 + S(actor)[3] / 400) {
@@ -1330,7 +1340,7 @@ const Game = (() => {
     Object.values(st.clans).forEach(cl => {
       Object.keys(cl.truce).forEach(k => { cl.truce[k]--; if (cl.truce[k] <= 0) delete cl.truce[k]; });
     });
-    Object.values(st.gens).forEach(g => { g.acted = false; });
+    Object.values(st.gens).forEach(g => { g.acted = false; g.did = null; });
     refresh(null);
   }
 

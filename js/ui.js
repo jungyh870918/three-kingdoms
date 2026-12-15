@@ -136,26 +136,30 @@ const UI = (() => {
   let touched = 0, tStart = null, mDrag = null;
   /* 지도를 훑는다 — 회화 지형(2차)은 화면보다 커서 끌어 옮긴다. 끌었으면 누른 것으로 치지 않는다 */
   const onMap = t => !!(t && t.closest && t.closest('#mapwrap')) && typeof GameMap !== 'undefined' && GameMap.scrollable();
+  /* 끌어 훑는 것 — 성 안 그림(js/cityview.js)이 떠 있으면 그것, 아니면 지도 */
+  const panner = t => (typeof CityView !== 'undefined' && CityView.owns(t)) ? CityView : onMap(t) ? GameMap : null;
   stage.addEventListener('mousedown', e => {
     if (Date.now() - touched < 700) return;        /* 터치가 만든 가짜 클릭 */
     if (e.button !== 0) return;
     if (isLocal(e.target)) return;
     if (overlay) { overlay.close(); return; }
     const p = toStage(e.clientX, e.clientY);
-    if (onMap(e.target)) { mDrag = { x: p.x, y: p.y, lx: p.x, ly: p.y, moved: false, target: e.target }; return; }
+    const pz = panner(e.target);
+    if (pz) { mDrag = { x: p.x, y: p.y, lx: p.x, ly: p.y, moved: false, target: e.target, pz }; return; }
     send({ t: 'click', x: p.x, y: p.y, target: e.target });
   });
   window.addEventListener('mousemove', e => {
     if (!mDrag) return;
     const p = toStage(e.clientX, e.clientY);
     if (!mDrag.moved && Math.hypot(p.x - mDrag.x, p.y - mDrag.y) > 6) { mDrag.moved = true; stage.classList.add('panning'); }
-    if (mDrag.moved) { GameMap.pan(p.x - mDrag.lx, p.y - mDrag.ly); mDrag.lx = p.x; mDrag.ly = p.y; }
+    if (mDrag.moved) { mDrag.pz.pan(p.x - mDrag.lx, p.y - mDrag.ly); mDrag.lx = p.x; mDrag.ly = p.y; }
   });
   window.addEventListener('mouseup', () => {
     const d = mDrag; mDrag = null; stage.classList.remove('panning');
     if (d && !d.moved) send({ t: 'click', x: d.x, y: d.y, target: d.target });
   });
   stage.addEventListener('wheel', e => {
+    if (typeof CityView !== 'undefined' && CityView.owns(e.target)) { e.preventDefault(); CityView.pan(-e.deltaX, -e.deltaY); return; }
     if (!onMap(e.target)) return;
     e.preventDefault();
     const p = toStage(e.clientX, e.clientY);
@@ -189,9 +193,10 @@ const UI = (() => {
     pinch = null;
     const t = e.changedTouches[0];
     if (tStart && t && Math.hypot(t.clientX - tStart.x, t.clientY - tStart.y) > 12) tStart.moved = true;
-    if (tStart && t && tStart.moved && onMap(tStart.target)) {
+    const pz = tStart && t && tStart.moved ? panner(tStart.target) : null;
+    if (pz) {
       const p = toStage(t.clientX, t.clientY), q = toStage(tStart.lx ?? tStart.x, tStart.ly ?? tStart.y);
-      GameMap.pan(p.x - q.x, p.y - q.y); tStart.lx = t.clientX; tStart.ly = t.clientY;
+      pz.pan(p.x - q.x, p.y - q.y); tStart.lx = t.clientX; tStart.ly = t.clientY;
     }
   }, { passive: true });
   stage.addEventListener('touchend', e => {
@@ -561,6 +566,8 @@ const UI = (() => {
       <div class="hd">${crestOfClan(clan, 'lg')}
         <div class="t"><div class="nm">${d.name}<small>${id}</small></div>
           <div class="ow">${clan ? `<b class="${mine ? 'me' : ''}">${clan.ruler} 군</b>${mine ? ' · 아군' : ''}` : '주인 없는 땅'}</div></div>
+        ${mine && st.cursorCity === id && typeof CityView !== 'undefined' && CityView.available()
+          ? `<button class="inside" data-inside="1" title="성 안으로">${ico('castle')}<span>성 안</span></button>` : ''}
         <button class="fold" data-local="fold" title="접기"><span class="fl"></span>${ico('up')}</button>
       </div>
       <div class="mini">
@@ -581,6 +588,7 @@ const UI = (() => {
       <div class="gens"><div class="gh"><span>장수 ${gens.length}명</span>${mine ? `<span>행동 가능 <b>${ready}</b></span>` : ''}</div>
         <div class="gl">${chips || '<span class="g done">없음</span>'}</div></div>`;
     fillFaces(p);
+    if (mine && st.cursorCity === id && typeof CityView !== 'undefined') CityView.preload(id);
   }
 
   /* ── 메뉴 ─────────────────────────────────────────────────────────
@@ -630,6 +638,9 @@ const UI = (() => {
     return { name, meta, desc: it.desc !== undefined ? it.desc : (DESC[strip(name)] || '') };
   }
 
+  /* 다음에 열리는 메뉴에서 미리 짚을 항목 이름 — 성 안의 건물(병영 → 징병 …) */
+  let presel = null;
+  const preselect = name => { presel = name || null; };
   /* items: [{label, dis, desc?, meta?}] / opt: {title, sel, noCancel, numBase, onMove, center} → index | null */
   async function menu(items, opt) {
     opt = opt || {};
@@ -646,6 +657,11 @@ const UI = (() => {
     const P = items.map(parseItem);
     const key = i => opt.numBase === 0 ? i : (i + 1) % 10;
     let sel = Math.max(0, Math.min(items.length - 1, opt.sel || 0));
+    if (presel) {                                   /* 성 안의 건물이 고른 항목 (한 번만) */
+      const k = P.findIndex(p => strip(p.name) === presel);
+      if (k >= 0) sel = k;
+      presel = null;
+    }
     if (items[sel] && items[sel].dis) { const f = items.findIndex(x => !x.dis); if (f >= 0) sel = f; }
     const render = () => {
       el.innerHTML = (opt.title ? `<div class="hd">${anchored ? cmdIcon(activeCmd) : ''}<span class="t">${opt.title}</span>
@@ -705,6 +721,7 @@ const UI = (() => {
       while (true) {
         const ev = await nextInput();
         if (ev.t === 'click') {
+          if (ev.target.closest && ev.target.closest('[data-inside]')) return { inside: true };   // 도시 카드의 «성 안»
           const t = ev.target.closest && ev.target.closest('[data-cmd]');      // 레일 · 폰 HUD 의 톱니(기능)
           if (t) { const i = +t.dataset.cmd; if (!allowed || allowed.includes(i)) { if (i) cmdbar(i); return i; } }
           if (ev.target.closest && ev.target.closest('#mapwrap')) {
@@ -846,6 +863,7 @@ const UI = (() => {
     if (!list.length) return null;
     let i = Math.max(0, list.indexOf(start || list[0]));
     const prev = st.cursorCity;
+    const cv = typeof CityView !== 'undefined' && CityView.suspend();
     const bar = document.createElement('div');
     bar.className = 'card pickbar';
     center.appendChild(bar);
@@ -889,6 +907,7 @@ const UI = (() => {
     } finally {
       bar.remove(); $('#dock').style.visibility = '';
       st.cursorCity = prev; cityPane(st, null); Render.now();
+      if (cv) CityView.resume();
     }
   }
 
@@ -1809,7 +1828,7 @@ const UI = (() => {
     cy, yl, gr, mg, og, rd, $,
     /* 새 화면(main.js)이 같이 쓰는 재료 */
     chrome, hud, ico, crest, crestOfClan, faceBox, fillFaces, faceSlot, modal, tapHint, asKey, fmt, twoTap,
-    fsButton: FS.button,
+    fsButton: FS.button, preselect,
   };
 })();
 

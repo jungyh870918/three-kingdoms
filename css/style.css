@@ -1702,3 +1702,83 @@ html.phone #warbar .obtn.fsb { padding: 0 10px; }
 #fshint p b { color: var(--gold-hi); }
 #fshint p.note { font-size: 16px; color: var(--tx-3); }
 #fshint .mn { margin-top: 6px; font-size: 15px; color: var(--tx-3); text-align: right; }
+
+/* ── 성 안(城內) — js/cityview.js ────────────────────────────────────
+ *  지도 자리에 성 안 그림을 깐다. 도시 카드 대신 왼쪽 위 머리판, 건물마다 이름패.
+ *  이름패: 칠기 판 + 금테 · 그 자리 수치 한 줄 · 올리면 «→ 명령» · 이번 달 일한 무장 얼굴
+ * ---------------------------------------------------------------- */
+#cityview { position: absolute; left: 0; top: 56px; width: 1280px; height: 744px; overflow: hidden; z-index: 10;
+  background: #0b0a08; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+#cityview.hidden { display: none; }
+html.touch #cityview { top: 72px; height: 728px; }
+html.phone #cityview { top: 64px; width: auto; right: 0; height: auto; bottom: 0; }
+#stage.panning #cityview { cursor: grabbing; }
+#stage.cv-on #citypane { display: none !important; }
+#cityview .cv-art { position: absolute; left: 0; top: 0; pointer-events: none; }
+#cityview .cv-art img { display: block; width: 100%; height: 100%; transition: filter .6s ease; }
+#cityview .cv-hot { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
+#cityview .cv-hot polygon { fill: transparent; stroke: transparent; stroke-width: 2.5; stroke-linejoin: round;
+  vector-effect: non-scaling-stroke; transition: fill .18s ease, stroke .18s ease; }
+/* 고른 건물 — 네모 테두리 대신 번지는 빛 (다각형은 손으로 잡은 대강의 자리라 선을 긋지 않는다) */
+#cityview .cv-hot polygon.on { fill: rgba(255, 216, 140, .2); stroke: rgba(255, 216, 140, .28); stroke-width: 26;
+  filter: blur(14px); mix-blend-mode: screen; }
+/* 가장자리를 가라앉혀 판(카드 · 레일 · 대화창) 밑으로 스며들게 */
+#cityview .cv-tint { position: absolute; inset: 0; pointer-events: none;
+  box-shadow: inset 0 0 120px 30px rgba(6, 5, 4, .55); }
+#cityview[data-season="1"] .cv-tint { background: rgba(255, 196, 110, .06); }
+#cityview[data-season="2"] img { filter: saturate(1.06) sepia(.16) hue-rotate(-6deg); }
+#cityview[data-season="2"] .cv-tint { background: rgba(214, 140, 50, .08); }
+#cityview[data-season="3"] img { filter: saturate(.62) brightness(.96) contrast(1.04); }
+#cityview[data-season="3"] .cv-tint { background: rgba(150, 175, 215, .16); }
+
+#cityview .cv-tags { position: absolute; inset: 0; pointer-events: none; }
+#cityview .cv-tag { position: absolute; left: 0; top: 0; pointer-events: auto; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 2px; opacity: .92;
+  transition: opacity .18s ease, filter .18s ease; }
+#cityview.hovering .cv-tag:not(.on) { opacity: .5; }
+#cityview .cv-tag .pl { display: flex; align-items: baseline; gap: 5px; padding: 3px 12px 4px; border-radius: 3px;
+  background: linear-gradient(180deg, rgba(44, 31, 22, .94), rgba(24, 17, 12, .94));
+  border: 1px solid rgba(201, 164, 98, .7); box-shadow: 0 4px 14px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(255, 230, 180, .12); }
+#cityview .cv-tag .pl b { font-family: var(--serif); font-weight: 800; font-size: 21px; color: #f2e2bb; letter-spacing: .04em; }
+#cityview .cv-tag .pl small { font-family: var(--serif); font-size: 13px; color: rgba(214, 190, 140, .75); }
+#cityview .cv-tag .ln { font-size: 14.5px; font-weight: 600; color: #f3ead6; white-space: nowrap;
+  text-shadow: 0 1px 2px #000, 0 0 6px rgba(0, 0, 0, .95), 0 0 12px rgba(0, 0, 0, .7); }
+#cityview .cv-tag .go { display: none; align-items: center; gap: 3px; font-size: 14px; font-weight: 700; color: #ffd98a;
+  white-space: nowrap; padding: 1px 8px; border-radius: 3px; background: rgba(12, 9, 6, .78); }
+#cityview .cv-tag .go .ico { width: 13px; height: 13px; }
+#cityview .cv-tag.on { opacity: 1; filter: drop-shadow(0 0 8px rgba(255, 200, 110, .55)); z-index: 2; }
+#cityview .cv-tag.on .pl { border-color: #e9c47c; background: linear-gradient(180deg, rgba(70, 46, 26, .97), rgba(36, 24, 14, .97)); }
+#cityview .cv-tag.on .go { display: flex; }
+#cityview .cv-tag .fc { display: flex; gap: 3px; align-items: center; margin-top: 1px; }
+#cityview .cv-tag .fc .face { width: 30px; height: 34px; border-radius: 3px; border: 1px solid rgba(214, 180, 112, .85);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .6); overflow: hidden; }
+#cityview .cv-tag .fc .face img, #cityview .cv-tag .fc .face canvas { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
+#cityview .cv-tag .fc .more { font-style: normal; font-size: 13px; font-weight: 700; color: #f3e3bf; text-shadow: 0 1px 3px #000; }
+
+#cityview .cv-head { position: absolute; left: 12px; top: 12px; z-index: 5; display: flex; align-items: center; gap: 12px;
+  padding: 10px 12px 10px 12px; cursor: default; animation: rise .25s ease both; }
+#cityview .cv-head .t { min-width: 0; }
+#cityview .cv-head .nm { font-family: var(--serif); font-weight: 700; font-size: 28px; line-height: 1.1; color: var(--tx); }
+#cityview .cv-head .nm small { font-family: var(--serif); font-size: 16px; font-weight: 600; color: var(--gold, #d2a85e); margin-left: 7px; letter-spacing: .12em; }
+#cityview .cv-head .mi { display: flex; gap: 12px; margin-top: 4px; font-size: 16px; font-weight: 600; color: var(--tx-2); }
+#cityview .cv-head .mi span { display: inline-flex; align-items: center; gap: 4px; }
+#cityview .cv-head .mi .ico { width: 16px; height: 16px; opacity: .8; }
+#cityview .cv-head .gs { font-size: 15px; color: var(--tx-3); margin-top: 2px; }
+#cityview .cv-head .gs b { color: var(--jade); }
+#cityview .cv-close { align-self: stretch; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-width: 62px; padding: 0 8px; margin-left: 4px; border-radius: 3px; border-left: 1px solid var(--line);
+  color: var(--tx-2); font-size: 14px; font-weight: 600; cursor: pointer; }
+#cityview .cv-close .ico { width: 20px; height: 20px; }
+#cityview .cv-close:hover { color: var(--tx); background: rgba(255, 255, 255, .06); }
+/* 도시 카드의 «성 안» 단추 */
+#citypane .inside { align-self: flex-start; display: flex; align-items: center; gap: 5px; height: 36px; padding: 0 12px;
+  border-radius: 3px; border: 1px solid rgba(201, 164, 98, .55); color: #f0dcae; font-size: 16px; font-weight: 700;
+  background: linear-gradient(180deg, rgba(64, 44, 24, .9), rgba(34, 24, 14, .9)); cursor: pointer; white-space: nowrap; }
+#citypane .inside .ico { width: 18px; height: 18px; }
+#citypane .inside:hover { border-color: #e9c47c; color: #fff0c8; }
+html.phone #cityview .cv-head { left: 8px; top: 8px; padding: 6px 8px; gap: 8px; }
+html.phone #cityview .cv-head .crest { transform: scale(.78); margin: -6px; }
+html.phone #cityview .cv-head .nm { font-size: 22px; }
+html.phone #cityview .cv-head .mi { font-size: 14px; gap: 8px; margin-top: 2px; }
+html.phone #cityview .cv-head .gs { display: none; }
+html.phone #cityview .cv-close { min-width: 54px; font-size: 13px; }

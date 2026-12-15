@@ -1,0 +1,32 @@
+[
+ {
+  "id": "TK_CITY4_RIVER",
+  "prompt": "Repaint image 1 as a finished painting: keep its exact camera angle, framing and perspective, and every wall, gate tower, building, compound, street, field, tree, river and moat in exactly the same place and size. Seen from high above at exactly the same downward angle as image 1: the land fills the whole picture right up to the top edge, and no sky is visible. Match the look of images 2 and 3 exactly (ignore the people in the foreground of image 2): a pristine, polished, semi-realistic digital painting for a premium historical strategy game — clean smooth brushwork with rich painterly detail, crisp sharp edges, clear natural colours with deep shadows and bright highlights, soft warm morning sunlight from the upper left with cool blue-grey shadows, a gentle atmospheric haze toward the top of the picture. Paint a bird's-eye view of a walled Han dynasty river port city in the lush Yangtze valley on a late spring morning, a lively town packed with houses and people. Across the bottom quarter of the picture flows a broad, calm blue-green river. Along it runs the city's river wall: a massive stone-faced embankment with crenellated parapets, and in front of it a long stone quay. At the bottom centre a great water gate: a red-lacquered two-storey gate tower with a wide stone stairway down to the water. On the quay in the bottom left, a shipyard: a half-built wooden warship on a timber slipway sloping into the river, stacked logs, carpenters and a forge with thin smoke. Next to the water gate, a ferry landing with a roofed pavilion on a wooden pier, saddled horses and a ferry boat. On the river in the bottom right, tall multi-deck tower ships with red railings and sailing junks with brown sails moored at long wooden piers, and small fishing boats. Inside the walls: at the top centre the governor's yamen, a walled courtyard with a grand double-eaved hall of red pillars on a stone terrace, side halls and camphor trees. Top left, the barracks: a drill ground with blocks of drilling soldiers, tall coloured banners, weapon racks and barrack halls. In the top right corner, a compact granary yard with a few round thatched granaries and storehouses. In the middle, a drum tower on a stone base over the crossroads. Right of centre, a lively market: rows of shops under colourful red, blue and yellow cloth awnings, stalls piled with fish, silk bolts and pottery, and dense crowds of townspeople. Left of centre, near the water gate, a two-storey tavern with a red cloth banner on a tall pole. All the rest of the city is dense neighbourhoods of southern houses with whitewashed walls and dark grey tiled roofs, small courtyards, bamboo and willows, cut by narrow canals with arched stone bridges and boats. Along the top, beyond the far wall, bright green flooded rice paddies in neat squares and bamboo groves. Clean image without any lettering.",
+  "refs": [
+   "art/city/clay/RIVER.png",
+   "assets/art/prologue/p194.webp",
+   "assets/art/prologue/p207.webp"
+  ],
+  "w": 2560,
+  "h": 1440,
+  "seeds": [
+   2
+  ],
+  "out": "art/factory/candidates/city"
+ },
+ {
+  "id": "TK_CITY4_MOUNT",
+  "prompt": "Repaint image 1 as a finished painting: keep its exact camera angle, framing and perspective, and every wall, gate tower, building, compound, street, field, tree, river and moat in exactly the same place and size. Seen from high above at exactly the same downward angle as image 1: the land fills the whole picture right up to the top edge, and no sky is visible. Match the look of images 2 and 3 exactly (ignore the people in the foreground of image 2): a pristine, polished, semi-realistic digital painting for a premium historical strategy game — clean smooth brushwork with rich painterly detail, crisp sharp edges, clear natural colours with deep shadows and bright highlights, soft warm morning sunlight from the upper left with cool blue-grey shadows, a gentle atmospheric haze toward the top of the picture. Paint a bird's-eye view of a walled Han dynasty mountain town in the green mountains of Shu on a late spring morning, built in terraces up a steep hillside that faces the viewer, a lively town packed with houses and people. Terraced levels are held up by tall dry-stone retaining walls and linked by steep stone stairways. The city wall of grey fieldstone has crenellated parapets and square watchtowers. At the bottom centre, the main gate: a red-lacquered two-storey gate tower in the stone wall, reached by a stone stairway and a road from the valley. Highest of all, at the top centre, the governor's yamen: a grand double-eaved hall of red pillars on a tall stone platform with a long stairway, old pines and cypresses. Top left, the barracks: a stone-paved drill ground with blocks of drilling soldiers, tall coloured banners and barrack halls. Top right, the granary: round granaries with thatched roofs and stone storehouses on a terrace. In the middle, a drum tower on a stone base above the main stairway. The two middle terraces are a lively town: on the right a long market street with colourful red, blue and yellow cloth awnings, stalls of tea, salt and herbs, pack mules and dense crowds; everywhere else rows of houses with dark grey tiled roofs and earthen walls stacked up the slope, small yards with bamboo. On the lowest terrace, left of the gate, a workshop yard with a forge, charcoal kilns with thin smoke and stacked timber; right of the gate, a two-storey tavern with a red cloth banner on a tall pole. Outside the wall at the bottom left, a post station with horses and a mule caravan beside the road. On the right, a mountain stream tumbles down a rocky gully beside the wall in small waterfalls with stone weirs and bridges. At the bottom right, beside the stream, green terraced rice fields in curving steps with farmers. Steep green forested mountain slopes with drifting mist fill the very top of the picture, right up to the top edge. Clean image without any lettering.",
+  "refs": [
+   "art/city/clay/MOUNT.png",
+   "assets/art/prologue/p194.webp",
+   "assets/art/prologue/p207.webp"
+  ],
+  "w": 2560,
+  "h": 1440,
+  "seeds": [
+   2
+  ],
+  "out": "art/factory/candidates/city"
+ }
+]
