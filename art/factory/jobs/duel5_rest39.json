@@ -1,0 +1,1874 @@
+[
+ {
+  "id": "TK_DUEL5_MACHAO_1_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a young handsome clean-shaven face with a fierce snarl, ornate helmet with two very long pheasant tail feathers, white scarf, silver scale armour, wielding a long plain spear with a narrow leaf-shaped point, close-up of his face and shoulders, glaring fiercely toward the right, gripping the spear. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/MACHAO_1.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_MACHAO_1_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a young handsome clean-shaven face with a fierce snarl, ornate helmet with two very long pheasant tail feathers, white scarf, silver scale armour, wielding a long plain spear with a narrow leaf-shaped point, close-up of his face and shoulders, glaring fiercely toward the right, gripping the spear. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/MACHAO_1.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_MACHAO_2_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a young handsome clean-shaven face with a fierce snarl, ornate helmet with two very long pheasant tail feathers, white scarf, silver scale armour, wielding a long plain spear with a narrow leaf-shaped point, on horseback, thrusting the spear forward to the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/MACHAO_2.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_MACHAO_2_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a young handsome clean-shaven face with a fierce snarl, ornate helmet with two very long pheasant tail feathers, white scarf, silver scale armour, wielding a long plain spear with a narrow leaf-shaped point, on horseback, thrusting the spear forward to the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/MACHAO_2.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_WENYANG_1_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a very young beardless face shouting, helmet with two long pheasant tail feathers, light scarf, wielding a stiff straight iron rod-mace with knuckled segments, close-up of his face and shoulders, glaring fiercely toward the right, gripping the iron rod-mace, ready to strike. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/WENYANG_1.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_WENYANG_1_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a very young beardless face shouting, helmet with two long pheasant tail feathers, light scarf, wielding a stiff straight iron rod-mace with knuckled segments, close-up of his face and shoulders, glaring fiercely toward the right, gripping the iron rod-mace, ready to strike. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/WENYANG_1.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_WENYANG_2_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a very young beardless face shouting, helmet with two long pheasant tail feathers, light scarf, wielding a stiff straight iron rod-mace with knuckled segments, on horseback, swinging the iron rod-mace in a great cut toward the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/WENYANG_2.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_WENYANG_2_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a very young beardless face shouting, helmet with two long pheasant tail feathers, light scarf, wielding a stiff straight iron rod-mace with knuckled segments, on horseback, swinging the iron rod-mace in a great cut toward the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/WENYANG_2.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_DIANWEI_1_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a huge broad-shouldered man, bareheaded with wild black hair, a thick black beard, roaring, wielding two short heavy iron halberds, one in each fist, close-up of his face and shoulders, glaring fiercely toward the right, gripping both iron halberds. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/DIANWEI_1.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_DIANWEI_1_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a huge broad-shouldered man, bareheaded with wild black hair, a thick black beard, roaring, wielding two short heavy iron halberds, one in each fist, close-up of his face and shoulders, glaring fiercely toward the right, gripping both iron halberds. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/DIANWEI_1.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_DIANWEI_2_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a huge broad-shouldered man, bareheaded with wild black hair, a thick black beard, roaring, wielding two short heavy iron halberds, one in each fist, swinging both iron halberds forward to the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/DIANWEI_2.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_DIANWEI_2_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a huge broad-shouldered man, bareheaded with wild black hair, a thick black beard, roaring, wielding two short heavy iron halberds, one in each fist, swinging both iron halberds forward to the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/DIANWEI_2.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_PANGDE_1_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a grim resolute face with a thick black beard, plain iron helmet, light scarf, wielding a heavy single-edged broadsword with a wide slightly curved blade, close-up of his face and shoulders, glaring fiercely toward the right, gripping the broadsword. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/PANGDE_1.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_PANGDE_1_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a grim resolute face with a thick black beard, plain iron helmet, light scarf, wielding a heavy single-edged broadsword with a wide slightly curved blade, close-up of his face and shoulders, glaring fiercely toward the right, gripping the broadsword. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/PANGDE_1.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_PANGDE_2_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a grim resolute face with a thick black beard, plain iron helmet, light scarf, wielding a heavy single-edged broadsword with a wide slightly curved blade, on horseback, slashing the broadsword in a fierce cut toward the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/PANGDE_2.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_PANGDE_2_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a grim resolute face with a thick black beard, plain iron helmet, light scarf, wielding a heavy single-edged broadsword with a wide slightly curved blade, on horseback, slashing the broadsword in a fierce cut toward the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/PANGDE_2.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_SUNCE_1_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a young handsome clean-shaven face with a bold smile, ornate helmet with a long pheasant feather, flowing cape, wielding a long plain spear with a narrow leaf-shaped point, close-up of his face and shoulders, glaring fiercely toward the right, gripping the spear. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/SUNCE_1.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_SUNCE_1_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a young handsome clean-shaven face with a bold smile, ornate helmet with a long pheasant feather, flowing cape, wielding a long plain spear with a narrow leaf-shaped point, close-up of his face and shoulders, glaring fiercely toward the right, gripping the spear. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/SUNCE_1.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_SUNCE_2_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a young handsome clean-shaven face with a bold smile, ornate helmet with a long pheasant feather, flowing cape, wielding a long plain spear with a narrow leaf-shaped point, on horseback, thrusting the spear forward to the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/SUNCE_2.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_SUNCE_2_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a young handsome clean-shaven face with a bold smile, ornate helmet with a long pheasant feather, flowing cape, wielding a long plain spear with a narrow leaf-shaped point, on horseback, thrusting the spear forward to the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/SUNCE_2.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_GANNING_1_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a thick black beard, a cloth headband wrapped around his head, an earring, shouting, small bells on his belt, wielding a heavy single-edged broadsword with a wide slightly curved blade, close-up of his face and shoulders, glaring fiercely toward the right, gripping the broadsword. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/GANNING_1.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_GANNING_1_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a thick black beard, a cloth headband wrapped around his head, an earring, shouting, small bells on his belt, wielding a heavy single-edged broadsword with a wide slightly curved blade, close-up of his face and shoulders, glaring fiercely toward the right, gripping the broadsword. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/GANNING_1.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_GANNING_2_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a thick black beard, a cloth headband wrapped around his head, an earring, shouting, small bells on his belt, wielding a heavy single-edged broadsword with a wide slightly curved blade, slashing the broadsword in a fierce cut toward the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/GANNING_2.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_GANNING_2_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a thick black beard, a cloth headband wrapped around his head, an earring, shouting, small bells on his belt, wielding a heavy single-edged broadsword with a wide slightly curved blade, slashing the broadsword in a fierce cut toward the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/GANNING_2.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_WENCHOU_1_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a massive brawny man with a thick black beard, iron helmet, wielding a long plain spear with a narrow leaf-shaped point, close-up of his face and shoulders, glaring fiercely toward the right, gripping the spear. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/WENCHOU_1.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_WENCHOU_1_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a massive brawny man with a thick black beard, iron helmet, wielding a long plain spear with a narrow leaf-shaped point, close-up of his face and shoulders, glaring fiercely toward the right, gripping the spear. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/WENCHOU_1.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_WENCHOU_2_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a massive brawny man with a thick black beard, iron helmet, wielding a long plain spear with a narrow leaf-shaped point, on horseback, thrusting the spear forward to the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/WENCHOU_2.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_WENCHOU_2_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a massive brawny man with a thick black beard, iron helmet, wielding a long plain spear with a narrow leaf-shaped point, on horseback, thrusting the spear forward to the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/WENCHOU_2.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_WEIYAN_1_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a proud fierce face with a black beard, iron helmet with a spike, cloak, wielding a heavy single-edged broadsword with a wide slightly curved blade, close-up of his face and shoulders, glaring fiercely toward the right, gripping the broadsword. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/WEIYAN_1.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_WEIYAN_1_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a proud fierce face with a black beard, iron helmet with a spike, cloak, wielding a heavy single-edged broadsword with a wide slightly curved blade, close-up of his face and shoulders, glaring fiercely toward the right, gripping the broadsword. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/WEIYAN_1.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_WEIYAN_2_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a proud fierce face with a black beard, iron helmet with a spike, cloak, wielding a heavy single-edged broadsword with a wide slightly curved blade, slashing the broadsword in a fierce cut toward the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/WEIYAN_2.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_WEIYAN_2_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a proud fierce face with a black beard, iron helmet with a spike, cloak, wielding a heavy single-edged broadsword with a wide slightly curved blade, slashing the broadsword in a fierce cut toward the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/WEIYAN_2.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_ZHANGBAO_1_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a young fierce face roaring, a short black beard, iron helmet, wielding a long spear whose head is a long wavy snake-shaped blade, close-up of his face and shoulders, glaring fiercely toward the right, gripping the serpent spear. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/ZHANGBAO_1.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_ZHANGBAO_1_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a young fierce face roaring, a short black beard, iron helmet, wielding a long spear whose head is a long wavy snake-shaped blade, close-up of his face and shoulders, glaring fiercely toward the right, gripping the serpent spear. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/ZHANGBAO_1.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_ZHANGBAO_2_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a young fierce face roaring, a short black beard, iron helmet, wielding a long spear whose head is a long wavy snake-shaped blade, thrusting the serpent spear forward to the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/ZHANGBAO_2.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_ZHANGBAO_2_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a young fierce face roaring, a short black beard, iron helmet, wielding a long spear whose head is a long wavy snake-shaped blade, thrusting the serpent spear forward to the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/ZHANGBAO_2.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_YANLIANG_1_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a towering man with a thick black beard, iron helmet, wielding a guandao: a long heavy wooden pole with one big curved single-edged crescent blade at the top end, like a huge cleaver, close-up of his face and shoulders, glaring fiercely toward the right, gripping the guandao, ready to strike. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/YANLIANG_1.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_YANLIANG_1_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a towering man with a thick black beard, iron helmet, wielding a guandao: a long heavy wooden pole with one big curved single-edged crescent blade at the top end, like a huge cleaver, close-up of his face and shoulders, glaring fiercely toward the right, gripping the guandao, ready to strike. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/YANLIANG_1.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_YANLIANG_2_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a towering man with a thick black beard, iron helmet, wielding a guandao: a long heavy wooden pole with one big curved single-edged crescent blade at the top end, like a huge cleaver, on horseback, swinging the guandao in a great cut toward the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/YANLIANG_2.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_YANLIANG_2_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a towering man with a thick black beard, iron helmet, wielding a guandao: a long heavy wooden pole with one big curved single-edged crescent blade at the top end, like a huge cleaver, on horseback, swinging the guandao in a great cut toward the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/YANLIANG_2.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_MENGHUO_1_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a tribal king with a tall feather headdress, a thick beard, roaring, an animal-fur cloak, wielding a huge curved chopping blade, close-up of his face and shoulders, glaring fiercely toward the right, gripping the curved blade, ready to strike. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/MENGHUO_1.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_MENGHUO_1_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a tribal king with a tall feather headdress, a thick beard, roaring, an animal-fur cloak, wielding a huge curved chopping blade, close-up of his face and shoulders, glaring fiercely toward the right, gripping the curved blade, ready to strike. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/MENGHUO_1.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_MENGHUO_2_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a tribal king with a tall feather headdress, a thick beard, roaring, an animal-fur cloak, wielding a huge curved chopping blade, swinging the curved blade in a great cut toward the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/MENGHUO_2.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_MENGHUO_2_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a tribal king with a tall feather headdress, a thick beard, roaring, an animal-fur cloak, wielding a huge curved chopping blade, swinging the curved blade in a great cut toward the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/MENGHUO_2.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_XIAHOUYUAN_1_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a lean swift man with a short beard, iron helmet with a dark plume, wielding a large recurve bow with an arrow nocked, close-up of his face and shoulders, glaring fiercely toward the right, drawing the bow, aiming to the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/XIAHOUYUAN_1.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_XIAHOUYUAN_1_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a lean swift man with a short beard, iron helmet with a dark plume, wielding a large recurve bow with an arrow nocked, close-up of his face and shoulders, glaring fiercely toward the right, drawing the bow, aiming to the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/XIAHOUYUAN_1.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_XIAHOUYUAN_2_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a lean swift man with a short beard, iron helmet with a dark plume, wielding a large recurve bow with an arrow nocked, on horseback, drawing the bow to full draw, arrow pointing right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/XIAHOUYUAN_2.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_XIAHOUYUAN_2_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a lean swift man with a short beard, iron helmet with a dark plume, wielding a large recurve bow with an arrow nocked, on horseback, drawing the bow to full draw, arrow pointing right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/XIAHOUYUAN_2.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_JIANGWEI_1_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a young refined face with a thin moustache and calm piercing eyes, iron helmet, wielding a long plain spear with a narrow leaf-shaped point, close-up of his face and shoulders, glaring fiercely toward the right, gripping the spear. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/JIANGWEI_1.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_JIANGWEI_1_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a young refined face with a thin moustache and calm piercing eyes, iron helmet, wielding a long plain spear with a narrow leaf-shaped point, close-up of his face and shoulders, glaring fiercely toward the right, gripping the spear. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/JIANGWEI_1.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_JIANGWEI_2_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a young refined face with a thin moustache and calm piercing eyes, iron helmet, wielding a long plain spear with a narrow leaf-shaped point, thrusting the spear forward to the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/JIANGWEI_2.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_JIANGWEI_2_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a young refined face with a thin moustache and calm piercing eyes, iron helmet, wielding a long plain spear with a narrow leaf-shaped point, thrusting the spear forward to the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/JIANGWEI_2.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_XUHUANG_1_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a stern steady face with a black beard, iron helmet, wielding a huge long-handled battle-axe with a broad crescent axe head, close-up of his face and shoulders, glaring fiercely toward the right, gripping the battle-axe, ready to strike. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/XUHUANG_1.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_XUHUANG_1_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a stern steady face with a black beard, iron helmet, wielding a huge long-handled battle-axe with a broad crescent axe head, close-up of his face and shoulders, glaring fiercely toward the right, gripping the battle-axe, ready to strike. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/XUHUANG_1.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_XUHUANG_2_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a stern steady face with a black beard, iron helmet, wielding a huge long-handled battle-axe with a broad crescent axe head, swinging the battle-axe in a great cut toward the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/XUHUANG_2.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_XUHUANG_2_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a stern steady face with a black beard, iron helmet, wielding a huge long-handled battle-axe with a broad crescent axe head, swinging the battle-axe in a great cut toward the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/XUHUANG_2.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_DENGAI_1_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a weathered veteran's face with a black beard, iron helmet, a cloak, wielding a straight double-edged sword, close-up of his face and shoulders, glaring fiercely toward the right, gripping the sword. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/DENGAI_1.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_DENGAI_1_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a weathered veteran's face with a black beard, iron helmet, a cloak, wielding a straight double-edged sword, close-up of his face and shoulders, glaring fiercely toward the right, gripping the sword. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/DENGAI_1.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_DENGAI_2_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a weathered veteran's face with a black beard, iron helmet, a cloak, wielding a straight double-edged sword, slashing the sword in a fierce cut toward the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/DENGAI_2.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_DENGAI_2_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a weathered veteran's face with a black beard, iron helmet, a cloak, wielding a straight double-edged sword, slashing the sword in a fierce cut toward the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/DENGAI_2.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_GUANXING_1_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a young face with a thin moustache, helmet with a long pheasant feather, wielding a guandao: a long heavy wooden pole with one big curved single-edged crescent blade at the top end, like a huge cleaver, close-up of his face and shoulders, glaring fiercely toward the right, gripping the guandao, ready to strike. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/GUANXING_1.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_GUANXING_1_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a young face with a thin moustache, helmet with a long pheasant feather, wielding a guandao: a long heavy wooden pole with one big curved single-edged crescent blade at the top end, like a huge cleaver, close-up of his face and shoulders, glaring fiercely toward the right, gripping the guandao, ready to strike. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/GUANXING_1.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_GUANXING_2_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a young face with a thin moustache, helmet with a long pheasant feather, wielding a guandao: a long heavy wooden pole with one big curved single-edged crescent blade at the top end, like a huge cleaver, swinging the guandao in a great cut toward the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/GUANXING_2.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_GUANXING_2_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a young face with a thin moustache, helmet with a long pheasant feather, wielding a guandao: a long heavy wooden pole with one big curved single-edged crescent blade at the top end, like a huge cleaver, swinging the guandao in a great cut toward the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/GUANXING_2.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_SUNJIAN_1_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a square-jawed face with a black beard, ornate helmet with a red plume, wielding a straight double-edged sword, close-up of his face and shoulders, glaring fiercely toward the right, gripping the sword. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/SUNJIAN_1.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_SUNJIAN_1_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a square-jawed face with a black beard, ornate helmet with a red plume, wielding a straight double-edged sword, close-up of his face and shoulders, glaring fiercely toward the right, gripping the sword. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/SUNJIAN_1.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_SUNJIAN_2_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a square-jawed face with a black beard, ornate helmet with a red plume, wielding a straight double-edged sword, slashing the sword in a fierce cut toward the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/SUNJIAN_2.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_SUNJIAN_2_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a square-jawed face with a black beard, ornate helmet with a red plume, wielding a straight double-edged sword, slashing the sword in a fierce cut toward the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/SUNJIAN_2.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_ZHOUTAI_1_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a scarred grim face with a beard, a cloth wrapped around his head, wielding a heavy single-edged broadsword with a wide slightly curved blade, close-up of his face and shoulders, glaring fiercely toward the right, gripping the broadsword. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/ZHOUTAI_1.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_ZHOUTAI_1_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a scarred grim face with a beard, a cloth wrapped around his head, wielding a heavy single-edged broadsword with a wide slightly curved blade, close-up of his face and shoulders, glaring fiercely toward the right, gripping the broadsword. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/ZHOUTAI_1.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_ZHOUTAI_2_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a scarred grim face with a beard, a cloth wrapped around his head, wielding a heavy single-edged broadsword with a wide slightly curved blade, slashing the broadsword in a fierce cut toward the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/ZHOUTAI_2.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_ZHOUTAI_2_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a scarred grim face with a beard, a cloth wrapped around his head, wielding a heavy single-edged broadsword with a wide slightly curved blade, slashing the broadsword in a fierce cut toward the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/ZHOUTAI_2.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_GAOSHUN_1_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a stern silent face with a black beard, iron helmet, wielding a sword in one hand and a round shield on the other arm, close-up of his face and shoulders, glaring fiercely toward the right, behind the round shield, the blade ready. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/GAOSHUN_1.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_GAOSHUN_1_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a stern silent face with a black beard, iron helmet, wielding a sword in one hand and a round shield on the other arm, close-up of his face and shoulders, glaring fiercely toward the right, behind the round shield, the blade ready. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/GAOSHUN_1.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_GAOSHUN_2_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a stern silent face with a black beard, iron helmet, wielding a sword in one hand and a round shield on the other arm, striking out to the right with the blade past the shield. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/GAOSHUN_2.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_GAOSHUN_2_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a stern silent face with a black beard, iron helmet, wielding a sword in one hand and a round shield on the other arm, striking out to the right with the blade past the shield. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/GAOSHUN_2.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_HUAXIONG_1_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a giant with a bushy black beard, roaring, iron helmet with a red tassel, wielding a huge heavy broadsword as long as a man, close-up of his face and shoulders, glaring fiercely toward the right, gripping the huge broadsword, ready to strike. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/HUAXIONG_1.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_HUAXIONG_1_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a giant with a bushy black beard, roaring, iron helmet with a red tassel, wielding a huge heavy broadsword as long as a man, close-up of his face and shoulders, glaring fiercely toward the right, gripping the huge broadsword, ready to strike. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/HUAXIONG_1.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_HUAXIONG_2_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a giant with a bushy black beard, roaring, iron helmet with a red tassel, wielding a huge heavy broadsword as long as a man, swinging the huge broadsword in a great cut toward the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/HUAXIONG_2.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_HUAXIONG_2_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a giant with a bushy black beard, roaring, iron helmet with a red tassel, wielding a huge heavy broadsword as long as a man, swinging the huge broadsword in a great cut toward the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/HUAXIONG_2.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_MATENG_1_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, an older warlord with a long grey beard, ornate helmet, wielding a long plain spear with a narrow leaf-shaped point, close-up of his face and shoulders, glaring fiercely toward the right, gripping the spear. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/MATENG_1.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_MATENG_1_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, an older warlord with a long grey beard, ornate helmet, wielding a long plain spear with a narrow leaf-shaped point, close-up of his face and shoulders, glaring fiercely toward the right, gripping the spear. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/MATENG_1.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_MATENG_2_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, an older warlord with a long grey beard, ornate helmet, wielding a long plain spear with a narrow leaf-shaped point, on horseback, thrusting the spear forward to the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/MATENG_2.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_MATENG_2_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, an older warlord with a long grey beard, ornate helmet, wielding a long plain spear with a narrow leaf-shaped point, on horseback, thrusting the spear forward to the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/MATENG_2.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_ZHANGHE_1_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a cool elegant face with a thin moustache and goatee, helmet with a plume, wielding a long plain spear with a narrow leaf-shaped point, close-up of his face and shoulders, glaring fiercely toward the right, gripping the spear. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/ZHANGHE_1.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_ZHANGHE_1_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a cool elegant face with a thin moustache and goatee, helmet with a plume, wielding a long plain spear with a narrow leaf-shaped point, close-up of his face and shoulders, glaring fiercely toward the right, gripping the spear. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/ZHANGHE_1.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_ZHANGHE_2_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a cool elegant face with a thin moustache and goatee, helmet with a plume, wielding a long plain spear with a narrow leaf-shaped point, on horseback, thrusting the spear forward to the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/ZHANGHE_2.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_ZHANGHE_2_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a cool elegant face with a thin moustache and goatee, helmet with a plume, wielding a long plain spear with a narrow leaf-shaped point, on horseback, thrusting the spear forward to the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/ZHANGHE_2.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_LINGTONG_1_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a young face with a moustache, iron helmet, wielding a straight double-edged sword, close-up of his face and shoulders, glaring fiercely toward the right, gripping the sword. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/LINGTONG_1.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_LINGTONG_1_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a young face with a moustache, iron helmet, wielding a straight double-edged sword, close-up of his face and shoulders, glaring fiercely toward the right, gripping the sword. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/LINGTONG_1.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_LINGTONG_2_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a young face with a moustache, iron helmet, wielding a straight double-edged sword, slashing the sword in a fierce cut toward the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/LINGTONG_2.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_LINGTONG_2_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a young face with a moustache, iron helmet, wielding a straight double-edged sword, slashing the sword in a fierce cut toward the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/LINGTONG_2.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_YUEJIN_1_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a short fierce man with a moustache, shouting, iron helmet, wielding a sword in one hand and a round shield on the other arm, close-up of his face and shoulders, glaring fiercely toward the right, behind the round shield, the blade ready. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/YUEJIN_1.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_YUEJIN_1_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a short fierce man with a moustache, shouting, iron helmet, wielding a sword in one hand and a round shield on the other arm, close-up of his face and shoulders, glaring fiercely toward the right, behind the round shield, the blade ready. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/YUEJIN_1.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_YUEJIN_2_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a short fierce man with a moustache, shouting, iron helmet, wielding a sword in one hand and a round shield on the other arm, striking out to the right with the blade past the shield. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/YUEJIN_2.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_YUEJIN_2_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a short fierce man with a moustache, shouting, iron helmet, wielding a sword in one hand and a round shield on the other arm, striking out to the right with the blade past the shield. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/YUEJIN_2.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_WANGPING_1_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a plain steady face with a black beard, a cloth wrapped around his head, wielding a long plain spear with a narrow leaf-shaped point, close-up of his face and shoulders, glaring fiercely toward the right, gripping the spear. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/WANGPING_1.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_WANGPING_1_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a plain steady face with a black beard, a cloth wrapped around his head, wielding a long plain spear with a narrow leaf-shaped point, close-up of his face and shoulders, glaring fiercely toward the right, gripping the spear. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/WANGPING_1.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_WANGPING_2_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a plain steady face with a black beard, a cloth wrapped around his head, wielding a long plain spear with a narrow leaf-shaped point, thrusting the spear forward to the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/JIANGWEI_2.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_WANGPING_2_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a plain steady face with a black beard, a cloth wrapped around his head, wielding a long plain spear with a narrow leaf-shaped point, thrusting the spear forward to the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/JIANGWEI_2.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_HUANGGAI_1_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, an old veteran with a long white beard, iron helmet with a red tassel, wielding a long straight segmented iron whip-rod, close-up of his face and shoulders, glaring fiercely toward the right, gripping the iron whip-rod, ready to strike. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/HUANGGAI_1.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_HUANGGAI_1_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, an old veteran with a long white beard, iron helmet with a red tassel, wielding a long straight segmented iron whip-rod, close-up of his face and shoulders, glaring fiercely toward the right, gripping the iron whip-rod, ready to strike. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/HUANGGAI_1.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_HUANGGAI_2_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, an old veteran with a long white beard, iron helmet with a red tassel, wielding a long straight segmented iron whip-rod, swinging the iron whip-rod in a great cut toward the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/HUANGGAI_2.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_HUANGGAI_2_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, an old veteran with a long white beard, iron helmet with a red tassel, wielding a long straight segmented iron whip-rod, swinging the iron whip-rod in a great cut toward the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/HUANGGAI_2.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_CHENGPU_1_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a dignified old general with a long white beard, iron helmet, wielding a long spear whose head is a long wavy snake-shaped blade, close-up of his face and shoulders, glaring fiercely toward the right, gripping the serpent spear. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/CHENGPU_1.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_CHENGPU_1_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a dignified old general with a long white beard, iron helmet, wielding a long spear whose head is a long wavy snake-shaped blade, close-up of his face and shoulders, glaring fiercely toward the right, gripping the serpent spear. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/CHENGPU_1.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_CHENGPU_2_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a dignified old general with a long white beard, iron helmet, wielding a long spear whose head is a long wavy snake-shaped blade, thrusting the serpent spear forward to the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/CHENGPU_2.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_CHENGPU_2_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a dignified old general with a long white beard, iron helmet, wielding a long spear whose head is a long wavy snake-shaped blade, thrusting the serpent spear forward to the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/CHENGPU_2.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_DINGFENG_1_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a grizzled veteran with a grey beard, a fur hat, wielding a sword in one hand and a round shield on the other arm, close-up of his face and shoulders, glaring fiercely toward the right, behind the round shield, the blade ready. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/DINGFENG_1.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_DINGFENG_1_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a grizzled veteran with a grey beard, a fur hat, wielding a sword in one hand and a round shield on the other arm, close-up of his face and shoulders, glaring fiercely toward the right, behind the round shield, the blade ready. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/DINGFENG_1.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_DINGFENG_2_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a grizzled veteran with a grey beard, a fur hat, wielding a sword in one hand and a round shield on the other arm, striking out to the right with the blade past the shield. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/DINGFENG_2.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_DINGFENG_2_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a grizzled veteran with a grey beard, a fur hat, wielding a sword in one hand and a round shield on the other arm, striking out to the right with the blade past the shield. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/DINGFENG_2.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_GONGSUNZAN_1_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a proud face with a short beard, iron helmet, white scarf, riding a white horse, wielding a long spear with a double-hooked trident-like head, close-up of his face and shoulders, glaring fiercely toward the right, gripping the hooked spear. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/GONGSUNZAN_1.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_GONGSUNZAN_1_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a proud face with a short beard, iron helmet, white scarf, riding a white horse, wielding a long spear with a double-hooked trident-like head, close-up of his face and shoulders, glaring fiercely toward the right, gripping the hooked spear. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/GONGSUNZAN_1.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_GONGSUNZAN_2_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a proud face with a short beard, iron helmet, white scarf, riding a white horse, wielding a long spear with a double-hooked trident-like head, on horseback, thrusting the hooked spear forward to the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/GONGSUNZAN_2.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_GONGSUNZAN_2_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a proud face with a short beard, iron helmet, white scarf, riding a white horse, wielding a long spear with a double-hooked trident-like head, on horseback, thrusting the hooked spear forward to the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/GONGSUNZAN_2.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_ZHANGREN_1_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a loyal grim face with a black beard, iron helmet, wielding a large recurve bow with an arrow nocked, close-up of his face and shoulders, glaring fiercely toward the right, drawing the bow, aiming to the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/ZHANGREN_1.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_ZHANGREN_1_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a loyal grim face with a black beard, iron helmet, wielding a large recurve bow with an arrow nocked, close-up of his face and shoulders, glaring fiercely toward the right, drawing the bow, aiming to the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/ZHANGREN_1.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_ZHANGREN_2_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a loyal grim face with a black beard, iron helmet, wielding a large recurve bow with an arrow nocked, drawing the bow to full draw, arrow pointing right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/TAISHICI_2.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_ZHANGREN_2_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a loyal grim face with a black beard, iron helmet, wielding a large recurve bow with an arrow nocked, drawing the bow to full draw, arrow pointing right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/TAISHICI_2.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_ZHANGXIU_1_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a lean dangerous face with a thin moustache, helmet with a long pheasant feather, wielding a long plain spear with a narrow leaf-shaped point, close-up of his face and shoulders, glaring fiercely toward the right, gripping the spear. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/ZHANGXIU_1.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_ZHANGXIU_1_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a lean dangerous face with a thin moustache, helmet with a long pheasant feather, wielding a long plain spear with a narrow leaf-shaped point, close-up of his face and shoulders, glaring fiercely toward the right, gripping the spear. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/ZHANGXIU_1.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_ZHANGXIU_2_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a lean dangerous face with a thin moustache, helmet with a long pheasant feather, wielding a long plain spear with a narrow leaf-shaped point, thrusting the spear forward to the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/ZHANGXIU_2.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_ZHANGXIU_2_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a lean dangerous face with a thin moustache, helmet with a long pheasant feather, wielding a long plain spear with a narrow leaf-shaped point, thrusting the spear forward to the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/ZHANGXIU_2.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_CAOREN_1_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a stern broad face with a black beard, iron helmet, wielding a heavy broadsword in one hand and a large round shield on the other arm, close-up of his face and shoulders, glaring fiercely toward the right, behind the round shield, the blade ready. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/CAOREN_1.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_CAOREN_1_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a stern broad face with a black beard, iron helmet, wielding a heavy broadsword in one hand and a large round shield on the other arm, close-up of his face and shoulders, glaring fiercely toward the right, behind the round shield, the blade ready. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/CAOREN_1.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_CAOREN_2_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a stern broad face with a black beard, iron helmet, wielding a heavy broadsword in one hand and a large round shield on the other arm, striking out to the right with the blade past the shield. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/CAOREN_2.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_CAOREN_2_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a stern broad face with a black beard, iron helmet, wielding a heavy broadsword in one hand and a large round shield on the other arm, striking out to the right with the blade past the shield. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/CAOREN_2.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_MADAI_1_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a lean western face with a beard, a cloth turban wrapped around his head, wielding a heavy single-edged broadsword with a wide slightly curved blade, close-up of his face and shoulders, glaring fiercely toward the right, gripping the broadsword. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/MADAI_1.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_MADAI_1_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a lean western face with a beard, a cloth turban wrapped around his head, wielding a heavy single-edged broadsword with a wide slightly curved blade, close-up of his face and shoulders, glaring fiercely toward the right, gripping the broadsword. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/MADAI_1.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_MADAI_2_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a lean western face with a beard, a cloth turban wrapped around his head, wielding a heavy single-edged broadsword with a wide slightly curved blade, on horseback, slashing the broadsword in a fierce cut toward the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/MADAI_2.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_MADAI_2_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a lean western face with a beard, a cloth turban wrapped around his head, wielding a heavy single-edged broadsword with a wide slightly curved blade, on horseback, slashing the broadsword in a fierce cut toward the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/MADAI_2.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_GUANPING_1_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a young earnest clean-shaven face, a cloth headscarf, wielding a heavy single-edged broadsword with a wide slightly curved blade, close-up of his face and shoulders, glaring fiercely toward the right, gripping the broadsword. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/GUANPING_1.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_GUANPING_1_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a young earnest clean-shaven face, a cloth headscarf, wielding a heavy single-edged broadsword with a wide slightly curved blade, close-up of his face and shoulders, glaring fiercely toward the right, gripping the broadsword. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/GUANPING_1.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_GUANPING_2_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a young earnest clean-shaven face, a cloth headscarf, wielding a heavy single-edged broadsword with a wide slightly curved blade, slashing the broadsword in a fierce cut toward the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/GUANPING_2.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_GUANPING_2_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a young earnest clean-shaven face, a cloth headscarf, wielding a heavy single-edged broadsword with a wide slightly curved blade, slashing the broadsword in a fierce cut toward the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/GUANPING_2.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_HANDANG_1_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a weathered old face with a grey beard, iron helmet, wielding a heavy single-edged broadsword with a wide slightly curved blade, close-up of his face and shoulders, glaring fiercely toward the right, gripping the broadsword. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/HANDANG_1.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_HANDANG_1_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a weathered old face with a grey beard, iron helmet, wielding a heavy single-edged broadsword with a wide slightly curved blade, close-up of his face and shoulders, glaring fiercely toward the right, gripping the broadsword. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/HANDANG_1.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_HANDANG_2_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a weathered old face with a grey beard, iron helmet, wielding a heavy single-edged broadsword with a wide slightly curved blade, slashing the broadsword in a fierce cut toward the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/HANDANG_2.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_HANDANG_2_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a weathered old face with a grey beard, iron helmet, wielding a heavy single-edged broadsword with a wide slightly curved blade, slashing the broadsword in a fierce cut toward the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/HANDANG_2.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_LUMENG_1_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a sharp-eyed composed face with a black beard, iron helmet, wielding a straight double-edged sword, close-up of his face and shoulders, glaring fiercely toward the right, gripping the sword. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/LUMENG_1.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_LUMENG_1_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a sharp-eyed composed face with a black beard, iron helmet, wielding a straight double-edged sword, close-up of his face and shoulders, glaring fiercely toward the right, gripping the sword. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/LUMENG_1.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_LUMENG_2_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a sharp-eyed composed face with a black beard, iron helmet, wielding a straight double-edged sword, slashing the sword in a fierce cut toward the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/LUMENG_2.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_LUMENG_2_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a sharp-eyed composed face with a black beard, iron helmet, wielding a straight double-edged sword, slashing the sword in a fierce cut toward the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/LUMENG_2.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_DONGZHUO_1_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, an obese brutal tyrant with a beard, roaring, a tall official crown with hanging bead strings, fur-trimmed cloak, wielding a straight double-edged sword, close-up of his face and shoulders, glaring fiercely toward the right, gripping the sword. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/DONGZHUO_1.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_DONGZHUO_1_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, an obese brutal tyrant with a beard, roaring, a tall official crown with hanging bead strings, fur-trimmed cloak, wielding a straight double-edged sword, close-up of his face and shoulders, glaring fiercely toward the right, gripping the sword. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/DONGZHUO_1.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_DONGZHUO_2_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, an obese brutal tyrant with a beard, roaring, a tall official crown with hanging bead strings, fur-trimmed cloak, wielding a straight double-edged sword, slashing the sword in a fierce cut toward the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/DONGZHUO_2.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_DONGZHUO_2_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, an obese brutal tyrant with a beard, roaring, a tall official crown with hanging bead strings, fur-trimmed cloak, wielding a straight double-edged sword, slashing the sword in a fierce cut toward the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/DONGZHUO_2.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_GAOLAN_1_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a stern face with a black beard, iron helmet, wielding a long plain spear with a narrow leaf-shaped point, close-up of his face and shoulders, glaring fiercely toward the right, gripping the spear. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/GAOLAN_1.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_GAOLAN_1_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a stern face with a black beard, iron helmet, wielding a long plain spear with a narrow leaf-shaped point, close-up of his face and shoulders, glaring fiercely toward the right, gripping the spear. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/GAOLAN_1.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_GAOLAN_2_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a stern face with a black beard, iron helmet, wielding a long plain spear with a narrow leaf-shaped point, thrusting the spear forward to the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/ZHANGFEI_2.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_GAOLAN_2_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a stern face with a black beard, iron helmet, wielding a long plain spear with a narrow leaf-shaped point, thrusting the spear forward to the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/ZHANGFEI_2.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_XIAHOUBA_1_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a young grim face with a black beard, iron helmet, wielding a long plain spear with a narrow leaf-shaped point, close-up of his face and shoulders, glaring fiercely toward the right, gripping the spear. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/XIAHOUBA_1.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_XIAHOUBA_1_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a young grim face with a black beard, iron helmet, wielding a long plain spear with a narrow leaf-shaped point, close-up of his face and shoulders, glaring fiercely toward the right, gripping the spear. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/XIAHOUBA_1.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_XIAHOUBA_2_k30",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a young grim face with a black beard, iron helmet, wielding a long plain spear with a narrow leaf-shaped point, thrusting the spear forward to the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/ZHAOYUN_2.png",
+  "strength": 0.3,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_XIAHOUBA_2_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a young grim face with a black beard, iron helmet, wielding a long plain spear with a narrow leaf-shaped point, thrusting the spear forward to the right. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, a hard serious face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/ZHAOYUN_2.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ }
+]

@@ -2288,5 +2288,22 @@ const PAINT = {
     }
    }
   }
+ },
+ "duel": {
+  "GUANYU_1": "assets/art/duel/GUANYU_1.webp",
+  "GUANYU_2": "assets/art/duel/GUANYU_2.webp",
+  "GUANYU_3": "assets/art/duel/GUANYU_3.webp",
+  "LUBU_1": "assets/art/duel/LUBU_1.webp",
+  "LUBU_2": "assets/art/duel/LUBU_2.webp",
+  "LUBU_3": "assets/art/duel/LUBU_3.webp",
+  "TAISHICI_1": "assets/art/duel/TAISHICI_1.webp",
+  "TAISHICI_2": "assets/art/duel/TAISHICI_2.webp",
+  "TAISHICI_3": "assets/art/duel/TAISHICI_3.webp",
+  "ZHANGFEI_1": "assets/art/duel/ZHANGFEI_1.webp",
+  "ZHANGFEI_2": "assets/art/duel/ZHANGFEI_2.webp",
+  "ZHANGFEI_3": "assets/art/duel/ZHANGFEI_3.webp",
+  "ZHAOYUN_1": "assets/art/duel/ZHAOYUN_1.webp",
+  "ZHAOYUN_2": "assets/art/duel/ZHAOYUN_2.webp",
+  "ZHAOYUN_3": "assets/art/duel/ZHAOYUN_3.webp"
  }
 };

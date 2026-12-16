@@ -1,0 +1,210 @@
+[
+ {
+  "id": "TK_DUEL3_YUEJIN",
+  "prompt": "A wide cinematic panel for the special-move cut-in of a serious historical war game. The general from image 1 (same face; short and fierce, iron helmet and lamellar armour, a sword and a small shield) is the first to climb over the top of an enemy rampart, sword raised, shouting, scaling ladders and smoke behind him. The figure fills the right two-thirds of the panel, cropped at the waist, his face large and clearly readable. Rendered as a dark, realistic monochrome drawing in black ink, charcoal and pale grey chalk on dark brown-black toned paper: true-to-life anatomy and a lifelike, realistic face exactly like the portrait in image 1, rich fine pen hatching and crosshatching in the half-tones, solid black shadows melting into the dark paper, only the lit edges of face, armour and weapon picked out in pale chalk. Low-key, sombre, restrained and serious, like a master's preparatory drawing for a historical painting. Rough dry charcoal and ink smears trace the motion across the dark background. Monochrome, dark overall.",
+  "refs": [
+   "assets/art/portraits/악진.webp"
+  ],
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "out": "art/factory/candidates/duel3"
+ },
+ {
+  "id": "TK_DUEL3_WANGPING",
+  "prompt": "A wide cinematic panel for the special-move cut-in of a serious historical war game. The general from image 1 (same face; calm, steady and plain, iron helmet and armour, a long spear) stands firm on a mountain slope holding his ground, spear braced, shield-bearers in a tight line behind him, eyes unafraid. The figure fills the right two-thirds of the panel, cropped at the waist, his face large and clearly readable. Rendered as a dark, realistic monochrome drawing in black ink, charcoal and pale grey chalk on dark brown-black toned paper: true-to-life anatomy and a lifelike, realistic face exactly like the portrait in image 1, rich fine pen hatching and crosshatching in the half-tones, solid black shadows melting into the dark paper, only the lit edges of face, armour and weapon picked out in pale chalk. Low-key, sombre, restrained and serious, like a master's preparatory drawing for a historical painting. Rough dry charcoal and ink smears trace the motion across the dark background. Monochrome, dark overall.",
+  "refs": [
+   "assets/art/portraits/왕평.webp"
+  ],
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "out": "art/factory/candidates/duel3"
+ },
+ {
+  "id": "TK_DUEL3_HUANGGAI",
+  "prompt": "A wide cinematic panel for the special-move cut-in of a serious historical war game. The general from image 1 (same face; old veteran with a grey beard, iron helmet and armour, a heavy iron rod-mace) swings the heavy iron rod-mace down with both hands, grey beard flying, burning warships glowing on the river behind him. The figure fills the right two-thirds of the panel, cropped at the waist, his face large and clearly readable. Rendered as a dark, realistic monochrome drawing in black ink, charcoal and pale grey chalk on dark brown-black toned paper: true-to-life anatomy and a lifelike, realistic face exactly like the portrait in image 1, rich fine pen hatching and crosshatching in the half-tones, solid black shadows melting into the dark paper, only the lit edges of face, armour and weapon picked out in pale chalk. Low-key, sombre, restrained and serious, like a master's preparatory drawing for a historical painting. Rough dry charcoal and ink smears trace the motion across the dark background. Monochrome, dark overall.",
+  "refs": [
+   "assets/art/portraits/황개.webp"
+  ],
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "out": "art/factory/candidates/duel3"
+ },
+ {
+  "id": "TK_DUEL3_CHENGPU",
+  "prompt": "A wide cinematic panel for the special-move cut-in of a serious historical war game. The general from image 1 (same face; dignified old general with a grey beard, iron helmet and armour, a long spear with a wavy serpent-shaped blade) thrusts the serpent spear forward with calm, practised force, a river and war boats behind him. The figure fills the right two-thirds of the panel, cropped at the waist, his face large and clearly readable. Rendered as a dark, realistic monochrome drawing in black ink, charcoal and pale grey chalk on dark brown-black toned paper: true-to-life anatomy and a lifelike, realistic face exactly like the portrait in image 1, rich fine pen hatching and crosshatching in the half-tones, solid black shadows melting into the dark paper, only the lit edges of face, armour and weapon picked out in pale chalk. Low-key, sombre, restrained and serious, like a master's preparatory drawing for a historical painting. Rough dry charcoal and ink smears trace the motion across the dark background. Monochrome, dark overall.",
+  "refs": [
+   "assets/art/portraits/정보.webp"
+  ],
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "out": "art/factory/candidates/duel3"
+ },
+ {
+  "id": "TK_DUEL3_DINGFENG",
+  "prompt": "A wide cinematic panel for the special-move cut-in of a serious historical war game. The general from image 1 (same face; hardened veteran, armour stripped off down to a padded tunic, a short sword and a small shield) charges through falling snow with sword and shield, his breath steaming, fierce determination. The figure fills the right two-thirds of the panel, cropped at the waist, his face large and clearly readable. Rendered as a dark, realistic monochrome drawing in black ink, charcoal and pale grey chalk on dark brown-black toned paper: true-to-life anatomy and a lifelike, realistic face exactly like the portrait in image 1, rich fine pen hatching and crosshatching in the half-tones, solid black shadows melting into the dark paper, only the lit edges of face, armour and weapon picked out in pale chalk. Low-key, sombre, restrained and serious, like a master's preparatory drawing for a historical painting. Rough dry charcoal and ink smears trace the motion across the dark background. Monochrome, dark overall.",
+  "refs": [
+   "assets/art/portraits/정봉.webp"
+  ],
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "out": "art/factory/candidates/duel3"
+ },
+ {
+  "id": "TK_DUEL3_GONGSUNZAN",
+  "prompt": "A wide cinematic panel for the special-move cut-in of a serious historical war game. The general from image 1 (same face; proud northern warlord, ornate helmet and armour, a long double-hooked spear) charges on a white horse at the head of a column of white horses, spear levelled, a cold northern plain behind him. Close medium shot: the rider from the waist up together with the horse's head and neck fill the right two-thirds of the panel, his face large and clearly readable. Rendered as a dark, realistic monochrome drawing in black ink, charcoal and pale grey chalk on dark brown-black toned paper: true-to-life anatomy and a lifelike, realistic face exactly like the portrait in image 1, rich fine pen hatching and crosshatching in the half-tones, solid black shadows melting into the dark paper, only the lit edges of face, armour and weapon picked out in pale chalk. Low-key, sombre, restrained and serious, like a master's preparatory drawing for a historical painting. Rough dry charcoal and ink smears trace the motion across the dark background. Monochrome, dark overall.",
+  "refs": [
+   "assets/art/portraits/공손찬.webp"
+  ],
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "out": "art/factory/candidates/duel3"
+ },
+ {
+  "id": "TK_DUEL3_ZHANGREN",
+  "prompt": "A wide cinematic panel for the special-move cut-in of a serious historical war game. The general from image 1 (same face; loyal and grim, iron helmet and armour, a war bow) draws his bow from ambush on a narrow wooded slope, arrow aimed, cold eyes, trees and shadows around him. The figure fills the right two-thirds of the panel, cropped at the waist, his face large and clearly readable. Rendered as a dark, realistic monochrome drawing in black ink, charcoal and pale grey chalk on dark brown-black toned paper: true-to-life anatomy and a lifelike, realistic face exactly like the portrait in image 1, rich fine pen hatching and crosshatching in the half-tones, solid black shadows melting into the dark paper, only the lit edges of face, armour and weapon picked out in pale chalk. Low-key, sombre, restrained and serious, like a master's preparatory drawing for a historical painting. Rough dry charcoal and ink smears trace the motion across the dark background. Monochrome, dark overall.",
+  "refs": [
+   "assets/art/portraits/장임.webp"
+  ],
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "out": "art/factory/candidates/duel3"
+ },
+ {
+  "id": "TK_DUEL3_ZHANGXIU",
+  "prompt": "A wide cinematic panel for the special-move cut-in of a serious historical war game. The general from image 1 (same face; lean and dangerous, iron helmet and armour, a long spear) lunges with the spear out of the darkness of a night camp, torches and burning tents behind him. The figure fills the right two-thirds of the panel, cropped at the waist, his face large and clearly readable. Rendered as a dark, realistic monochrome drawing in black ink, charcoal and pale grey chalk on dark brown-black toned paper: true-to-life anatomy and a lifelike, realistic face exactly like the portrait in image 1, rich fine pen hatching and crosshatching in the half-tones, solid black shadows melting into the dark paper, only the lit edges of face, armour and weapon picked out in pale chalk. Low-key, sombre, restrained and serious, like a master's preparatory drawing for a historical painting. Rough dry charcoal and ink smears trace the motion across the dark background. Monochrome, dark overall.",
+  "refs": [
+   "assets/art/portraits/장수.webp"
+  ],
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "out": "art/factory/candidates/duel3"
+ },
+ {
+  "id": "TK_DUEL3_CAOREN",
+  "prompt": "A wide cinematic panel for the special-move cut-in of a serious historical war game. The general from image 1 (same face; stern and broad, heavy iron helmet and armour, a heavy broadsword and a large shield) stands in front of a high city wall behind his raised shield, broadsword ready to strike back, unshakeable. The figure fills the right two-thirds of the panel, cropped at the waist, his face large and clearly readable. Rendered as a dark, realistic monochrome drawing in black ink, charcoal and pale grey chalk on dark brown-black toned paper: true-to-life anatomy and a lifelike, realistic face exactly like the portrait in image 1, rich fine pen hatching and crosshatching in the half-tones, solid black shadows melting into the dark paper, only the lit edges of face, armour and weapon picked out in pale chalk. Low-key, sombre, restrained and serious, like a master's preparatory drawing for a historical painting. Rough dry charcoal and ink smears trace the motion across the dark background. Monochrome, dark overall.",
+  "refs": [
+   "assets/art/portraits/조인.webp"
+  ],
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "out": "art/factory/candidates/duel3"
+ },
+ {
+  "id": "TK_DUEL3_MADAI",
+  "prompt": "A wide cinematic panel for the special-move cut-in of a serious historical war game. The general from image 1 (same face; lean western general, helmet and armour, a long broadsword) rides up behind and swings the broadsword in a sudden decisive cut, eyes hard. Close medium shot: the rider from the waist up together with the horse's head and neck fill the right two-thirds of the panel, his face large and clearly readable. Rendered as a dark, realistic monochrome drawing in black ink, charcoal and pale grey chalk on dark brown-black toned paper: true-to-life anatomy and a lifelike, realistic face exactly like the portrait in image 1, rich fine pen hatching and crosshatching in the half-tones, solid black shadows melting into the dark paper, only the lit edges of face, armour and weapon picked out in pale chalk. Low-key, sombre, restrained and serious, like a master's preparatory drawing for a historical painting. Rough dry charcoal and ink smears trace the motion across the dark background. Monochrome, dark overall.",
+  "refs": [
+   "assets/art/portraits/마대.webp"
+  ],
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "out": "art/factory/candidates/duel3"
+ },
+ {
+  "id": "TK_DUEL3_GUANPING",
+  "prompt": "A wide cinematic panel for the special-move cut-in of a serious historical war game. The general from image 1 (same face; young, earnest, green headscarf and armour, a broad sword) slashes with the sword in a strong two-handed cut, eyes fierce and loyal. The figure fills the right two-thirds of the panel, cropped at the waist, his face large and clearly readable. Rendered as a dark, realistic monochrome drawing in black ink, charcoal and pale grey chalk on dark brown-black toned paper: true-to-life anatomy and a lifelike, realistic face exactly like the portrait in image 1, rich fine pen hatching and crosshatching in the half-tones, solid black shadows melting into the dark paper, only the lit edges of face, armour and weapon picked out in pale chalk. Low-key, sombre, restrained and serious, like a master's preparatory drawing for a historical painting. Rough dry charcoal and ink smears trace the motion across the dark background. Monochrome, dark overall.",
+  "refs": [
+   "assets/art/portraits/관평.webp"
+  ],
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "out": "art/factory/candidates/duel3"
+ },
+ {
+  "id": "TK_DUEL3_HANDANG",
+  "prompt": "A wide cinematic panel for the special-move cut-in of a serious historical war game. The general from image 1 (same face; weathered old general, iron helmet and armour, a broad sword) leads the charge off a riverbank, sword raised, warriors behind him, river mist. The figure fills the right two-thirds of the panel, cropped at the waist, his face large and clearly readable. Rendered as a dark, realistic monochrome drawing in black ink, charcoal and pale grey chalk on dark brown-black toned paper: true-to-life anatomy and a lifelike, realistic face exactly like the portrait in image 1, rich fine pen hatching and crosshatching in the half-tones, solid black shadows melting into the dark paper, only the lit edges of face, armour and weapon picked out in pale chalk. Low-key, sombre, restrained and serious, like a master's preparatory drawing for a historical painting. Rough dry charcoal and ink smears trace the motion across the dark background. Monochrome, dark overall.",
+  "refs": [
+   "assets/art/portraits/한당.webp"
+  ],
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "out": "art/factory/candidates/duel3"
+ },
+ {
+  "id": "TK_DUEL3_LUMENG",
+  "prompt": "A wide cinematic panel for the special-move cut-in of a serious historical war game. The general from image 1 (same face; sharp-eyed and composed, a merchant's plain white robe thrown over his armour, a sword) throws off the white robe as he leaps from a river boat onto the shore at night, drawing his sword, soldiers spilling from the boats behind him. The figure fills the right two-thirds of the panel, cropped at the waist, his face large and clearly readable. Rendered as a dark, realistic monochrome drawing in black ink, charcoal and pale grey chalk on dark brown-black toned paper: true-to-life anatomy and a lifelike, realistic face exactly like the portrait in image 1, rich fine pen hatching and crosshatching in the half-tones, solid black shadows melting into the dark paper, only the lit edges of face, armour and weapon picked out in pale chalk. Low-key, sombre, restrained and serious, like a master's preparatory drawing for a historical painting. Rough dry charcoal and ink smears trace the motion across the dark background. Monochrome, dark overall.",
+  "refs": [
+   "assets/art/portraits/여몽.webp"
+  ],
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "out": "art/factory/candidates/duel3"
+ },
+ {
+  "id": "TK_DUEL3_DONGZHUO",
+  "prompt": "A wide cinematic panel for the special-move cut-in of a serious historical war game. The general from image 1 (same face; obese and brutal tyrant, heavy ornate armour and a fur-trimmed cloak, a heavy sword) glares down with contempt and points the sword at the viewer, an imperial palace burning behind him. The figure fills the right two-thirds of the panel, cropped at the waist, his face large and clearly readable. Rendered as a dark, realistic monochrome drawing in black ink, charcoal and pale grey chalk on dark brown-black toned paper: true-to-life anatomy and a lifelike, realistic face exactly like the portrait in image 1, rich fine pen hatching and crosshatching in the half-tones, solid black shadows melting into the dark paper, only the lit edges of face, armour and weapon picked out in pale chalk. Low-key, sombre, restrained and serious, like a master's preparatory drawing for a historical painting. Rough dry charcoal and ink smears trace the motion across the dark background. Monochrome, dark overall.",
+  "refs": [
+   "assets/art/portraits/동탁.webp"
+  ],
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "out": "art/factory/candidates/duel3"
+ },
+ {
+  "id": "TK_DUEL3_GAOLAN",
+  "prompt": "A wide cinematic panel for the special-move cut-in of a serious historical war game. The general from image 1 (same face; stern Hebei general, iron helmet and armour, a long spear) drives the spear forward in a rapid double thrust, the spearhead blurring, Hebei soldiers behind him. The figure fills the right two-thirds of the panel, cropped at the waist, his face large and clearly readable. Rendered as a dark, realistic monochrome drawing in black ink, charcoal and pale grey chalk on dark brown-black toned paper: true-to-life anatomy and a lifelike, realistic face exactly like the portrait in image 1, rich fine pen hatching and crosshatching in the half-tones, solid black shadows melting into the dark paper, only the lit edges of face, armour and weapon picked out in pale chalk. Low-key, sombre, restrained and serious, like a master's preparatory drawing for a historical painting. Rough dry charcoal and ink smears trace the motion across the dark background. Monochrome, dark overall.",
+  "refs": [
+   "assets/art/portraits/고람.webp"
+  ],
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "out": "art/factory/candidates/duel3"
+ },
+ {
+  "id": "TK_DUEL3_XIAHOUBA",
+  "prompt": "A wide cinematic panel for the special-move cut-in of a serious historical war game. The general from image 1 (same face; young and grim, iron helmet and armour, a long spear) charges with the spear in a fierce lunge, grief and fury in his eyes, mountain mist behind him. The figure fills the right two-thirds of the panel, cropped at the waist, his face large and clearly readable. Rendered as a dark, realistic monochrome drawing in black ink, charcoal and pale grey chalk on dark brown-black toned paper: true-to-life anatomy and a lifelike, realistic face exactly like the portrait in image 1, rich fine pen hatching and crosshatching in the half-tones, solid black shadows melting into the dark paper, only the lit edges of face, armour and weapon picked out in pale chalk. Low-key, sombre, restrained and serious, like a master's preparatory drawing for a historical painting. Rough dry charcoal and ink smears trace the motion across the dark background. Monochrome, dark overall.",
+  "refs": [
+   "assets/art/portraits/하후패.webp"
+  ],
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "out": "art/factory/candidates/duel3"
+ }
+]

@@ -1,0 +1,15 @@
+[
+ {
+  "id": "TK_DUEL3_PANGDE",
+  "prompt": "A wide cinematic panel for the special-move cut-in of a serious historical war game. The general from image 1 (same face; grim and resolute, iron helmet and armour, a long broadsword, a plain wooden coffin) rides out to battle with a long plain wooden coffin lying flat on a small two-wheeled cart behind him as a vow to fight to the death, raising his broadsword, utterly fearless. Close medium shot: the rider from the waist up together with the horse's head and neck fill the right two-thirds of the panel, his face large and clearly readable. The coffin is a dark shape behind him. Rendered as a dark, realistic monochrome drawing in black ink, charcoal and pale grey chalk on dark brown-black toned paper: true-to-life anatomy and a lifelike, realistic face exactly like the portrait in image 1, rich fine pen hatching and crosshatching in the half-tones, solid black shadows melting into the dark paper, only the lit edges of face, armour and weapon picked out in pale chalk. Low-key, sombre, restrained and serious, like a master's preparatory drawing for a historical painting. Rough dry charcoal and ink smears trace the motion across the dark background. Monochrome, dark overall.",
+  "refs": [
+   "assets/art/portraits/방덕.webp"
+  ],
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   3
+  ],
+  "out": "art/factory/candidates/duel3"
+ }
+]

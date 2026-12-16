@@ -1,0 +1,72 @@
+[
+ {
+  "id": "TK_DUEL4_GUANYU_2",
+  "prompt": "A wide horizontal panel, one frame of a short hand-drawn special-attack animation in a serious historical war game. The same man, same helmet, same armour, same weapon and exactly the same pen-sketch drawing style and paper as in image 2 — the next frame of the same animation: the glaive whips down in one huge diagonal sweep across the whole panel, his body twisting into the blow, beard and headscarf tails flying. (long flowing black beard, green headscarf, lamellar armour, a long glaive with a broad curved crescent blade) Drawn as a fast, loose black ink pen sketch, like an animator's key drawing for a single frame of a fight: confident scratchy contour lines, quick cross-hatching in the shadows, bold dry-brush speed lines sweeping across the paper around the figure to show violent motion. Black ink only on plain warm grey-brown toned paper. The face is drawn realistically and is clearly the same man as in the portrait in image 1. The background is bare toned paper filled only with sweeping ink speed lines. Monochrome.",
+  "refs": [
+   "assets/art/portraits/관우.webp",
+   "art/factory/candidates/duel4/TK_DUEL4_GUANYU_1__s1.png"
+  ],
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "out": "art/factory/candidates/duel4"
+ },
+ {
+  "id": "TK_DUEL4_ZHANGFEI_2",
+  "prompt": "A wide horizontal panel, one frame of a short hand-drawn special-attack animation in a serious historical war game. The same man, same helmet, same armour, same weapon and exactly the same pen-sketch drawing style and paper as in image 2 — the next frame of the same animation: he drives the serpent spear straight at the viewer, the wavy spearhead huge in the foreground, his roaring face just behind it. (bristling black beard, iron helmet, heavy armour, a long spear with a wavy serpent-shaped blade) Drawn as a fast, loose black ink pen sketch, like an animator's key drawing for a single frame of a fight: confident scratchy contour lines, quick cross-hatching in the shadows, bold dry-brush speed lines sweeping across the paper around the figure to show violent motion. Black ink only on plain warm grey-brown toned paper. The face is drawn realistically and is clearly the same man as in the portrait in image 1. The background is bare toned paper filled only with sweeping ink speed lines. Monochrome.",
+  "refs": [
+   "assets/art/portraits/장비.webp",
+   "art/factory/candidates/duel4/TK_DUEL4_ZHANGFEI_1__s1.png"
+  ],
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "out": "art/factory/candidates/duel4"
+ },
+ {
+  "id": "TK_DUEL4_ZHAOYUN_2",
+  "prompt": "A wide horizontal panel, one frame of a short hand-drawn special-attack animation in a serious historical war game. The same man, same helmet, same armour, same weapon and exactly the same pen-sketch drawing style and paper as in image 2 — the next frame of the same animation: he lunges and thrusts the spear in a long diagonal across the panel, white plume and scarf streaming behind. (helmet with a white plume, scale armour with a white scarf, a long spear) Drawn as a fast, loose black ink pen sketch, like an animator's key drawing for a single frame of a fight: confident scratchy contour lines, quick cross-hatching in the shadows, bold dry-brush speed lines sweeping across the paper around the figure to show violent motion. Black ink only on plain warm grey-brown toned paper. The face is drawn realistically and is clearly the same man as in the portrait in image 1. The background is bare toned paper filled only with sweeping ink speed lines. Monochrome.",
+  "refs": [
+   "assets/art/portraits/조운.webp",
+   "art/factory/candidates/duel4/TK_DUEL4_ZHAOYUN_1__s1.png"
+  ],
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "out": "art/factory/candidates/duel4"
+ },
+ {
+  "id": "TK_DUEL4_LUBU_2",
+  "prompt": "A wide horizontal panel, one frame of a short hand-drawn special-attack animation in a serious historical war game. The same man, same helmet, same armour, same weapon and exactly the same pen-sketch drawing style and paper as in image 2 — the next frame of the same animation: he brings the halberd down in a crushing diagonal cleave, the feathers whipping, the crescent blade flashing. (helmet with two very long pheasant tail feathers, ornate lamellar armour, a long halberd whose head is a straight spear point with one crescent-moon blade fixed to its side) Drawn as a fast, loose black ink pen sketch, like an animator's key drawing for a single frame of a fight: confident scratchy contour lines, quick cross-hatching in the shadows, bold dry-brush speed lines sweeping across the paper around the figure to show violent motion. Black ink only on plain warm grey-brown toned paper. The face is drawn realistically and is clearly the same man as in the portrait in image 1. The background is bare toned paper filled only with sweeping ink speed lines. Monochrome.",
+  "refs": [
+   "assets/art/portraits/여포.webp",
+   "art/factory/candidates/duel4/TK_DUEL4_LUBU_1__s1.png"
+  ],
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "out": "art/factory/candidates/duel4"
+ },
+ {
+  "id": "TK_DUEL4_TAISHICI_2",
+  "prompt": "A wide horizontal panel, one frame of a short hand-drawn special-attack animation in a serious historical war game. The same man, same helmet, same armour, same weapon and exactly the same pen-sketch drawing style and paper as in image 2 — the next frame of the same animation: close on his face and the bow at the instant of release, the arrow just leaving the string, the bowstring blurred. (iron helmet, scale armour, a heavy war bow) Drawn as a fast, loose black ink pen sketch, like an animator's key drawing for a single frame of a fight: confident scratchy contour lines, quick cross-hatching in the shadows, bold dry-brush speed lines sweeping across the paper around the figure to show violent motion. Black ink only on plain warm grey-brown toned paper. The face is drawn realistically and is clearly the same man as in the portrait in image 1. The background is bare toned paper filled only with sweeping ink speed lines. Monochrome.",
+  "refs": [
+   "assets/art/portraits/태사자.webp",
+   "art/factory/candidates/duel4/TK_DUEL4_TAISHICI_1__s1.png"
+  ],
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "out": "art/factory/candidates/duel4"
+ }
+]

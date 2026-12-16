@@ -1,0 +1,56 @@
+[
+ {
+  "id": "TK_DUEL2A_GUANYU",
+  "prompt": "A wide cinematic panel for the special-move cut-in of a serious historical war game. The general from image 1 and image 2 (same face, long black beard, green headscarf, green robe over lamellar armour, same long crescent-bladed glaive) swings the glaive in one enormous horizontal sweep, body twisted with the full force of the blow, beard and robe whipped by the motion, eyes narrowed. The figure fills the right two-thirds of the panel, cropped at the knees, seen from slightly below. Rendered as a dark, realistic monochrome drawing in black ink, charcoal and pale grey chalk on dark brown-black toned paper: true-to-life anatomy and a lifelike, realistic face exactly like the portrait in image 1, rich fine pen hatching and crosshatching in the half-tones, solid black shadows melting into the dark paper, only the lit edges of face, armour and blade picked out in pale chalk. Low-key, sombre, restrained and serious, like a master's preparatory drawing for a historical painting. Rough dry charcoal and ink smears trace the motion across the dark background. Monochrome, dark overall.",
+  "refs": [
+   "assets/art/portraits/관우.webp",
+   "assets/art/cast/GUANYU.webp"
+  ],
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "out": "art/factory/candidates/duel2"
+ },
+ {
+  "id": "TK_DUEL2A_TAISHICI",
+  "prompt": "A wide cinematic panel for the special-move cut-in of a serious historical war game. The general from image 1 (same face, same iron helmet, same scale armour) draws a heavy war bow to full draw, the arrow aimed straight at the viewer, string at his cheek, a second arrow held ready in his draw hand, utterly still and focused. The figure fills the right two-thirds of the panel, cropped at the waist. Rendered as a dark, realistic monochrome drawing in black ink, charcoal and pale grey chalk on dark brown-black toned paper: true-to-life anatomy and a lifelike, realistic face exactly like the portrait in image 1, rich fine pen hatching and crosshatching in the half-tones, solid black shadows melting into the dark paper, only the lit edges of face, armour and blade picked out in pale chalk. Low-key, sombre, restrained and serious, like a master's preparatory drawing for a historical painting. Rough dry charcoal and ink smears trace the motion across the dark background. Monochrome, dark overall.",
+  "refs": [
+   "assets/art/portraits/태사자.webp"
+  ],
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "out": "art/factory/candidates/duel2"
+ },
+ {
+  "id": "TK_DUEL2B_GUANYU",
+  "prompt": "A wide cinematic panel for the special-move cut-in of a serious historical war game. The general from image 1 and image 2 (same face, long black beard, green headscarf, green robe over lamellar armour, same long crescent-bladed glaive) swings the glaive in one enormous horizontal sweep, body twisted with the full force of the blow, beard and robe whipped by the motion, eyes narrowed. The figure fills the right two-thirds of the panel, cropped at the knees, seen from slightly below. Rendered as a dark, realistic monochrome oil painting in black, burnt umber and muted grey (grisaille): true-to-life anatomy and a lifelike, realistic face exactly like the portrait in image 1, low-key chiaroscuro lighting from one side, deep near-black background, sombre and restrained mood, visible confident brushwork, the motion traced by long dragged dry-brush strokes of dark paint across the background. Monochrome, dark overall, like a classical history painting.",
+  "refs": [
+   "assets/art/portraits/관우.webp",
+   "assets/art/cast/GUANYU.webp"
+  ],
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "out": "art/factory/candidates/duel2"
+ },
+ {
+  "id": "TK_DUEL2B_TAISHICI",
+  "prompt": "A wide cinematic panel for the special-move cut-in of a serious historical war game. The general from image 1 (same face, same iron helmet, same scale armour) draws a heavy war bow to full draw, the arrow aimed straight at the viewer, string at his cheek, a second arrow held ready in his draw hand, utterly still and focused. The figure fills the right two-thirds of the panel, cropped at the waist. Rendered as a dark, realistic monochrome oil painting in black, burnt umber and muted grey (grisaille): true-to-life anatomy and a lifelike, realistic face exactly like the portrait in image 1, low-key chiaroscuro lighting from one side, deep near-black background, sombre and restrained mood, visible confident brushwork, the motion traced by long dragged dry-brush strokes of dark paint across the background. Monochrome, dark overall, like a classical history painting.",
+  "refs": [
+   "assets/art/portraits/태사자.webp"
+  ],
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "out": "art/factory/candidates/duel2"
+ }
+]

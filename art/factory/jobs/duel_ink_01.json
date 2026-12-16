@@ -1,0 +1,16 @@
+[
+  {
+    "id": "TK_DUEL_INK_GUANYU",
+    "prompt": "A dramatic black ink pen-and-brush illustration, a wide cinematic panel for the special-move cut-in of a historical war game. The warrior in image 1 (same face, long black beard, green headscarf, green robe over armour, same crescent-bladed glaive) swings the long crescent glaive in one enormous horizontal sweep from left to right, body twisted with the full force of the blow, robe and beard whipped by the motion, eyes narrowed and fierce. Drawn entirely in black ink on smooth warm cream paper: bold confident brush-pen contour lines, fine dip-pen hatching and dense crosshatching for the shadows, rough fast dry-brush speed strokes sweeping across the whole background along the arc of the blade, splattered ink droplets. Strong contrast of solid black and bare paper, monochrome ink only. The figure fills the right two-thirds of the panel, seen from slightly below, cropped at the knees.",
+    "refs": ["assets/art/cast/GUANYU.webp"],
+    "w": 1920, "h": 800, "seeds": [1, 2],
+    "out": "art/factory/candidates/duel"
+  },
+  {
+    "id": "TK_DUEL_INK_ZHANGFEI",
+    "prompt": "A dramatic black ink pen-and-brush illustration, a wide cinematic panel for the special-move cut-in of a historical war game. The warrior in image 1 (same face, wild bristling beard, same headwear and armour, same long serpent-bladed spear) roars with his mouth wide open and thrusts the serpent spear straight toward the viewer, the wavy spearhead huge in the foreground, his whole body lunging forward, eyes blazing. Drawn entirely in black ink on smooth warm cream paper: bold confident brush-pen contour lines, fine dip-pen hatching and dense crosshatching for the shadows, rough fast dry-brush strokes radiating outward from the spearhead across the whole background like a shockwave of the roar, splattered ink droplets. Strong contrast of solid black and bare paper, monochrome ink only. The figure fills the right two-thirds of the panel, cropped at the waist.",
+    "refs": ["assets/art/cast/ZHANGFEI.webp"],
+    "w": 1920, "h": 800, "seeds": [1, 2],
+    "out": "art/factory/candidates/duel"
+  }
+]

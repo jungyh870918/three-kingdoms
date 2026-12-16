@@ -43,3 +43,6 @@ art/chatgpt-archive/*
 
 # 스토어 스크린샷 — app/scripts/store_shots.py 로 다시 찍는다 (78MB)
 app/store/screenshots/
+
+# 파이썬 캐시
+__pycache__/

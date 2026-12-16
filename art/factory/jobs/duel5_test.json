@@ -1,0 +1,120 @@
+[
+ {
+  "id": "TK_DUEL5T_GUANYU_1_txt",
+  "prompt": "ancient Chinese general of the Three Kingdoms period, a very long flowing black beard down to his chest, narrow fierce phoenix eyes, thick slanted brows, cloth hood wrapped over his head, lamellar armour, raising a long crescent-bladed guandao glaive above his head with both hands, seen from the thighs up. Japanese gekiga manga panel, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large solid black shadow masses, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense narrow eyes, one stroke for the nose, strong jaw, half of the face in solid flat black shadow, the lit side of the face left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1,
+   2
+  ],
+  "out": "art/factory/candidates/duel5/test"
+ },
+ {
+  "id": "TK_DUEL5T_GUANYU_1_gray25",
+  "prompt": "ancient Chinese general of the Three Kingdoms period, a very long flowing black beard down to his chest, narrow fierce phoenix eyes, thick slanted brows, cloth hood wrapped over his head, lamellar armour, raising a long crescent-bladed guandao glaive above his head with both hands, seen from the thighs up. Japanese gekiga manga panel, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large solid black shadow masses, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense narrow eyes, one stroke for the nose, strong jaw, half of the face in solid flat black shadow, the lit side of the face left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/GUANYU_1_gray.png",
+  "strength": 0.25,
+  "out": "art/factory/candidates/duel5/test"
+ },
+ {
+  "id": "TK_DUEL5T_GUANYU_1_mass25",
+  "prompt": "ancient Chinese general of the Three Kingdoms period, a very long flowing black beard down to his chest, narrow fierce phoenix eyes, thick slanted brows, cloth hood wrapped over his head, lamellar armour, raising a long crescent-bladed guandao glaive above his head with both hands, seen from the thighs up. Japanese gekiga manga panel, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large solid black shadow masses, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense narrow eyes, one stroke for the nose, strong jaw, half of the face in solid flat black shadow, the lit side of the face left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/GUANYU_1.png",
+  "strength": 0.25,
+  "out": "art/factory/candidates/duel5/test"
+ },
+ {
+  "id": "TK_DUEL5T_GUANYU_1_gray38",
+  "prompt": "ancient Chinese general of the Three Kingdoms period, a very long flowing black beard down to his chest, narrow fierce phoenix eyes, thick slanted brows, cloth hood wrapped over his head, lamellar armour, raising a long crescent-bladed guandao glaive above his head with both hands, seen from the thighs up. Japanese gekiga manga panel, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large solid black shadow masses, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense narrow eyes, one stroke for the nose, strong jaw, half of the face in solid flat black shadow, the lit side of the face left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/GUANYU_1_gray.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5/test"
+ },
+ {
+  "id": "TK_DUEL5T_GUANYU_1_mass38",
+  "prompt": "ancient Chinese general of the Three Kingdoms period, a very long flowing black beard down to his chest, narrow fierce phoenix eyes, thick slanted brows, cloth hood wrapped over his head, lamellar armour, raising a long crescent-bladed guandao glaive above his head with both hands, seen from the thighs up. Japanese gekiga manga panel, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large solid black shadow masses, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense narrow eyes, one stroke for the nose, strong jaw, half of the face in solid flat black shadow, the lit side of the face left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/GUANYU_1.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5/test"
+ },
+ {
+  "id": "TK_DUEL5T_ZHANGFEI_2_txt",
+  "prompt": "ancient Chinese general of the Three Kingdoms period, huge round glaring eyes, bristling spiky tiger-whisker beard, roaring with the mouth wide open, round iron helmet, heavy armour, thrusting a long spear with a wavy serpent-shaped blade straight forward to the right, seen from the waist up. Japanese gekiga manga panel, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large solid black shadow masses, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense narrow eyes, one stroke for the nose, strong jaw, half of the face in solid flat black shadow, the lit side of the face left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1,
+   2
+  ],
+  "out": "art/factory/candidates/duel5/test"
+ },
+ {
+  "id": "TK_DUEL5T_ZHANGFEI_2_gray25",
+  "prompt": "ancient Chinese general of the Three Kingdoms period, huge round glaring eyes, bristling spiky tiger-whisker beard, roaring with the mouth wide open, round iron helmet, heavy armour, thrusting a long spear with a wavy serpent-shaped blade straight forward to the right, seen from the waist up. Japanese gekiga manga panel, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large solid black shadow masses, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense narrow eyes, one stroke for the nose, strong jaw, half of the face in solid flat black shadow, the lit side of the face left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/ZHANGFEI_2_gray.png",
+  "strength": 0.25,
+  "out": "art/factory/candidates/duel5/test"
+ },
+ {
+  "id": "TK_DUEL5T_ZHANGFEI_2_mass25",
+  "prompt": "ancient Chinese general of the Three Kingdoms period, huge round glaring eyes, bristling spiky tiger-whisker beard, roaring with the mouth wide open, round iron helmet, heavy armour, thrusting a long spear with a wavy serpent-shaped blade straight forward to the right, seen from the waist up. Japanese gekiga manga panel, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large solid black shadow masses, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense narrow eyes, one stroke for the nose, strong jaw, half of the face in solid flat black shadow, the lit side of the face left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/ZHANGFEI_2.png",
+  "strength": 0.25,
+  "out": "art/factory/candidates/duel5/test"
+ },
+ {
+  "id": "TK_DUEL5T_ZHANGFEI_2_gray38",
+  "prompt": "ancient Chinese general of the Three Kingdoms period, huge round glaring eyes, bristling spiky tiger-whisker beard, roaring with the mouth wide open, round iron helmet, heavy armour, thrusting a long spear with a wavy serpent-shaped blade straight forward to the right, seen from the waist up. Japanese gekiga manga panel, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large solid black shadow masses, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense narrow eyes, one stroke for the nose, strong jaw, half of the face in solid flat black shadow, the lit side of the face left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/ZHANGFEI_2_gray.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5/test"
+ },
+ {
+  "id": "TK_DUEL5T_ZHANGFEI_2_mass38",
+  "prompt": "ancient Chinese general of the Three Kingdoms period, huge round glaring eyes, bristling spiky tiger-whisker beard, roaring with the mouth wide open, round iron helmet, heavy armour, thrusting a long spear with a wavy serpent-shaped blade straight forward to the right, seen from the waist up. Japanese gekiga manga panel, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large solid black shadow masses, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense narrow eyes, one stroke for the nose, strong jaw, half of the face in solid flat black shadow, the lit side of the face left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/init/ZHANGFEI_2.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5/test"
+ }
+]

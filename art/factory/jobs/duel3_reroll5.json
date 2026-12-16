@@ -1,0 +1,15 @@
+[
+ {
+  "id": "TK_DUEL3_HUANGGAI",
+  "prompt": "A wide cinematic panel for the special-move cut-in of a serious historical war game. The general from image 1 (same face; old veteran with a grey beard, iron helmet and armour, a long straight iron rod held low in his right hand) strides forward shouting a battle cry with his mouth open, his left arm thrust forward, the iron rod swinging low at his side, his weathered face fully visible and turned toward the viewer, flat-bottomed Chinese river junks with ribbed batten sails burning on the river behind him. The figure fills the right two-thirds of the panel, cropped at the waist, seen from the front, his face large and clearly readable. Rendered as a dark, realistic monochrome drawing in black ink, charcoal and pale grey chalk on dark brown-black toned paper: true-to-life anatomy and a lifelike, realistic face exactly like the portrait in image 1, rich fine pen hatching and crosshatching in the half-tones, solid black shadows melting into the dark paper, only the lit edges of face, armour and weapon picked out in pale chalk. Low-key, sombre, restrained and serious, like a master's preparatory drawing for a historical painting. Rough dry charcoal and ink smears trace the motion across the dark background. Monochrome, dark overall.",
+  "refs": [
+   "assets/art/portraits/황개.webp"
+  ],
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   4
+  ],
+  "out": "art/factory/candidates/duel3"
+ }
+]

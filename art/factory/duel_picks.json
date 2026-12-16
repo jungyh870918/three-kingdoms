@@ -1,0 +1,7 @@
+{
+ "GUANYU":   { "f1": "s1", "f2": "s2", "flip2": true,  "smear": 24 },
+ "ZHANGFEI": { "f1": "s1", "f2": "s2", "flip2": false, "smear": 0 },
+ "ZHAOYUN":  { "f1": "s1", "f2": "s2", "flip2": true,  "smear": 14 },
+ "LUBU":     { "f1": "s1", "f2": "s2", "flip2": true,  "smear": 24 },
+ "TAISHICI": { "f1": "s1", "f2": "s2", "flip2": true,  "smear": 0 }
+}

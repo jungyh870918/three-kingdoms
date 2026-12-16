@@ -1688,6 +1688,56 @@ html.phone #duelbar .tell { font-size: 20px; margin: 6px 0 4px; }
 html.phone #duelbar .ds { height: 84px; }
 html.phone #duelbar .ds b { font-size: 26px; }
 html.phone #duelbar .ds small { font-size: 15px; }
+/* 기세 — 이름난 장수만(js/duel_moves.js). 차면 금빛으로 숨 쉬고, 쓰고 나면 꺼진다 */
+#duelbar .fx .ki { grid-column: 1 / -1; grid-row: 3; display: flex; align-items: center; gap: 8px; margin: 1px 0 0; }
+#duelbar .fx.R .ki { flex-direction: row-reverse; }
+#duelbar .fx .ki span { flex: none; font-family: var(--serif); font-size: 12px; font-weight: 700; color: var(--tx-3); letter-spacing: .2em; }
+#duelbar .fx .ki i { position: relative; flex: 1; height: 5px; background: rgba(0, 0, 0, .55); border: 1px solid rgba(217, 181, 108, .28); border-radius: 1px; overflow: hidden; }
+#duelbar .fx .ki u { position: absolute; top: 0; bottom: 0; width: 0; background: linear-gradient(90deg, #6d5530, #c9a24f); transition: width .5s ease; }
+#duelbar .fx.R .ki u { right: 0; background: linear-gradient(270deg, #6d5530, #c9a24f); }
+#duelbar .fx .ki.full span { color: var(--gold-hi); }
+#duelbar .fx .ki.full i { border-color: rgba(240, 205, 130, .8); animation: kiglow 1.4s ease-in-out infinite; }
+#duelbar .fx .ki.full u { background: linear-gradient(90deg, #c9a24f, #f6dc9c); }
+#duelbar .fx .ki.spent { opacity: .35; }
+@keyframes kiglow { 50% { box-shadow: 0 0 9px rgba(240, 200, 120, .65); } }
+#duelbar.has-sp { width: 960px; }
+#duelbar.has-sp .ds.run { flex: .62; }
+#duelbar .ds b, #duelbar .ds small { white-space: nowrap; }
+#duelbar .ds small { max-width: 100%; overflow: hidden; text-overflow: ellipsis; padding: 0 6px; }
+#duelbar .ds.sp { flex: 1.15; }
+#duelbar .ds.sp b { letter-spacing: .08em; }
+#duelbar .ds.sp small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; padding: 0 6px; }
+#duelbar .ds.sp:disabled { opacity: .38; cursor: default; filter: saturate(.3); }
+#duelbar.ask .ds.sp:not(:disabled) { border-color: rgba(240, 205, 130, .85); animation: kiglow 1.4s ease-in-out infinite; }
+#duelbar.hush { opacity: 0 !important; transition: opacity .2s; }
+html.phone #duelbar.has-sp { width: calc(var(--sw) - 24px); }
+html.phone #duelbar.has-sp .ds small { font-size: 13px; }
+html.phone #duelbar.has-sp .ds.run b { font-size: 21px; }
+html.phone #duelbar .fx .ki span { font-size: 14px; }
+html.phone #duelbar .fx .ki i { height: 7px; }
+
+/* ── 필살기 컷인 (js/duel.js cutin) — 먹 펜화 키 프레임 셋이 낮은 프레임으로 순식간에 지나간다 ──
+ *  띠 하나, 글자 없음. 장이 바뀔 때마다 뚝뚝 끊어지며(steps) 조금씩 밀리고, 선이 미세하게 떨린다(손그림의 «끓음»).
+ *  상대(R) 쪽은 띠를 뒤집어 왼쪽으로 친다 */
+.duelcut { position: absolute; inset: 0; z-index: 96; pointer-events: auto; cursor: pointer; background: rgba(6, 5, 3, .5); opacity: 0; }
+.duelcut.on { opacity: 1; }
+.duelcut.off { opacity: 0; transition: opacity .16s steps(2); }
+#warscreen.cutting #warbar { opacity: 0; }
+.duelcut .band { position: absolute; left: 0; right: 0; top: 18%; height: 60%; overflow: hidden; background: #2a241c;
+  box-shadow: 0 0 0 2px rgba(10, 8, 6, .9), 0 10px 40px rgba(0, 0, 0, .7); clip-path: inset(0 100% 0 0); }
+.duelcut.R .band { scale: -1 1; }   /* 띠째 뒤집는다 — 걷혀 드는 쪽 · 밀리는 쪽도 함께 뒤집힌다 */
+.duelcut.on .band { clip-path: inset(0 0 0 0); transition: clip-path .12s steps(3); }
+.duelcut .band img { position: absolute; inset: -4%; width: 108%; height: 108%; object-fit: cover; object-position: 55% 30%; visibility: hidden; }
+.duelcut .band img.cur { visibility: visible; animation: dk-boil .16s steps(1) infinite; }
+.duelcut .band img.f1.cur { animation: dk-drift1 .56s steps(5) forwards, dk-boil .16s steps(1) infinite; }
+.duelcut .band img.f2.cur { animation: dk-drift2 .42s steps(4) forwards, dk-boil .16s steps(1) infinite; }
+.duelcut .band img.f3.cur { animation: dk-drift3 .3s steps(3) forwards; }
+.duelcut.hit .band { filter: brightness(1.45) contrast(1.1); }
+@keyframes dk-drift1 { from { translate: 2.5% 0; transform: scale(1.03); } to { translate: -1% 0; transform: scale(1); } }
+@keyframes dk-drift2 { from { translate: -2% 1%; transform: scale(1.06); } to { translate: 1.5% 0; transform: scale(1.02); } }
+@keyframes dk-drift3 { from { translate: -1% 0; } to { translate: 3.5% 0; } }
+@keyframes dk-boil { 0% { rotate: 0deg; } 50% { rotate: .12deg; } }
+html.phone .duelcut .band { top: 8%; height: 80%; }
 
 /* ── 전체 화면 단추 (js/ui.js FS) — 쓸 수 있는 기기(html.fsable)에서만 보인다 ── */
 html:not(.fsable) .fsb { display: none !important; }

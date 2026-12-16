@@ -1,0 +1,16 @@
+[
+ {
+  "id": "TK_DUEL4_GUANYU_2",
+  "prompt": "A wide horizontal panel, one frame of a short hand-drawn special-attack animation in a serious historical war game. The general from images 1 and 2 (long flowing black beard, green headscarf, lamellar armour, a long glaive with a broad curved crescent blade). Seen from the thighs up, mid-strike: the glaive whips down in one huge diagonal sweep across the whole panel, the crescent blade low at the left, his body twisted hard into the blow, beard and headscarf tails flying. Drawn as a fast, loose black ink pen sketch, like an animator's key drawing for a single frame of a fight: confident scratchy contour lines, quick cross-hatching in the shadows, bold dry-brush speed lines sweeping across the paper around the figure to show violent motion. Black ink only on plain warm grey-brown toned paper. The face is drawn realistically and is clearly the same man as in the portrait in image 1. The background is bare toned paper filled only with sweeping ink speed lines. Monochrome.",
+  "refs": [
+   "assets/art/portraits/관우.webp",
+   "assets/art/cast/GUANYU.webp"
+  ],
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   2
+  ],
+  "out": "art/factory/candidates/duel4"
+ }
+]

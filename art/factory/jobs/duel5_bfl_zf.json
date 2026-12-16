@@ -1,0 +1,16 @@
+[
+ {
+  "id": "TK_DUEL5B_ZHANGFEI_2",
+  "prompt": "A wide horizontal panel, one frame of a short hand-drawn special-attack animation in a serious historical war game. The general from images 1 and 2 (bristling black beard, iron helmet, heavy armour, a long spear with a wavy serpent-shaped blade). Upper body, mid-strike: he drives the serpent spear straight at the viewer, the wavy spearhead huge and foreshortened in the foreground, his roaring face just behind it. Drawn in a sharp, dramatic gekiga comic style: crisp hard-edged black G-pen lines, bold solid black shadow shapes, strong chiaroscuro. The face is simplified into a few sharp, decisive lines - hard angular brows, fierce glaring eyes, a single stroke for the nose, a strong jaw - with one side of the face in flat solid black shadow and the lit side left as clean smooth paper, so his features read at a glance: the bristling spiky beard, the roaring open mouth, the glare. He is clearly the same man as in the portrait in image 1, with realistic adult proportions. Black ink only on plain warm grey-brown toned paper; the background is bare paper with sharp straight ink speed lines. Monochrome.",
+  "refs": [
+   "assets/art/portraits/장비.webp",
+   "assets/art/cast/ZHANGFEI.webp"
+  ],
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "out": "art/factory/candidates/duel5"
+ }
+]

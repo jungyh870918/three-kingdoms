@@ -1,0 +1,23 @@
+[
+  {
+    "id": "TK_DUEL_INK_LUBU",
+    "prompt": "A dramatic black ink pen-and-brush illustration, a wide cinematic panel for the special-move cut-in of a historical war game. The warrior in image 1 (same handsome stern face, same helmet with two very long pheasant tail feathers, same ornate lamellar armour with lion-head pauldrons, same long halberd with a spear point and a single crescent side blade) whirls the halberd over his head in a huge full circle, the feathers streaming, his body coiled like a spring, a cold confident glare. Drawn entirely in black ink on smooth warm cream paper: bold confident brush-pen contour lines, fine dip-pen hatching and dense crosshatching for the shadows, a great ring of rough fast dry-brush strokes following the circle of the blade around him across the whole background, splattered ink droplets. Strong contrast of solid black and bare paper, monochrome ink only. The figure fills the right two-thirds of the panel, cropped at the waist.",
+    "refs": ["assets/art/cast/LUBU.webp"],
+    "w": 1920, "h": 800, "seeds": [1, 2],
+    "out": "art/factory/candidates/duel"
+  },
+  {
+    "id": "TK_DUEL_INK_ZHAOYUN",
+    "prompt": "A dramatic black ink pen-and-brush illustration, a wide cinematic panel for the special-move cut-in of a historical war game. The young general in image 1 (same calm handsome face, same helmet with a white plume, same scale armour with a white scarf and cape, same long spear) gallops on a white warhorse straight through a wall of enemy spears, leaning forward and thrusting his spear ahead, a small infant wrapped in cloth held safe against his chest inside his armour, cape and plume flying, enemy spear shafts breaking around him. Drawn entirely in black ink on smooth warm cream paper: bold confident brush-pen contour lines, fine dip-pen hatching and dense crosshatching for the shadows, rough fast dry-brush speed strokes streaming horizontally behind the horse across the whole background, splattered ink droplets. Strong contrast of solid black and bare paper, monochrome ink only. Horse and rider fill the right two-thirds of the panel, charging toward the left.",
+    "refs": ["assets/art/cast/ZHAOYUN.webp"],
+    "w": 1920, "h": 800, "seeds": [1, 2],
+    "out": "art/factory/candidates/duel"
+  },
+  {
+    "id": "TK_DUEL_INK_MACHAO",
+    "prompt": "A dramatic black ink pen-and-brush illustration, a wide cinematic panel for the special-move cut-in of a historical war game. The general in image 1 (same fierce handsome face, same helmet with a white plume, same silver scale armour with the lion-face belt buckle, same long spear) rides a powerful rearing western warhorse and drives the spear down in a furious charge, the horse's mane and his plume torn by a storm of wind and desert dust, a lion-like snarl on his face. Drawn entirely in black ink on smooth warm cream paper: bold confident brush-pen contour lines, fine dip-pen hatching and dense crosshatching for the shadows, a swirling gale of rough dry-brush strokes and flying grit across the whole background, splattered ink droplets. Strong contrast of solid black and bare paper, monochrome ink only. Horse and rider fill the right two-thirds of the panel, seen from slightly below.",
+    "refs": ["assets/art/cast/MACHAO.webp"],
+    "w": 1920, "h": 800, "seeds": [1, 2],
+    "out": "art/factory/candidates/duel"
+  }
+]

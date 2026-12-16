@@ -1,0 +1,41 @@
+[
+ {
+  "id": "TK_DUEL5_GUANYU_1_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, an extremely long flowing black beard reaching down past his chest to his belly, narrow fierce phoenix eyes, thick slanted brows, a cloth hood wrapped over his head, lamellar armour, wielding a guandao: a long heavy wooden pole with one big curved single-edged crescent blade at the top end, like a huge cleaver, raising the guandao horizontally above his head with both hands, blade pointing right, seen from the thighs up. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, mature hard weathered face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   2,
+   3
+  ],
+  "init": "art/factory/candidates/duel5/init/GUANYU_1.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_GUANYU_2_k38",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, an extremely long flowing black beard reaching down past his chest to his belly, narrow fierce phoenix eyes, thick slanted brows, a cloth hood wrapped over his head, lamellar armour, wielding a guandao: a long heavy wooden pole with one big curved single-edged crescent blade at the top end, like a huge cleaver, lunging forward to the right in a wide stance, sweeping the guandao down so the crescent blade cuts along the ground at the right, cloak flying behind, full figure. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, mature hard weathered face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   2,
+   3
+  ],
+  "init": "art/factory/candidates/duel5/init/GUANYU_2.png",
+  "strength": 0.38,
+  "out": "art/factory/candidates/duel5"
+ },
+ {
+  "id": "TK_DUEL5_LUBU_1_k34",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a handsome cold arrogant face, two very long pheasant tail feathers rising from his helmet and curving back, ornate armour, wielding a fangtian ji halberd: a long pole with a straight spear point and a crescent moon-shaped blade fixed on one side, raising the fangtian ji halberd horizontally above his head with both hands, its spear point and crescent side blade at the right end, seen from the waist up. Serious gritty dramatic gekiga comic panel in the style of 1970s seinen comics, realistic adult anatomy and proportions, mature hard weathered face, sharp hard-edged black ink drawn with a G-pen, high-contrast chiaroscuro, large flat areas of solid black shadow, bold clean contour lines, the face drawn with very few sharp lines: hard angular brows, intense eyes, a single stroke for the nose, strong jaw, one side of the face in solid black shadow and the lit side left as smooth bare paper, sharp straight ink speed lines across a plain warm grey paper background, black ink only, monochrome",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   2,
+   3
+  ],
+  "init": "art/factory/candidates/duel5/init/LUBU_1.png",
+  "strength": 0.34,
+  "out": "art/factory/candidates/duel5"
+ }
+]

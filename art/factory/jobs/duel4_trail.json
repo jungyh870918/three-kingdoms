@@ -1,0 +1,35 @@
+[
+ {
+  "id": "TK_DUEL4_TRAIL_SWEEP",
+  "prompt": "A wide horizontal panel, one frame of a short hand-drawn special-attack animation in a serious historical war game. The whole panel is one enormous curved sweep of black ink speed lines — the trail of a great blade slash arcing across the paper, a glint of steel at its leading edge. Drawn as a fast, loose black ink pen sketch, like an animator's key drawing for a single frame of a fight: confident scratchy contour lines, quick cross-hatching in the shadows, bold dry-brush speed lines sweeping across the paper around the figure to show violent motion. Black ink only on plain warm grey-brown toned paper. The background is bare toned paper filled only with sweeping ink speed lines. Monochrome.",
+  "refs": [],
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "out": "art/factory/candidates/duel4"
+ },
+ {
+  "id": "TK_DUEL4_TRAIL_THRUST",
+  "prompt": "A wide horizontal panel, one frame of a short hand-drawn special-attack animation in a serious historical war game. Dense straight black ink speed lines rush across the panel and converge to a point — the trail of a spear thrust, a spearhead at the front of it. Drawn as a fast, loose black ink pen sketch, like an animator's key drawing for a single frame of a fight: confident scratchy contour lines, quick cross-hatching in the shadows, bold dry-brush speed lines sweeping across the paper around the figure to show violent motion. Black ink only on plain warm grey-brown toned paper. The background is bare toned paper filled only with sweeping ink speed lines. Monochrome.",
+  "refs": [],
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "out": "art/factory/candidates/duel4"
+ },
+ {
+  "id": "TK_DUEL4_TRAIL_ARROW",
+  "prompt": "A wide horizontal panel, one frame of a short hand-drawn special-attack animation in a serious historical war game. A single arrow streaks across the panel trailing long dense straight ink speed lines. Drawn as a fast, loose black ink pen sketch, like an animator's key drawing for a single frame of a fight: confident scratchy contour lines, quick cross-hatching in the shadows, bold dry-brush speed lines sweeping across the paper around the figure to show violent motion. Black ink only on plain warm grey-brown toned paper. The background is bare toned paper filled only with sweeping ink speed lines. Monochrome.",
+  "refs": [],
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "out": "art/factory/candidates/duel4"
+ }
+]
