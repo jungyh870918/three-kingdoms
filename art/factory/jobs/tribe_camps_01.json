@@ -1,0 +1,72 @@
+[
+ {
+  "id": "TK_MAP_TRIBE_WUHUAN_101",
+  "style": "mapsprite",
+  "prompt": "a small nomad steppe encampment of four round white-grey felt yurts around a trampled clearing, a rough wooden horse corral fence and a tall standard pole with dark horse-tail tassels, seen as a whole from outside, compact and readable at a small size",
+  "w": 768,
+  "h": 768,
+  "seeds": [
+   61,
+   62,
+   63
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/map/sprites"
+ },
+ {
+  "id": "TK_MAP_TRIBE_QIANG_101",
+  "style": "mapsprite",
+  "prompt": "a small highland tribal stronghold of flat-roofed stone and rammed-earth houses climbing a rocky spur, crowned by a tall square stone watchtower, a low dry-stone wall around it, seen as a whole from outside, compact and readable at a small size",
+  "w": 768,
+  "h": 768,
+  "seeds": [
+   61,
+   62,
+   63
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/map/sprites"
+ },
+ {
+  "id": "TK_MAP_TRIBE_SHANYUE_101",
+  "style": "mapsprite",
+  "prompt": "a small hill-tribe stronghold on a forested hillside of south-east China, thatched timber houses raised on short stilts behind a sharpened bamboo palisade with a log gate and a lookout platform, seen as a whole from outside, compact and readable at a small size",
+  "w": 768,
+  "h": 768,
+  "seeds": [
+   61,
+   62,
+   63
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/map/sprites"
+ },
+ {
+  "id": "TK_MAP_TRIBE_WULING_101",
+  "style": "mapsprite",
+  "prompt": "a small riverside tribal village in a gorge of limestone karst rocks, dark wooden stilt houses with steep thatched roofs leaning over a narrow stream, a wooden plank bridge, seen as a whole from outside, compact and readable at a small size",
+  "w": 768,
+  "h": 768,
+  "seeds": [
+   61,
+   62,
+   63
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/map/sprites"
+ },
+ {
+  "id": "TK_MAP_TRIBE_NANMAN_101",
+  "style": "mapsprite",
+  "prompt": "a small jungle tribal stronghold, tall thatched longhouses on high wooden stilts behind a palisade of sharpened logs, banana plants and palms around it, a carved wooden totem pole at the gate, seen as a whole from outside, compact and readable at a small size",
+  "w": 768,
+  "h": 768,
+  "seeds": [
+   61,
+   62,
+   63
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/map/sprites"
+ }
+]

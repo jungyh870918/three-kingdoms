@@ -100,6 +100,7 @@ load('story.js');
 load('annals.js');
 load('renown.js');
 load('human.js');
+load('tribes.js');         /* 이민족 부락 — 오환의 침입 · 남만의 봉기는 부락이 홀로 서 있을 때만 */
 const { Events, HUMAN_EVENTS } = grab('({ Events, HUMAN_EVENTS })');
 /* 연의 계열과 정사 계열을 합쳐 하나로 검사한다 */
 const STORY_EVENTS = Events.STORY;
@@ -153,6 +154,7 @@ function newGame(scenIdx, playerClanIdx) {
     st.gens[nm] = { name: nm, clan: -1, city: st.cities[home] ? home : 1, acted: false, loyal: 0 };
   });
   st.clans.forEach((a, i) => st.clans.forEach((b, j) => { if (i !== j) a.relation[j] = rr(30, 55); }));
+  grab('Tribes').init(st);
   return st;
 }
 
@@ -421,6 +423,7 @@ let heavyPerMonth = 0, earlyHeavy = 0, tooClose = 0, ordering = 0, gwanBad = 0;
       for (let mo = 0; mo < 240; mo++) {
         const before = st.hist.length;
         const t4before = lastT4;
+        Object.values(st.tribes).forEach(t => { if (t.cd > 0) t.cd--; });   /* 부락의 노략질 쉬는 달 (js/tribes.js 가 하는 일의 흉내) */
         try { await Events.monthly(st, []); } catch (ex) {
           err(`${SCENARIOS[si].title} ${st.year}/${st.month} monthly 예외: ${ex.message}`);
           break;

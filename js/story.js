@@ -15,6 +15,22 @@ const STORY_EVENTS = (() => {
   /* 형주 — 유비가 유표에게 몸을 붙이고 있던 땅. 와룡을 만나려면 이 안에 있어야 한다 */
   const HYEONGJU = [25, 26, 27, 30, 31, 32, 37, 38];
 
+  /* 이민족 부락 (js/tribes.js) — 홀로 서 있고 노략질할 힘이 찼으며(cd 0) 시작 유예가 끝났을 때,
+   *  그 부락과 맞닿은 플레이어의 고을. 오환의 침입 · 남만의 봉기는 이 부락의 노략질을 무대 위에서 여는 막이다 */
+  const graceOn = () => { try { return Game.monthsIn() < Game.diff().grace; } catch (e) { return false; } };
+  const tribeTargets = (st, tid) => {
+    if (typeof Tribes === 'undefined' || !st.tribes || !st.tribes[tid] || graceOn()) return [];
+    const tb = st.tribes[tid];
+    if (tb.lord >= 0 || tb.cd > 0) return [];
+    return Tribes.T(tid).near.filter(id => st.cities[id] && st.cities[id].clan === pc(st));
+  };
+  /* 무대를 걷고 실제 싸움으로 — 막으면 물리치고, 지면 노략질을 당한다 (Game.tribeRaid) */
+  async function tribeRaidNow(st, tid, cid) {
+    UI.scene(null); UI.source(null);
+    st.tribes[tid].cd = rr(5, 10);
+    if (typeof Game.tribeRaid === 'function') await Game.tribeRaid(tid, cid);
+  }
+
   return [
 
 
@@ -395,6 +411,12 @@ const STORY_EVENTS = (() => {
             .forEach(id => { st.cities[id].loyal = 70; Game.assignOfficers(id); });
         }
         if (alive(st, '맹획')) join(st, '맹획', pc(st), st.gens['맹획'].city, 80);
+        /* 남만 부락(105)도 함께 굴복한다 — «다시는 배반하지 않겠다» 했으니 들고일어나지 않는 같은 겨레의 복속으로 */
+        if (typeof Tribes !== 'undefined' && st.tribes && st.tribes[105] &&
+            Tribes.T(105).near.some(id => st.cities[id] && st.cities[id].clan === pc(st))) {
+          Tribes.submit(st, 105, pc(st));
+          st.tribes[105].kin = true;
+        }
         Game.checkRulers();
       },
     },
@@ -1300,41 +1322,29 @@ const STORY_EVENTS = (() => {
     },
     {
       id: 'ohwan', title: '오환의 침입', tier: 2,
-      cond: st => cities(st, pc(st)).some(id => [1, 2, 3, 16, 14].includes(id)),
+      /* 홀로 선 오환 부락(101)의 노략질 — 굴복시켜 조공을 받고 있으면 일어나지 않는다 */
+      cond: st => tribeTargets(st, 101).length > 0,
       chance: () => 0.3, repeat: true, cool: 24,
       run: async (st, lines) => {
-        const cs = cities(st, pc(st)).filter(id => [1, 2, 3, 16, 14].includes(id));
+        const cs = tribeTargets(st, 101);
         const cid = cs[rnd(cs.length)], c = st.cities[cid];
         await UI.banner('북방의 기병');
         await UI.speech(c.governor || pRuler(st),
           `오환의 기병이 국경을 넘었습니다.\n${UI.yl(cname(cid))}의 마을이 불타고 있습니다.`, '변경의 급보');
-        if (await UI.confirm('금 800을 풀어 국경을 달래겠습니까?')) {
-          if (c.gold >= 800) {
-            c.gold -= 800;
-            c.horses += rr(400, 900);
-            await UI.anyKey(`화친의 대가로 ${UI.gr('군마')}를 얻었습니다`);
-          } else await UI.anyKey(UI.rd('금이 모자랐습니다'));
-        } else {
-          const lost = Math.floor(c.troops * 0.1) + 400;
-          c.troops = Math.max(0, c.troops - lost);
-          c.pop = Math.floor(c.pop * 0.96);
-          await UI.anyKey(`병사 ${UI.rd(lost)}명과 백성을 잃었습니다`);
-        }
+        await tribeRaidNow(st, 101, cid);
       },
     },
     {
       id: 'namman_chim', title: '남만의 봉기', tier: 2,
-      cond: st => alive(st, '맹획') && cities(st, pc(st)).some(id => [41, 42, 43, 44, 45, 46, 37, 38].includes(id)),
+      /* 홀로 선 남만 부락(105)의 노략질 — 맹획이 플레이어 편이 아닐 때, 맹획의 외침으로 막이 오른다 */
+      cond: st => alive(st, '맹획') && clanOf(st, '맹획') !== pc(st) && tribeTargets(st, 105).length > 0,
       chance: () => 0.3, repeat: true, cool: 30,
       run: async (st, lines) => {
-        const cs = cities(st, pc(st)).filter(id => [41, 42, 43, 44, 45, 46, 37, 38].includes(id));
-        const cid = cs[rnd(cs.length)], c = st.cities[cid];
+        const cs = tribeTargets(st, 105);
+        const cid = cs[rnd(cs.length)];
         await UI.banner('남만이 일어나다');
         await UI.speech('맹획', '한인의 관리가 우리를 업신여긴다!\n남중의 부족을 모두 일으켜라!', '남만왕 맹획');
-        const lost = Math.floor(c.troops * 0.15) + 600;
-        c.troops = Math.max(0, c.troops - lost);
-        c.loyal = clamp(c.loyal - 10, 0, 100);
-        lines.push(`${UI.yl(cname(cid))}에서 남만의 봉기로 병사 ${UI.rd(lost)}명을 잃었습니다`);
+        await tribeRaidNow(st, 105, cid);
       },
     },
 

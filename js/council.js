@@ -30,9 +30,23 @@ const Council = (() => {
   /* ── 출병 → 전략 회의 ──────────────────────────────────────────────
    *  윗사람(군주 · 태수)이 오른쪽, 책사가 왼쪽에서 적정을 아뢰고, 선봉이 나선다 */
   async function march(o) {
-    const { lead, advisor, vanguard, from, to, mine, foe, foeGen } = o;
+    const { lead, advisor, vanguard, from, to, mine, foe, foeGen, tribe } = o;
     const r = mine / Math.max(1, foe);
     const names = [lead, advisor !== lead ? advisor : null, vanguard !== lead && vanguard !== advisor ? vanguard : null].filter(Boolean);
+    /* 이민족 부락 — 성을 빼앗는 싸움이 아니라 굴복시키는 싸움 (js/tribes.js) */
+    if (tribe) return stage('COUNCIL', names, async () => {
+      if (advisor && advisor !== lead) {
+        await UI.speech(advisor, `${to}의 무리는 ${n0(foe)}. 이름난 장수는 없으나 땅이 험하고 날랩니다.\n` +
+          (r >= 1.5 ? pick(['한 번 크게 꺾어 놓으면 스스로 무릎을 꿇을 것입니다.', '힘을 보여 주면 저들은 따릅니다. 이기면 철마다 조공을 받을 수 있습니다.'])
+            : pick(['저들의 땅에서 싸우는 것입니다. 깊이 쫓지 마십시오.', '수가 비슷합니다. 무리하면 오히려 노략질을 부릅니다.'])), '전략 회의');
+      }
+      if (vanguard && vanguard !== lead && vanguard !== advisor) {
+        await UI.speech(vanguard, pick(['선봉은 제가 맡겠습니다. 저들의 기세부터 꺾어 놓겠습니다!', '변경을 어지럽히는 무리, 이번에 버릇을 고쳐 놓겠습니다.',
+          '산길이든 들판이든 길은 제가 열겠습니다.']));
+      }
+      await UI.speech(lead, pick([`${eun(to)} 오늘로 굴복시킨다. 전군, 출진하라!`, `변경을 지키는 일이다. ${ro(to)} 나아가라!`,
+        `${to}에 우리의 힘을 보여 주어라. 북을 울려라!`]), '출진 명령');
+    }, { block: 'council', props: PROPS.war });
     return stage('COUNCIL', names, async () => {
       if (advisor && advisor !== lead) {
         await UI.speech(advisor, `${to}의 병사는 ${n0(foe)}. ` + (foeGen ? `성은 ${ga(foeGen)} 지키고 있습니다.` : '지키는 장수는 없습니다.') + '\n' +

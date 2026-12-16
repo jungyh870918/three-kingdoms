@@ -27,7 +27,7 @@ const Game = (() => {
     return true;
   }
   const itemsOf = name => (st.gens[name] && st.gens[name].items) || [];
-  const cname = id => `${id}.${CITIES[id - 1].name}`;
+  const cname = id => id > 100 ? placeOf(id).name : `${id}.${CITIES[id - 1].name}`;   /* 101~ 는 이민족 부락(js/tribes.js) */
   /* 수량 입력 창의 미리보기 조각 — 아래 공식과 같은 자리에서 같은 식으로 셈한다 */
   const n0 = v => Math.round(v).toLocaleString('ko-KR');
   const neg = (k, v) => `${k} <span class="neg">−${n0(v)}</span>`;
@@ -116,6 +116,7 @@ const Game = (() => {
     });
 
     st.clans.forEach((a, i) => st.clans.forEach((b, j) => { if (i !== j) a.relation[j] = rr(30, 55); }));
+    if (typeof Tribes !== 'undefined') Tribes.init(st);
     return st;
   }
 
@@ -288,11 +289,14 @@ const Game = (() => {
 
   async function doMarch(cid) {
     const c = st.cities[cid];
-    const targets = ADJ[cid].filter(t => st.cities[t].clan !== st.playerClan);
+    /* 맞닿은 이민족 부락도 칠 수 있다 — 이미 우리에게 조공하는 부락은 빼고 */
+    const tribes = typeof Tribes !== 'undefined' ? Tribes.nearOf(cid).filter(t => Tribes.init(st)[t].lord !== st.playerClan) : [];
+    const targets = ADJ[cid].filter(t => st.cities[t].clan !== st.playerClan).concat(tribes);
     if (!targets.length) { await UI.anyKey(UI.rd('인접한 적 도시가 없습니다')); return; }
     const tgt = await UI.pickCity(st, '어느 도시를 공격합니까?', id => targets.includes(id), targets[0]);
     if (!tgt) return;
-    const dcl = st.cities[tgt].clan;
+    const isT = tribes.includes(tgt), foe = isT ? st.tribes[tgt] : st.cities[tgt];
+    const dcl = isT ? -1 : st.cities[tgt].clan;
     if (dcl >= 0 && player().allies[dcl]) {
       if (!await UI.confirm(UI.rd(`${st.clans[dcl].ruler}와는 동맹 중입니다. 파기하겠습니까?`))) return;
       delete player().allies[dcl]; delete st.clans[dcl].allies[st.playerClan];
@@ -309,7 +313,7 @@ const Game = (() => {
       unit: '명',
       hint: v => [`${units.length}부대 · 부대당 <b>${n0(Math.floor(v / units.length))}</b>명`,
         `성에 남는 병사 <b>${n0(c.troops - v)}</b>`,
-        `상대 ${cname(tgt)} 병사 <b>${n0(st.cities[tgt].troops)}</b>`],
+        `상대 ${cname(tgt)} 병사 <b>${n0(foe.troops)}</b>`],
     });
     if (!n) return;
     /* 가져갈 군량 — 병사 25명이 하루 1석. 떨어지면 그 자리에서 무너진다(js/battle.js) */
@@ -319,14 +323,15 @@ const Game = (() => {
       unit: '석',
       hint: v => [`<b>${Math.floor(v / perDay)}</b>일 버틴다 · 하루 ${n0(perDay)}석`,
         `성에 남는 군량 <b>${n0(c.rice - v)}</b>`,
-        `${cname(tgt)}의 군량 <b>${n0(st.cities[tgt].rice)}</b> · 병사 ${n0(st.cities[tgt].troops)}`],
+        isT ? `${cname(tgt)} 병사 ${n0(foe.troops)} · 이기면 굴복해 철마다 조공을 바친다`
+          : `${cname(tgt)}의 군량 <b>${n0(st.cities[tgt].rice)}</b> · 병사 ${n0(st.cities[tgt].troops)}`],
     });
     if (!rice) return;
 
     {                                   // 전략 회의 — 출진 전에 무대에서
       const lead = leadOf(cid, units[0]);
       await council('march', { lead, advisor: advisorOf(cid, lead), vanguard: units.find(u => u !== lead) || units[0],
-        from: cname(cid), to: cname(tgt), mine: n, foe: st.cities[tgt].troops, foeGen: st.cities[tgt].governor });
+        from: cname(cid), to: cname(tgt), mine: n, foe: foe.troops, foeGen: isT ? null : st.cities[tgt].governor, tribe: isT });
     }
     st.marchArrow = [cid, tgt];
     Render.now();
@@ -340,7 +345,93 @@ const Game = (() => {
     }));
     units.forEach(nm => { did(nm, 'seongmun'); });
     c.troops -= n; c.rice -= rice;
-    await resolveWar(st.playerClan, cid, tgt, atkUnits, 'A', rice);
+    if (isT) await tribeWar(cid, tgt, atkUnits, rice);
+    else await resolveWar(st.playerClan, cid, tgt, atkUnits, 'A', rice);
+  }
+
+  /* ── 이민족 부락과의 싸움 (js/tribes.js) ──────────────────────────────
+   *  부락을 친다 — 이기면 굴복해 조공을 바치고, 군은 성으로 돌아온다(부락을 차지하지는 않는다) */
+  async function tribeWar(fromCity, tid, atkUnits, atkRice) {
+    const tb = st.tribes[tid], d = placeOf(tid), f = st.cities[fromCity];
+    const res = await Battle.run(st, {
+      atkClan: st.playerClan, defClan: -1, defSide: Tribes.side(tid), fromCity, toCity: tid,
+      atkUnits, defUnits: Tribes.units(tid, tb.troops), atkRice, defRice: null, defGov: null, playerSide: 'A',
+    });
+    const back = res.survivors.A.reduce((s, u) => s + u.troops, 0);
+    const left = res.survivors.D.reduce((s, u) => s + u.troops, 0);
+    if (f.clan === st.playerClan) { f.troops += back; if (res.riceA) f.rice += res.riceA; }
+    /* 부락은 포로를 두지 않는다 — 사로잡힌 장수는 몸값을 치르고 돌아온다 */
+    res.captured.forEach(nm => { if (st.gens[nm] && st.gens[nm].clan === st.playerClan) { moveGen(nm, f.clan === st.playerClan ? fromCity : clanCities(st.playerClan)[0]); st.gens[nm].loyal = clamp(st.gens[nm].loyal - 5, 0, 100); } });
+    const spared = spare(res.dead.A, st.playerClan);
+    res.dead.A.forEach(nm => killGen(nm));
+    const lines = [];
+    if (res.winner === 'A') {
+      tb.troops = Math.max(1500, left + Math.round((tb.troops - left) * .25));     // 흩어졌던 무리가 일부 돌아온다
+      Tribes.submit(st, tid, st.playerClan);
+      const t = Tribes.tribute(tb);
+      lines.push(`${UI.yl(d.name)}이 무릎을 꿇었습니다! 이제부터 ${UI.gr(player().ruler + ' 군')}에 철마다 조공을 바칩니다`);
+      lines.push(`한 철에 금 ${UI.gr('+' + t.gold)} · 군량 ${UI.gr('+' + t.rice)}석 (3 · 6 · 9 · 12월, 맞닿은 고을로)`);
+    } else {
+      tb.troops = Math.max(1500, left);
+      tb.cd = Math.min(tb.cd || 0, 2);                                                // 성이 나서 곧 노략질하러 온다
+      lines.push(`${UI.rd(d.name + ' 정벌 실패')}. 군은 물러났습니다`);
+    }
+    if (res.dead.A.length) lines.push(`${UI.rd(res.dead.A.join('  '))} 가 전사했습니다`);
+    if (spared.length) lines.push(`${UI.gr(spared.join('  '))} 는 죽은 줄 알았으나 살아 돌아왔습니다`);
+    if (res.captured.length) lines.push(`사로잡혔던 ${UI.gr(res.captured.join('  '))} 는 몸값을 치르고 돌아왔습니다`);
+    await UI.report(lines);
+    if (st.cities[fromCity]) assignOfficers(fromCity);
+    checkClanDeath();
+    const succ = checkRulers();
+    if (succ.length) await UI.report(succ);
+    refresh(st.cursorCity);
+    return res;
+  }
+
+  /* 부락이 우리 고을을 노략질하러 온다 — 막아 내면 부락이 크게 줄고, 지면 금 · 군량 · 백성을 빼앗긴다(성은 그대로) */
+  async function tribeRaid(tid, cid) {
+    const tb = st.tribes[tid], d = placeOf(tid), c = st.cities[cid];
+    const send = Math.round(tb.troops * (0.55 + Math.random() * 0.2));
+    tb.troops -= send;
+    st.marchArrow = [tid, cid]; st.cursorCity = cid;
+    UI.cityPane(st, cid); Render.now();
+    await UI.anyKey(`${UI.rd(d.name + ' 무리')}가 ${UI.yl(Tribes.eul(cname(cid)))} 노략질하러 옵니다! (${n0(send)}명)`);
+    st.marchArrow = null; UI.cityPane(st, null);
+    const dgens = c.gens.slice(0, 5);
+    const defUnits = dgens.length
+      ? dgens.map((nm, k) => ({ name: nm, troops: Math.max(300, Math.floor(c.troops / dgens.length)), weapon: pickWeapon(c, k), train: c.train, bonus: st.gens[nm].bonus || null }))
+      : [{ name: null, troops: Math.max(200, c.troops), weapon: '보병', train: c.train, faceless: true }];
+    const res = await Battle.run(st, {
+      atkClan: -1, atkSide: Tribes.side(tid), defClan: c.clan, fromCity: tid, toCity: cid, raid: true,
+      atkUnits: Tribes.units(tid, send), defUnits, atkRice: Math.ceil(send / 25) * 12, defRice: c.rice, defGov: c.governor, playerSide: 'D',
+    });
+    if (res.riceD != null) c.rice = res.riceD;
+    c.troops = res.survivors.D.reduce((s, u) => s + u.troops, 0);
+    tb.troops += res.survivors.A.reduce((s, u) => s + u.troops, 0);
+    res.captured.forEach(nm => { if (st.gens[nm] && st.gens[nm].clan === c.clan) st.gens[nm].loyal = clamp(st.gens[nm].loyal - 5, 0, 100); });  // 끌려갔다 풀려난다
+    const spared = spare(res.dead.D, c.clan);
+    res.dead.D.forEach(nm => killGen(nm));
+    const lines = [];
+    if (res.winner === 'A') {
+      const g = Math.floor(c.gold * .25), r = Math.floor(c.rice * .25), pp = Math.floor(c.pop * .04);
+      c.gold -= g; c.rice -= r; c.pop -= pp; c.loyal = clamp(c.loyal - 8, 0, 100);
+      st.hist.push([st.year, st.month, `${d.name}이 ${Tribes.eul(cname(cid))} 노략질`]);
+      lines.push(`${UI.rd(d.name)}이 ${UI.yl(Tribes.eul(cname(cid)))} 휩쓸고 돌아갔습니다`);
+      lines.push(`금 ${UI.rd('−' + n0(g))} · 군량 ${UI.rd('−' + n0(r))}석 · 백성 ${UI.rd('−' + n0(pp))} · 민충 ${UI.rd('−8')}`);
+      lines.push(UI.cy(`${d.name}의 부락을 쳐서 이기면 굴복시켜 조공을 받을 수 있습니다`));
+    } else {
+      st.hist.push([st.year, st.month, `${Tribes.ga(cname(cid))} ${d.name}의 노략질을 물리침`]);
+      lines.push(`${UI.yl(Tribes.ga(cname(cid)))} ${UI.gr(d.name)}의 노략질을 물리쳤습니다`);
+    }
+    if (res.dead.D.length) lines.push(`${UI.rd(res.dead.D.join('  '))} 가 전사했습니다`);
+    if (spared.length) lines.push(`${UI.gr(spared.join('  '))} 는 죽은 줄 알았으나 살아 돌아왔습니다`);
+    tb.troops = Math.max(1000, tb.troops);
+    await UI.report(lines);
+    assignOfficers(cid);
+    checkClanDeath();
+    const succ = checkRulers();
+    if (succ.length) await UI.report(succ);
+    refresh(st.cursorCity);
   }
 
   function pickWeapon(c, k) {
@@ -740,7 +831,7 @@ const Game = (() => {
     const i = await UI.menu([
       { label: '1 도시일람' }, { label: '2 무장일람' }, { label: '3 세력일람' },
       { label: '4 개발상황' }, { label: '5 자기세력 무장' }, { label: '6 열전' },
-      { label: '7 연표' },
+      { label: '7 연표' }, { label: '8 이민족' },
     ], { title: '정보', x: 40, y: 60, width: 320 });
     if (i === null) return;
     if (i === 0) {
@@ -794,6 +885,15 @@ const Game = (() => {
         if (k === null || k === undefined || !list[k]) break;
         await UI.bio(list[k].name, `${cname(list[k].city)} · 충성 ${list[k].loyal}`, { items: itemsOf(list[k].name) });
       }
+    } else if (i === 7) {
+      /* 이민족 부락 (js/tribes.js) */
+      const rows = TRIBES.map(d => {
+        const { tb, lord, tribute } = Tribes.info(st, d.id);
+        return [`${d.name} ${d.han}`, lord ? sealed(lord) : UI.rd('홀로 섬'), tb.troops,
+          lord ? tribute.gold : '－', lord ? tribute.rice : '－', d.near.map(c => CITIES[c - 1].name).join(' · ')];
+      });
+      await UI.table('이민족<span class="tsub">쳐서 이기면 굴복해 철마다 조공 · 두면 이웃 고을을 노략질</span>',
+        [['부락', 'l'], ['복속', 'l'], ['병사'], ['조공 금'], ['조공 군량'], ['맞닿은 고을', 'l']], rows);
     } else if (i === 6) {
       const rows = (st.hist || []).slice().reverse()
         .map(h => Array.isArray(h) ? [`${h[0]}년 ${h[1]}월`, h[2]] : ['', String(h)]);
@@ -1005,6 +1105,7 @@ const Game = (() => {
       try { raw = localStorage.getItem('sgk3_save' + slot); } catch (e) { raw = null; }
       if (!raw) { await UI.anyKey(UI.rd('저장된 기록이 없습니다')); return; }
       st = JSON.parse(raw);
+      if (typeof Tribes !== 'undefined') Tribes.init(st);       /* 부락이 생기기 전의 기록에도 부락을 둔다 */
       Render.bind(st); refresh(null);
       await UI.anyKey('기록을 불러왔습니다');
       return 'endcity';
@@ -1246,6 +1347,9 @@ const Game = (() => {
       }
     }
 
+    /* 이민족 — 다시 모이고 · 조공 · 들고일어남 · 노략질 (js/tribes.js) */
+    if (typeof Tribes !== 'undefined') await Tribes.month(st, lines, (tid, cid) => tribeRaid(tid, cid));
+
     /* 반란 · 모반 (원작의 "○○이 모반을 일으켰습니다") */
     for (const g of Object.values(st.gens)) {
       if (g.clan < 0) continue;
@@ -1380,8 +1484,8 @@ const Game = (() => {
 
   return {
     newGame, loop, get, clanCities, clanGens, ADJ, isSea, S, cname,
-    set: s => { st = s; }, refresh, diff, monthsIn,
-    aiPhase, endOfMonth, checkEnd,      // 검증용
+    set: s => { st = s; if (typeof Tribes !== 'undefined') Tribes.init(st); }, refresh, diff, monthsIn,
+    aiPhase, endOfMonth, checkEnd, tribeWar, tribeRaid,      // 검증용 · tribeRaid 는 사서 이벤트(오환의 침입 · 남만의 봉기)도 부른다
     assignOfficers, killGen, moveGen, captureCity, freeGensIn, player, checkRulers, removeFromCity, surrenderTo,
     raiseSuccessor,
     stat, grant, itemsOf,

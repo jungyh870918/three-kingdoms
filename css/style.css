@@ -70,6 +70,8 @@ html, body {
 }
 
 #viewport { position: fixed; inset: 0; overflow: hidden; }
+/* 화면 크기에 맞추기(js/ui.js fit) 전에는 그리지 않는다 — 1280×800 원래 크기로 왼쪽 위에 한 번 비치던 것 */
+#stage:not(.fitted) { visibility: hidden; }
 
 #stage {
   position: absolute;
@@ -311,7 +313,7 @@ html.touch .btn.sm { height: 56px; font-size: 23px; }
 #citypane .hd .t { flex: 1; min-width: 0; }
 #citypane .hd .nm { font-family: var(--serif); font-weight: 700; font-size: 32px; line-height: 1.1; color: var(--tx); }
 #citypane .hd .nm small { font-family: var(--sans); font-size: 17px; font-weight: 600; color: var(--tx-3); margin-left: 6px; }
-#citypane .hd .ow { font-size: 19px; color: var(--tx-2); margin-top: 3px; }
+#citypane .hd .ow { font-size: 19px; color: var(--tx-2); margin-top: 3px; word-break: keep-all; }
 #citypane .hd .ow b { font-weight: 600; color: var(--tx); }
 #citypane .hd .ow .me { color: var(--jade); font-weight: 700; }
 #citypane .fold {
@@ -340,6 +342,12 @@ html.touch .btn.sm { height: 56px; font-size: 23px; }
 }
 #citypane .dev .d b { font-size: 20px; color: var(--tx); font-weight: 600; }
 #citypane .dev .d span { font-size: 17px; }
+/* 이민족 부락의 카드 (js/ui.js tribePane) — 깃은 끝이 갈라진 세로 깃(지도의 부락 깃과 같은 꼴) */
+.crest.tribe { border-radius: 2px; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%); padding-bottom: 8px; }
+#citypane .hd .ow .foe { color: var(--cinna); font-weight: 700; }
+#citypane .tribe-note { margin: 12px 0 10px; font-family: var(--serif); font-size: 19px; line-height: 1.5; color: var(--tx-2); }
+#citypane .st .sub { grid-column: 1 / -1; font-size: 16px; color: var(--tx-3); margin-top: 2px; }
+#citypane .tribe-how { margin-top: 10px; padding: 8px 10px; border-radius: 3px; background: var(--well); font-size: 17px; line-height: 1.45; color: var(--tx-3); }
 #citypane .gens { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, .07); }
 #citypane .gens .gh { display: flex; justify-content: space-between; font-size: 18px; color: var(--tx-3); margin-bottom: 6px; }
 #citypane .gens .gh b { color: var(--jade); font-weight: 600; }
@@ -754,12 +762,13 @@ html.touch .pickbar { right: 124px; width: 520px; }
 /* =========================================================================
  *  타이틀 · 시나리오 · 군주 · 난이도
  * ====================================================================== */
+/* 타이틀 틀은 첫 장면부터 불투명하다 — 틀째 서서히 나타나면 그 사이 뒤의 지도가 비친다.
+   나타나는 연출은 안의 그림(.art fadein)과 글자(rise)가 맡는다 */
 #title {
   position: absolute; inset: 0; z-index: 60;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   background:
-    radial-gradient(70% 55% at 50% 46%, rgba(8, 10, 8, .55) 0%, rgba(8, 10, 8, .86) 70%, rgba(5, 6, 5, .97) 100%);
-  animation: fadein .6s ease both;
+    radial-gradient(70% 55% at 50% 46%, rgba(8, 10, 8, .55) 0%, rgba(8, 10, 8, .86) 70%, rgba(5, 6, 5, .97) 100%), #050605;
 }
 #title .orn { width: 420px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
 #title .han {
@@ -1142,7 +1151,7 @@ html.phone .vn.staged:not(.full) .box { bottom: 24px; }
  *  변수가 없으면 아래 규칙은 아무것도 바꾸지 않는다.
  * ====================================================================== */
 /* 앱 — 네이티브 시작 화면이 덮고 있는 동안 타이틀 등장 연출(그림 · 글자)을 멈춰 둔다(걷힐 때 처음부터). app/native.js ③
-   #title 자체의 fadein 은 멈추지 않는다 — 멈추면 걷힐 때 투명한 타이틀 밑으로 지도가 비친다 */
+   #title 틀은 처음부터 불투명해서 멈춰 둔 동안에도 밑의 지도가 비치지 않는다 */
 html.booting #title *, html.booting #title::before { animation-play-state: paused !important; }
 #title .art { display: none; }
 #title.has-art { background: #050605; }

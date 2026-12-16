@@ -270,7 +270,12 @@ const PAINT = {
  "sprites": {
   "city_l": "assets/art/sprites/city_l.webp",
   "city_m": "assets/art/sprites/city_m.webp",
-  "city_s": "assets/art/sprites/city_s.webp"
+  "city_s": "assets/art/sprites/city_s.webp",
+  "tribe_NANMAN": "assets/art/sprites/tribe_NANMAN.webp",
+  "tribe_QIANG": "assets/art/sprites/tribe_QIANG.webp",
+  "tribe_SHANYUE": "assets/art/sprites/tribe_SHANYUE.webp",
+  "tribe_WUHUAN": "assets/art/sprites/tribe_WUHUAN.webp",
+  "tribe_WULING": "assets/art/sprites/tribe_WULING.webp"
  },
  "figures": {
   "ARCHER": "assets/art/figures/ARCHER.webp",

@@ -63,6 +63,7 @@ sb.Events = { monthly: async () => {}, aiHistory: () => {}, bookkeep: () => {}, 
 
 load('js/data.js');
 load('js/game.js');
+load('js/tribes.js');
 const { Game, SCENARIOS, DIFFICULTY, CITIES } = grab('({ Game, SCENARIOS, DIFFICULTY, CITIES })');
 
 /* ── 한 판 굴리기 ──────────────────────────────────────────────────── */

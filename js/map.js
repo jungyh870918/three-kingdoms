@@ -232,7 +232,8 @@ const GameMap = (() => {
 
   /* ── 회화 지도 (art/BIBLE.md §3-2) ──────────────────────────────────
    *  같은 폴리곤으로 그린 밑그림에 붓질만 입힌 그림이라 nx·ny 가 그대로 맞는다.
-   *  그림이 없거나 아직 안 읽혔으면 도트 지형으로 그린다. */
+   *  그림이 아직 안 읽혔으면 어둡게 비워 두고(읽히는 대로 다음 장에 그린다), 그림이 아예 없을 때만 도트 지형으로 그린다 —
+   *  읽히는 동안 옛 도트 지도(번호 붙은 네모 성)가 타이틀 · 시나리오 화면 뒤로 스쳐 가던 것 */
   const painted = {};
   function paintedMap(season) {
     const A = typeof PAINT !== 'undefined' && PAINT.map;
@@ -257,6 +258,46 @@ const GameMap = (() => {
     let im = SPR[key];
     if (!im) { im = SPR[key] = new Image(); im.src = S[key]; }
     return im.complete && im.naturalWidth ? im : null;
+  }
+  /* 이민족 부락 조각 (PAINT.sprites.tribe_<KEY>) — 없으면 아래 camp() 의 천막 */
+  function tribeSprite(key) {
+    const S = typeof PAINT !== 'undefined' && PAINT.sprites, k = 'tribe_' + key;
+    if (!S || !S[k]) return null;
+    let im = SPR[k];
+    if (!im) { im = SPR[k] = new Image(); im.src = S[k]; }
+    return im.complete && im.naturalWidth ? im : null;
+  }
+  function camp(g, x, y) {                       /* 그림이 없을 때 — 천막 셋 */
+    [[-6, 0, 5], [4, -1, 4.4], [-1, -4, 4]].forEach(([dx, dy, r]) => {
+      g.fillStyle = 'rgba(20,14,8,.35)'; g.beginPath(); g.ellipse(x + dx + 1, y + dy + 1, r, r * .35, 0, 0, 7); g.fill();
+      g.fillStyle = '#b9a98a'; g.strokeStyle = '#3a2c1c'; g.lineWidth = .6;
+      g.beginPath(); g.moveTo(x + dx - r, y + dy); g.quadraticCurveTo(x + dx - r * .8, y + dy - r * 1.2, x + dx, y + dy - r * 1.3);
+      g.quadraticCurveTo(x + dx + r * .8, y + dy - r * 1.2, x + dx + r, y + dy); g.closePath(); g.fill(); g.stroke();
+    });
+  }
+  /* 부락 깃발 — 성의 네모 깃발과 다르게 끝이 갈라진 세로 깃. 홀로 서면 부락 빛, 복속하면 주인 세력의 빛.
+   *  글자는 깃 빛과 상관없이 늘 밝은 둥근 바탕에 먹 글씨 — 어두운 부락 빛 위에서도 성 깃발만큼 읽힌다 */
+  function pennant(g, x, y, col, glyph, mine, t) {
+    const fx = x + 1.4, fy = y - 18, fw = 9.5, fh = 13.6, cut = 3.4;
+    const sway = t != null ? Math.sin(t / 420 + x) * .7 : 0;
+    g.strokeStyle = '#2a1e12'; g.lineWidth = 0.9;
+    g.beginPath(); g.moveTo(fx, y - 4); g.lineTo(fx, fy - 1.5); g.stroke();
+    const path = (ox, oy) => {
+      g.beginPath(); g.moveTo(fx + ox, fy + oy); g.lineTo(fx + fw + ox + sway * .4, fy + oy);
+      g.lineTo(fx + fw + ox + sway, fy + fh + oy); g.lineTo(fx + fw / 2 + ox + sway * .8, fy + fh - cut + oy);
+      g.lineTo(fx + ox + sway * .5, fy + fh + oy); g.closePath();
+    };
+    g.fillStyle = 'rgba(0,0,0,.32)'; path(.6, .6); g.fill();
+    g.fillStyle = col; path(0, 0); g.fill();
+    g.strokeStyle = mine ? '#f4d27a' : 'rgba(25,18,10,.85)'; g.lineWidth = mine ? 1.1 : 0.6; g.stroke();
+    if (glyph) {
+      const cx = fx + fw / 2 + sway * .3, cy = fy + 5.1, r = 4.4;
+      g.fillStyle = '#f1e6c9'; g.beginPath(); g.arc(cx, cy, r, 0, 7); g.fill();
+      g.strokeStyle = 'rgba(25,18,10,.6)'; g.lineWidth = .45; g.stroke();
+      g.fillStyle = '#1b130b';
+      g.font = `700 6.9px "Noto Serif KR", serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText(glyph, cx, cy + .25);
+    }
   }
   function paintedFort(g, x, y, size, im, owned) {
     const w = 17 + size * 5.2, h = w * im.naturalHeight / im.naturalWidth;
@@ -415,12 +456,12 @@ const GameMap = (() => {
     cam.tx = cam.ty = null; clampCam();
   }
   function follow(st) {
-    if (!cam.init) { cam.init = true; cam.z = 2.5; const c = CITIES[(st.cursorCity || 7) - 1]; aim(c.nx * W, c.ny * H); cam.x = cam.tx; cam.y = cam.ty; clampCam(); }
-    if (st.cursorCity && st.cursorCity !== cam.last) { const c = CITIES[st.cursorCity - 1]; aim(c.nx * W, c.ny * H); }
+    if (!cam.init) { cam.init = true; cam.z = 2.5; const c = placeOf(st.cursorCity || 7); aim(c.nx * W, c.ny * H); cam.x = cam.tx; cam.y = cam.ty; clampCam(); }
+    if (st.cursorCity && st.cursorCity !== cam.last) { const c = placeOf(st.cursorCity); aim(c.nx * W, c.ny * H); }
     cam.last = st.cursorCity;
     const ak = st.marchArrow ? st.marchArrow.join('-') : null;
     if (ak && ak !== cam.arrow) {
-      const A = CITIES[st.marchArrow[0] - 1], B = CITIES[st.marchArrow[1] - 1];
+      const A = placeOf(st.marchArrow[0]), B = placeOf(st.marchArrow[1]);
       aim((A.nx + B.nx) / 2 * W, (A.ny + B.ny) / 2 * H);
     }
     cam.arrow = ak;
@@ -583,6 +624,12 @@ const GameMap = (() => {
       g.fillStyle = 'rgba(16,12,8,.85)'; g.fillRect(c.nx * W * kx - s2 / 2 - 1, c.ny * H * ky - s2 / 2 - 1, s2 + 2, s2 + 2);
       g.fillStyle = cl ? cl.color : '#d8cfb8'; g.fillRect(c.nx * W * kx - s2 / 2, c.ny * H * ky - s2 / 2, s2, s2);
     }
+    if (typeof TRIBES !== 'undefined') for (const d of TRIBES) {
+      const tb = st.tribes && st.tribes[d.id], lord = tb && tb.lord >= 0 && st.clans ? st.clans[tb.lord] : null;
+      const r = 2.4 * kx * 2, x = d.nx * W * kx, y = d.ny * H * ky;
+      g.fillStyle = 'rgba(16,12,8,.85)'; g.beginPath(); g.moveTo(x, y - r - 1); g.lineTo(x + r + 1, y); g.lineTo(x, y + r + 1); g.lineTo(x - r - 1, y); g.fill();
+      g.fillStyle = lord ? lord.color : d.color; g.beginPath(); g.moveTo(x, y - r); g.lineTo(x + r, y); g.lineTo(x, y + r); g.lineTo(x - r, y); g.fill();
+    }
     const hw = VW / (2 * cam.z), hh = VH / (2 * cam.z);
     g.strokeStyle = '#f4d27a'; g.lineWidth = 1.5 * kx * 2;
     g.strokeRect((cam.x - hw) * kx, (cam.y - hh) * ky, hw * 2 * kx, hh * 2 * ky);
@@ -621,7 +668,7 @@ const GameMap = (() => {
     /* 진군 화살표 — 붓으로 그은 주홍 */
     if (st.marchArrow) {
       const [a, b] = st.marchArrow;
-      const A = CITIES[a - 1], B = CITIES[b - 1];
+      const A = placeOf(a), B = placeOf(b);
       const [ax, ay] = S(A.nx * W, A.ny * H), [bx, by] = S(B.nx * W, B.ny * H);
       const ang = Math.atan2(by - ay, bx - ax), L = Math.hypot(bx - ax, by - ay);
       g.setTransform(k, 0, 0, k, 0, 0);
@@ -653,9 +700,21 @@ const GameMap = (() => {
     });
     rows.forEach(({ c, x, y }) => { at_(x, y, m); nameTag(g, c.name, 0, 2.2, st.cursorCity === c.id); });
 
+    /* 이민족 부락 (js/tribes.js) — 부락 조각 · 갈라진 깃 · 이름 */
+    if (typeof TRIBES !== 'undefined') TRIBES.forEach(d => {
+      const [x, y] = S(d.nx * W, d.ny * H);
+      if (!on(x, y, 40)) return;
+      const tb = st.tribes && st.tribes[d.id], lord = tb && tb.lord >= 0 && st.clans ? st.clans[tb.lord] : null;
+      at_(x, y, m);
+      const spr = tribeSprite(d.key);
+      if (spr) paintedFort(g, 0, 0, 1.5, spr, true); else camp(g, 0, 0);
+      pennant(g, 0, 0, lord ? lord.color : d.color, d.glyph, !!lord && lord === pcl, relief ? t + d.id * 157 : null);
+      nameTag(g, d.name, 0, 2.2, st.cursorCity === d.id);
+    });
+
     /* 선택 — 금빛 고리 */
     if (st.cursorCity) {
-      const c = CITIES[st.cursorCity - 1];
+      const c = placeOf(st.cursorCity);
       const [x, y] = S(c.nx * W, c.ny * H);
       at_(x, y - 4 * m, m);
       g.strokeStyle = st.blink ? 'rgba(247,220,143,.95)' : 'rgba(247,220,143,.45)';
@@ -683,6 +742,11 @@ const GameMap = (() => {
     const k = canvas.width / VW;                  /* 캔버스는 논리 해상도의 k 배 (회화 지도는 2) */
     g.setTransform(k, 0, 0, k, 0, 0);
     if (im) { drawPainted(g, st, im, k); return; }
+    if (typeof PAINT !== 'undefined' && PAINT.map) {           /* 회화 지도를 받는 중 */
+      g.fillStyle = '#0b0c0a'; g.fillRect(0, 0, VW, VH);
+      if (mini) mini.style.display = 'none';
+      return;
+    }
     g.imageSmoothingEnabled = false;
     g.drawImage(terrain(st.seasonIdx), 0, 0);
 
@@ -706,7 +770,7 @@ const GameMap = (() => {
 
     /* 선택 커서 */
     if (st.cursorCity) {
-      const c = CITIES[st.cursorCity - 1];
+      const c = placeOf(st.cursorCity);
       const x = Math.round(c.nx * W), y = Math.round(c.ny * H);
       g.fillStyle = st.blink ? '#ffffff' : '#4060ff';
       for (let i = 0; i < 6; i++) g.fillRect(x + 16 + i, y - 8 + Math.abs(i - 3) - 1, 1, 8 - 2 * Math.abs(i - 3) + 2);
@@ -715,7 +779,7 @@ const GameMap = (() => {
     /* 진군 화살표 */
     if (st.marchArrow) {
       const [a, b] = st.marchArrow;
-      const A = CITIES[a - 1], B = CITIES[b - 1];
+      const A = placeOf(a), B = placeOf(b);
       g.strokeStyle = '#ff2020'; g.lineWidth = 2;
       g.beginPath(); g.moveTo(A.nx * W, A.ny * H); g.lineTo(B.nx * W, B.ny * H); g.stroke();
       g.fillStyle = '#ff2020';
@@ -726,7 +790,7 @@ const GameMap = (() => {
   function at(px, py, tol) {   // 화면(css) 좌표 → 도시 id (tol 은 스테이지 픽셀 기준 반경)
     const x = px / 2, y = py / 2, m = 1 + (cam.z - 1) * .28;
     let best = null, bd = (tol === undefined ? 16 : tol) * Math.max(1, m * 1.15);
-    CITIES.forEach(c => {
+    CITIES.concat(typeof TRIBES !== 'undefined' ? TRIBES : []).forEach(c => {   /* 부락(101~)도 맞힌다 */
       const [sx, sy] = S(c.nx * W, c.ny * H);
       const d = Math.hypot(sx - x, sy - 5 * m - y);   // 성 그림 가운데쯤 (기준점은 성 밑동)
       if (d < bd) { bd = d; best = c.id; }

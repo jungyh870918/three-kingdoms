@@ -79,7 +79,7 @@ const Battle = (() => {
   /* 산은 줄기로, 숲은 덩이로, 강은 한 줄기로 — 칸마다 따로 뽑지 않고 부드러운 잡음의 높은 곳부터 채운다.
    *  비율은 예전과 같다 (산지 도시: 산 28% · 숲 22% / 물가: 물 ≈20% · 숲 14% / 평지: 숲 12% · 산 6%) */
   function makeField(cityId) {
-    const t = CITIES[cityId - 1].t;
+    const t = placeOf(cityId).t;
     const seed = (Math.random() * 1e9) | 0;
     const hsh = (x, y, k) => { let h = (x * 374761393 + y * 668265263 + (seed + k * 2246822519)) | 0; h = (h ^ (h >>> 13)) * 1274126177; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
     const sm = v => v * v * (3 - 2 * v);
@@ -133,7 +133,7 @@ const Battle = (() => {
       const navy = (st ? st[5] : 40) + (bo.n || 0);
       const mo = clamp(58 + (u.train || 50) / 3 + (st ? st[3] / 10 : 0) + (side === 'D' ? 3 : 0), 20, 100);
       return {
-        side, name: u.name, faceless: !u.name,
+        side, name: u.name, faceless: !u.name, tag: u.tag || null,      /* tag — 이름 없는 부대의 이름표(이민족 «오환 기병» …) */
         troops: u.troops, max: u.troops, morale: Math.round(mo),
         train: u.train || 50, weapon: u.weapon || '보병',
         lead, navy, bonus: bo,
@@ -238,7 +238,7 @@ const Battle = (() => {
       const mark = { '기마': '騎', '보병': '步', '노궁': '弓', '강노': '弩' }[u.weapon] || '步';
       g.fillText(mark, px + 8, py + 9);
       g.fillStyle = '#fff';
-      const nm = u.faceless ? '병사' : u.name;
+      const nm = nameOf(u);
       const cl = (t, w) => Math.max(1, Math.min(640 - w, t));
       outline(g, nm, cl(px + 20 - nm.length * 5.5, nm.length * 11), py - 3, '#fff');
       const ts = String(u.troops);
@@ -392,7 +392,7 @@ const Battle = (() => {
       g.strokeStyle = '#2a1f14'; g.lineWidth = 1; g.beginPath(); g.moveTo(fx, fy); g.lineTo(fx, fy + 18); g.stroke();
       g.fillStyle = col; g.fillRect(u.side === 'A' ? fx : fx - 8, fy, 8, 6);
       /* 이름 · 병력 */
-      const nm = u.faceless ? '병사' : u.name;
+      const nm = nameOf(u);
       g.font = '700 9px "Noto Serif KR", serif'; g.textBaseline = 'middle'; g.textAlign = 'center';
       const w = g.measureText(nm).width + 10, ny = u.y * TH - 1;
       const nx = clamp(cx, w / 2 + 1, COLS * TW - w / 2 - 1);
@@ -450,7 +450,7 @@ const Battle = (() => {
   const other = side => side === 'A' ? 'D' : 'A';
   const sum = side => alive(side).reduce((s, u) => s + Math.max(0, u.troops), 0);
   const shaken = u => u.morale < SHAKEN;
-  const nameOf = u => u.faceless ? '병사' : u.name;
+  const nameOf = u => u.faceless ? (u.tag || '병사') : u.name;
   const cmdOf = side => B.units.find(u => u.cmd && u.side === side && u.alive);
   const nearCmd = (u, at) => {
     const c = cmdOf(u.side); if (!c || c === u) return false;
@@ -1047,7 +1047,7 @@ const Battle = (() => {
     if (u.taunt) tags.push(`<em class="tg tnt">도발당함 → ${nameOf(u.taunt)}</em>`);
     if (shaken(u)) tags.push('<em class="tg shk">동요</em>');
     if (burning(u.x, u.y)) tags.push('<em class="tg fire">불</em>');
-    const head = u.faceless ? '<span class="hy">병사</span>'
+    const head = u.faceless ? `<span class="hy">${nameOf(u)}</span>`
       : `<span class="hy">${u.name}</span>　무력 ${u.war}　지력 ${u.int}　통솔 ${u.lead}` + (u.bonus && Object.keys(u.bonus).length ? ' <span class="ho">＊보물</span>' : '');
     return `${head} ${tags.join('')}<br>병사 <span class="hy">${Math.max(0, u.troops)}</span>　사기 <span class="${shaken(u) ? 'hr' : 'hg'}">${u.morale}</span>　${u.weapon} (사거리 ${rangeOf(u)})`;
   }
@@ -1132,10 +1132,16 @@ const Battle = (() => {
     return null;
   }
   function endText(w) {
+    const t = endText0(w);
+    return B.camp ? t.replace(/성을 지켜냈습니다/g, '부락을 지켜냈습니다').replace('성 안 군량', '부락의 먹을거리').replace('성문을 열었습니다', '무릎을 꿇었습니다') : t;
+  }
+  function endText0(w) {
     const A = B.atkName + ' 군', D = B.defName + ' 군', down = B.units.find(u => u.cmd && !u.alive);
     switch (B.why) {
       case 'cmd': return `총대장 ${UI.yl(down ? down.name : '')}이(가) 무너져 ${w === 'A' ? D : A}이 흩어졌습니다 — ${UI.yl((w === 'A' ? A : D) + '의 승리')}`;
-      case 'castle': return `${UI.yl(A)}이 성 한가운데를 지켜 내 성이 떨어졌습니다`;
+      case 'castle': return B.camp ? `${UI.yl(A)}이 부락 한가운데를 차지했습니다 — ${UI.yl(D.replace(/ 군$/, '') + '이 무릎을 꿇었습니다')}`
+        : B.raid ? `${UI.rd(A.replace(/ 군$/, ' 무리'))}가 성 안으로 뛰어들어 노략질했습니다`
+        : `${UI.yl(A)}이 성 한가운데를 지켜 내 성이 떨어졌습니다`;
       case 'riceA': return `${UI.rd(A)}은 군량이 떨어져 물러났습니다 — ${UI.cy(D + '이 성을 지켜냈습니다')}`;
       case 'riceD': return `성 안 군량이 떨어져 ${UI.rd(D)}이 성문을 열었습니다 — ${UI.yl(A + '의 승리')}`;
       case 'time': return `${UI.cy(D + '이 끝내 성을 지켜냈습니다')}`;
@@ -1158,11 +1164,13 @@ const Battle = (() => {
 
   /* ── 메인 ─────────────────────────────────────────────────────────
    *  o: { atkClan, defClan, toCity, atkUnits, defUnits, playerSide, atkRice?, defRice?, defGov? }
+   *     이민족(js/tribes.js) : atkSide / defSide = { ruler: 이름, color, camp } 가 세력 대신 선다 · raid = 노략질(성을 빼앗지 않는다)
+   *     toCity 는 부락 id(101~)일 수도 있다 — 자리는 placeOf
    *  돌려줌: { winner, survivors, dead, captured, riceA, riceD, days, why } */
   async function run(st, o) {
-    const atkClan = st.clans[o.atkClan], defClan = o.defClan >= 0 ? st.clans[o.defClan] : null;
+    const atkClan = o.atkSide || st.clans[o.atkClan], defClan = o.defSide || (o.defClan >= 0 ? st.clans[o.defClan] : null);
     B = {
-      grid: makeField(o.toCity), cityT: CITIES[o.toCity - 1].t,
+      grid: makeField(o.toCity), cityT: placeOf(o.toCity).t, raid: !!o.raid, camp: !!(o.defSide && o.defSide.camp),
       units: [...place(o.atkUnits, 'A', [atkClan.ruler]), ...place(o.defUnits, 'D', [defClan && defClan.ruler, o.defGov].filter(Boolean))],
       round: 0, maxRound: MAX_DAYS, queue: [], cur: null, sel: null, hover: null, phase: null,
       mode: 'select', reach: new Set(), targets: [], pend: null, tac: null, tacTargets: null, inspect: null, zone: null, showThreat: false,
@@ -1182,7 +1190,9 @@ const Battle = (() => {
     if (typeof BattleField !== 'undefined' && await BattleField.load()) { B.field = true; BattleField.start(B, { onHover: () => drawHud() }); }
     const log = [];
     const ca = cmdOf('A'), cd = cmdOf('D');
-    await say(`${UI.yl(B.atkName + ' 군')}이 ${UI.yl(CITIES[o.toCity - 1].name)}의 ${UI.yl(B.defName + ' 군')}을 공격합니다<br>` +
+    await say((B.camp ? `${UI.yl(B.atkName + ' 군')}이 ${UI.yl(B.defName)}의 부락을 칩니다 — 이기면 굴복시킨다<br>`
+      : B.raid ? `${UI.rd(B.atkName + ' 무리')}가 ${UI.yl(placeOf(o.toCity).name)}을 노략질하러 왔습니다 — 막아 내라<br>`
+      : `${UI.yl(B.atkName + ' 군')}이 ${UI.yl(placeOf(o.toCity).name)}의 ${UI.yl(B.defName + ' 군')}을 공격합니다<br>`) +
       `<small class="wtags">총대장 ${ca ? ca.name : '없음'} 대 ${cd ? cd.name : '없음'} — 총대장이 무너지면 진다 · 공격측 군량 ${isFinite(daysLeft('A')) ? daysLeft('A') + '일분' : '넉넉'}</small>`);
 
     let result = null;

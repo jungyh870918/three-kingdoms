@@ -64,6 +64,7 @@ sb.Battle = {
 
 load('js/data.js');
 load('js/game.js');
+load('js/tribes.js');
 load('js/events.js');
 load('js/story.js');
 load('js/annals.js');

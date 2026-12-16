@@ -874,7 +874,7 @@ const BattleField = (() => {
       el.className = 'uplate ' + u.side + (face ? '' : ' noface') + (u.cmd ? ' cmd' : '');
       el.dataset.u = i;
       el.style.setProperty('--clan', col);
-      el.innerHTML = `${face ? `<img src="${face}" alt="" draggable="false">` : ''}<b>${u.faceless ? '병사' : u.name}</b><i>${Math.max(0, Math.round(u.troops))}</i><s><u></u></s><em class="bd"></em>`;
+      el.innerHTML = `${face ? `<img src="${face}" alt="" draggable="false">` : ''}<b>${u.faceless ? (u.tag || '병사') : u.name}</b><i>${Math.max(0, Math.round(u.troops))}</i><s><u></u></s><em class="bd"></em>`;
       plates.appendChild(el);
       u._plate = { el, troops: -1, morale: -1, cls: '', ox: 0, oy: 0 };
     });

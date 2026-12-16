@@ -90,6 +90,7 @@ const UI = (() => {
     }
     view.s = s;
     view.rot = rot;
+    stage.classList.add('fitted');
   }
   /* HUD 높이 — CSS 의 #mapwrap top 과 반드시 같아야 한다 (지도 클릭 좌표의 기준). 폰 가로는 fit() 이 바꾼다 */
   let BAR = TOUCH ? 72 : 56;
@@ -544,9 +545,47 @@ const UI = (() => {
     try { const v = localStorage.getItem(FOLD_KEY()); return v === null ? view.phone : v === '1'; } catch (e) { return view.phone; }
   }
 
+  /* 이민족 부락의 카드 (js/tribes.js) — 군주도 장수도 없다. 병사 · 누구에게 조공하는가 · 맞닿은 고을 */
+  function tribePane(st, id) {
+    const p = $('#citypane');
+    const { d, tb, lord, tribute, held } = Tribes.info(st, id);
+    const mine = lord && lord.id === st.playerClan;
+    const wasHidden = p.classList.contains('hidden');
+    p.classList.remove('hidden');
+    if (wasHidden) p.classList.toggle('folded', foldPref());
+    const near = d.near.map(c => {
+      const cc = st.cities[c], cl = cc && cc.clan >= 0 ? st.clans[cc.clan] : null;
+      return `<span class="g ${cl && cl.id === st.playerClan ? '' : 'done'}">${CITIES[c - 1].name}${cl ? ` · ${cl.ruler}` : ''}</span>`;
+    }).join('');
+    const state = lord ? `<b class="${mine ? 'me' : ''}">${lord.ruler} 군에 복속</b>${tb.kin ? ' · 같은 겨레' : ''}` : '<b class="foe">홀로 선 부락</b> · 이민족';
+    p.innerHTML = `
+      <div class="hd"><span class="crest tribe ${lum(lord ? lord.color : d.color) > 0.62 ? 'light' : ''} lg" style="--c:${lord ? lord.color : d.color}">${d.glyph}</span>
+        <div class="t"><div class="nm">${d.name}<small>${d.han}</small></div>
+          <div class="ow">${state}</div></div>
+        <button class="fold" data-local="fold" title="접기"><span class="fl"></span>${ico('up')}</button>
+      </div>
+      <div class="mini">
+        <span>${ico('helmet')}<b>${fmt(tb.troops)}</b></span><span>${ico('coin')}<b>${lord ? '+' + fmt(tribute.gold) : '－'}</b></span>
+        <span>${ico('rice')}<b>${lord ? '+' + fmt(tribute.rice) : '－'}</b></span>
+        <em>군주도 이름난 장수도 없다</em>
+      </div>
+      <div class="tribe-note">${d.note}</div>
+      <div class="st">
+        ${ico('helmet')}<span class="k">병사</span>${gauge(tb.troops, 30000, 'r')}<span class="v">${fmt(tb.troops)}</span>
+        <span class="sub">한 철(3달)에 바치는 조공</span>
+        ${ico('coin')}<span class="k">금</span>${gauge(lord ? tribute.gold : 0, 600, 'g')}<span class="v">${lord ? fmt(tribute.gold) : '－'}</span>
+        ${ico('rice')}<span class="k">군량</span>${gauge(lord ? tribute.rice : 0, 12000, 'a')}<span class="v">${lord ? fmt(tribute.rice) : '－'}</span>
+      </div>
+      <div class="tribe-how">${lord
+        ? (mine ? `철마다(3 · 6 · 9 · 12월) ${held.length ? CITIES[held[0] - 1].name : '맞닿은 고을'}로 조공을 바친다. 맞닿은 고을을 모두 잃거나 부락이 커지면 들고일어난다`
+                : `${lord.ruler} 군에 조공한다. 맞닿은 도시에서 출병해 이기면 우리 편으로 돌릴 수 있다`)
+        : '맞닿은 도시에서 출병해 이기면 굴복해 철마다 조공을 바친다. 그대로 두면 때때로 이웃 고을을 노략질한다'}</div>
+      <div class="gens"><div class="gh"><span>맞닿은 고을</span></div><div class="gl">${near}</div></div>`;
+  }
   function cityPane(st, id) {
     const p = $('#citypane');
     if (!id) { p.classList.add('hidden'); return; }
+    if (id > 100 && typeof Tribes !== 'undefined') return tribePane(st, id);
     const c = st.cities[id], d = CITIES[id - 1];
     const clan = c.clan >= 0 ? st.clans[c.clan] : null;
     const mine = clan && c.clan === st.playerClan;
@@ -597,14 +636,14 @@ const UI = (() => {
    * ---------------------------------------------------------------- */
   const DESC = {
     징병: '백성을 모아 병사를 늘린다', 훈련: '병사의 훈련도를 높인다 · 군량을 쓴다',
-    출병: '이웃한 적 도시를 친다', 수송: '이웃한 아군 도시로 물자를 보낸다',
+    출병: '이웃한 적 도시나 이민족 부락을 친다', 수송: '이웃한 아군 도시로 물자를 보낸다',
     탐색: '이 고을에 숨은 인재를 찾는다', 등용: '찾아낸 인재나 포로를 설득한다',
     이동: '무장을 이웃 아군 도시로 보낸다', 태수임명: '이 도시를 맡길 사람을 정한다',
     포상: '금을 내려 충성을 높인다', 추방: '무장을 내친다',
     동맹: '예물을 보내 손을 잡자고 청한다', 정전: '한동안 창을 거두자고 청한다', 동맹파기: '맺은 동맹을 깬다',
     도시일람: '천하 46 도시의 형편', 무장일람: '천하 무장의 능력', 세력일람: '세력별 땅과 군세',
     개발상황: '우리 도시들의 개발도', '자기세력 무장': '우리 무장의 능력과 충성',
-    열전: '인물의 생애를 읽는다', 연표: '이번 천하에서 일어난 일',
+    열전: '인물의 생애를 읽는다', 연표: '이번 천하에서 일어난 일', 이민족: '오환 · 강 · 산월 · 무릉만 · 남만의 형편',
     개간: '농업 — 4·9월 수확이 는다', 치수: '수해를 줄이고 수확을 돕는다', 상업: '3·9월 금 수입이 는다',
     기술: '금 수입을 북돋운다', 축성: '성벽을 높여 수비를 굳힌다', 순찰: '민충을 다독인다',
     유언비어: '적 도시의 민충을 떨어뜨린다', 매수: '적 무장의 충성을 흔든다',
@@ -859,7 +898,7 @@ const UI = (() => {
 
   /* ── 도시 지정(지도에서) ────────────────────────────────────────── */
   async function pickCity(st, prompt, valid, start) {
-    const list = CITIES.filter(c => !valid || valid(c.id)).map(c => c.id);
+    const list = CITIES.concat(typeof TRIBES !== 'undefined' ? TRIBES : []).filter(c => !valid || valid(c.id)).map(c => c.id);   /* 부락(101~)도 고를 수 있다 */
     if (!list.length) return null;
     let i = Math.max(0, list.indexOf(start || list[0]));
     const prev = st.cursorCity;
@@ -869,15 +908,18 @@ const UI = (() => {
     center.appendChild(bar);
     $('#dock').style.visibility = 'hidden';
     const show = () => {
-      const id = list[i], c = st.cities[id];
+      const id = list[i], tribe = id > 100 && typeof Tribes !== 'undefined' ? Tribes.info(st, id) : null;
+      const c = tribe ? { clan: -1, troops: tribe.tb.troops, gens: [] } : st.cities[id];
       const cl = c.clan >= 0 ? st.clans[c.clan] : null;
       st.cursorCity = id;
       cityPane(st, id);
       bar.innerHTML = `<div class="p">${prompt}  <span style="color:var(--tx-3)">· 지도를 눌러도 됩니다 (${i + 1}/${list.length})</span></div>
         <div class="row">
           <button class="btn icon" data-key="ArrowLeft">${ico('left')}</button>
-          <div class="c">${crestOfClan(cl, 'sm')}<div><div class="nm">${CITIES[id - 1].name}</div>
-            <div class="ow">${cl ? `<b>${cl.ruler} 군</b>` : '주인 없음'} · 병사 ${fmt(c.troops)} · 장수 ${c.gens.length}</div></div></div>
+          <div class="c">${tribe ? `<span class="crest tribe sm" style="--c:${tribe.lord ? tribe.lord.color : tribe.d.color}">${tribe.d.glyph}</span>` : crestOfClan(cl, 'sm')}
+            <div><div class="nm">${placeOf(id).name}</div>
+            <div class="ow">${tribe ? `<b>이민족</b> · ${tribe.lord ? tribe.lord.ruler + ' 군에 복속' : '홀로 선 부락'} · 병사 ${fmt(c.troops)}`
+              : `${cl ? `<b>${cl.ruler} 군</b>` : '주인 없음'} · 병사 ${fmt(c.troops)} · 장수 ${c.gens.length}`}</div></div></div>
           <button class="btn icon" data-key="ArrowRight">${ico('right')}</button>
         </div>
         <div class="bt"><button class="btn" data-key="Escape">취소 <span class="kbd">Esc</span></button>
@@ -1253,9 +1295,10 @@ const UI = (() => {
       b.src = u; b.classList.remove('flip'); b.classList.add('lit');
     }).catch(() => { /* 원래 그림 그대로 */ });
   }
-  /* 무대 위 사람 하나 — 발끝(x, y)에 키 h (무대 그림 기준 비). 접지 그림자 + 바닥에 눕힌 그림자 */
+  /* 무대 위 사람 하나 — 발끝(x, y)에 키 h (무대 그림 기준 비). 접지 그림자 + 바닥에 눕힌 그림자.
+   *  발끝을 아래(bottom)에 묶는다 — 앉은 · 꿇은 · 뒷모습 그림으로 키가 바뀌어도 발이 제자리에 남는다 */
   const figHtml = (src, x, y, h, flip, cls, H) => (H && (h = H),
-    `<div class="fig ${cls || ''}" style="left:${x * 100}%;top:${(y - h) * 100}%;height:${h * 100}%;z-index:${Math.round(y * 1000)}">` +
+    `<div class="fig ${cls || ''}" style="left:${x * 100}%;bottom:${(1 - y) * 100}%;height:${h * 100}%;z-index:${Math.round(y * 1000)}">` +
     `<img class="cast${flip ? ' flip' : ''}" src="${src}" alt="" draggable="false"><i class="sh"></i>` +
     `<img class="body${flip ? ' flip' : ''}" src="${src}" alt="" draggable="false"></div>`);
 
@@ -1512,7 +1555,9 @@ const UI = (() => {
       else t = c === lead ? face || null : lead || null;
       if (!t && others.length) t = others.reduce((m, o) => Math.hypot(o.wx - c.wx, o.wy - c.wy) < Math.hypot(m.wx - c.wx, m.wy - c.wy) ? o : m, others[0]);
       c.talking = c === talker;
-      if (!(c.gest && c.gest.g === 'kneel')) c.face = t ? facing(c, t, c === lead || !castArt(c.key + '@back')) : AXES[0];
+      /* 옥좌에 앉은 군주는 돌아앉지 않는다 — 옥좌가 보는 쪽(+x, 앉은 그림의 방향)으로 */
+      if (c.seat) c.face = AXES[0];
+      else if (!(c.gest && c.gest.g === 'kneel')) c.face = t ? facing(c, t, c === lead || !castArt(c.key + '@back')) : AXES[0];
       paint(c);
       c.el.classList.toggle('talk', c.talking);
     }
