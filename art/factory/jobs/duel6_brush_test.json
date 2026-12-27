@@ -1,0 +1,98 @@
+[
+ {
+  "id": "TK_DUEL6_GUANYU_1_b44",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, an extremely long flowing black beard reaching down past his chest to his belly, a cloth hood wrapped over his head, lamellar armour, wielding a guandao: a long heavy wooden pole with one big curved single-edged crescent blade at the top end, like a huge cleaver, raising the guandao horizontally above his head with both hands, blade pointing right, seen from the thighs up. Monochrome East Asian ink wash painting on paper, painted entirely with a large wet calligraphy brush: the whole figure is built from a few bold, thick, fast brush strokes of black ink, each stroke ending in dry-brush streaks where the bristles split and scrape the paper, soft grey ink wash bleeding into the paper for the middle tones, flecks and droplets of ink flung off in the direction of the strike. The face is reduced to a few large flat shapes: the brows and eyes painted together as one thick horizontal stroke of solid black ink, the beard and hair as heavy black brush masses, the lit side of the face left as bare paper. Wide areas of empty paper around the figure, black ink only, restrained, grave and powerful",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/brush/init/GUANYU_1.png",
+  "strength": 0.44,
+  "out": "art/factory/candidates/duel5/brush"
+ },
+ {
+  "id": "TK_DUEL6_GUANYU_2_b44",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, an extremely long flowing black beard reaching down past his chest to his belly, a cloth hood wrapped over his head, lamellar armour, wielding a guandao: a long heavy wooden pole with one big curved single-edged crescent blade at the top end, like a huge cleaver, lunging forward to the right in a wide stance, sweeping the guandao down so the crescent blade cuts along the ground at the right, cloak flying behind, full figure. Monochrome East Asian ink wash painting on paper, painted entirely with a large wet calligraphy brush: the whole figure is built from a few bold, thick, fast brush strokes of black ink, each stroke ending in dry-brush streaks where the bristles split and scrape the paper, soft grey ink wash bleeding into the paper for the middle tones, flecks and droplets of ink flung off in the direction of the strike. The face is reduced to a few large flat shapes: the brows and eyes painted together as one thick horizontal stroke of solid black ink, the beard and hair as heavy black brush masses, the lit side of the face left as bare paper. Wide areas of empty paper around the figure, black ink only, restrained, grave and powerful",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/brush/init/GUANYU_2.png",
+  "strength": 0.44,
+  "out": "art/factory/candidates/duel5/brush"
+ },
+ {
+  "id": "TK_DUEL6_ZHANGFEI_1_b44",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a bristling spiky black beard like a tiger's whiskers, roaring with the mouth wide open, iron helmet, heavy armour, wielding a long spear whose head is a long wavy snake-shaped blade, gripping the serpent spear horizontally across his chest with both fists, roaring, seen from the waist up. Monochrome East Asian ink wash painting on paper, painted entirely with a large wet calligraphy brush: the whole figure is built from a few bold, thick, fast brush strokes of black ink, each stroke ending in dry-brush streaks where the bristles split and scrape the paper, soft grey ink wash bleeding into the paper for the middle tones, flecks and droplets of ink flung off in the direction of the strike. The face is reduced to a few large flat shapes: the brows and eyes painted together as one thick horizontal stroke of solid black ink, the beard and hair as heavy black brush masses, the lit side of the face left as bare paper. Wide areas of empty paper around the figure, black ink only, restrained, grave and powerful",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/brush/init/ZHANGFEI_1.png",
+  "strength": 0.44,
+  "out": "art/factory/candidates/duel5/brush"
+ },
+ {
+  "id": "TK_DUEL6_ZHANGFEI_2_b44",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a bristling spiky black beard like a tiger's whiskers, roaring with the mouth wide open, iron helmet, heavy armour, wielding a long spear whose head is a long wavy snake-shaped blade, thrusting the serpent spear straight forward to the right with both hands, roaring, seen from the waist up. Monochrome East Asian ink wash painting on paper, painted entirely with a large wet calligraphy brush: the whole figure is built from a few bold, thick, fast brush strokes of black ink, each stroke ending in dry-brush streaks where the bristles split and scrape the paper, soft grey ink wash bleeding into the paper for the middle tones, flecks and droplets of ink flung off in the direction of the strike. The face is reduced to a few large flat shapes: the brows and eyes painted together as one thick horizontal stroke of solid black ink, the beard and hair as heavy black brush masses, the lit side of the face left as bare paper. Wide areas of empty paper around the figure, black ink only, restrained, grave and powerful",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/brush/init/ZHANGFEI_2.png",
+  "strength": 0.44,
+  "out": "art/factory/candidates/duel5/brush"
+ },
+ {
+  "id": "TK_DUEL6_LUBU_1_b44",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a cold arrogant face, two very long pheasant tail feathers rising from his helmet and curving back, ornate armour, wielding a fangtian ji halberd: a long pole with a straight spear point and a crescent moon-shaped blade fixed on one side, raising the fangtian ji halberd horizontally above his head with both hands, its spear point and crescent side blade at the right end, seen from the waist up. Monochrome East Asian ink wash painting on paper, painted entirely with a large wet calligraphy brush: the whole figure is built from a few bold, thick, fast brush strokes of black ink, each stroke ending in dry-brush streaks where the bristles split and scrape the paper, soft grey ink wash bleeding into the paper for the middle tones, flecks and droplets of ink flung off in the direction of the strike. The face is reduced to a few large flat shapes: the brows and eyes painted together as one thick horizontal stroke of solid black ink, the beard and hair as heavy black brush masses, the lit side of the face left as bare paper. Wide areas of empty paper around the figure, black ink only, restrained, grave and powerful",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/brush/init/LUBU_1.png",
+  "strength": 0.44,
+  "out": "art/factory/candidates/duel5/brush"
+ },
+ {
+  "id": "TK_DUEL6_LUBU_2_b44",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, a cold arrogant face, two very long pheasant tail feathers rising from his helmet and curving back, ornate armour, wielding a fangtian ji halberd: a long pole with a straight spear point and a crescent moon-shaped blade fixed on one side, slashing the halberd horizontally to the right with both hands, the crescent blade gleaming, seen from the waist up. Monochrome East Asian ink wash painting on paper, painted entirely with a large wet calligraphy brush: the whole figure is built from a few bold, thick, fast brush strokes of black ink, each stroke ending in dry-brush streaks where the bristles split and scrape the paper, soft grey ink wash bleeding into the paper for the middle tones, flecks and droplets of ink flung off in the direction of the strike. The face is reduced to a few large flat shapes: the brows and eyes painted together as one thick horizontal stroke of solid black ink, the beard and hair as heavy black brush masses, the lit side of the face left as bare paper. Wide areas of empty paper around the figure, black ink only, restrained, grave and powerful",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/brush/init/LUBU_2.png",
+  "strength": 0.44,
+  "out": "art/factory/candidates/duel5/brush"
+ },
+ {
+  "id": "TK_DUEL6_XUCHU_1_b44",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, an enormous stout man with his hair in a topknot, a thick short beard, roaring, bare-chested with a massive torso, wielding a huge heavy broadsword as long as a man, close-up of his face and shoulders, facing toward the right, gripping the huge broadsword, ready to strike. Monochrome East Asian ink wash painting on paper, painted entirely with a large wet calligraphy brush: the whole figure is built from a few bold, thick, fast brush strokes of black ink, each stroke ending in dry-brush streaks where the bristles split and scrape the paper, soft grey ink wash bleeding into the paper for the middle tones, flecks and droplets of ink flung off in the direction of the strike. The face is reduced to a few large flat shapes: the brows and eyes painted together as one thick horizontal stroke of solid black ink, the beard and hair as heavy black brush masses, the lit side of the face left as bare paper. Wide areas of empty paper around the figure, black ink only, restrained, grave and powerful",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/brush/init/XUCHU_1.png",
+  "strength": 0.44,
+  "out": "art/factory/candidates/duel5/brush"
+ },
+ {
+  "id": "TK_DUEL6_XUCHU_2_b44",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, an enormous stout man with his hair in a topknot, a thick short beard, roaring, bare-chested with a massive torso, wielding a huge heavy broadsword as long as a man, swinging the huge broadsword in a great cut toward the right. Monochrome East Asian ink wash painting on paper, painted entirely with a large wet calligraphy brush: the whole figure is built from a few bold, thick, fast brush strokes of black ink, each stroke ending in dry-brush streaks where the bristles split and scrape the paper, soft grey ink wash bleeding into the paper for the middle tones, flecks and droplets of ink flung off in the direction of the strike. The face is reduced to a few large flat shapes: the brows and eyes painted together as one thick horizontal stroke of solid black ink, the beard and hair as heavy black brush masses, the lit side of the face left as bare paper. Wide areas of empty paper around the figure, black ink only, restrained, grave and powerful",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/brush/init/XUCHU_2.png",
+  "strength": 0.44,
+  "out": "art/factory/candidates/duel5/brush"
+ }
+]

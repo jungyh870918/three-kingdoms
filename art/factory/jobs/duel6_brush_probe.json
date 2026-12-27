@@ -1,0 +1,26 @@
+[
+ {
+  "id": "TK_DUEL6_XUCHU_1_b40",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, an enormous stout man with his hair in a topknot, a thick short beard, roaring, bare-chested with a massive torso, wielding a huge heavy broadsword as long as a man, close-up of his face and shoulders, facing toward the right, gripping the huge broadsword, ready to strike. Monochrome East Asian ink wash painting on paper, painted entirely with a large wet calligraphy brush: the whole figure is built from a few bold, thick, fast brush strokes of black ink, each stroke ending in dry-brush streaks where the bristles split and scrape the paper, soft grey ink wash bleeding into the paper for the middle tones, flecks and droplets of ink flung off in the direction of the strike. The face is reduced to a few large flat shapes: the brow and both eye sockets lost in one solid mass of black shadow, the beard and hair as heavy black brush masses, the lit side of the face left as bare paper. Wide areas of empty paper around the figure, black ink only, restrained, grave and powerful",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/brush/init/XUCHU_1.png",
+  "strength": 0.4,
+  "out": "art/factory/candidates/duel5/brush"
+ },
+ {
+  "id": "TK_DUEL6_XUCHU_1_b50",
+  "prompt": "Ancient Chinese general of the Three Kingdoms period, an enormous stout man with his hair in a topknot, a thick short beard, roaring, bare-chested with a massive torso, wielding a huge heavy broadsword as long as a man, close-up of his face and shoulders, facing toward the right, gripping the huge broadsword, ready to strike. Monochrome East Asian ink wash painting on paper, painted entirely with a large wet calligraphy brush: the whole figure is built from a few bold, thick, fast brush strokes of black ink, each stroke ending in dry-brush streaks where the bristles split and scrape the paper, soft grey ink wash bleeding into the paper for the middle tones, flecks and droplets of ink flung off in the direction of the strike. The face is reduced to a few large flat shapes: the brow and both eye sockets lost in one solid mass of black shadow, the beard and hair as heavy black brush masses, the lit side of the face left as bare paper. Wide areas of empty paper around the figure, black ink only, restrained, grave and powerful",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   1
+  ],
+  "init": "art/factory/candidates/duel5/brush/init/XUCHU_1.png",
+  "strength": 0.5,
+  "out": "art/factory/candidates/duel5/brush"
+ }
+]
