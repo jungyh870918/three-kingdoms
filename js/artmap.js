@@ -2,14 +2,17 @@
  * 승인된 회화 자산 목록. 손으로 고치지 않는다. 기준은 art/BIBLE.md */
 const PAINT = {
  "portraits": {
+  "가충": "assets/art/portraits/가충.webp",
   "가후": "assets/art/portraits/가후.webp",
   "간옹": "assets/art/portraits/간옹.webp",
   "감녕": "assets/art/portraits/감녕.webp",
   "강유": "assets/art/portraits/강유.webp",
+  "고간": "assets/art/portraits/고간.webp",
   "고람": "assets/art/portraits/고람.webp",
   "고순": "assets/art/portraits/고순.webp",
   "고옹": "assets/art/portraits/고옹.webp",
   "공손강": "assets/art/portraits/공손강.webp",
+  "공손연": "assets/art/portraits/공손연.webp",
   "공손찬": "assets/art/portraits/공손찬.webp",
   "공손탁": "assets/art/portraits/공손탁.webp",
   "공융": "assets/art/portraits/공융.webp",
@@ -32,28 +35,37 @@ const PAINT = {
   "뇌박": "assets/art/portraits/뇌박.webp",
   "능통": "assets/art/portraits/능통.webp",
   "도겸": "assets/art/portraits/도겸.webp",
+  "동습": "assets/art/portraits/동습.webp",
+  "동승": "assets/art/portraits/동승.webp",
   "동윤": "assets/art/portraits/동윤.webp",
   "동탁": "assets/art/portraits/동탁.webp",
   "등애": "assets/art/portraits/등애.webp",
+  "등지": "assets/art/portraits/등지.webp",
   "마대": "assets/art/portraits/마대.webp",
   "마등": "assets/art/portraits/마등.webp",
+  "마량": "assets/art/portraits/마량.webp",
   "마속": "assets/art/portraits/마속.webp",
   "마초": "assets/art/portraits/마초.webp",
+  "마충": "assets/art/portraits/마충.webp",
   "만총": "assets/art/portraits/만총.webp",
   "맹달": "assets/art/portraits/맹달.webp",
   "맹획": "assets/art/portraits/맹획.webp",
   "문빙": "assets/art/portraits/문빙.webp",
   "문앙": "assets/art/portraits/문앙.webp",
   "문추": "assets/art/portraits/문추.webp",
+  "문흠": "assets/art/portraits/문흠.webp",
+  "미방": "assets/art/portraits/미방.webp",
   "미축": "assets/art/portraits/미축.webp",
   "반장": "assets/art/portraits/반장.webp",
   "방덕": "assets/art/portraits/방덕.webp",
   "방통": "assets/art/portraits/방통.webp",
   "법정": "assets/art/portraits/법정.webp",
   "보즐": "assets/art/portraits/보즐.webp",
+  "봉기": "assets/art/portraits/봉기.webp",
   "비의": "assets/art/portraits/비의.webp",
   "사마사": "assets/art/portraits/사마사.webp",
   "사마소": "assets/art/portraits/사마소.webp",
+  "사마염": "assets/art/portraits/사마염.webp",
   "사마의": "assets/art/portraits/사마의.webp",
   "사마휘": "assets/art/portraits/사마휘.webp",
   "사섭": "assets/art/portraits/사섭.webp",
@@ -65,15 +77,24 @@ const PAINT = {
   "손건": "assets/art/portraits/손건.webp",
   "손견": "assets/art/portraits/손견.webp",
   "손권": "assets/art/portraits/손권.webp",
+  "손량": "assets/art/portraits/손량.webp",
+  "손림": "assets/art/portraits/손림.webp",
   "손유": "assets/art/portraits/손유.webp",
+  "손준": "assets/art/portraits/손준.webp",
   "손책": "assets/art/portraits/손책.webp",
+  "손호": "assets/art/portraits/손호.webp",
+  "손휴": "assets/art/portraits/손휴.webp",
+  "순우경": "assets/art/portraits/순우경.webp",
   "순욱": "assets/art/portraits/순욱.webp",
   "순유": "assets/art/portraits/순유.webp",
   "심배": "assets/art/portraits/심배.webp",
   "악진": "assets/art/portraits/악진.webp",
   "안량": "assets/art/portraits/안량.webp",
   "양송": "assets/art/portraits/양송.webp",
+  "양수": "assets/art/portraits/양수.webp",
+  "양의": "assets/art/portraits/양의.webp",
   "양임": "assets/art/portraits/양임.webp",
+  "양호": "assets/art/portraits/양호.webp",
   "엄강": "assets/art/portraits/엄강.webp",
   "엄백호": "assets/art/portraits/엄백호.webp",
   "엄안": "assets/art/portraits/엄안.webp",
@@ -88,6 +109,7 @@ const PAINT = {
   "왕평": "assets/art/portraits/왕평.webp",
   "요화": "assets/art/portraits/요화.webp",
   "우금": "assets/art/portraits/우금.webp",
+  "우번": "assets/art/portraits/우번.webp",
   "원담": "assets/art/portraits/원담.webp",
   "원상": "assets/art/portraits/원상.webp",
   "원소": "assets/art/portraits/원소.webp",
@@ -99,8 +121,10 @@ const PAINT = {
   "유봉": "assets/art/portraits/유봉.webp",
   "유비": "assets/art/portraits/유비.webp",
   "유선": "assets/art/portraits/유선.webp",
+  "유언": "assets/art/portraits/유언.webp",
   "유엽": "assets/art/portraits/유엽.webp",
   "유요": "assets/art/portraits/유요.webp",
+  "유우": "assets/art/portraits/유우.webp",
   "유장": "assets/art/portraits/유장.webp",
   "유종": "assets/art/portraits/유종.webp",
   "유표": "assets/art/portraits/유표.webp",
@@ -113,13 +137,17 @@ const PAINT = {
   "이전": "assets/art/portraits/이전.webp",
   "이통": "assets/art/portraits/이통.webp",
   "장각": "assets/art/portraits/장각.webp",
+  "장굉": "assets/art/portraits/장굉.webp",
   "장량": "assets/art/portraits/장량.webp",
   "장로": "assets/art/portraits/장로.webp",
   "장료": "assets/art/portraits/장료.webp",
+  "장막": "assets/art/portraits/장막.webp",
   "장보": "assets/art/portraits/장보.webp",
   "장비": "assets/art/portraits/장비.webp",
   "장소": "assets/art/portraits/장소.webp",
+  "장송": "assets/art/portraits/장송.webp",
   "장수": "assets/art/portraits/장수.webp",
+  "장억": "assets/art/portraits/장억.webp",
   "장연": "assets/art/portraits/장연.webp",
   "장영": "assets/art/portraits/장영.webp",
   "장완": "assets/art/portraits/장완.webp",
@@ -127,27 +155,38 @@ const PAINT = {
   "장익": "assets/art/portraits/장익.webp",
   "장임": "assets/art/portraits/장임.webp",
   "장제": "assets/art/portraits/장제.webp",
+  "장패": "assets/art/portraits/장패.webp",
   "장포": "assets/art/portraits/장포.webp",
   "장합": "assets/art/portraits/장합.webp",
+  "장훈": "assets/art/portraits/장훈.webp",
+  "장흠": "assets/art/portraits/장흠.webp",
   "저수": "assets/art/portraits/저수.webp",
   "전예": "assets/art/portraits/전예.webp",
   "전위": "assets/art/portraits/전위.webp",
+  "전종": "assets/art/portraits/전종.webp",
   "전풍": "assets/art/portraits/전풍.webp",
   "전해": "assets/art/portraits/전해.webp",
   "정보": "assets/art/portraits/정보.webp",
   "정봉": "assets/art/portraits/정봉.webp",
   "정욱": "assets/art/portraits/정욱.webp",
+  "정원": "assets/art/portraits/정원.webp",
   "제갈각": "assets/art/portraits/제갈각.webp",
   "제갈근": "assets/art/portraits/제갈근.webp",
   "제갈량": "assets/art/portraits/제갈량.webp",
+  "제갈첨": "assets/art/portraits/제갈첨.webp",
   "제갈탄": "assets/art/portraits/제갈탄.webp",
   "조범": "assets/art/portraits/조범.webp",
   "조비": "assets/art/portraits/조비.webp",
+  "조상": "assets/art/portraits/조상.webp",
+  "조순": "assets/art/portraits/조순.webp",
+  "조식": "assets/art/portraits/조식.webp",
+  "조앙": "assets/art/portraits/조앙.webp",
   "조예": "assets/art/portraits/조예.webp",
   "조운": "assets/art/portraits/조운.webp",
   "조인": "assets/art/portraits/조인.webp",
   "조조": "assets/art/portraits/조조.webp",
   "조진": "assets/art/portraits/조진.webp",
+  "조창": "assets/art/portraits/조창.webp",
   "조표": "assets/art/portraits/조표.webp",
   "조홍": "assets/art/portraits/조홍.webp",
   "조휴": "assets/art/portraits/조휴.webp",
@@ -158,18 +197,23 @@ const PAINT = {
   "주준": "assets/art/portraits/주준.webp",
   "주태": "assets/art/portraits/주태.webp",
   "주환": "assets/art/portraits/주환.webp",
+  "진군": "assets/art/portraits/진군.webp",
   "진궁": "assets/art/portraits/진궁.webp",
   "진규": "assets/art/portraits/진규.webp",
+  "진도": "assets/art/portraits/진도.webp",
   "진등": "assets/art/portraits/진등.webp",
   "진림": "assets/art/portraits/진림.webp",
+  "진무": "assets/art/portraits/진무.webp",
   "진태": "assets/art/portraits/진태.webp",
   "채모": "assets/art/portraits/채모.webp",
   "태사자": "assets/art/portraits/태사자.webp",
   "포신": "assets/art/portraits/포신.webp",
   "하진": "assets/art/portraits/하진.webp",
   "하후돈": "assets/art/portraits/하후돈.webp",
+  "하후상": "assets/art/portraits/하후상.webp",
   "하후연": "assets/art/portraits/하후연.webp",
   "하후패": "assets/art/portraits/하후패.webp",
+  "하후현": "assets/art/portraits/하후현.webp",
   "학소": "assets/art/portraits/학소.webp",
   "한당": "assets/art/portraits/한당.webp",
   "한복": "assets/art/portraits/한복.webp",
@@ -382,11 +426,15 @@ const PAINT = {
  },
  "cast": {
   "AIDE": "assets/art/cast/AIDE.webp",
+  "AIDE@back.bow2": "assets/art/cast/AIDE@back.bow2.webp",
   "AIDE@back": "assets/art/cast/AIDE@back.webp",
+  "AIDE@bow2": "assets/art/cast/AIDE@bow2.webp",
   "AIDE@present": "assets/art/cast/AIDE@present.webp",
   "ARCHER": "assets/art/cast/ARCHER.webp",
   "CAOCAO": "assets/art/cast/CAOCAO.webp",
+  "CAOCAO@back.look": "assets/art/cast/CAOCAO@back.look.webp",
   "CAOCAO@back": "assets/art/cast/CAOCAO@back.webp",
+  "CAOCAO@look": "assets/art/cast/CAOCAO@look.webp",
   "CAOPI": "assets/art/cast/CAOPI.webp",
   "CAOPI@back": "assets/art/cast/CAOPI@back.webp",
   "CAORUI": "assets/art/cast/CAORUI.webp",
@@ -396,19 +444,38 @@ const PAINT = {
   "GEN_BARBARIAN": "assets/art/cast/GEN_BARBARIAN.webp",
   "GEN_BARBARIAN@back": "assets/art/cast/GEN_BARBARIAN@back.webp",
   "GEN_ELDER": "assets/art/cast/GEN_ELDER.webp",
+  "GEN_ELDER@back.bow2": "assets/art/cast/GEN_ELDER@back.bow2.webp",
   "GEN_ELDER@back": "assets/art/cast/GEN_ELDER@back.webp",
+  "GEN_ELDER@bow2": "assets/art/cast/GEN_ELDER@bow2.webp",
   "GEN_GENERAL_A": "assets/art/cast/GEN_GENERAL_A.webp",
+  "GEN_GENERAL_A@back.bow2": "assets/art/cast/GEN_GENERAL_A@back.bow2.webp",
   "GEN_GENERAL_A@back": "assets/art/cast/GEN_GENERAL_A@back.webp",
+  "GEN_GENERAL_A@bow2": "assets/art/cast/GEN_GENERAL_A@bow2.webp",
+  "GEN_GENERAL_A@look": "assets/art/cast/GEN_GENERAL_A@look.webp",
   "GEN_GENERAL_B": "assets/art/cast/GEN_GENERAL_B.webp",
+  "GEN_GENERAL_B@back.bow2": "assets/art/cast/GEN_GENERAL_B@back.bow2.webp",
+  "GEN_GENERAL_B@back.look": "assets/art/cast/GEN_GENERAL_B@back.look.webp",
   "GEN_GENERAL_B@back": "assets/art/cast/GEN_GENERAL_B@back.webp",
+  "GEN_GENERAL_B@bow2": "assets/art/cast/GEN_GENERAL_B@bow2.webp",
+  "GEN_GENERAL_B@look": "assets/art/cast/GEN_GENERAL_B@look.webp",
   "GEN_LADY": "assets/art/cast/GEN_LADY.webp",
   "GEN_LADY@back": "assets/art/cast/GEN_LADY@back.webp",
   "GEN_LORD": "assets/art/cast/GEN_LORD.webp",
+  "GEN_LORD@back.look": "assets/art/cast/GEN_LORD@back.look.webp",
   "GEN_LORD@back": "assets/art/cast/GEN_LORD@back.webp",
+  "GEN_LORD@look": "assets/art/cast/GEN_LORD@look.webp",
   "GEN_STRATEGIST_A": "assets/art/cast/GEN_STRATEGIST_A.webp",
+  "GEN_STRATEGIST_A@back.bow2": "assets/art/cast/GEN_STRATEGIST_A@back.bow2.webp",
+  "GEN_STRATEGIST_A@back.look": "assets/art/cast/GEN_STRATEGIST_A@back.look.webp",
   "GEN_STRATEGIST_A@back": "assets/art/cast/GEN_STRATEGIST_A@back.webp",
+  "GEN_STRATEGIST_A@bow2": "assets/art/cast/GEN_STRATEGIST_A@bow2.webp",
+  "GEN_STRATEGIST_A@look": "assets/art/cast/GEN_STRATEGIST_A@look.webp",
   "GEN_STRATEGIST_B": "assets/art/cast/GEN_STRATEGIST_B.webp",
+  "GEN_STRATEGIST_B@back.bow2": "assets/art/cast/GEN_STRATEGIST_B@back.bow2.webp",
+  "GEN_STRATEGIST_B@back.look": "assets/art/cast/GEN_STRATEGIST_B@back.look.webp",
   "GEN_STRATEGIST_B@back": "assets/art/cast/GEN_STRATEGIST_B@back.webp",
+  "GEN_STRATEGIST_B@bow2": "assets/art/cast/GEN_STRATEGIST_B@bow2.webp",
+  "GEN_STRATEGIST_B@look": "assets/art/cast/GEN_STRATEGIST_B@look.webp",
   "GONGSUNDU": "assets/art/cast/GONGSUNDU.webp",
   "GONGSUNDU@back": "assets/art/cast/GONGSUNDU@back.webp",
   "GONGSUNKANG": "assets/art/cast/GONGSUNKANG.webp",
@@ -417,8 +484,10 @@ const PAINT = {
   "GUANQIUJIAN": "assets/art/cast/GUANQIUJIAN.webp",
   "GUANQIUJIAN@back": "assets/art/cast/GUANQIUJIAN@back.webp",
   "GUANYU": "assets/art/cast/GUANYU.webp",
+  "GUANYU@back.bow2": "assets/art/cast/GUANYU@back.bow2.webp",
   "GUANYU@back.kneel2": "assets/art/cast/GUANYU@back.kneel2.webp",
   "GUANYU@back": "assets/art/cast/GUANYU@back.webp",
+  "GUANYU@bow2": "assets/art/cast/GUANYU@bow2.webp",
   "GUANYU@fist2": "assets/art/cast/GUANYU@fist2.webp",
   "GUANYU@kneel2": "assets/art/cast/GUANYU@kneel2.webp",
   "GUANYU@order2": "assets/art/cast/GUANYU@order2.webp",
@@ -467,9 +536,13 @@ const PAINT = {
   "MENGHUO": "assets/art/cast/MENGHUO.webp",
   "MENGHUO@back": "assets/art/cast/MENGHUO@back.webp",
   "MESSENGER": "assets/art/cast/MESSENGER.webp",
+  "MESSENGER@back.bow2": "assets/art/cast/MESSENGER@back.bow2.webp",
   "MESSENGER@back": "assets/art/cast/MESSENGER@back.webp",
+  "MESSENGER@bow2": "assets/art/cast/MESSENGER@bow2.webp",
   "OFFICIAL": "assets/art/cast/OFFICIAL.webp",
+  "OFFICIAL@back.bow2": "assets/art/cast/OFFICIAL@back.bow2.webp",
   "OFFICIAL@back": "assets/art/cast/OFFICIAL@back.webp",
+  "OFFICIAL@bow2": "assets/art/cast/OFFICIAL@bow2.webp",
   "PEASANT": "assets/art/cast/PEASANT.webp",
   "PEASANT@back": "assets/art/cast/PEASANT@back.webp",
   "SCRIBE": "assets/art/cast/SCRIBE.webp",
@@ -483,7 +556,9 @@ const PAINT = {
   "SIMASHI": "assets/art/cast/SIMASHI.webp",
   "SIMASHI@back": "assets/art/cast/SIMASHI@back.webp",
   "SIMAYI": "assets/art/cast/SIMAYI.webp",
+  "SIMAYI@back.bow2": "assets/art/cast/SIMAYI@back.bow2.webp",
   "SIMAYI@back": "assets/art/cast/SIMAYI@back.webp",
+  "SIMAYI@bow2": "assets/art/cast/SIMAYI@bow2.webp",
   "SOLDIER": "assets/art/cast/SOLDIER.webp",
   "SOLDIER@back": "assets/art/cast/SOLDIER@back.webp",
   "SUNCE": "assets/art/cast/SUNCE.webp",
@@ -499,7 +574,9 @@ const PAINT = {
   "WANGLANG": "assets/art/cast/WANGLANG.webp",
   "WANGLANG@back": "assets/art/cast/WANGLANG@back.webp",
   "XUSHU": "assets/art/cast/XUSHU.webp",
+  "XUSHU@back.bow2": "assets/art/cast/XUSHU@back.bow2.webp",
   "XUSHU@back": "assets/art/cast/XUSHU@back.webp",
+  "XUSHU@bow2": "assets/art/cast/XUSHU@bow2.webp",
   "YANBAIHU": "assets/art/cast/YANBAIHU.webp",
   "YANBAIHU@back": "assets/art/cast/YANBAIHU@back.webp",
   "YUANSHAO": "assets/art/cast/YUANSHAO.webp",
@@ -507,7 +584,9 @@ const PAINT = {
   "YUANSHU": "assets/art/cast/YUANSHU.webp",
   "YUANSHU@back": "assets/art/cast/YUANSHU@back.webp",
   "ZHANGFEI": "assets/art/cast/ZHANGFEI.webp",
+  "ZHANGFEI@back.bow2": "assets/art/cast/ZHANGFEI@back.bow2.webp",
   "ZHANGFEI@back": "assets/art/cast/ZHANGFEI@back.webp",
+  "ZHANGFEI@bow2": "assets/art/cast/ZHANGFEI@bow2.webp",
   "ZHANGJIAO": "assets/art/cast/ZHANGJIAO.webp",
   "ZHANGJIAO@back": "assets/art/cast/ZHANGJIAO@back.webp",
   "ZHANGLU": "assets/art/cast/ZHANGLU.webp",
@@ -517,12 +596,18 @@ const PAINT = {
   "ZHAOFAN": "assets/art/cast/ZHAOFAN.webp",
   "ZHAOFAN@back": "assets/art/cast/ZHAOFAN@back.webp",
   "ZHAOYUN": "assets/art/cast/ZHAOYUN.webp",
+  "ZHAOYUN@back.bow2": "assets/art/cast/ZHAOYUN@back.bow2.webp",
   "ZHAOYUN@back": "assets/art/cast/ZHAOYUN@back.webp",
+  "ZHAOYUN@bow2": "assets/art/cast/ZHAOYUN@bow2.webp",
   "ZHOUYU": "assets/art/cast/ZHOUYU.webp",
+  "ZHOUYU@back.bow2": "assets/art/cast/ZHOUYU@back.bow2.webp",
   "ZHOUYU@back": "assets/art/cast/ZHOUYU@back.webp",
+  "ZHOUYU@bow2": "assets/art/cast/ZHOUYU@bow2.webp",
   "ZHUGELIANG": "assets/art/cast/ZHUGELIANG.webp",
+  "ZHUGELIANG@back.bow2": "assets/art/cast/ZHUGELIANG@back.bow2.webp",
   "ZHUGELIANG@back.kneel2": "assets/art/cast/ZHUGELIANG@back.kneel2.webp",
   "ZHUGELIANG@back": "assets/art/cast/ZHUGELIANG@back.webp",
+  "ZHUGELIANG@bow2": "assets/art/cast/ZHUGELIANG@bow2.webp",
   "ZHUGELIANG@command": "assets/art/cast/ZHUGELIANG@command.webp",
   "ZHUGELIANG@explain": "assets/art/cast/ZHUGELIANG@explain.webp",
   "ZHUGELIANG@kneel2": "assets/art/cast/ZHUGELIANG@kneel2.webp",
@@ -589,14 +674,26 @@ const PAINT = {
   "AIDE@back": {
    "top": 0.0625
   },
+  "AIDE@back.bow2": {
+   "s": 0.9307
+  },
+  "AIDE@bow2": {
+   "s": 0.934
+  },
   "ARCHER": {
    "top": 0.024
   },
   "CAOCAO": {
-   "top": 0.0125
+   "top": 0.0135
   },
   "CAOCAO@back": {
-   "top": 0.0063
+   "top": 0.0187
+  },
+  "CAOCAO@back.look": {
+   "s": 0.9958
+  },
+  "CAOCAO@look": {
+   "s": 1.0032
   },
   "CAOPI": {
    "top": 0.0063
@@ -628,17 +725,47 @@ const PAINT = {
   "GEN_ELDER@back": {
    "top": 0.0073
   },
+  "GEN_ELDER@back.bow2": {
+   "s": 0.9459
+  },
+  "GEN_ELDER@bow2": {
+   "s": 0.94
+  },
   "GEN_GENERAL_A": {
-   "top": 0.0542
+   "top": 0.0396
   },
   "GEN_GENERAL_A@back": {
-   "top": 0.0417
+   "top": 0.0469
+  },
+  "GEN_GENERAL_A@back.bow2": {
+   "s": 0.9451
+  },
+  "GEN_GENERAL_A@back.look": {
+   "s": 0.9744
+  },
+  "GEN_GENERAL_A@bow2": {
+   "s": 0.9358
+  },
+  "GEN_GENERAL_A@look": {
+   "s": 1.0032
   },
   "GEN_GENERAL_B": {
-   "top": 0.0427
+   "top": 0.0281
   },
   "GEN_GENERAL_B@back": {
-   "top": 0.0365
+   "top": 0.0323
+  },
+  "GEN_GENERAL_B@back.bow2": {
+   "s": 0.9502
+  },
+  "GEN_GENERAL_B@back.look": {
+   "s": 1.0098
+  },
+  "GEN_GENERAL_B@bow2": {
+   "s": 0.9452
+  },
+  "GEN_GENERAL_B@look": {
+   "s": 0.9958
   },
   "GEN_LADY": {
    "k": 0.95,
@@ -649,22 +776,52 @@ const PAINT = {
    "top": 0.0688
   },
   "GEN_LORD": {
-   "top": 0.0083
+   "top": 0.0135
   },
   "GEN_LORD@back": {
-   "top": 0.0063
+   "top": 0.0198
+  },
+  "GEN_LORD@back.look": {
+   "s": 0.9833
+  },
+  "GEN_LORD@look": {
+   "s": 1
   },
   "GEN_STRATEGIST_A": {
-   "top": 0.0042
+   "top": 0.0094
   },
   "GEN_STRATEGIST_A@back": {
-   "top": 0.0042
+   "top": 0.0187
+  },
+  "GEN_STRATEGIST_A@back.bow2": {
+   "s": 0.9821
+  },
+  "GEN_STRATEGIST_A@back.look": {
+   "s": 1.0022
+  },
+  "GEN_STRATEGIST_A@bow2": {
+   "s": 0.9419
+  },
+  "GEN_STRATEGIST_A@look": {
+   "s": 1.0021
   },
   "GEN_STRATEGIST_B": {
-   "top": 0.0052
+   "top": 0.0063
   },
   "GEN_STRATEGIST_B@back": {
-   "top": 0.0083
+   "top": 0.0167
+  },
+  "GEN_STRATEGIST_B@back.bow2": {
+   "s": 0.942
+  },
+  "GEN_STRATEGIST_B@back.look": {
+   "s": 0.9968
+  },
+  "GEN_STRATEGIST_B@bow2": {
+   "s": 0.943
+  },
+  "GEN_STRATEGIST_B@look": {
+   "s": 0.9947
   },
   "GONGSUNDU": {
    "top": 0.0385
@@ -696,8 +853,14 @@ const PAINT = {
   "GUANYU@back": {
    "top": 0.0094
   },
+  "GUANYU@back.bow2": {
+   "s": 1.0112
+  },
   "GUANYU@back.kneel2": {
    "s": 0.7807
+  },
+  "GUANYU@bow2": {
+   "s": 1.0048
   },
   "GUANYU@fist2": {
    "s": 1.0205
@@ -849,11 +1012,23 @@ const PAINT = {
   "MESSENGER@back": {
    "top": 0.0292
   },
+  "MESSENGER@back.bow2": {
+   "s": 0.945
+  },
+  "MESSENGER@bow2": {
+   "s": 0.939
+  },
   "OFFICIAL": {
    "top": 0.0021
   },
   "OFFICIAL@back": {
    "top": 0.0104
+  },
+  "OFFICIAL@back.bow2": {
+   "s": 0.947
+  },
+  "OFFICIAL@bow2": {
+   "s": 0.9439
   },
   "PEASANT": {
    "top": 0.0156
@@ -898,6 +1073,12 @@ const PAINT = {
   },
   "SIMAYI@back": {
    "top": 0.024
+  },
+  "SIMAYI@back.bow2": {
+   "s": 0.9251
+  },
+  "SIMAYI@bow2": {
+   "s": 0.939
   },
   "SOLDIER": {
    "top": 0.0177
@@ -949,6 +1130,12 @@ const PAINT = {
   "XUSHU@back": {
    "top": 0.0135
   },
+  "XUSHU@back.bow2": {
+   "s": 0.94
+  },
+  "XUSHU@bow2": {
+   "s": 0.943
+  },
   "YANBAIHU": {
    "top": 0.0312
   },
@@ -972,6 +1159,12 @@ const PAINT = {
   },
   "ZHANGFEI@back": {
    "top": 0.0271
+  },
+  "ZHANGFEI@back.bow2": {
+   "s": 1.0961
+  },
+  "ZHANGFEI@bow2": {
+   "s": 1.0342
   },
   "ZHANGJIAO": {
    "top": 0.0083
@@ -1003,11 +1196,23 @@ const PAINT = {
   "ZHAOYUN@back": {
    "top": 0.0469
   },
+  "ZHAOYUN@back.bow2": {
+   "s": 1.0239
+  },
+  "ZHAOYUN@bow2": {
+   "s": 0.9746
+  },
   "ZHOUYU": {
    "top": 0.0323
   },
   "ZHOUYU@back": {
    "top": 0.0063
+  },
+  "ZHOUYU@back.bow2": {
+   "s": 0.9409
+  },
+  "ZHOUYU@bow2": {
+   "s": 0.9251
   },
   "ZHUGELIANG": {
    "top": 0.0063
@@ -1015,8 +1220,14 @@ const PAINT = {
   "ZHUGELIANG@back": {
    "top": 0.0115
   },
+  "ZHUGELIANG@back.bow2": {
+   "s": 0.9331
+  },
   "ZHUGELIANG@back.kneel2": {
    "s": 0.7192
+  },
+  "ZHUGELIANG@bow2": {
+   "s": 0.9409
   },
   "ZHUGELIANG@kneel2": {
    "s": 0.7322

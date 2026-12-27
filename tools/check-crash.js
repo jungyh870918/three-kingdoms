@@ -44,6 +44,17 @@ sb.UI = {
   pickNum: async () => null, pickCity: async () => null, pickGeneral: async () => null,
   nextInput: async () => ({ t: 'key', k: 'Enter' }), isCancel: () => false, isOk: () => true,
   cy: id, yl: id, gr: id, mg: id, og: id, rd: id, $: () => null, padMode: () => {},
+  prestage: () => {}, scene: () => {}, source: () => {},
+};
+/* 이벤트 무대(js/stages.js)는 그림 · 화면이 있어야 돈다 — 여기서는 대본(run)만 바로 돌린다.
+ *  없으면 events.js 의 Stages.play 가 ReferenceError 로 조용히 넘어가 사건 본문이 한 번도 돌지 않는다 */
+const evErr = {};
+sb.Stages = {
+  play: async (ev, st, ...a) => {
+    try { return await ev.run(st, ...a); }
+    catch (e) { const k = `${ev.id}: ${e.message}`; evErr[k] = (evErr[k] || 0) + 1; throw e; }
+  },
+  scene: async (stage, names, fn) => fn(), reserve: () => ({}),
 };
 sb.Render = { bind: () => {}, now: () => {} };
 sb.GameMap = { draw: () => {} };
@@ -138,6 +149,8 @@ async function run(scenIdx, clanIdx, diffIdx) {
       `  — ${total}판 중 ${ended}판이 끝났다`);
     Object.entries(why).sort((a, b) => b[1] - a[1]).forEach(([k, v]) => console.log(`   ${String(v).padStart(3)}회  ${k}`));
     Object.entries(crashes).forEach(([k, v]) => err(`예외 ${v}회 — ${k}`));
+    Object.entries(evErr).forEach(([k, v]) => err(`사건 본문 예외 ${v}회 — ${k}`));
+    Object.keys(evErr).forEach(k => delete evErr[k]);
   }
 
   console.log('');

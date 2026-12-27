@@ -125,5 +125,38 @@ const Council = (() => {
     }, { block: 'camp', props: kind === 'draft' ? PROPS.muster : undefined });
   }
 
-  return { march, found, recruit, develop, drill };
+  /* ── 외교 → 사자를 보낸다 — 내 조정에서 명을 받고, 상대의 옥좌 앞에서 청한다 ──────────
+   *  첫 장면: 윗사람이 명을 내리고(곁의 신하들은 읍하여 받는다) 사자가 명을 받든다.
+   *  둘째 장면: 상대 군주가 옥좌에, 내 사자가 깔개 위에, 상대의 책사가 곁에서 아뢴 뒤 군주가 답한다. */
+  async function embassy(o) {
+    const { lead, actor, advisor, kind, foe, foeAdvisor, gift, ok, ruler } = o;
+    const what = kind === 'ally' ? '동맹' : '정전';
+    const aside = advisor && advisor !== lead && advisor !== actor ? advisor : null;
+    await stage('COUNCIL', [lead, actor !== lead ? actor : null, aside].filter(Boolean), async () => {
+      if (aside) await UI.speech(aside, kind === 'ally'
+        ? pick([`${foe}와 손을 잡으면 한쪽 국경을 비워 둘 수 있습니다.`, `${ga(foe)} 우리를 어떻게 보는지 떠보는 것도 이롭습니다.`])
+        : pick(['싸움이 길어 군사도 백성도 지쳤습니다. 숨을 고를 때입니다.', `${foe}와 창을 거두면 다른 쪽에 힘을 모을 수 있습니다.`]), '외교 회의');
+      if (actor !== lead) {
+        await UI.speech(lead, pick([`${actor}, ${foe}에게 가서 ${what}을 청하라.`, `${eun(actor)} ${foe}에게 다녀오라. ${what}의 뜻을 전하라.`]) +
+          (gift ? `\n예물로 금 ${UI.yl(n0(gift))}을 가져가라.` : ''), '외교 명령');
+        await UI.speech(actor, pick(['삼가 명을 받들겠습니다.\n반드시 좋은 소식을 가지고 돌아오겠습니다.', '명을 받들겠습니다.\n주공의 뜻을 그대로 전하겠습니다.']));
+      } else {
+        await UI.speech(lead, `${foe}에게는 내가 직접 글을 써 보내겠다.\n${what}의 뜻을 전하라.`, '외교 명령');
+      }
+    }, { block: 'council', props: PROPS.report });
+    const envoy = actor !== lead ? actor : '사자';
+    return stage('THRONE', [foe, envoy, foeAdvisor && foeAdvisor !== foe ? foeAdvisor : null].filter(Boolean), async () => {
+      await UI.speech(envoy, `${ruler}의 명을 받들어 왔습니다.\n` + (kind === 'ally'
+        ? '두 집안이 손을 잡아 함께 천하를 도모하기를 청하십니다.'
+        : '창을 거두고 두 나라 백성을 쉬게 하기를 청하십니다.') + (gift ? '\n작은 예물을 함께 올립니다.' : ''), `${ruler}의 사자 ${envoy}, 국서를 올리며`);
+      if (foeAdvisor && foeAdvisor !== foe) await UI.speech(foeAdvisor, ok
+        ? pick([`${ga(ruler)} 먼저 손을 내민 것입니다. 받아 두시면 이롭습니다.`, '지금 적을 하나 더 만들 까닭은 없습니다.'])
+        : pick([`${ruler}의 속셈을 알 수 없습니다. 서두르실 일이 아닙니다.`, '저들이 다급하니 청하는 것입니다. 들어줄 까닭이 없습니다.']), `${foeAdvisor}, 아뢰기를`);
+      await UI.speech(foe, ok ? (kind === 'ally' ? `좋소. 돌아가 ${ruler} 공께 전하시오.\n함께 천하를 도모합시다.` : '알겠소. 잠시 창을 거두지요.')
+        : '그 청은 받아들일 수 없소.\n돌아가 그리 전하시오.', `${foe} 답하길`);
+      await UI.speech(envoy, ok ? pick(['주공께서 크게 기뻐하실 것입니다.', '그대로 전하겠습니다. 너그러우신 뜻에 감사드립니다.']) : '…그리 전하겠습니다.');
+    }, { block: 'audience' });
+  }
+
+  return { march, found, recruit, develop, drill, embassy };
 })();

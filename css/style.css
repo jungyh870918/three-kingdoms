@@ -1025,15 +1025,15 @@ html.touch #warscreen .tbtn:active { background: rgba(217, 181, 108, .25); }
   filter: brightness(.9) saturate(.92) drop-shadow(0 6px 10px rgba(0, 0, 0, .35)); }
 #evstage.night .figs .prop { filter: brightness(.68) saturate(.8) hue-rotate(-6deg); }
 #evstage.th .fig.actor img.body { filter: brightness(.82) saturate(.9) contrast(1); }
-#evstage.th .fig.actor.talk img.body { filter: brightness(1.02) saturate(1) contrast(1.02) drop-shadow(0 0 10px rgba(255, 220, 170, .14)); }
+#evstage.th .fig.actor.talk img.body { filter: brightness(1.02) saturate(1) contrast(1.02); }
 #evstage.th .fig.extra img.body { filter: brightness(.7) saturate(.82) contrast(.98); }
 #evstage.th.night .fig.actor img.body { filter: brightness(.64) saturate(.78) hue-rotate(-5deg); }
-#evstage.th.night .fig.actor.talk img.body { filter: brightness(.86) saturate(.88) hue-rotate(-3deg) drop-shadow(0 0 10px rgba(255, 200, 130, .16)); }
+#evstage.th.night .fig.actor.talk img.body { filter: brightness(.86) saturate(.88) hue-rotate(-3deg); }
 #evstage.th.night .fig.extra img.body { filter: brightness(.54) saturate(.7) hue-rotate(-5deg); }
 /* 새 틀의 실내 무대는 이미 촛불 아래로 어둡게 그렸다 — 밤이라고 한 번 더 누르면 검게 묻힌다. 푸른 기운만 조금 */
 #evstage.th.in.night img.bg { filter: brightness(.9) saturate(.88) hue-rotate(-4deg); }
 #evstage.th.in.night .fig.actor img.body { filter: brightness(.76) saturate(.84) hue-rotate(-3deg); }
-#evstage.th.in.night .fig.actor.talk img.body { filter: brightness(.96) saturate(.94) drop-shadow(0 0 10px rgba(255, 200, 130, .16)); }
+#evstage.th.in.night .fig.actor.talk img.body { filter: brightness(.96) saturate(.94); }
 #evstage.th.in.night .fig.extra img.body { filter: brightness(.62) saturate(.76) hue-rotate(-4deg); }
 #evstage .mk { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: #f0c040; z-index: 5000;
   box-shadow: 0 0 0 2px #000; }
@@ -1041,13 +1041,20 @@ html.touch #warscreen .tbtn:active { background: rgba(217, 181, 108, .25); }
 /* 사람 — 발끝(아래 가운데)을 기준으로 세운다. 바닥에 눕힌 그림자(cast)는 빛 반대쪽 뒤로 */
 #evstage .fig { position: absolute; transform: translateX(-50%); }
 #evstage .fig img.body { position: relative; height: 100%; width: auto; display: block;
-  filter: brightness(.86) saturate(.88) contrast(.98) drop-shadow(-1.5px 0 0 rgba(255, 206, 140, .28)); }
+  filter: brightness(.86) saturate(.88) contrast(.98); }
 #evstage .fig img.flip { transform: scaleX(-1); }
 #evstage .fig img.cast { position: absolute; left: 0; bottom: 0; height: 100%; width: auto; transform-origin: 50% 100%;
-  transform: skewX(var(--sk, -42deg)) scaleY(.3); filter: brightness(0) blur(2.5px); opacity: .34; }
+  transform: skewX(var(--sk, -42deg)) scaleY(.3); filter: brightness(0) blur(3px); opacity: .46; }
 #evstage .fig img.cast.flip { transform: skewX(var(--sk, -42deg)) scaleY(.3) scaleX(-1); }
-#evstage .fig .sh { position: absolute; left: 50%; bottom: -1.2%; width: 70%; height: 5%; transform: translateX(-50%);
-  background: radial-gradient(closest-side, rgba(10, 6, 2, .6), transparent); }
+/* 접지 그림자 — 발이 닿는 자리는 좁고 짙게(빛이 들지 못한다), 그 둘레로 옅게 번진다 */
+#evstage .fig .sh { position: absolute; left: 50%; bottom: -1.5%; width: 66%; height: 4.6%; transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgba(6, 4, 2, .9), rgba(6, 4, 2, .58) 40%, rgba(6, 4, 2, .2) 74%, transparent); }
+/* 가려진 빛 — 옷자락이 바닥 쪽으로 갈수록 어두워진다. 몸 그림을 가면으로 써서 몸 위에만 */
+#evstage .fig .ao { position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(0deg, rgba(10, 6, 3, .66) 0%, rgba(10, 6, 3, .36) 6%, rgba(10, 6, 3, .14) 14%, transparent 25%);
+  -webkit-mask-image: var(--m); mask-image: var(--m); -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+#evstage .fig .ao.flip { transform: scaleX(-1); }
 #evstage .fig.extra img.body { filter: brightness(calc(.74 * var(--lum, 1))) sepia(var(--warm, .06)) saturate(.8) contrast(.96) blur(.3px); }
 /* 배우 — 들어서고(enter) · 물러나고(leave) · 말하는 사람(talk)은 밝게, 듣는 사람은 한 걸음 어둡게 */
 #evstage .fig.actor { transition: opacity .45s ease, transform .5s cubic-bezier(.2, .7, .2, 1), filter .3s; }
@@ -1058,18 +1065,18 @@ html.touch #warscreen .tbtn:active { background: rgba(217, 181, 108, .25); }
 #evstage .fig.actor.ghost.out { opacity: 0; }
 #evstage .fig.actor img.body { transform-origin: 50% 100%; animation: breathe 4.2s ease-in-out infinite; transition: filter .3s; filter: brightness(calc(.66 * var(--lum, 1))) sepia(var(--warm, .06)) saturate(.78) contrast(.98); }
 #evstage .fig.actor img.body.flip { animation-name: breatheF; }
-#evstage .fig.actor.talk img.body { filter: brightness(calc(.98 * var(--lum, 1))) sepia(var(--warm, .06)) saturate(.95) contrast(1.02) drop-shadow(-2px 0 0 rgba(255, 210, 150, .38)) drop-shadow(0 0 10px rgba(255, 220, 170, .12)); }
+#evstage .fig.actor.talk img.body { filter: brightness(calc(.98 * var(--lum, 1))) sepia(var(--warm, .06)) saturate(.95) contrast(1.02); }
 #evstage .fig.actor.talk::after { content: ''; position: absolute; left: 50%; top: -5%; width: 14px; height: 10px; transform: translateX(-50%);
   background: #e7c77e; clip-path: polygon(0 0, 100% 0, 50% 100%); filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .8)); animation: bob 1.4s ease-in-out infinite; }
 @keyframes breathe { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.008); } }
 @keyframes breatheF { 0%, 100% { transform: scaleX(-1) scaleY(1); } 50% { transform: scaleX(-1) scaleY(1.008); } }
 @keyframes bob { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, 4px); } }
 #evstage.night .fig img.body { filter: brightness(calc(.58 * var(--lum, 1))) sepia(var(--warm, .06)) saturate(.7) hue-rotate(-6deg); }
-#evstage.night .fig.actor.talk img.body { filter: brightness(calc(.8 * var(--lum, 1))) sepia(var(--warm, .06)) saturate(.82) hue-rotate(-4deg) drop-shadow(-2px 0 0 rgba(255, 200, 130, .4)); }
-#evstage.night .fig img.cast { opacity: .22; }
+#evstage.night .fig.actor.talk img.body { filter: brightness(calc(.8 * var(--lum, 1))) sepia(var(--warm, .06)) saturate(.82) hue-rotate(-4deg); }
+#evstage.night .fig img.cast { opacity: .32; }
 /* 무대 빛으로 다시 칠한 몸 (js/relight.js) — 빛 · 그늘 · 테두리 빛은 그림에 들어 있으니 필터는 «말하는 사람 · 듣는 사람» 차이만 */
 #evstage .fig.actor img.body.lit, #evstage.night .fig.actor img.body.lit { filter: brightness(.8) saturate(.92); }
-#evstage .fig.actor.talk img.body.lit, #evstage.night .fig.actor.talk img.body.lit { filter: brightness(1.03) saturate(1.02) drop-shadow(0 0 12px rgba(255, 220, 170, .1)); }
+#evstage .fig.actor.talk img.body.lit, #evstage.night .fig.actor.talk img.body.lit { filter: brightness(1.03) saturate(1.02); }
 #evstage .fig.extra img.body.lit, #evstage.night .fig.extra img.body.lit { filter: brightness(.8) saturate(.86) blur(.3px); }
 #evstage .vig {
   position: absolute; inset: 0; pointer-events: none;

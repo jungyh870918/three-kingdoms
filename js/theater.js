@@ -40,9 +40,11 @@ const THEATER = (() => {
      *  그림 속 벽가 가구에서 떨어지게 가운데보다 조금 앞(화면 아래)으로 */
     open: { lead: 'H', order: ['F', 'U1', 'U2', 'D1', 'D2'], side: { lead: ['U1', 'D1'], face: ['U2', 'D2'] },
       marks: { H: [-.78, -.32], F: [1.35, -.31], U1: [-.92, .88], U2: [.47, 1.47], D1: [-.09, -1.93], D2: [2.57, .29] } },
-    /* 알현(옥좌 무대 하나) — 군주는 단 위, 아뢰는 이는 붉은 깔개 위에서 단을 올려다보고, 신하들은 깔개 오른쪽에 늘어선다 */
+    /* 옥좌 무대 — 용상은 비워 두고, 군주는 단 아래 깔개 위에 내려와 서서 신하들과 이야기한다(2026-12-27 지시).
+     *  군주는 용상을 등지고 +x(화면 오른쪽 아래)를 본다. 마주 선 이(P)는 같은 축 앞쪽에서 등을, 곁의 신하(U)는 단 아래 안쪽에서 얼굴을,
+     *  앞줄(D)은 깔개 아래쪽에서 등을 보인다 */
     throne: { lead: 'T', order: ['P', 'U1', 'U2', 'U3', 'D1'], side: { lead: ['U1', 'U2'], face: ['U3', 'D1'] },
-      marks: { T: [-1.37, 1.08, .6], P: [-.75, -1.88], U1: [-.13, -.46], U2: [1.15, -.68], U3: [2.5, -.04], D1: [.35, -2.6] } },
+      marks: { T: [-1.3, -1.2], P: [.55, -1.25], U1: [-.2, -.1], U2: [.85, .1], U3: [1.75, -.45], D1: [-.2, -2.55] } },
   };
   /* 벽가의 단역 자리(시위 · 시종) — 사람 자리와 겹치지 않는 둘레 */
   const GUARDS = { G1: [1.8, 2.1], G2: [-1.7, 1.7], G3: [3.96, .28] };
@@ -57,11 +59,9 @@ const THEATER = (() => {
     COUNCIL:   { props: [['MAP_TABLE', 0, 0], ['CANDLE', -1.4, .9]], kind: 'council', fix: { G2: [-2.6, -.6], 'table.U2': [2.4, .57] } },
     STUDY:     { props: [['DESK', 0, .1], ['CANDLE', -3.26, 1.04]], kind: 'meet' },
     /* 옥좌 무대 — 시위는 왼쪽 기둥 앞, 관리는 오른쪽 신하 줄 끝. 둘 다 병풍에서 떼었다 */
-    THRONE:    { props: [], kind: 'audience', layout: 'throne', fix: { G1: [-2.15, -3.99], G2: [2.59, .58], D1: [.8, -2.01] },
-                 /* 옥좌 발받침 위 — 앉은 그림(KEY@seat)이 있는 군주는 여기 앉는다(js/ui.js). 그림 속 옥좌는 객석을 바로 보고(두 축의 가운데)
-                  *  배우 그림은 축을 따라 45° 비껴 보므로, 발을 발받침 뒤쪽에 두고 몸이 두 팔걸이 사이 가운데에 오게 맞췄다.
-                  *  전엔 0.13 m 오른쪽이라 오른 팔걸이 앞에 걸터앉은 듯 보였다. 더 안쪽으로 넣으면 발이 발받침에서 뜬다 */
-                 seat: [-1.98, -.32, .9] },
+    THRONE:    { props: [], kind: 'audience', layout: 'throne', fix: { G1: [-2.15, -3.99], G2: [2.59, .58] },
+                 /* 옛 자리 — 옥좌 발받침 위에 앉은 군주(KEY@seat). 용상을 비워 두기로 해 쓰지 않는다:  seat: [-1.98, -.32, .9] */
+               },
     /* 화로는 탁자 발(맞은편 자리) 위에 놓여 있었다 — 오른쪽 궤짝 앞 거적으로. U2 는 궤짝 앞에 붙어 그 아래로 */
     CAMP:      { props: [['MAP_TABLE', 0, 0], ['BRAZIER', 2.41, .76], ['BANNER_STAND', -2.6, .2]], kind: 'camp',
       fix: { G1: [3.96, .28], 'table.U1': [-.54, 1.17], 'table.U2': [1.76, .9] } },
@@ -113,7 +113,9 @@ const THEATER = (() => {
     });
     const extras = (opts && opts.extras || K.extras).filter(([, m]) => pos[m]).map(([fig, m]) => ({ fig, ...pos[m] }));
     const seat = S.seat && (([dx, dy, z]) => { const [u, v] = at(dx, dy, z); return { k: 'seat', x: u, y: v, z, wx: dx, wy: dy }; })(S.seat);
-    return { pos, order, lead: L.lead, side: L.side, layout, props, extras, seat, man: F.man };
+    /* 시선이 머무를 곳 — 가운데 지도탁 · 책상(바닥 좌표). 대사가 그 위의 일(계책 · 문서)을 말할 때 사람들이 내려다본다(js/ui.js 시선 규칙) */
+    const focus = mid && (mid[0] === 'MAP_TABLE' || mid[0] === 'DESK') ? { k: mid[0], wx: mid[1], wy: mid[2] } : null;
+    return { pos, order, lead: L.lead, side: L.side, layout, props, extras, seat, focus, man: F.man };
   }
 
   return { at, dress, LAYOUTS, GUARDS, SETS, KINDS, F, PROP };

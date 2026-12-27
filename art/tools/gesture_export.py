@@ -23,6 +23,7 @@ CAST = ROOT / "assets/art/cast"
 FIG = 1080                                   # 판 위 바탕 몸의 키(px)
 KNEEL = .72                                  # 한쪽 무릎을 꿇은 키 / 선 키
 SEAT = .74                                   # 의자(옥좌)에 앉은 키 / 선 키 — 발받침에 발을 올린 채
+BOW = .94                                    # 읍(揖) — 허리를 스무 도쯤 굽혀 고개 숙인 키 / 선 키
 ap = argparse.ArgumentParser(); ap.add_argument("key"); ap.add_argument("src")
 ap.add_argument("--s", type=float, default=None); ap.add_argument("--keytop", type=float, default=0)
 ap.add_argument("--flip", action="store_true", help="좌우로 뒤집어 무대 규약 방향에 맞춘다")
@@ -59,9 +60,9 @@ out = Image.new("RGBA", (W, im.height), (0, 0, 0, 0)); out.alpha_composite(im, (
 dst = Path(a.out or CAST) / f"{a.key}.webp"; out.save(dst, "WEBP", quality=90, method=6)
 mp = CAST / "_meta.json"; meta = json.loads(mp.read_text())
 # 키 — 모델이 축척을 조금씩 바꾸므로 판의 bbox 를 믿지 않고 «정수리부터 발까지» 로 맞춘다(cast_export 와 같은 정수리 규칙):
-#   선 몸짓은 바탕 몸과 같은 키, 무릎(한쪽 무릎을 꿇은 사람)은 선 키의 0.72
+#   선 몸짓은 바탕 몸과 같은 키, 무릎(한쪽 무릎을 꿇은 사람)은 선 키의 0.72, 읍하는 사람은 0.94
 A = np.asarray(out.getchannel("A")) > 128; wid = A.sum(1); tg = int(np.argmax(wid > wid.max() * .16)) / out.height
-s = (1 - meta.get(base, {}).get("top", 0)) / (1 - tg) * (KNEEL if "kneel" in g else SEAT if g == "seat" else 1)
+s = (1 - meta.get(base, {}).get("top", 0)) / (1 - tg) * (KNEEL if "kneel" in g else SEAT if g == "seat" else BOW if "bow" in g else 1)
 s = round(a.s if a.s is not None else s, 4)
 if not a.out: meta[a.key] = {"s": s}; mp.write_text(json.dumps(meta, indent=1, sort_keys=True))
 print(dst, out.size, "s", s, "발 비킴(판 px)", round(d, 1))

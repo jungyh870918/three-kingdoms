@@ -31,6 +31,17 @@ sb.UI = {
   speech: async () => {}, banner: async () => {}, anyKey: async () => {}, annal: async () => {},
   confirm: async () => Math.random() < 0.5, face: () => {},
   yl: s => s, gr: s => s, rd: s => s, cy: s => s, mg: s => s,
+  prestage: () => {}, scene: () => {}, source: () => {},
+};
+/* 이벤트 무대(js/stages.js)는 그림 · 화면이 있어야 돈다 — 여기서는 대본(run)만 바로 돌린다.
+ *  없으면 events.js 의 Stages.play 가 ReferenceError 로 조용히 넘어가 사건 본문(깃발 · 인재 이동 · 생사)이 한 번도 돌지 않는다 */
+const evErr = {};
+sb.Stages = {
+  play: async (ev, st, ...a) => {
+    try { return await ev.run(st, ...a); }
+    catch (e) { const k = `${ev.id}: ${e.message}`; evErr[k] = (evErr[k] || 0) + 1; throw e; }
+  },
+  scene: async (stage, names, fn) => fn(), reserve: () => ({}),
 };
 load('data.js');
 const grab = expr => vm.runInContext(expr, sb);
@@ -53,6 +64,12 @@ sb.Game = {
     const g = st.gens[name]; if (!g) return false;
     g.items = g.items || []; if (g.items.includes(item)) return false;
     g.items.push(item); return true;
+  },
+  moveGen: (name, toCity, toClan) => {
+    const g = st.gens[name]; if (!g) return;
+    sb.Game.removeFromCity(name); g.city = toCity;
+    if (toClan !== undefined) g.clan = toClan;
+    if (g.clan >= 0) st.cities[toCity].gens.push(name);
   },
   removeFromCity: name => {
     const g = st.gens[name]; if (!g) return;
@@ -470,6 +487,7 @@ let heavyPerMonth = 0, earlyHeavy = 0, tooClose = 0, ordering = 0, gwanBad = 0;
   if (tooClose) err(`등급 4 사건이 최소 간격보다 촘촘히 터진 경우 ${tooClose}회`);
   if (ordering) err(`이벤트 순서가 뒤집힌 경우 ${ordering}회`);
   if (gwanBad) err(`사서 경로로 관우가 조조에게 간 조건이 어긋난 경우 ${gwanBad}회`);
+  Object.entries(evErr).forEach(([k, v]) => err(`사건 본문 예외 ${v}회 — ${k}`));
 
   /* 참고용 — 한 번도 터지지 않는 이벤트는 조건이 지나치게 좁다는 신호 */
   const never = STORY_EVENTS.filter(e => !fireCount[e.id]);

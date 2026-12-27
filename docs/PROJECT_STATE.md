@@ -1,6 +1,6 @@
 # 현재 상태 — 게임 저장소 관점
 
-갱신 2026-12-16 (3차 표 «이민족» · «옥좌 · 시작 화면 고침» · «성 안» 강변성 · 산성) · 2026-12-15 (3차 표 «성 안») · 2026-12-13 (★ 절 · 3차 표 끝 세 줄) · 2026-12-12 (★ 절) · 이전 갱신 2026-08-17 · 기준 커밋 `2b3d4e7` · 마지막으로 받은 회신 `art-studio-reply-04.md`
+갱신 2026-12-27 (★ 표 «정사 해설 말투» · «무대 전신 스며들기» · «읍» · «시선 · 35° 배우») · 2026-12-16 (3차 표 «이민족» · «옥좌 · 시작 화면 고침» · «성 안» 강변성 · 산성) · 2026-12-15 (3차 표 «성 안») · 2026-12-13 (★ 절 · 3차 표 끝 세 줄) · 2026-12-12 (★ 절) · 이전 갱신 2026-08-17 · 기준 커밋 `2b3d4e7` · 마지막으로 받은 회신 `art-studio-reply-04.md`
 
 <!--
 이 문서는 «게임 저장소가 지금 어디까지 왔고 다음에 무엇을 하는가» 하나만 담는다.
@@ -33,7 +33,7 @@ Claude 가 아트 디렉터로서 로컬 생성기(mflux · Z-Image Turbo 4bit)�
 | 무대 단역 10 | **됨** — 17 무대에 1~3 명씩, 왼쪽의 주인공을 보게 | `assets/art/figures/` · `js/stages_map.js STAGE_EXTRAS` |
 | S 급 장면 24 (화첩) | **됨** — 24 전부. 5 는 인물 역할이 뒤바뀌어 다시 그림 (scenes_02) | `assets/art/scenes/` · 검수 `reviews/2026-12-12_scenes.md` |
 | 타이틀 그림 | **됨** — 해 질 녘 적벽 (하늘의 가짜 한자는 잘라 냄) | `assets/art/title/keyart.webp` · 검수 `reviews/2026-12-12_title.md` |
-| 초상 | **됨** — 무장 181 명 전원 (미보유 20 인을 정본 유형 img2img 로) | `assets/art/portraits/` · `art/factory/approved/portrait/` |
+| 초상 | **됨** — 무장 225 명 전원(2026-12-27 새 장수 44 명 더함). 2026-12-26 ChatGPT 디렉터 방(MASTER v1.4 · v1.5)으로 46 명 다시 그림(네임드 13 + 점검 33: 평범 · AI 아이돌 얼굴 · 연의 과장 · 로컬로 그렸던 20 명) — 원본은 `assets/portraits/source/`, 로컬 승인본은 `approved/portrait_retired/` 로 물림. 명암은 기존 135 장 분포에 맞춰 보정(`art/tools/import_portraits.py`). 구도는 전원 한 기준(눈높이 37.5% · 눈~입 13% · 가운데) — `art/tools/measure_portraits.py` 가 잰 `assets/portraits/framing.jsonl` 을 `export_portraits.py` 가 읽는다. 전위 · 서저 · 조비는 원본에 가슴이 모자라 ChatGPT 로 아래만 늘리고 원본을 다시 얹음. 깃털 장수(여포 · 조운 · 마초 · 손책 · 장수, `frame_normalize.PLUME`)만 깃털이 다 보이게 조금 멀리서(눈높이 45% · 눈~입 11.2%), 투구까지 합친 머리를 가운데로 — 원래 깃털 수 · 모양 그대로 끝이 말리지 않게 그 구도 안에 들도록 ChatGPT 로 깃털만 이어 그리고 원본을 얹음(`plume/composite_plume.py`). 이 다섯의 원본은 이미 깃털 구도로 만든 그림이라 내보내기가 다시 자르지 않는다. 작업 기록 `art/chatgpt-archive/TK_PORTRAIT_DIRECTOR_20261226/`. 2026-12-27 화풍 다시 잡기 — 사용자: ChatGPT판이 «분장한 배우» 같다(사진 피부 · 고른 빛 · 흐린 색), 원본처럼 화가가 그린 초상으로. 피하고 싶은 특징이 골고루 느껴지는 16 명(관우 · 장비 · 곽도 · 감녕은 그대로)과 새 장수 32 명을 같은 방식으로: ChatGPT 에 실패 모양 · 피드백을 모아 자문해 받은 STYLE LOCK (`art/chatgpt-archive/TK_FIX_20261227/consult/master_prompt_v1.txt`) + 원본 참조판 두 장(모음 9 · 얼굴 근접 6, 한 장을 베끼지 않게) + 인물마다 얼굴 골격 · 구조로 적은 절제된 표정 · 서로 다른 고개 각도 (`chars_d.py` → `build_d.py d2`, 빛은 한쪽 위 · 반대 뺨 깊은 그림자). 매 장 새 채팅방. 들일 때 톤은 같은 `import_portraits.py` | `assets/art/portraits/` · `assets/portraits/source/` · `art/tools/{export,measure,import}_portraits.py` · `art/tools/frame_normalize.py` |
 
 ### 2차 (2026-12-12, 커밋 전) — 2.5D 무대 · 입체 조명 · 지도 v2 · 전장
 
@@ -77,6 +77,10 @@ Claude 가 아트 디렉터로서 로컬 생성기(mflux · Z-Image Turbo 4bit)�
 | 옥좌 · 시작 화면 고침 (2026-12-16) | **됨** — ① 유비 옥좌 그림이 왼쪽을 보게 그려져 있던 것을 뒤집어 다시 뽑음(`gesture_export.py --flip`) ② 배우를 발끝(bottom)에 묶어 앉기 · 무릎 · 뒷모습으로 바뀌어도 발이 제자리(전엔 키만 줄어 방석 위로 떴다) ③ 옥좌에 앉은 군주는 대사마다 돌아앉지 않는다 · (2차) 옥좌 그림은 객석을 바로 보는데 배우 그림은 축 따라 45° 비껴 보므로, 앉는 자리를 두 팔걸이 사이 가운데로 0.13 m 옮김(전엔 오른 팔걸이 앞에 걸터앉은 듯). 더 안으로 넣으면 발이 발받침에서 뜬다 — `js/theater.js SETS.THRONE.seat`. 명장면 그림 중 앉은 셋(출사표 · 백문루 · 칠종칠금)은 바르게 앉아 있음 ④ 그림 방향 전수 점검(몸짓 15 · 뒷모습 64) — 어긋난 건 옥좌 그림 하나 ⑤ 시작할 때 옛 도트 지도(번호 네모 성)가 비치던 것: 타이틀 틀을 처음부터 불투명하게, 회화 지도를 받는 동안엔 도트 지도 대신 어둠, 크기 맞추기 전 스테이지 숨김 | `js/ui.js figHtml/stageActor/fit` · `css/style.css #title` · `js/map.js draw` · `art/tools/gesture_export.py` |
 | 일기토 필살기 (2026-12-16) | **됨 · 시범 다섯 — 극화체 48 명 시안 검수 대기** (사용자 «얼굴선을 과감하게 지우고 날카로운 극화체로» · «나머지 43명도», 로컬 img2img 시안 `candidates/duel5` · `duel5_picks.json` 48 명 — 43 명은 2차 그림을 오린 판(`art/tools/duel_gekiga_init.py`, ① 노려봄 근접 · ② 일격), 게임엔 아직 3차) — 사용자 지시(«삼국지 6 의 필살기 연출을 오마주» → 3차 «RPG 필살기처럼 하지 말고, 일화를 억지로 붙이지 말고, 낮은 프레임으로 흑백화가 순식간에 움직이며 보여주고 끝. 얼굴 · 투구 · 상징 무기만, 전신 말고 필요한 부분만»). ① 필살기는 모든 장수가 같은 규칙: 기세가 이긴 합 40 · 진 합 30 · 비긴 합 25 씩 차고, 100 이면 한 판에 한 번(단추 넷째 · 키 4), 무력 배율 × 40 의 받아치지 못하는 일격. 같은 무력의 무명끼리 ≈36 : 36(비김 27 %), 관우 97 대 화웅 88 ≈63 : 18(`node` 2만 판) ② 컴퓨터: 기세가 차면 55 %, 몰렸거나 끝낼 수 있으면 반드시. `auto()` 도 같은 셈 ③ 컷인: 글자 없음. 먹선 그림 세 장 — 들기 0.56 초 → 일격 0.42 초(섬광 · 챙) → 잔상 0.30 초, 장마다 몇 걸음 끊어 움직이고 선이 떤다(steps). 상대 쪽은 띠를 좌우로 뒤집는다. 쓰는 동안 일기토 판 · 위 띠를 숨긴다. 누르면 건너뜀 ④ 그림: BFL FLUX.2 pro, 참조 = 대화 초상(+ 정본 전신), 두 장 모두 글로만 동작을 바꾼다(첫 장을 참조로 넣으면 그대로 베낀다). 잔상 장은 둘째 장을 코드로 번지게(`art/tools/duel_export.py`). 지금 관우 · 장비 · 조운 · 여포 · 태사자. 남은 43 명은 검수 뒤 ⑤ 1차(밝은 만화 펜화) · 2차(48 명 · 수 이름 · 한자 · 외침 · 갈래 일곱 · 일화 장면)는 반려. 지출 누계 426(결 21 + 2차 309 + 3차 96) | `js/duel.js special/round/gainKi/cutin` · `js/duel_moves.js` · `css/style.css` «기세 · 필살기 컷인» · `art/factory/build_duel_frames.py` · `art/tools/duel_export.py` · `art/factory/duel_picks.json` · `assets/art/duel/` · `art/factory/reviews/2026-12-16_duel_ink.md` |
 | 창 장식 · 영토 | **됨** — 한(漢) 무늬 9 조각 창틀(청동 · 뇌문 · 여의 모서리)을 카드 · 명령줄 · 대화창 · 전장 패 · 타이틀에. 매듭 줄 · 각진 우물 · 청동 버튼 · 마키에 대화 바탕. 지도에 세력색 영토(굽은 경계 · 바다 비움 · 작은 지도까지) | `assets/art/ui/frame.svg · knot.svg · makie.webp` · `css/style.css` 끝 · `js/map.js territory()` · BIBLE §3-2f |
+| 정사 해설 말투 (2026-12-27) | **됨** — 사용자: «연의를 바로잡는 투를 빼고 정사에서는 어찌했다 · 어떠했다 · 어찌 평가받았다 식으로, 정말 다르거나 흥미로운 곳만 바로잡는 투». 실록 77 · 연표 · 명성 해설을 다시 씀, 바로잡는 투는 마초 · 주유 · 화웅 · 여포 넷만. 손림 · 위씨춘추 · 위략 · 진수 평 인용 등 사실도 고침 | `js/lore.js` · `js/annals.js` · `js/renown.js` |
+| 무대 전신 스며들기 (2026-12-27) | **됨(엔진)** — 사용자: 10월 5일 첫 시안 두 장에 비해 지금 전신이 «붕 떠 보인다». 말하는 이의 주황 테두리 빛 걷음 · 발밑 그림자 짙게 · 옷자락 아래를 바닥 쪽으로 어둡게(그림 모양으로 가린 AO 층) | `css/style.css` · `js/ui.js figHtml()/paint()` |
+| 읍(揖) 30 장 · 함께 읍하기 (2026-12-27) | **됨** — 군주가 명하는 줄(«…하라» 등)에 곁의 신하가 함께 읍하고 대사가 끝나면 편다. 15 명 × 앞 · 뒤 | `js/ui.js bowAll()` · `assets/art/cast/*@bow2` |
+| 시선 · 35° 배우 (2026-12-27) | **시범 중** — 사용자: 회의 · 외교 · 내각에서 시선이 머무는 곳을 정하라. 규칙(BIBLE §3-2c «시선»): 카메라를 보지 않는다, 계책 대사면 말하는 신하와 탁자 곁 신하는 지도를, **군주는 사람을 보고 명한다**. 배우를 방과 같은 35° 로 다시(ChatGPT, 한 방 한 장): 조조 · 장수 A/B · 책사 A/B × 듣기 · 지도 보기(`@look`) · 뒷모습 · 뒤에서 지도 보기(`@back.look`) 20 장 + 공용 군주 4 들어감(손 모은 자세라 다시 그릴 것), 노신 앞 1 장은 받아만 둠. 다음: 조조 새 몸짓 셋(듣기 — 손 모으지 않음 · 말하기 `@explain` · 명하기 `@order2`) → **사용자 컨펌** → 나머지 군주 · 대표 인물. 남은 2차: 노신 · 문관 · 서기 · 창 호위(`jobs_gaze2.json`). 장수 A 뒤에서 지도 보기는 팔이 셋이라 빼 둠(고쳐 그리는 중). 읍 · 명하기 몸짓은 아직 눈높이 그림 | `js/ui.js stageActor() FOCUS_LINE` · `js/theater.js dress().focus` · `art/chatgpt-archive/TK_FIX_20261227/` |
 
 돌리는 법: `art/factory/queue.sh jobs/<x>.json` → `art/tools/batch_sheets.py` 로 검수 시트 →
 `art/tools/export_art.py` 로 내보내기 → `node art/tools/build_art_manifest.js` → `art/tools/shot.py` 로 게임 안 확인.
@@ -87,7 +91,7 @@ Claude 가 아트 디렉터로서 로컬 생성기(mflux · Z-Image Turbo 4bit)�
 
 | | 상태 |
 |---|---|
-| **게임 본편** | **돈다.** 시나리오 16 · 도시 46 · 무장 181 · 이벤트 138 · 검사기 5종. 최근 작업은 버그 수정과 검수 도구 |
+| **게임 본편** | **돈다.** 시나리오 16 · 도시 46 · 무장 225 · 이벤트 138 · 검사기 5종. 최근 작업은 버그 수정과 검수 도구 |
 | **아트 개편** (모바일 세로 · 지도 표시 · 세력 식별) | **한 줄도 착수하지 않았다.** 디렉터 답 대기 — ※ 2026-12-13 사용자 지시로 모바일은 «가로» 로 정해 폰 가로 배치를 넣었다(★ 절) |
 
 **경계** — 회신 04 §1 에서 양쪽이 합의했다.
@@ -252,7 +256,7 @@ Studio 쪽 `reviews/2026-08-17_density-plates/` 에는 좌표판 이미지조차
 | 게임 사양 · 조작 · 구현 목록 | [`../README.md`](../README.md) |
 | 초상 파이프라인 사용법 | [`../README_PORTRAITS.md`](../README_PORTRAITS.md) |
 | 화풍 규약 (디렉터와 직접 맞춘 결과물) | [`portrait-style-guide.md`](portrait-style-guide.md) |
-| 얼굴 저작 근거 181줄 | [`faces-notes.md`](faces-notes.md) |
+| 얼굴 저작 근거 225줄 | [`faces-notes.md`](faces-notes.md) |
 | **아트 규격의 정본** | `art-studio/projects/three-kingdoms/brief/` |
 | **Studio 관점의 진행** | `art-studio/projects/three-kingdoms/PROGRESS.md` |
 | **게임 관점의 현재 상태** | 이 문서 |

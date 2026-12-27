@@ -5,14 +5,26 @@
  "AIDE@back": {
   "top": 0.0625
  },
+ "AIDE@back.bow2": {
+  "s": 0.9307
+ },
+ "AIDE@bow2": {
+  "s": 0.934
+ },
  "ARCHER": {
   "top": 0.024
  },
  "CAOCAO": {
-  "top": 0.0125
+  "top": 0.0135
  },
  "CAOCAO@back": {
-  "top": 0.0063
+  "top": 0.0187
+ },
+ "CAOCAO@back.look": {
+  "s": 0.9958
+ },
+ "CAOCAO@look": {
+  "s": 1.0032
  },
  "CAOPI": {
   "top": 0.0063
@@ -44,17 +56,47 @@
  "GEN_ELDER@back": {
   "top": 0.0073
  },
+ "GEN_ELDER@back.bow2": {
+  "s": 0.9459
+ },
+ "GEN_ELDER@bow2": {
+  "s": 0.94
+ },
  "GEN_GENERAL_A": {
-  "top": 0.0542
+  "top": 0.0396
  },
  "GEN_GENERAL_A@back": {
-  "top": 0.0417
+  "top": 0.0469
+ },
+ "GEN_GENERAL_A@back.bow2": {
+  "s": 0.9451
+ },
+ "GEN_GENERAL_A@back.look": {
+  "s": 0.9744
+ },
+ "GEN_GENERAL_A@bow2": {
+  "s": 0.9358
+ },
+ "GEN_GENERAL_A@look": {
+  "s": 1.0032
  },
  "GEN_GENERAL_B": {
-  "top": 0.0427
+  "top": 0.0281
  },
  "GEN_GENERAL_B@back": {
-  "top": 0.0365
+  "top": 0.0323
+ },
+ "GEN_GENERAL_B@back.bow2": {
+  "s": 0.9502
+ },
+ "GEN_GENERAL_B@back.look": {
+  "s": 1.0098
+ },
+ "GEN_GENERAL_B@bow2": {
+  "s": 0.9452
+ },
+ "GEN_GENERAL_B@look": {
+  "s": 0.9958
  },
  "GEN_LADY": {
   "k": 0.95,
@@ -65,22 +107,52 @@
   "top": 0.0688
  },
  "GEN_LORD": {
-  "top": 0.0083
+  "top": 0.0135
  },
  "GEN_LORD@back": {
-  "top": 0.0063
+  "top": 0.0198
+ },
+ "GEN_LORD@back.look": {
+  "s": 0.9833
+ },
+ "GEN_LORD@look": {
+  "s": 1.0
  },
  "GEN_STRATEGIST_A": {
-  "top": 0.0042
+  "top": 0.0094
  },
  "GEN_STRATEGIST_A@back": {
-  "top": 0.0042
+  "top": 0.0187
+ },
+ "GEN_STRATEGIST_A@back.bow2": {
+  "s": 0.9821
+ },
+ "GEN_STRATEGIST_A@back.look": {
+  "s": 1.0022
+ },
+ "GEN_STRATEGIST_A@bow2": {
+  "s": 0.9419
+ },
+ "GEN_STRATEGIST_A@look": {
+  "s": 1.0021
  },
  "GEN_STRATEGIST_B": {
-  "top": 0.0052
+  "top": 0.0063
  },
  "GEN_STRATEGIST_B@back": {
-  "top": 0.0083
+  "top": 0.0167
+ },
+ "GEN_STRATEGIST_B@back.bow2": {
+  "s": 0.942
+ },
+ "GEN_STRATEGIST_B@back.look": {
+  "s": 0.9968
+ },
+ "GEN_STRATEGIST_B@bow2": {
+  "s": 0.943
+ },
+ "GEN_STRATEGIST_B@look": {
+  "s": 0.9947
  },
  "GONGSUNDU": {
   "top": 0.0385
@@ -112,8 +184,14 @@
  "GUANYU@back": {
   "top": 0.0094
  },
+ "GUANYU@back.bow2": {
+  "s": 1.0112
+ },
  "GUANYU@back.kneel2": {
   "s": 0.7807
+ },
+ "GUANYU@bow2": {
+  "s": 1.0048
  },
  "GUANYU@fist2": {
   "s": 1.0205
@@ -265,11 +343,23 @@
  "MESSENGER@back": {
   "top": 0.0292
  },
+ "MESSENGER@back.bow2": {
+  "s": 0.945
+ },
+ "MESSENGER@bow2": {
+  "s": 0.939
+ },
  "OFFICIAL": {
   "top": 0.0021
  },
  "OFFICIAL@back": {
   "top": 0.0104
+ },
+ "OFFICIAL@back.bow2": {
+  "s": 0.947
+ },
+ "OFFICIAL@bow2": {
+  "s": 0.9439
  },
  "PEASANT": {
   "top": 0.0156
@@ -314,6 +404,12 @@
  },
  "SIMAYI@back": {
   "top": 0.024
+ },
+ "SIMAYI@back.bow2": {
+  "s": 0.9251
+ },
+ "SIMAYI@bow2": {
+  "s": 0.939
  },
  "SOLDIER": {
   "top": 0.0177
@@ -365,6 +461,12 @@
  "XUSHU@back": {
   "top": 0.0135
  },
+ "XUSHU@back.bow2": {
+  "s": 0.94
+ },
+ "XUSHU@bow2": {
+  "s": 0.943
+ },
  "YANBAIHU": {
   "top": 0.0312
  },
@@ -388,6 +490,12 @@
  },
  "ZHANGFEI@back": {
   "top": 0.0271
+ },
+ "ZHANGFEI@back.bow2": {
+  "s": 1.0961
+ },
+ "ZHANGFEI@bow2": {
+  "s": 1.0342
  },
  "ZHANGJIAO": {
   "top": 0.0083
@@ -419,11 +527,23 @@
  "ZHAOYUN@back": {
   "top": 0.0469
  },
+ "ZHAOYUN@back.bow2": {
+  "s": 1.0239
+ },
+ "ZHAOYUN@bow2": {
+  "s": 0.9746
+ },
  "ZHOUYU": {
   "top": 0.0323
  },
  "ZHOUYU@back": {
   "top": 0.0063
+ },
+ "ZHOUYU@back.bow2": {
+  "s": 0.9409
+ },
+ "ZHOUYU@bow2": {
+  "s": 0.9251
  },
  "ZHUGELIANG": {
   "top": 0.0063
@@ -431,8 +551,14 @@
  "ZHUGELIANG@back": {
   "top": 0.0115
  },
+ "ZHUGELIANG@back.bow2": {
+  "s": 0.9331
+ },
  "ZHUGELIANG@back.kneel2": {
   "s": 0.7192
+ },
+ "ZHUGELIANG@bow2": {
+  "s": 0.9409
  },
  "ZHUGELIANG@kneel2": {
   "s": 0.7322

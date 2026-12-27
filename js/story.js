@@ -5,7 +5,7 @@
 const STORY_EVENTS = (() => {
   const {
     flag, setFlag, since, clanOf, isFree, alive, pc, pClan, pRuler, cities, capital,
-    clanByRuler, clanGens, join, leave, S, cname, rr, rnd, clamp, scenes, grant,
+    clanByRuler, clanGens, join, leave, S, cname, rr, rnd, clamp, scenes, talk, grant,
     adjacentTo, anyCityOf, notify, clanColor,
     mem, elapsed, startYear, clanAny, ownerOf, everHeld, peakOf, tookFrom, sinceFell,
     troopsOf, broken, declined, serves, cityOf, together, gone, captive,
@@ -664,7 +664,7 @@ const STORY_EVENTS = (() => {
           ['조조', '매실이 익었으니 술을 데워 한잔합시다.\n지금 천하의 영웅은 누구라 보시오?', '조조 젓가락을 들고'],
           ['유비', '원술은 무덤 속의 마른 뼈요,\n원소는 겉만 사나울 뿐입니다. 유표, 손책, 유장…', '유비'],
           ['조조', '천하의 영웅은 사군과 이 조조뿐이오.', '조조 손가락으로 가리키며'],
-          ['유비', '(우레가 치자 젓가락을 떨어뜨리며)\n천둥 소리에 놀랐습니다. 부끄럽습니다.', '유비 몸을 숙여'],
+          ['유비', '…천둥 소리에 그만 놀랐습니다.\n부끄럽습니다.', '유비, 우레에 젓가락을 떨어뜨리며'],
         ]);
         const cao = clanByRuler(st, '조조');
         cao.relation[pc(st)] = clamp((cao.relation[pc(st)] || 30) + 20, 0, 100);
@@ -1016,7 +1016,8 @@ const STORY_EVENTS = (() => {
         await UI.banner('흰 옷의 장사꾼');
         await scenes([
           ['여몽', '병을 핑계로 자리를 비우고\n육손을 내세우면 관우는 마음을 놓을 것입니다.', '여몽의 계책'],
-          ['육손', '장군의 위엄은 진秦·한漢을 넘습니다…\n(그 글에 관우가 크게 웃었다)', '육손의 서신'],
+          ['육손', '장군의 위엄은 진秦·한漢을 넘습니다…', '육손의 서신'],
+          ['관우', '하하하! 강동에는 이제 붓 든 서생만 남았구나.\n형주의 군을 북으로 돌려라.', '관우, 서신을 읽고 크게 웃으며'],
           ['여몽', '정예를 흰 옷 입혀 장삿배에 숨겨라.\n봉화대부터 소리 없이 거둔다.', '백의도강'],
         ]);
         const c = st.cities[city];
@@ -1211,7 +1212,7 @@ const STORY_EVENTS = (() => {
         let kill = true;
         if (pc(st) === clanOf(st, '제갈량')) kill = await UI.confirm(UI.rd('마속을 군율로 다스리겠습니까?'));
         if (kill) {
-          await UI.speech('제갈량', '(눈물을 흘리며) 끌어내어 목을 베어라.', '읍참마속');
+          await UI.speech('제갈량', '…끌어내어 목을 베어라.', '제갈량, 눈물을 흘리며 — 읍참마속');
           Game.killGen('마속');
           cities(st, pc(st)).forEach(id => { st.cities[id].train = clamp(st.cities[id].train + 10, 0, 100); });
           clanGens(st, pc(st)).forEach(g => { g.loyal = clamp(g.loyal + 4, 0, 100); });
@@ -1409,7 +1410,7 @@ const STORY_EVENTS = (() => {
         await scenes([
           ['하진', '환관을 뿌리 뽑으려면 지방의 군을 불러들여야 한다.', '하진'],
           ['노식', '도끼로 파리를 잡자는 것입니다.\n그 군이 도성에 들면 누가 막겠습니까!', '노식 말리며'],
-          ['하진', '(궁문이 닫히고 칼날이 번뜩였다)', '십상시의 함정'],
+          ['하진', '…궁문을 왜 닫느냐?\n칼을 든 저자들은 누구냐!', '하진, 십상시의 함정에서'],
         ]);
         Game.killGen('하진');
         Game.checkRulers();
@@ -1780,8 +1781,8 @@ const STORY_EVENTS = (() => {
         const sm = clanOf(st, '사마의'), ci = clanOf(st, '제갈량');
         await UI.banner('여자 옷을 받은 대장군');
         await scenes([
-          ['제갈량', '싸우지 않겠다면 이 옷이라도 입으시오.\n(부인의 옷과 머리 장식을 보냈다)', '제갈량의 도발'],
-          ['사마의', '(웃으며 받아 들고) 승상은 요즘 잠은 잘 주무시는가?\n식사는 얼마나 하시는가?', '사마의'],
+          ['제갈량', '싸우지 않겠다면 이 옷이라도 입으시오.', '제갈량, 부인의 옷과 머리 장식을 보내며'],
+          ['사마의', '승상은 요즘 잠은 잘 주무시는가?\n식사는 얼마나 하시는가?', '사마의, 웃으며 받아 들고'],
           ['사마의', '먹는 것은 적고 하는 일은 많다니…\n오래 가지 못하겠구나. 문을 닫아걸어라.', '사마의'],
         ]);
         cities(st, ci).forEach(id => {
@@ -1800,11 +1801,13 @@ const STORY_EVENTS = (() => {
       run: async (st, lines) => {
         const ci = clanOf(st, '위연');
         await UI.banner('누가 감히 나를 죽이랴');
-        await scenes([
+        const dies = Math.random() < 0.6 && alive(st, '마대');
+        await talk(st, ci, [
           ['위연', '승상이 죽었다고 천하의 일이 끝나는가!\n내가 군을 이어 북벌을 계속하겠다.', '위연'],
-          ['마대', '(뒤에서) 누가 감히 나를 죽이랴 — 세 번 외쳐 보시오.', '마대'],
-        ]);
-        if (Math.random() < 0.6 && alive(st, '마대')) {
+          ['양의|@', '네가 말 위에서 "누가 감히 나를 죽이랴" 세 번 외친다면\n한중을 통째로 내어 주겠다.', '{}, 진 앞에서'],
+          ['위연', '그것이 어렵겠느냐!\n누가 감히 나를 죽이랴!', '위연, 말 위에서 외치며'],
+        ].concat(dies ? [['마대', '내가 너를 죽이겠다!', '마대, 뒤에서 칼을 뽑으며']] : []));
+        if (dies) {
           Game.killGen('위연');
           lines.push(`${UI.rd('위연')}이 마대의 손에 죽었습니다`);
         } else {
@@ -1891,7 +1894,7 @@ const STORY_EVENTS = (() => {
         await UI.banner('음평 칠백 리');
         await scenes([
           ['등애', '길이 끊긴 곳에서는 담요에 몸을 말고 굴러 내려간다.\n뒤를 돌아볼 생각은 버려라.', '등애'],
-          ['제갈첨', '(면죽에서) 물러설 곳이 없다.\n승상의 이름에 부끄럽지 않게 싸우자!', '면죽의 방어'],
+          ['제갈첨', '물러설 곳이 없다.\n승상의 이름에 부끄럽지 않게 싸우자!', '제갈첨, 면죽에서'],
         ]);
         const target = cities(st, chok.id).includes(41) ? 41 : cities(st, chok.id)[0];
         const c = st.cities[target];

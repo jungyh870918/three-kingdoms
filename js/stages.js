@@ -118,6 +118,7 @@ const Stages = (() => {
   function castOf(ev, n) {
     try {
       const src = String(ev.run), hits = [];
+      if (/\btalk\(/.test(src)) return [];          // talk() 대본은 화자를 그 세력에서 골라 스스로 무대에 세운다(UI.prestage)
       for (const m of src.matchAll(/UI\.speech\(\s*'([^'$]+)'/g)) hits.push([m.index, m[1]]);
       for (const m of src.matchAll(/\[\s*'([^'$\n]{1,6})'\s*,\s*['`]/g)) if (isPerson(m[1])) hits.push([m.index, m[1]]);
       const out = [];
@@ -182,5 +183,5 @@ const Stages = (() => {
     return { img: PAINT.stages[stage], kind, stage, extras: extrasFor(stage), ...look(stage, mood || 'day', false) };
   }
 
-  return { of, play, gallery, preview, scene, theaterSpec, remember };
+  return { of, play, gallery, preview, scene, theaterSpec, remember, reserve };
 })();

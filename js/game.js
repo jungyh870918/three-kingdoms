@@ -815,12 +815,22 @@ const Game = (() => {
     let ch = rel / 160 + S(actor)[3] / 260 + gift / 4000 + (i === 1 ? 0.2 : 0);
     ch -= clanCities(st.playerClan).length / 120;
     cl.relation[st.playerClan] = clamp(rel + Math.floor(gift / 100) + 4, 0, 100);
-    if (Math.random() < clamp(ch, 0.05, 0.92)) {
+    const ok = Math.random() < clamp(ch, 0.05, 0.92);
+    /* 무대 — 내 조정에서 사자가 명을 받고, 상대의 옥좌 앞에서 청한다(js/council.js embassy) */
+    const lead = leadOf(cid, actor), foeCap = clanCities(cl.id).find(x => st.cities[x].gens.includes(cl.ruler));
+    const foeAdvisor = foeCap !== undefined ? advisorOf(foeCap, cl.ruler) : null;
+    const staged = council('embassy', { lead, actor, advisor: advisorOf(cid, lead), kind: i === 0 ? 'ally' : 'truce',
+      foe: cl.ruler, foeAdvisor, gift, ok, ruler: p.ruler });
+    if (ok) {
       if (i === 0) { p.allies[cl.id] = 1; cl.allies[st.playerClan] = 1; }
       p.truce[cl.id] = 12; cl.truce[st.playerClan] = 12;
-      await UI.speech(cl.ruler, i === 0 ? '좋소. 함께 천하를 도모합시다' : '알겠소. 잠시 창을 거두지요', `${cl.ruler} 답하길`);
+      if (staged) await staged;
+      else await UI.speech(cl.ruler, i === 0 ? '좋소. 함께 천하를 도모합시다' : '알겠소. 잠시 창을 거두지요', `${cl.ruler} 답하길`);
+      await UI.anyKey(`${UI.gr(cl.ruler)}와 ${i === 0 ? '동맹을 맺었습니다' : '정전했습니다'}`);
     } else {
-      await UI.speech(cl.ruler, '그 청은 받아들일 수 없소', `${cl.ruler} 답하길`);
+      if (staged) await staged;
+      else await UI.speech(cl.ruler, '그 청은 받아들일 수 없소', `${cl.ruler} 답하길`);
+      await UI.anyKey(UI.rd(`${cl.ruler}가 청을 물리쳤습니다`));
     }
   }
 

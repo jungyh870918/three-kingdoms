@@ -40,6 +40,64 @@ const Events = (() => {
   async function scenes(list) {
     for (const [who, text, title] of list) await UI.speech(who, text, title);
   }
+  /* 대본의 화자를 그 세력에 실제로 있는 사람으로 — 역사의 일은 혼잣말로 읊지 않고, 군주와 가신이 주고받는다.
+   *   '$'   그 세력의 군주          '@'  으뜸 문관(지력)       '@무'  으뜸 무관(무력)
+   *   '이름' 그대로                'A|B|@' 앞에서부터 그 세력에 있는 사람(없으면 다음 표)
+   *   '사자' · '문관' · '전령' …    역할 이름은 그대로(무대에 공용 몸으로 선다)
+   *  글자로 적은 이름(고정 화자)과 이미 다른 표가 차지한 사람은 후보에서 뺀다 —
+   *  사마의가 군주일 때 '$|@' 는 사마의가 아니라 문관이 된다.
+   *  대사의 {$} · {@} 는 군주 · 문관 이름, 제목의 {} 는 실제 화자. 제목을 비우면 화자 이름. */
+  /* 받침에 따라 조사를 붙인다 : josa('순유', '을', '를') → '순유를' */
+  const josa = (w, a, b) => {
+    const c = String(w).replace(/<[^>]*>/g, '').slice(-1).charCodeAt(0);
+    const has = c >= 0xAC00 && c <= 0xD7A3 ? (c - 0xAC00) % 28 !== 0 : false;
+    return w + (has ? a : b);
+  };
+  const ROLE = /^(사자|문관|전령|병사|시녀|궁녀|백성|노인|촌로|서기|사관|관리|파발|수문장)/;
+  function chief(st, ci, kind, not) {
+    const cl = st.clans[ci]; if (!cl) return null;
+    const home = st.gens[cl.ruler] ? st.gens[cl.ruler].city : -1, k = kind === '무' ? 0 : 1;
+    const score = g => S(g.name)[k] + (g.city === home ? 12 : 0);
+    const gs = clanGens(st, ci).filter(g => g.name !== cl.ruler && !not.includes(g.name)).sort((a, b) => score(b) - score(a));
+    return gs.length ? gs[0].name : null;
+  }
+  function cast(st, ci, toks, fixed) {
+    const cl = st.clans[ci], map = {}, used = [...fixed];
+    const one = (alt) => {
+      if (alt === '$') return cl && !used.includes(cl.ruler) ? cl.ruler : null;
+      if (alt === '@' || alt === '@문') return chief(st, ci, '문', used);
+      if (alt === '@무') return chief(st, ci, '무', used);
+      if (ROLE.test(alt)) return alt;
+      const g = st.gens[alt];
+      return g && g.clan === ci && !used.includes(alt) ? alt : null;
+    };
+    for (const t of toks) {
+      if (map[t] !== undefined) continue;
+      let n = null;
+      for (const alt of t.split('|')) { n = one(alt); if (n) break; }
+      map[t] = n || chief(st, ci, '문', used) || '문관';
+      used.push(map[t]);
+    }
+    return map;
+  }
+  async function talk(st, ci, list, o) {
+    o = o || {};
+    const isTok = w => /[|$@#]/.test(w);
+    const fixed = [...new Set(list.map(l => l[0]).filter(w => !isTok(w)))];
+    const extra = o.who ? { '#': o.who } : {};
+    const map = Object.assign(cast(st, ci, [...new Set(list.map(l => l[0]).filter(w => isTok(w) && !extra[w]))]
+      .sort((a, b) => (b === '$') - (a === '$')), fixed.concat(Object.values(extra))), extra);
+    const nm = w => (isTok(w) ? map[w] : w);
+    const ruler = st.clans[ci] ? st.clans[ci].ruler : null;
+    const fill = s => String(s).replace(/\{\$\}/g, map['$'] || ruler || '').replace(/\{@\}/g, map['@'] || chief(st, ci, '문', [ruler]) || '');
+    const who = [...new Set(list.map(l => nm(l[0])))];
+    if (UI.prestage) UI.prestage(who, who.includes(ruler) ? ruler : null);
+    for (const [w, text, title] of list) {
+      const n = nm(w);
+      await UI.speech(n, fill(text), title === undefined ? n : String(title).replace(/\{\}/g, n));
+    }
+    return map;
+  }
   /* 세상 소식 (플레이어 소속이 아니면 한 줄로만) */
   const notify = (lines, text) => { lines.push(text); };
   /* 보물 수여 */
@@ -652,6 +710,29 @@ const Events = (() => {
   /* ─────────────────────────────────────────────────────────────────
    *  외교 이벤트 — 다른 군주가 사자를 보내온다
    * ──────────────────────────────────────────────────────────────── */
+  /* ── 외교 무대 — 남의 나라 사자가 내 조정에 든다 ──────────────────────
+   *  옥좌에 내 군주, 붉은 깔개 위에 사자, 곁에 내 으뜸 문관(js/theater.js 의 throne 짜임).
+   *  상대 군주의 말은 사자가 국서로 읽어 올리고, 문관이 아뢴 뒤 군주가 답한다 — 남의 군주가 내 옥좌 앞에 서지 않는다.
+   *  사자는 그 나라에서 말 잘하는 가신(매력 · 지력), 없으면 이름 없는 사자. */
+  function envoyOf(st, ci) {
+    const cl = st.clans[ci]; if (!cl) return '사자';
+    const sc = n => S(n)[3] * 2 + S(n)[1];
+    const gs = clanGens(st, ci).filter(g => g.name !== cl.ruler).sort((a, b) => sc(b.name) - sc(a.name));
+    return gs.length ? gs[Math.min(gs.length - 1, rnd(2))].name : '사자';
+  }
+  function embassy(st, cl) {
+    const R = pRuler(st), E = envoyOf(st, cl.id), A = chief(st, pc(st), '문', [R, E]) || '문관';
+    if (UI.prestage) UI.prestage([R, E, A], R);
+    const tag = E === '사자' ? `${cl.ruler}의 사자` : `${cl.ruler}의 사자 ${E}`;
+    return {
+      R, E, A,
+      letter: (text, how) => UI.speech(E, text, `${tag}, ${how || '국서를 올리며'}`),
+      envoy: (text, how) => UI.speech(E, text, how ? `${E}, ${how}` : E),
+      counsel: (text, how) => UI.speech(A, text, `${A}, ${how || '아뢰기를'}`),
+      lord: (text, how) => UI.speech(R, text, how ? `${R}, ${how}` : R),
+    };
+  }
+
   const DIPLO = [
 
     /* 동맹 요청 */
@@ -667,19 +748,26 @@ const Events = (() => {
         const mine = cities(st, me.id).length, his = cities(st, cl.id).length;
         const gift = rr(200, 900) + his * 60;
         await UI.banner(`${cl.ruler} 군의 사자`);
-        await UI.speech(cl.ruler,
+        const d = embassy(st, cl);
+        await d.letter(
           `${UI.yl(pRuler(st))} 공의 위명은 익히 들었소.\n예물 ${UI.gr('금 ' + gift)}을 보내니 부디 ${UI.yl('동맹')}을 맺읍시다.\n` +
-          (mine > his ? '뒤를 맡길 만한 이는 공뿐이오.' : '함께라면 두려울 것이 없소이다.'),
-          `${cl.ruler}의 서신`);
+          (mine > his ? '뒤를 맡길 만한 이는 공뿐이오.' : '함께라면 두려울 것이 없소이다.'));
+        await d.counsel(mine > his * 2
+          ? `${cl.ruler}는 우리의 힘을 빌리려는 것입니다.\n허나 한쪽 국경을 맡겨 두면 앞의 적에 힘을 모을 수 있습니다.`
+          : `${cl.ruler}와 손을 잡으면 국경 한쪽을 비워 둘 수 있습니다.\n받아들이심이 이롭겠습니다.`);
         if (await UI.confirm('동맹을 받아들이겠습니까?')) {
           me.allies[cl.id] = 1; cl.allies[me.id] = 1;
           me.truce[cl.id] = 18; cl.truce[me.id] = 18;
           me.relation[cl.id] = clamp((me.relation[cl.id] || 40) + 25, 0, 100);
           cl.relation[me.id] = clamp((cl.relation[me.id] || 40) + 25, 0, 100);
           const cid = capital(st); if (cid) st.cities[cid].gold += gift;
+          await d.lord(`좋소. 돌아가 ${cl.ruler} 공께 전하시오.\n오늘부터 두 집안은 한 몸이오.`);
+          await d.envoy('주공께서 크게 기뻐하실 것입니다.\n삼가 물러가겠습니다.');
           await UI.anyKey(`${UI.gr(cl.ruler)}와 동맹을 맺고 금 ${UI.yl(gift)}을 받았습니다`);
         } else {
           cl.relation[me.id] = clamp((cl.relation[me.id] || 40) - 15, 0, 100);
+          await d.lord('뜻은 고마우나 받을 수 없소.\n예물도 거두어 돌아가시오.');
+          await d.envoy('…그리 전하겠습니다.');
           await UI.anyKey(`사자를 돌려보냈습니다`);
         }
       },
@@ -698,17 +786,22 @@ const Events = (() => {
         const me = pClan(st);
         const gold = rr(300, 1200), rice = rr(3000, 20000);
         await UI.banner(`${cl.ruler} 군의 사자`);
-        await UI.speech(cl.ruler,
-          `싸움이 길어 백성이 도탄에 빠졌소.\n금 ${UI.gr(gold)}과 군량 ${UI.gr(rice)}을 바치니\n부디 ${UI.yl('정전')}을 허락해 주시오.`,
-          `${cl.ruler}의 청`);
+        const d = embassy(st, cl);
+        await d.letter(
+          `싸움이 길어 백성이 도탄에 빠졌소.\n금 ${UI.gr(gold)}과 군량 ${UI.gr(rice)}을 바치니\n부디 ${UI.yl('정전')}을 허락해 주시오.`);
+        await d.counsel(`${cl.ruler}가 먼저 화친을 청하는 것은 힘이 다했다는 뜻입니다.\n숨을 고를 때라면 받아들이시고, 끝을 볼 때라면 물리치십시오.`);
         if (await UI.confirm('정전을 받아들이겠습니까?')) {
           me.truce[cl.id] = 12; cl.truce[me.id] = 12;
           cl.relation[me.id] = clamp((cl.relation[me.id] || 30) + 20, 0, 100);
           const cid = capital(st);
           if (cid) { st.cities[cid].gold += gold; st.cities[cid].rice += rice; }
+          await d.lord('좋소. 창을 거두겠소.\n허나 약조를 어기면 그때는 용서가 없을 것이오.');
+          await d.envoy('그 말씀 그대로 전하겠습니다.');
           await UI.anyKey(`정전이 성립되고 금 ${UI.yl(gold)}, 군량 ${UI.yl(rice)}을 받았습니다`);
         } else {
           cl.relation[me.id] = clamp((cl.relation[me.id] || 30) - 20, 0, 100);
+          await d.lord('이제 와서 화친이라니, 늦었소.\n돌아가 성을 지킬 채비나 하라 전하시오.');
+          await d.envoy('…후회하실 날이 올 것입니다.', '물러나며');
           await UI.anyKey(`${UI.rd(cl.ruler)}의 청을 물리쳤습니다`);
         }
       },
@@ -730,21 +823,27 @@ const Events = (() => {
         const cid = capital(st);
         const need = rr(500, 2000);
         await UI.banner(`동맹국의 급보`);
-        await UI.speech(cl.ruler,
-          `적이 국경을 넘어 성이 위태롭소.\n동맹의 정을 생각해 ${UI.yl('금 ' + need)}만 보내 주시오.\n반드시 은혜를 갚겠소이다.`,
-          `${cl.ruler}의 급보`);
+        const d = embassy(st, cl);
+        await d.letter(
+          `적이 국경을 넘어 성이 위태롭소.\n동맹의 정을 생각해 ${UI.yl('금 ' + need)}만 보내 주시오.\n반드시 은혜를 갚겠소이다.`, '급보를 올리며');
         const have = cid ? st.cities[cid].gold : 0;
-        if (have < need) { await UI.anyKey(UI.rd('보낼 금이 없어 사자를 돌려보냈습니다')); cl.relation[me.id] = clamp((cl.relation[me.id] || 50) - 10, 0, 100); return; }
+        if (have < need) {
+          await d.lord('우리 창고도 비어 보낼 금이 없소.\n미안하다 전하시오.');
+          await UI.anyKey(UI.rd('보낼 금이 없어 사자를 돌려보냈습니다')); cl.relation[me.id] = clamp((cl.relation[me.id] || 50) - 10, 0, 100); return;
+        }
+        await d.counsel(`금 ${need}이면 동맹을 지킬 수 있습니다.\n여기서 저버리면 다시는 우리를 믿지 않을 것입니다.`);
         if (await UI.confirm(`금 ${need}을 보내겠습니까?`)) {
           st.cities[cid].gold -= need;
           cl.relation[me.id] = clamp((cl.relation[me.id] || 50) + 25, 0, 100);
           cities(st, cl.id).forEach(id => { st.cities[id].troops += Math.floor(need / 3); });
-          await UI.speech(cl.ruler, '이 은혜는 잊지 않겠소.\n뒷날 반드시 갚으리다.', '동맹국의 감사');
+          await d.lord('창고를 열어 금을 내주어라.\n동맹을 저버릴 수는 없다.');
+          await d.envoy('이 은혜는 잊지 않겠습니다.\n주공께서 뒷날 반드시 갚으실 것입니다.');
         } else {
           cl.relation[me.id] = clamp((cl.relation[me.id] || 50) - 30, 0, 100);
+          await d.lord('지금은 우리도 여유가 없소.');
           if (Math.random() < 0.5) {
             delete me.allies[cl.id]; delete cl.allies[me.id];
-            await UI.speech(cl.ruler, '동맹이 이런 것이었소?\n오늘로 우리 사이는 끝이오!', '동맹 파기');
+            await d.envoy('동맹이 이런 것이었습니까?\n돌아가 그대로 아뢰겠습니다. 오늘로 두 집안의 맹약은 끝입니다!', '노하여');
           } else await UI.anyKey('사자를 빈손으로 돌려보냈습니다');
         }
       },
@@ -766,9 +865,10 @@ const Events = (() => {
         if (!targets.length) return;
         const tg = targets[rnd(targets.length)];
         await UI.banner(`${cl.ruler} 군의 제안`);
-        await UI.speech(cl.ruler,
-          `${UI.rd(tg.ruler)}는 우리 두 집안의 근심거리요.\n동쪽에서 내가 치겠으니 공은 서쪽에서 쳐주시오.\n땅은 각자 얻은 만큼 가지면 될 것이오.`,
-          `${cl.ruler}의 밀서`);
+        const d = embassy(st, cl);
+        await d.letter(
+          `${UI.rd(tg.ruler)}는 우리 두 집안의 근심거리요.\n한쪽에서 내가 치겠으니 공은 다른 쪽에서 쳐주시오.\n땅은 각자 얻은 만큼 가지면 될 것이오.`, '밀서를 올리며');
+        await d.counsel(`${tg.ruler}를 양쪽에서 치면 저들은 버티지 못합니다.\n다만 ${cl.ruler}가 약속을 지킬지는 지켜보아야 합니다.`);
         if (await UI.confirm(`${tg.ruler}를 함께 치겠습니까?`)) {
           me.relation[cl.id] = clamp((me.relation[cl.id] || 40) + 15, 0, 100);
           cl.relation[me.id] = clamp((cl.relation[me.id] || 40) + 15, 0, 100);
@@ -778,9 +878,13 @@ const Events = (() => {
           setFlag(st, 'joint_target', tg.id);
           /* 협공국이 실제로 군을 낸다 */
           cities(st, cl.id).forEach(id => { st.cities[id].train = clamp(st.cities[id].train + 8, 0, 100); });
+          await d.lord('좋소. 날을 정해 함께 칩시다.');
+          await d.envoy('주공께 그대로 아뢰겠습니다.');
           await UI.anyKey(`${UI.gr(cl.ruler)}가 ${UI.rd(tg.ruler)}에게 군을 일으켰습니다`);
         } else {
           cl.relation[me.id] = clamp((cl.relation[me.id] || 40) - 8, 0, 100);
+          await d.lord('지금은 군을 낼 때가 아니오.');
+          await d.envoy('…알겠습니다.');
           await UI.anyKey('제안을 거절했습니다');
         }
       },
@@ -798,17 +902,21 @@ const Events = (() => {
         const me = pClan(st);
         const gold = rr(200, 900), rice = rr(2000, 12000);
         await UI.banner(`${cl.ruler}의 조공`);
-        await UI.speech(cl.ruler,
-          `${UI.yl(pRuler(st))} 공의 위엄에 감복하였소.\n금 ${UI.gr(gold)}과 군량 ${UI.gr(rice)}을 바치니\n부디 우리 땅을 넘보지 말아 주시오.`,
-          `${cl.ruler}의 사자`);
+        const d = embassy(st, cl);
+        await d.letter(
+          `${UI.yl(pRuler(st))} 공의 위엄에 감복하였소.\n금 ${UI.gr(gold)}과 군량 ${UI.gr(rice)}을 바치니\n부디 우리 땅을 넘보지 말아 주시오.`, '예물을 올리며');
         const cid = capital(st);
         if (cid) { st.cities[cid].gold += gold; st.cities[cid].rice += rice; }
         me.relation[cl.id] = clamp((me.relation[cl.id] || 40) + 10, 0, 100);
         cl.relation[me.id] = clamp((cl.relation[me.id] || 40) + 10, 0, 100);
+        await d.counsel('작은 나라가 큰 나라를 섬기는 것은 예입니다.\n답례를 하시면 그 국경이 오래 조용할 것입니다.');
         if (await UI.confirm('예를 갖추어 답례하겠습니까? (정전 성립)')) {
           me.truce[cl.id] = 10; cl.truce[me.id] = 10;
+          await d.lord('먼 길 왔소. 답례를 들려 보내라.\n두 나라 사이에 창을 거두겠소.');
+          await d.envoy('너그러우신 뜻에 감읍할 따름입니다.');
           await UI.anyKey(`${UI.gr(cl.ruler)}와 정전했습니다`);
         } else {
+          await d.lord('예물은 받아 두겠소.');
           await UI.anyKey(`조공만 받아 두었습니다`);
         }
       },
@@ -824,8 +932,10 @@ const Events = (() => {
       run: async (st, cl) => {
         const me = pClan(st);
         await UI.banner(`${cl.ruler} 군의 통고`);
-        await UI.speech(cl.ruler,
-          `천하에 영원한 벗이 어디 있겠소.\n오늘로 맹약을 거두겠소이다.`, `${cl.ruler}의 사자`);
+        const d = embassy(st, cl);
+        await d.letter(`천하에 영원한 벗이 어디 있겠소.\n오늘로 맹약을 거두겠소이다.`, '통고를 읽으며');
+        await d.counsel(`${cl.ruler}가 등을 돌렸습니다.\n그쪽 국경의 수비를 서둘러야 합니다.`, '낯빛이 변하여');
+        await d.lord('맹약을 저버린 값은 싸움터에서 치르게 될 것이오.\n돌아가 그리 전하시오.');
         delete me.allies[cl.id]; delete cl.allies[me.id];
         delete me.truce[cl.id]; delete cl.truce[me.id];
         await UI.anyKey(UI.rd(`${cl.ruler}와의 동맹이 깨졌습니다`));
@@ -843,8 +953,9 @@ const Events = (() => {
       },
       run: async (st, cl) => {
         await UI.banner(`${cl.ruler}의 권고`);
-        await UI.speech(cl.ruler,
-          `외로운 성 하나로 무엇을 하겠소.\n항복한다면 예로써 대접하고 벼슬도 주겠소.`, `${cl.ruler}의 사자`);
+        const d = embassy(st, cl);
+        await d.letter(`외로운 성 하나로 무엇을 하겠소.\n항복한다면 예로써 대접하고 벼슬도 주겠소.`, '항복을 권하는 글을 읽으며');
+        await d.counsel('주공, 뜻을 굽히지 마십시오.\n성 하나라도 우리에게는 천하의 시작입니다.');
         if (await UI.confirm(UI.rd('항복하겠습니까? (게임이 끝납니다)'), true) &&
             await UI.confirm(UI.rd('정말로 항복합니까? 되돌릴 수 없습니다'), true)) {
           Game.surrenderTo(pc(st), cl.id);
@@ -872,9 +983,11 @@ const Events = (() => {
         const cid = capital(st); if (!cid) return;
         const price = rr(400, 1500);
         await UI.banner('은밀한 서신');
-        await UI.speech(cand.name,
-          `${UI.yl(cl.ruler)}는 사람을 알아보지 못합니다.\n금 ${UI.gr(price)}만 보내 주신다면\n성문을 열고 귀순하겠습니다.`,
-          `${cand.name}의 밀서`);
+        const R0 = pRuler(st), A0 = chief(st, pc(st), '문', [R0]) || '문관';
+        if (UI.prestage) UI.prestage([R0, A0], R0);
+        await UI.speech(A0,
+          `${UI.yl(cand.name)}에게서 은밀한 서신이 왔습니다.\n"${cl.ruler}는 사람을 알아보지 못합니다.\n금 ${UI.gr(price)}만 보내 주신다면 성문을 열고 귀순하겠습니다."`,
+          `${A0}, ${cand.name}의 밀서를 읽으며`);
         if (st.cities[cid].gold < price) { await UI.anyKey(UI.rd('금이 부족해 답을 보내지 못했습니다')); return; }
         if (await UI.confirm(`금 ${price}을 보내겠습니까?`)) {
           st.cities[cid].gold -= price;
@@ -882,7 +995,7 @@ const Events = (() => {
             join(st, cand.name, me.id, cid, rr(55, 75));
             await UI.speech(cand.name, '이제부터 명을 받들겠습니다.', `${UI.yl(cand.name)} 귀순`);
           } else {
-            await UI.speech(cl.ruler, '어리석은 것들, 그 서신은 미끼였다!\n금은 잘 쓰겠소이다.', '반간계였다');
+            await UI.speech(A0, `…${cand.name}의 서신은 미끼였습니다!\n보낸 금은 고스란히 ${cl.ruler}의 손에 들어갔습니다.`, `${A0}, 급히 아뢰기를`);
             cities(st, cl.id).forEach(id => { st.cities[id].gold += Math.floor(price / cities(st, cl.id).length); });
           }
         }
@@ -900,17 +1013,20 @@ const Events = (() => {
       run: async (st, cl) => {
         const me = pClan(st);
         await UI.banner('혼담이 오다');
-        await UI.speech(cl.ruler,
-          `우리 두 집안이 사돈을 맺으면\n창을 거두고 오래 편안할 것이오.\n${UI.yl('혼인으로 맹약')}을 삼읍시다.`,
-          `${cl.ruler}의 청혼`);
+        const d = embassy(st, cl);
+        await d.letter(
+          `우리 두 집안이 사돈을 맺으면\n창을 거두고 오래 편안할 것이오.\n${UI.yl('혼인으로 맹약')}을 삼읍시다.`, '혼서를 올리며');
+        await d.counsel('혼인으로 맺은 맹약은 쉽게 깨지지 않습니다.\n받아들이심이 이롭겠습니다.');
         if (await UI.confirm('혼인 동맹을 맺겠습니까?')) {
           me.allies[cl.id] = 1; cl.allies[me.id] = 1;
           me.truce[cl.id] = 36; cl.truce[me.id] = 36;
           me.relation[cl.id] = 95; cl.relation[me.id] = 95;
           clanGens(st, pc(st)).forEach(g => { g.loyal = clamp(g.loyal + 3, 0, 100); });
-          await UI.speech(cl.ruler, '이제 우리는 한 집안이오.\n등 뒤를 걱정하지 맙시다.', '혼례');
+          await d.lord('좋소. 길일을 받아 혼례를 올립시다.\n이제 두 집안은 한 집안이오.');
+          await d.envoy('두 나라의 경사입니다.\n돌아가 그대로 아뢰겠습니다.');
         } else {
           cl.relation[me.id] = clamp((cl.relation[me.id] || 40) - 20, 0, 100);
+          await d.lord('과분한 뜻이나 받을 수 없소.');
           await UI.anyKey('혼담을 물렸습니다');
         }
       },
@@ -930,11 +1046,14 @@ const Events = (() => {
         const cid = capital(st);
         const demand = rr(800, 2500);
         await UI.banner(`${cl.ruler}의 최후통첩`);
-        await UI.speech(cl.ruler,
-          `공의 땅은 좁고 병사는 적소.\n금 ${UI.rd(demand)}을 바치면 창을 거두겠으나,\n그렇지 않으면 이달 안에 성 아래로 가겠소.`,
-          `${cl.ruler}의 사자`);
+        const d = embassy(st, cl);
+        await d.letter(
+          `공의 땅은 좁고 병사는 적소.\n금 ${UI.rd(demand)}을 바치면 창을 거두겠으나,\n그렇지 않으면 이달 안에 성 아래로 가겠소.`, '통첩을 읽으며');
+        await d.counsel(`저들의 군세가 우리의 몇 배입니다.\n금으로 시간을 사는 것도 계책이나, 한 번 바치면 또 요구할 것입니다.`);
         if (await UI.confirm(`금 ${demand}을 바치겠습니까?`)) {
           if (cid && st.cities[cid].gold >= demand) {
+            await d.lord('…금을 내주어라.');
+            await d.envoy('현명하신 판단입니다.');
             st.cities[cid].gold -= demand;
             me.truce[cl.id] = 8; cl.truce[me.id] = 8;
             cl.relation[me.id] = clamp((cl.relation[me.id] || 30) + 15, 0, 100);
@@ -945,7 +1064,8 @@ const Events = (() => {
           cl.relation[me.id] = 0;
           cities(st, cl.id).forEach(id => { st.cities[id].train = clamp(st.cities[id].train + 6, 0, 100); });
           clanGens(st, pc(st)).forEach(g => { g.loyal = clamp(g.loyal + 6, 0, 100); });
-          await UI.speech(pRuler(st), '한 자의 땅도 협박에 내주지 않는다.\n성벽을 높이고 기다려라!', pRuler(st));
+          await d.lord('한 자의 땅도 협박에 내주지 않는다.\n성벽을 높이고 기다려라!');
+          await d.envoy('그 말씀, 성 아래에서 다시 듣겠습니다.', '차갑게');
         }
       },
     },
@@ -965,19 +1085,24 @@ const Events = (() => {
         const tg = targets[rnd(targets.length)];
         const pay = rr(400, 1600);
         await UI.banner('길을 빌려 달라');
-        await UI.speech(cl.ruler,
-          `${UI.rd(tg.ruler)}를 치려 하오.\n공의 땅을 지나가게 해 주시면 금 ${UI.gr(pay)}을 드리리다.`,
-          `${cl.ruler}의 청`);
+        const d = embassy(st, cl);
+        await d.letter(
+          `${UI.rd(tg.ruler)}를 치려 하오.\n공의 땅을 지나가게 해 주시면 금 ${UI.gr(pay)}을 드리리다.`);
+        await d.counsel(`길을 열어 주면 ${tg.ruler}의 원한을 삽니다.\n막으면 ${cl.ruler}가 노하겠지요. 어느 쪽이 더 두려운지 헤아리십시오.`);
         if (await UI.confirm('길을 빌려주겠습니까?')) {
           const cid = capital(st);
           if (cid) st.cities[cid].gold += pay;
           cl.relation[me.id] = clamp((cl.relation[me.id] || 40) + 20, 0, 100);
           tg.relation[me.id] = clamp((tg.relation[me.id] || 40) - 25, 0, 100);
           delete cl.truce[tg.id]; delete cl.allies[tg.id];
+          await d.lord('좋소. 길을 열어 주겠소.\n다만 우리 백성의 것은 풀 한 포기도 건드리지 마시오.');
+          await d.envoy('군령으로 엄히 다스리겠습니다.');
           await UI.anyKey(`금 ${UI.yl(pay)}을 받고 길을 열었습니다`);
         } else {
           cl.relation[me.id] = clamp((cl.relation[me.id] || 40) - 15, 0, 100);
           tg.relation[me.id] = clamp((tg.relation[me.id] || 40) + 15, 0, 100);
+          await d.lord('우리 땅은 남의 싸움터가 아니오.');
+          await d.envoy('…그리 전하겠습니다.');
           await UI.anyKey('길을 막았습니다');
         }
       },
@@ -996,18 +1121,25 @@ const Events = (() => {
         const cid = capital(st); if (!cid) return;
         const need = rr(8000, 30000);
         await UI.banner('군량을 꾸다');
-        await UI.speech(cl.ruler,
-          `흉년으로 창고가 비었소.\n군량 ${UI.yl(need)}석만 빌려 주시면\n가을에 갑절로 갚겠소이다.`, `${cl.ruler}의 청`);
-        if (st.cities[cid].rice < need) { await UI.anyKey(UI.rd('빌려줄 군량이 없습니다')); return; }
+        const d = embassy(st, cl);
+        await d.letter(
+          `흉년으로 창고가 비었소.\n군량 ${UI.yl(need)}석만 빌려 주시면\n가을에 갑절로 갚겠소이다.`);
+        if (st.cities[cid].rice < need) {
+          await d.lord('우리 창고도 넉넉지 않소.\n빌려줄 군량이 없다 전하시오.');
+          await UI.anyKey(UI.rd('빌려줄 군량이 없습니다')); return;
+        }
+        await d.counsel('갑절로 갚겠다는 말이 지켜질지는 모르나,\n은혜를 입은 나라는 쉽게 칼을 겨누지 못합니다.');
         if (await UI.confirm(`군량 ${need}석을 빌려주겠습니까?`)) {
           st.cities[cid].rice -= need;
           cl.relation[me.id] = clamp((cl.relation[me.id] || 40) + 25, 0, 100);
           setFlag(st, 'lend_' + cl.id, st.year * 12 + st.month);
           st.debts = st.debts || {};
           st.debts[cl.id] = { amount: Math.floor(need * 1.8), due: st.year * 12 + st.month + rr(6, 12) };
-          await UI.speech(cl.ruler, '이 은혜는 반드시 갚겠소.', '차용 성립');
+          await d.lord('창고를 열어 실어 보내라.');
+          await d.envoy('이 은혜는 반드시 갚겠습니다.', '머리를 숙이며');
         } else {
           cl.relation[me.id] = clamp((cl.relation[me.id] || 40) - 12, 0, 100);
+          await d.lord('지금은 군량을 내줄 수 없소.');
           await UI.anyKey('청을 물리쳤습니다');
         }
       },
@@ -1029,16 +1161,18 @@ const Events = (() => {
           .sort((a, b) => (S(b.name)[0] + S(b.name)[1]) - (S(a.name)[0] + S(a.name)[1]))[0];
         if (!mine || !theirs) return;
         await UI.banner('무장을 맞바꾸다');
-        await UI.speech(cl.ruler,
-          `${UI.yl(theirs.name)}을 보낼 터이니\n${UI.yl(mine.name)}을 내어 주시오.\n서로에게 손해는 아닐 것이오.`,
-          `${cl.ruler}의 제안`);
+        const d = embassy(st, cl);
+        await d.letter(
+          `${josa(UI.yl(theirs.name), '을', '를')} 보낼 터이니\n${josa(UI.yl(mine.name), '을', '를')} 내어 주시오.\n서로에게 손해는 아닐 것이오.`);
+        await d.counsel(`${theirs.name}의 재주는 아깝습니다.\n다만 사람을 물건처럼 주고받으면 남은 이들의 마음이 흔들릴까 걱정입니다.`);
         if (await UI.confirm(`${mine.name} 과 ${theirs.name} 을 맞바꾸겠습니까?`)) {
           const myCity = mine.city, hisCity = theirs.city;
           join(st, theirs.name, me.id, myCity, rr(45, 70));
           join(st, mine.name, cl.id, hisCity, rr(45, 70));
           cl.relation[me.id] = clamp((cl.relation[me.id] || 40) + 10, 0, 100);
+          await d.lord('좋소. 그리 합시다.');
           await UI.speech(theirs.name, '이제부터 이곳의 녹을 먹겠습니다.', `${UI.yl(theirs.name)} 합류`);
-        } else await UI.anyKey('제안을 물리쳤습니다');
+        } else { await d.lord('우리 사람은 주고받을 물건이 아니오.'); await UI.anyKey('제안을 물리쳤습니다'); }
       },
     },
 
@@ -1054,16 +1188,21 @@ const Events = (() => {
         const me = pClan(st);
         const gold = rr(300, 1200);
         await UI.banner('사죄의 사절');
-        await UI.speech(cl.ruler,
-          `지난 일은 아랫사람의 허물이오.\n금 ${UI.gr(gold)}을 보내니 노여움을 푸시오.`, `${cl.ruler}의 사죄`);
+        const d = embassy(st, cl);
+        await d.letter(
+          `지난 일은 아랫사람의 허물이오.\n금 ${UI.gr(gold)}을 보내니 노여움을 푸시오.`, '사죄의 글을 올리며');
+        await d.counsel('먼저 머리를 숙여 온 것입니다.\n받아 주시면 한쪽 국경이 조용해집니다.');
         const cid = capital(st);
         if (cid) st.cities[cid].gold += gold;
         if (await UI.confirm('노여움을 풀겠습니까?')) {
           me.relation[cl.id] = clamp((me.relation[cl.id] || 20) + 30, 0, 100);
           cl.relation[me.id] = clamp((cl.relation[me.id] || 20) + 30, 0, 100);
           me.truce[cl.id] = 8; cl.truce[me.id] = 8;
+          await d.lord('지난 일은 묻지 않겠소.');
+          await d.envoy('너그러우신 처분에 감사드립니다.');
           await UI.anyKey('두 집안이 화해했습니다');
         } else {
+          await d.lord('예물은 두고 가시오.\n노여움은 아직 풀리지 않았소.');
           await UI.anyKey(`금 ${UI.yl(gold)}만 받아 두었습니다`);
           cl.relation[me.id] = clamp((cl.relation[me.id] || 20) - 10, 0, 100);
         }
@@ -1230,7 +1369,7 @@ const Events = (() => {
 
   const api = {
     flag, setFlag, since, clanOf, isFree, alive, pc, pClan, pRuler, cities, capital,
-    clanByRuler, clanGens, join, leave, S, cname, rr, rnd, clamp, scenes, grant,
+    clanByRuler, clanGens, join, leave, S, cname, rr, rnd, clamp, scenes, talk, chief, josa, grant,
     adjacentTo, anyCityOf, notify, deathMonth, clanColor,
     /* 조건을 까다롭게 쓰기 위한 것들 */
     mem, elapsed, startYear, clanAny, ownerOf, everHeld, peakOf, tookFrom, sinceFell,
