@@ -5,15 +5,18 @@
 #   이 줄은 자동 생성분이 그대로인지 가리는 표식입니다. 손대지 마세요.
 #   아래를 고치면 build_prompts.js 가 그 내용을 지키고 final/ 만 다시 만듭니다.
 #   자동 갱신을 아예 막으려면 '# locked' 한 줄을 남겨 두세요.
-Taishi Ci, a front-rank general who fights at the head of the charge
-in his thirties to forties, at full strength
-the head turned well round toward his right, close to profile, the far eye only just visible
+# locked
+# 2026-12-26 사용자 검수 «네임드인데 평범하다 / 깃은 특별한 인물에게만» — 공용 투구 · 비늘 갑옷 틀을 벗기고
+#   정사 · 연의의 용모 · 행적에서 한두 가지 표식을 읽히게 다시 씀. 밑그림 정본은 build_portrait_jobs --ref 로 지정
+Taishi Ci, a handsome, noble general of Wu, a peerless archer with long arms who fought Sun Ce to a standstill
+in his thirties, at full strength
+the head turned in three-quarter view toward his right, one cheek beginning to recede
 lit sharply from the upper left on a diagonal, a hard division running across the face
-long oval face, angular squared chin
+a handsome long oval face, fine strong features, angular chin
 weathered tan skin, black hair
-keen sharply-cut eyes, hawk-like, long high-bridged nose, mouth set in a hard line
-close-set eyes, crowding the bridge of the nose, brows sitting low and heavy over the eyes
-a full square-cut beard covering the jaw
-wearing a Han-dynasty iron war helmet with a domed crown and hanging cheek guards
+keen clear eyes, long high-bridged nose, a firm confident mouth
+a magnificent long flowing black beard and moustache, finely kept
+a longbow slung over his shoulder, the upper bow limb rising behind him
+wearing a plain burnished iron war helmet with a domed crown
 scale armour over the shoulders, in dark green cloth
-silvered metal fittings on the helmet
+the noble, gallant bearing of a man who keeps his word

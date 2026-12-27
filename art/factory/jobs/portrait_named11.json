@@ -1,0 +1,189 @@
+[
+ {
+  "id": "TK_PORTRAIT_관흥",
+  "style": "portrait",
+  "prompt": "Guan Xing, son of Guan Yu, a young front-rank general who fights at the head of the charge, in his twenties, youthful and unlined, the head turned in three-quarter view toward his right, one cheek beginning to recede, lit from high above, the brow and cheekbones catching the light while the jaw sinks into shadow, long oval face, angular squared chin, a ruddy red complexion like his father's, black hair, long narrow phoenix eyes under slanting brows, long high-bridged nose, mouth set in a hard line, a short sparse young beard and a thin moustache, wearing a dark green cloth war hood wrapped over the head and knotted, the same as his father's, lamellar armour over the shoulders, in dark green cloth, the clear likeness of Guan Yu as a young man, earnest and proud",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   3046,
+   3047,
+   3048,
+   3049
+  ],
+  "steps": 10,
+  "out": "art/factory/candidates/portrait/관흥",
+  "init": "art/factory/refs/portrait/관우.png",
+  "strength": 0.25
+ },
+ {
+  "id": "TK_PORTRAIT_문앙",
+  "style": "portrait",
+  "prompt": "Wen Yang, a young front-rank general who fights at the head of the charge, in his twenties, youthful and unlined, the head turned in three-quarter view toward his right, one cheek beginning to recede, a faint halo of light behind the head separating him from the ground, the face itself in soft shadow, round full face, pointed tapering chin, a narrow face, fair complexion, black hair, brows raised at the outer ends, large round eyes with a fierce glint, small short nose, lips parted as if about to shout, clean-shaven, wearing a plain Han-dynasty iron war helmet with a domed crown and hanging cheek guards, scale armour over the shoulders, in off-white cloth, dark iron metal fittings on the helmet",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   5838,
+   5839,
+   5840,
+   5841
+  ],
+  "steps": 10,
+  "out": "art/factory/candidates/portrait/문앙",
+  "init": "art/factory/refs/portrait/장료.png",
+  "strength": 0.25
+ },
+ {
+  "id": "TK_PORTRAIT_악진",
+  "style": "portrait",
+  "prompt": "Yue Jin, a small, compact, fearless vanguard officer who was always the first man up the enemy walls, in his thirties to forties, at full strength, the head turned in three-quarter view toward his right, one cheek beginning to recede, lit from high above, the brow and cheekbones catching the light while the jaw sinks into shadow, a short compact face, square jaw, small sharp features, sun-darkened bronze skin, black hair, fierce burning eyes, small short nose, jaw clenched, a hard determined mouth, a short bristly black beard, a man of slight build with narrow shoulders, yet radiating reckless courage, wearing a battered, dented iron skullcap helmet scarred by blows, with a leather chin strap, scratched, battle-worn scale armour, in earth brown cloth, a torn rag knotted at the shoulder, a fresh cut on the cheekbone and old scars on the brow",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   7035,
+   7036,
+   7037,
+   7038
+  ],
+  "steps": 10,
+  "out": "art/factory/candidates/portrait/악진",
+  "init": "art/factory/refs/portrait/장비.png",
+  "strength": 0.25
+ },
+ {
+  "id": "TK_PORTRAIT_우금",
+  "style": "portrait",
+  "prompt": "Yu Jin, a stern disciplinarian general famed for the unbending law of his camp, in his late forties, grave and severe, facing the viewer almost squarely, only the faintest turn of the head, lit from high above, the brow and cheekbones catching the light while the jaw sinks into shadow, long rigid face, angular squared chin, deep vertical lines between the brows, weathered tan skin, black hair streaked with grey, straight level brows, cold unblinking eyes, straight nose, thin lips pressed tightly together, a neatly trimmed short beard and moustache, grey at the edges, an upright rigid bearing, the neck held straight as a spear shaft, wearing an immaculately polished tall iron officer's helmet with a short red tassel at the crest, immaculate, perfectly ordered lamellar armour with every plate aligned, in blue-green teal cloth with a crisp straight collar, the cold dignity of an unbending enforcer of military law",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   3248,
+   3249,
+   3250,
+   3251
+  ],
+  "steps": 10,
+  "out": "art/factory/candidates/portrait/우금",
+  "init": "art/factory/refs/portrait/황충.png",
+  "strength": 0.25
+ },
+ {
+  "id": "TK_PORTRAIT_장료",
+  "style": "portrait",
+  "prompt": "Zhang Liao, the foremost general of Cao Cao, the terror of Hefei whose name silenced crying children, in his thirties to forties, at full strength, the head turned in three-quarter view toward his right, one cheek beginning to recede, a faint halo of light behind the head separating him from the ground, the face itself in soft shadow, long oval face, angular squared chin, high cheekbones, weathered tan skin, black hair, calm, cold, watchful eyes that measure the enemy, straight nose, mouth set in a firm composed line, a long, well-groomed black beard and moustache, the composed authority of a supreme field commander, calm and dangerous, wearing a dark lacquered iron general's helmet with a tall raised gilded ridge crest and a gilded brow plate, fine gilded lamellar armour of a high commander, a dark fur-trimmed blue cloak over the shoulders, silvered and gilded metal fittings",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   2535,
+   2536,
+   2537,
+   2538
+  ],
+  "steps": 10,
+  "out": "art/factory/candidates/portrait/장료",
+  "init": "art/factory/refs/portrait/장료.png",
+  "strength": 0.25
+ },
+ {
+  "id": "TK_PORTRAIT_조진",
+  "style": "portrait",
+  "prompt": "Cao Zhen, grand general of Wei and kinsman of the Cao clan, the shield of the north against Zhuge Liang, in his forties, at full strength, facing the viewer almost squarely, only the faintest turn of the head, lit from high above, the brow and cheekbones catching the light while the jaw sinks into shadow, a big heavy-set man, a broad fleshy face with a thick neck and heavy jowls, weathered tan skin, black hair, heavy-lidded shrewd eyes, broad flat-bridged nose, a firm commanding mouth, a full black beard, neatly kept, the weighty, assured bearing of an aristocratic supreme commander, wearing a gilded general's helmet with a tall crest and an embroidered brow band, rich gilded lamellar armour under a heavy deep purple brocade cloak with a fur collar, dark iron and gold metal fittings",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   6976,
+   6977,
+   6978,
+   6979
+  ],
+  "steps": 10,
+  "out": "art/factory/candidates/portrait/조진",
+  "init": "art/factory/refs/portrait/서저.png",
+  "strength": 0.25
+ },
+ {
+  "id": "TK_PORTRAIT_하후돈",
+  "style": "portrait",
+  "prompt": "Xiahou Dun, Cao Cao's most trusted cousin and fiercest general, who once tore an arrow out of his own eye, in his forties, a hardened veteran, the head turned in three-quarter view toward his left, one cheek beginning to recede, lit from high above, the brow and cheekbones catching the light while the jaw sinks into shadow, square blocky face, a notably wide heavy jaw, a broad face, sun-darkened bronze skin, black hair, thick untamed brows, a black leather patch over the left eye, the strap crossing the brow, a deep jagged arrow scar running out from under the patch across the cheekbone down to the jaw, the remaining right eye blazing with ferocity, unflinching, teeth clenched, a thick rough black beard, wearing a heavy blackened iron war helmet with a raised ridge and a broad neck guard, dented from battle, heavy black lamellar armour, in black cloth, a dark wolf-fur mantle over the shoulders, the savage, terrifying presence of the senior general of Wei",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   1965,
+   1966,
+   1967,
+   1968
+  ],
+  "steps": 10,
+  "out": "art/factory/candidates/portrait/하후돈",
+  "init": "art/factory/refs/portrait/하후돈.png",
+  "strength": 0.25
+ },
+ {
+  "id": "TK_PORTRAIT_하후연",
+  "style": "portrait",
+  "prompt": "Xiahou Yuan, Cao Cao's lightning raider, famed for marching five hundred li in three days, in his thirties to forties, at full strength, the head turned well round toward his right, close to profile, the far eye only just visible, lit sharply from the upper left on a diagonal, a hard division running across the face, a lean gaunt face, high sharp cheekbones, hollow cheeks, a narrow face, wind-burned bronze skin, black hair, narrowed hawk-like eyes fixed far ahead, long high-bridged nose, mouth set in an eager hard line, a neat pointed chin beard with a thin moustache, leaning forward eagerly, as if already at the gallop, wearing a light leather cavalry cap with a fur rim, the ear flaps tied back, light leather and iron scale riding armour, in dark blue cloth, a dark riding cloak blown back by the wind, the restless speed and impatience of a cavalry raider",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   5195,
+   5196,
+   5197,
+   5198
+  ],
+  "steps": 10,
+  "out": "art/factory/candidates/portrait/하후연",
+  "init": "art/factory/refs/portrait/곽가.png",
+  "strength": 0.25
+ },
+ {
+  "id": "TK_PORTRAIT_여몽",
+  "style": "portrait",
+  "prompt": "Lu Meng, a soldier of Wu who took up books and became a scholar-general, a man to be looked at with new eyes, in his thirties, at full strength, the head turned in three-quarter view toward his right, one cheek beginning to recede, lit from high above, the brow and cheekbones catching the light while the jaw sinks into shadow, square face, angular squared chin, sun-darkened bronze skin, black hair, straight level brows, calm, keen, calculating eyes, broad flat-bridged nose, a composed mouth with a faint knowing tightness, a neat short black beard and moustache, bare-headed, his hair bound in a topknot under a small dark scholar's cloth cap, fine lamellar armour of a commander with the crossed collar of a scholar's robe showing at the neck, in blue-green teal cloth, a bound bamboo scroll held against his chest, the quiet intelligence of a scholar in the body of a soldier",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   6511,
+   6512,
+   6513,
+   6514
+  ],
+  "steps": 10,
+  "out": "art/factory/candidates/portrait/여몽",
+  "init": "art/factory/refs/portrait/육손.png",
+  "strength": 0.25
+ },
+ {
+  "id": "TK_PORTRAIT_위연",
+  "style": "portrait",
+  "prompt": "Wei Yan, a towering, proud general of Shu, bold and ambitious and never willing to bow, in his thirties to forties, at full strength, the head turned in three-quarter view toward his left, one cheek beginning to recede, lit from high above, the brow and cheekbones catching the light while the jaw sinks into shadow, a long strong face, angular squared chin, a deep dark-red complexion like a ripe jujube, black hair, bright gleaming star-like eyes, hooked aquiline nose, a proud jutting jaw, a defiant set mouth, a full black beard, a huge tall frame, the head held high, the chin raised in arrogance, wearing a tall dark iron helmet with a swept-back crest flange and a crimson horsehair tassel, heavy lamellar armour, in deep crimson cloth, an old scar across the face",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   141,
+   142,
+   143,
+   144
+  ],
+  "steps": 10,
+  "out": "art/factory/candidates/portrait/위연",
+  "init": "art/factory/refs/portrait/하후돈.png",
+  "strength": 0.25
+ },
+ {
+  "id": "TK_PORTRAIT_태사자",
+  "style": "portrait",
+  "prompt": "Taishi Ci, a handsome, noble general of Wu, a peerless archer with long arms who fought Sun Ce to a standstill, in his thirties, at full strength, the head turned in three-quarter view toward his right, one cheek beginning to recede, lit sharply from the upper left on a diagonal, a hard division running across the face, a handsome long oval face, fine strong features, angular chin, weathered tan skin, black hair, keen clear eyes, long high-bridged nose, a firm confident mouth, a magnificent long flowing black beard and moustache, finely kept, a longbow slung over his shoulder, the upper bow limb rising behind him, wearing a plain burnished iron war helmet with a domed crown, scale armour over the shoulders, in dark green cloth, the noble, gallant bearing of a man who keeps his word",
+  "w": 768,
+  "h": 1152,
+  "seeds": [
+   6004,
+   6005,
+   6006,
+   6007
+  ],
+  "steps": 10,
+  "out": "art/factory/candidates/portrait/태사자",
+  "init": "art/factory/refs/portrait/조운.png",
+  "strength": 0.25
+ }
+]

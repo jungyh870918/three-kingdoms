@@ -1,0 +1,16 @@
+# 동승 —  인물 고정 속성 (프롬프트 2층)
+# 세력 군웅/이각 · 비중 C · 시나리오 5/16 등장
+# auto-sha: 3835cfb14a14
+#   이 줄은 자동 생성분이 그대로인지 가리는 표식입니다. 손대지 마세요.
+#   아래를 고치면 build_prompts.js 가 그 내용을 지키고 final/ 만 다시 만듭니다.
+#   자동 갱신을 아예 막으려면 '# locked' 한 줄을 남겨 두세요.
+a Chinese officer of the Three Kingdoms era, a civil officer in court service
+in his fifties, greying but vigorous
+the head turned in three-quarter view toward his left, one cheek beginning to recede
+a faint halo of light behind the head separating him from the ground, the face itself in soft shadow
+long oval face, angular squared chin
+weathered tan skin, greying hair at the temples
+straight level brows, calm wide-open eyes, steady gaze, straight nose, mouth set in a hard line
+a full square-cut beard covering the jaw
+wearing a Han court official's black lacquered cap (jinxian guan) with a stepped ridge
+wide court robes with a stiff collar, in deep crimson cloth

@@ -1,0 +1,18 @@
+# 조앙 (자 자수) —  인물 고정 속성 (프롬프트 2층)
+# 세력 위/조조 · 비중 C · 시나리오 4/16 등장
+# auto-sha: caa3fc6d8bec
+#   이 줄은 자동 생성분이 그대로인지 가리는 표식입니다. 손대지 마세요.
+#   아래를 고치면 build_prompts.js 가 그 내용을 지키고 final/ 만 다시 만듭니다.
+#   자동 갱신을 아예 막으려면 '# locked' 한 줄을 남겨 두세요.
+a Chinese officer of the Three Kingdoms era, an officer in service
+in his twenties, youthful and unlined
+the head turned in three-quarter view toward his left, one cheek beginning to recede
+a faint halo of light behind the head separating him from the ground, the face itself in soft shadow
+round full face, rounded chin, a narrow face
+pale indoor complexion, black hair
+soft kindly eyes, warm and unhurried, straight nose, lips closed evenly
+brows set high above the eyes, leaving a broad lid
+clean-shaven
+wearing bare-headed, hair bound into a high topknot
+scale armour over the shoulders, in deep crimson cloth
+silvered ornaments and trim on the headdress

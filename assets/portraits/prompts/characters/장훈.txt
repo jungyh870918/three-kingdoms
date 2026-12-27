@@ -1,0 +1,18 @@
+# 장훈 —  인물 고정 속성 (프롬프트 2층)
+# 세력 군웅/원술 · 비중 C · 시나리오 7/16 등장
+# auto-sha: 8813eba45694
+#   이 줄은 자동 생성분이 그대로인지 가리는 표식입니다. 손대지 마세요.
+#   아래를 고치면 build_prompts.js 가 그 내용을 지키고 final/ 만 다시 만듭니다.
+#   자동 갱신을 아예 막으려면 '# locked' 한 줄을 남겨 두세요.
+a Chinese officer of the Three Kingdoms era, a field commander of the line
+in his thirties to forties, at full strength
+facing the viewer almost squarely, only the faintest turn of the head
+lit low from beneath, the light climbing the jaw and throat, the brow left dark
+square blocky face, rounded chin, a broad face
+weathered tan skin, black hair
+straight level brows, hard glaring eyes under a low brow, broad flat-bridged nose, mouth open mid-shout
+brows sitting low and heavy over the eyes
+a full square-cut beard covering the jaw
+wearing a Han-dynasty iron war helmet with a domed crown and hanging cheek guards
+scale armour over the shoulders, in earth brown cloth
+gold metal fittings on the helmet

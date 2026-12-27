@@ -2,6 +2,7 @@
 
 usage: python3 art/factory/build_portrait_jobs.py OUT.json 이름 [이름 ...]
          [--seeds 1,2,3] [--strength 0.3] [--steps 10] [--noref] [--extra "이름=추가 묘사"]
+         [--ref 이름=정본]   밑그림 정본을 직접 고른다(2026-12-26 — 같은 투구 정본에서 나온 네임드가 다 장료를 닮았다)
 
 화풍 1층은 styles.json 의 portrait. 그리고 «정본 유형 밑그림» — 관모 · 나이가 같은 계열의
 승인 초상(assets/portraits/source)을 img2img 로 넣어 계조 · 배경 · 관모 형태 · 붓질을 물려받는다.
@@ -52,13 +53,15 @@ def ref_for(body, name=""):
 if __name__ == "__main__":
     args = sys.argv[1:]
     out = args.pop(0)
-    seeds, strength, steps, noref, extra, names = [1, 2], 0.25, 10, False, {}, []
+    seeds, strength, steps, noref, extra, names, refs = [1, 2], 0.25, 10, False, {}, [], {}
     while args:
         t = args.pop(0)
         if t == "--seeds": seeds = [int(x) for x in args.pop(0).split(",")]
         elif t == "--strength": strength = float(args.pop(0))
         elif t == "--steps": steps = int(args.pop(0))
         elif t == "--noref": noref = True
+        elif t == "--ref":
+            k, v = args.pop(0).split("=", 1); refs[k] = v
         elif t == "--extra":
             k, v = args.pop(0).split("=", 1); extra[k] = v
         else: names.append(t)
@@ -73,7 +76,7 @@ if __name__ == "__main__":
              "w": 768, "h": 1152, "seeds": [h(n) % 9000 + x for x in seeds], "steps": steps,
              "out": f"art/factory/candidates/portrait/{n}"}
         if not noref:
-            j["init"] = f"{SRC}/{ref_for(body, n)}.png"
+            j["init"] = f"{SRC}/{refs.get(n) or ref_for(body, n)}.png"
             j["strength"] = strength
         jobs.append(j)
     Path(out).write_text(json.dumps(jobs, ensure_ascii=False, indent=1), encoding="utf-8")

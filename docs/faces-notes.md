@@ -1,6 +1,6 @@
 # 인물 얼굴 특징표 저작 근거
 
-`js/faces.js` 의 181명 전원에 대한 결정 근거다. 정사·연의의 외형 묘사가 있으면 그것을 최우선으로,
+`js/faces.js` 의 무장 전원(2026-12-27 225명)에 대한 결정 근거다. 정사·연의의 외형 묘사가 있으면 그것을 최우선으로,
 없으면 능력치·역할·소속을 근거로 삼았다. 혈연은 골격 계수(headW 방향, jawWidthMul)를 공유하되
 이목구비를 달리해 같은 인물로 보이지 않게 했다.
 
@@ -187,3 +187,47 @@
 | 화타 | 46×56 f4j2 0.9 | gentle·straight·smile | whitelong / silk | 마취 수술을 한 신의 → 백발·어진 눈·백장수염·유건 |
 | 종요 | 44×56 f4j2 0.91 | gentle·straight·closed | whitelong / gwan | 해서(楷書)의 아버지 → 마른 얼굴·어진 눈·백장수염 |
 | 보즐 | 47×53 f4j2 0.93 | gentle·small·smile | goatee / wrap | 가난한 선비에서 승상까지 → 여윈 얼굴·어진 눈·두건 |
+| 조순 | 51×53 f2j1 1.04 | sharp·straight·firm | goatee / helm | 호표기를 거느린 학문 좋아한 장수 → 조씨 골격에 단정한 날카로운 눈·염소수염 |
+| 조앙 | 47×50 f0j0 0.97 | gentle·straight·closed | none / topknot | 스무 살 남짓에 전사한 맏아들 → 젊고 어진 얼굴, 수염 없음 |
+| 조창 | 55×52 f3j1 1.12 | glare·wide·firm | full / helm | «황수아» 누런 수염과 장사의 힘 → 갈색 머리·숱 많은 눈썹·넓은 턱(1.12) |
+| 조식 | 46×55 f1j2 0.93 | sleepy·straight·smile | mustache / silk | 술과 시의 재사 → 긴 얼굴·나른한 눈·옅은 미소, 유건 |
+| 하후상 | 49×54 f1j1 1 | phoenix·long·firm | mustache / helm | 조비와 가까운 세련된 장수 → 하후씨 골격·봉황눈 |
+| 조상 | 57×50 f0j0 1.1 | sleepy·wide·open | mustache / gwan | 권세를 쥔 귀공자, 무능 → 살찐 둥근 얼굴·나른한 눈·벌린 입 |
+| 하후현 | 46×56 f1j2 0.92 | gentle·straight·closed | goatee / gwan | 당대 명사의 으뜸, 형장에서도 태연 → 마른 긴 얼굴·어진 눈·조복 |
+| 진군 | 48×57 f1j1 0.96 | thin·long·firm | long / gwan | 구품관인법을 세운 재상 → 긴 얼굴·실눈·긴 수염, 조복 |
+| 양수 | 45×52 f4j2 0.9 | narrow·small·smile | none / silk | 재치가 넘친 젊은 주부 → 여윈 얼굴·가는 눈·옅은 미소, 수염 없음 |
+| 장패 | 54×53 f2j1 1.09 | fierce·hook·firm | bushy / helm | 태산의 호걸 → 넓은 턱·매부리코·더부룩한 수염 |
+| 문흠 | 53×51 f3j1 1.07 | sanpaku·hook·frown | full / helm | 용맹하나 거만 → 삼백안·찌푸린 입 |
+| 사마염 | 50×52 f0j1 1.02 | open·straight·closed | mustache / gwan | 진의 개국 황제(255년엔 아직 아님) → 관은 쓰되 면류관은 아님, 반듯한 얼굴 |
+| 가충 | 47×55 f4j2 0.94 | narrow·hook·closed | goatee / gwan | 황제 시해를 시킨 심복 → 여윈 얼굴·좁은 눈·매부리코 |
+| 양호 | 50×56 f1j0 0.99 | gentle·straight·smile | long / silk | 갑옷 대신 가벼운 갖옷으로 국경을 다스림 → 어진 눈·긴 수염·모피 어깨 |
+| 마량 | 47×54 f1j0 0.95 | gentle·straight·smile | goatee / silk | 흰 눈썹(백미) → 숱 많은 눈썹을 도드라지게, 어진 눈 |
+| 진도 | 52×52 f2j1 1.05 | sharp·straight·firm | goatee / helm | 백이병을 거느린 친위대장 → 단단한 사각 얼굴·흰 옷 |
+| 장억 | 51×54 f2j1 1.03 | glare·long·firm | full / helm | 남방을 다스리다 북벌에서 전사 → 구릿빛·노려보는 눈·긴 코 |
+| 마충 | 50×53 f0j1 1.01 | gentle·wide·closed | full / warcloth | 너그럽고 결단 있는 남중 도독 → 둥근 얼굴·어진 눈·두건 |
+| 양의 | 45×55 f4j2 0.89 | sharp·long·frown | goatee / gwan | 성미 급하고 원망 많은 장사 → 여윈 얼굴·날카로운 눈·찌푸린 입 |
+| 미방 | 49×51 f0j0 1.03 | droop·small·closed | mustache / helm | 성문을 연 장수 → 처진 눈·처진 눈썹·작은 코 |
+| 등지 | 49×55 f1j1 0.98 | open·straight·firm | long / gwan | 오를 설득한 사신, 청렴 → 반듯한 얼굴·긴 수염·관 |
+| 제갈첨 | 46×52 f1j2 0.94 | phoenix·straight·closed | mustache / silk | 면죽에서 전사한 제갈량의 아들 → 제갈씨 긴 얼굴·봉황눈, 젊음 |
+| 장굉 | 47×58 f1j2 0.92 | gentle·long·closed | whitelong / gwan | 장소와 함께 «이장» → 백장수염·어진 눈·조복 |
+| 우번 | 48×56 f4j1 0.95 | glare·hook·frown | long / gwan | 직언으로 유배된 역학자 → 여윈 얼굴·노려보는 눈·찌푸린 입 |
+| 장흠 | 52×52 f2j1 1.06 | open·wide·firm | full / helm | 검소한 강동 장수 → 사각 얼굴·덥수룩한 수염 |
+| 진무 | 50×57 f1j1 1.02 | sharp·straight·firm | mustache / helm | 키 일곱 자 일곱 치 → 긴 얼굴(57)·날카로운 눈 |
+| 동습 | 56×54 f3j1 1.13 | fierce·wide·open | bushy / warcloth | 키 여덟 자의 수군 장수 → 넓은 턱(1.13)·검은 피부·더부룩한 수염, 두건 |
+| 전종 | 49×53 f1j1 1 | thin·straight·closed | goatee / helm | 손권의 사위, 대사마 → 단정한 얼굴·가는 눈 |
+| 손준 | 48×52 f4j2 0.93 | sharp·hook·frown | mustache / gwan | 제갈각을 죽인 권신 → 손씨 골격·날카로운 눈·매부리코 |
+| 손림 | 52×51 f2j1 1.06 | sanpaku·wide·frown | goatee / helm | 손량을 폐한 권신 → 삼백안·찌푸린 입 |
+| 손량 | 45×48 f0j0 0.92 | big·small·frown | none / crown | 열 살에 즉위한 소년 황제 → 작은 얼굴·큰 눈·면류관 |
+| 손휴 | 47×54 f1j0 0.95 | gentle·straight·closed | mustache / crown | 학문을 좋아한 황제 → 긴 얼굴·어진 눈·면류관 |
+| 손호 | 51×52 f3j1 1.06 | sanpaku·hook·smile | mustache / crown | 폭군 → 삼백안·비뚤어진 미소·면류관 |
+| 정원 | 53×55 f2j1 1.08 | sharp·wide·firm | whitelong / helm | 병주의 노장 → 회색 머리·백장수염·넓은 턱 |
+| 동승 | 50×55 f1j1 1.01 | open·straight·firm | full / gwan | 천자를 호위한 외척 장군 → 회색 머리·사각 수염·조복 |
+| 유우 | 48×57 f1j0 0.96 | gentle·long·smile | whitelong / gwan | 덕으로 변방을 달랜 종친 → 백발·처진 눈썹·백장수염 |
+| 유언 | 52×56 f2j1 1.04 | thin·long·closed | long / gwan | 익주에 기틀을 세운 종친 → 회색 머리·가는 눈·긴 수염 |
+| 장막 | 50×54 f1j1 1 | open·straight·smile | full / gwan | 의협으로 이름난 태수 → 반듯한 얼굴·옅은 미소 |
+| 공손연 | 53×52 f2j1 1.07 | sanpaku·hook·firm | goatee / fur | 요동의 자립 군주 → 삼백안·매부리코·모피 |
+| 장송 | 42×47 f4j2 0.88 | narrow·small·smile | whisker / silk | 몸집이 작고 볼품없으나 식견 → 아주 작은 얼굴(42×47)·좁은 눈 |
+| 봉기 | 47×56 f1j2 0.93 | thin·long·closed | goatee / gwan | 원소의 모사 → 긴 얼굴·실눈·염소수염 |
+| 순우경 | 54×53 f3j1 1.1 | open·wide·frown | full / helm | 서원팔교위의 노장 → 회색 머리·넓은 턱·찌푸린 입 |
+| 고간 | 51×54 f2j1 1.04 | sharp·straight·firm | mustache / helm | 원소의 생질, 병주자사 → 반듯한 무장 얼굴 |
+| 장훈 | 53×51 f2j0 1.06 | glare·wide·open | full / helm | 원술의 대장 → 사각 얼굴·노려보는 눈·벌린 입 |

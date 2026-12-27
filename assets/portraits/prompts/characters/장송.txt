@@ -1,0 +1,17 @@
+# 장송 (자 영년) —  인물 고정 속성 (프롬프트 2층)
+# 세력 군웅/유장 · 비중 C · 시나리오 9/16 등장
+# auto-sha: b97bbf3d0432
+#   이 줄은 자동 생성분이 그대로인지 가리는 표식입니다. 손대지 마세요.
+#   아래를 고치면 build_prompts.js 가 그 내용을 지키고 final/ 만 다시 만듭니다.
+#   자동 갱신을 아예 막으려면 '# locked' 한 줄을 남겨 두세요.
+a Chinese officer of the Three Kingdoms era, a chief strategist, a civil officer whose weapon is counsel
+in his thirties to forties, at full strength
+the head turned in three-quarter view toward his left, one cheek beginning to recede
+lit hard from one side, half the face in full light and half swallowed by shadow
+gaunt narrow face, pointed tapering chin, a notably narrow tapering jaw, a short compact face, an unusually narrow face, the temples close together
+sallow unhealthy complexion, black hair
+brows raised at the outer ends, small short nose, faint knowing smile
+brows set high above the eyes, leaving a broad lid
+thick sideburns joining a short beard
+wearing a white silk scholar's kerchief (lunjin) folded over the head
+layered silk robes, in earth brown cloth

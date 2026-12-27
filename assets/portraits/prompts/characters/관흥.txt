@@ -5,14 +5,17 @@
 #   이 줄은 자동 생성분이 그대로인지 가리는 표식입니다. 손대지 마세요.
 #   아래를 고치면 build_prompts.js 가 그 내용을 지키고 final/ 만 다시 만듭니다.
 #   자동 갱신을 아예 막으려면 '# locked' 한 줄을 남겨 두세요.
-Guan Xing, a front-rank general who fights at the head of the charge
+# locked
+# 2026-12-26 사용자 검수 «네임드인데 평범하다 / 깃은 특별한 인물에게만» — 공용 투구 · 비늘 갑옷 틀을 벗기고
+#   정사 · 연의의 용모 · 행적에서 한두 가지 표식을 읽히게 다시 씀. 밑그림 정본은 build_portrait_jobs --ref 로 지정
+Guan Xing, son of Guan Yu, a young front-rank general who fights at the head of the charge
 in his twenties, youthful and unlined
-the head turned well round toward his right, close to profile, the far eye only just visible
+the head turned in three-quarter view toward his right, one cheek beginning to recede
 lit from high above, the brow and cheekbones catching the light while the jaw sinks into shadow
-long oval face, angular squared chin, a narrow face
-a famously ruddy red complexion, black hair
-brows raised at the outer ends, keen sharply-cut eyes, hawk-like, long high-bridged nose, mouth set in a hard line
-close-set eyes, crowding the bridge of the nose, brows sitting low and heavy over the eyes
-a trimmed drooping moustache only, chin bare
-wearing a burnished helmet crowned with two very long pheasant tail plumes sweeping back
-scale armour over the shoulders, in dark green cloth
+long oval face, angular squared chin
+a ruddy red complexion like his father's, black hair
+long narrow phoenix eyes under slanting brows, long high-bridged nose, mouth set in a hard line
+a short sparse young beard and a thin moustache
+wearing a dark green cloth war hood wrapped over the head and knotted, the same as his father's
+lamellar armour over the shoulders, in dark green cloth
+the clear likeness of Guan Yu as a young man, earnest and proud

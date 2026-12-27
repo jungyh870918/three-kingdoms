@@ -5,16 +5,18 @@
 #   이 줄은 자동 생성분이 그대로인지 가리는 표식입니다. 손대지 마세요.
 #   아래를 고치면 build_prompts.js 가 그 내용을 지키고 final/ 만 다시 만듭니다.
 #   자동 갱신을 아예 막으려면 '# locked' 한 줄을 남겨 두세요.
-Wei Yan, a front-rank general who fights at the head of the charge
+# locked
+# 2026-12-26 사용자 검수 «네임드인데 평범하다 / 깃은 특별한 인물에게만» — 공용 투구 · 비늘 갑옷 틀을 벗기고
+#   정사 · 연의의 용모 · 행적에서 한두 가지 표식을 읽히게 다시 씀. 밑그림 정본은 build_portrait_jobs --ref 로 지정
+Wei Yan, a towering, proud general of Shu, bold and ambitious and never willing to bow
 in his thirties to forties, at full strength
 the head turned in three-quarter view toward his left, one cheek beginning to recede
 lit from high above, the brow and cheekbones catching the light while the jaw sinks into shadow
-square blocky face, angular squared chin
-sun-darkened bronze skin, black hair
-brows raised at the outer ends, hard glaring eyes under a low brow, hooked aquiline nose, downturned mouth, sour set
-brows sitting low and heavy over the eyes, low soft cheeks
-a full square-cut beard covering the jaw
-wearing a Han-dynasty iron war helmet with a domed crown and hanging cheek guards
-scale armour over the shoulders, in deep crimson cloth
-dark iron metal fittings on the helmet
+a long strong face, angular squared chin
+a deep dark-red complexion like a ripe jujube, black hair
+bright gleaming star-like eyes, hooked aquiline nose, a proud jutting jaw, a defiant set mouth
+a full black beard
+a huge tall frame, the head held high, the chin raised in arrogance
+wearing a tall dark iron helmet with a swept-back crest flange and a crimson horsehair tassel
+heavy lamellar armour, in deep crimson cloth
 an old scar across the face

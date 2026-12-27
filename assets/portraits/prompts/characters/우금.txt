@@ -5,15 +5,18 @@
 #   이 줄은 자동 생성분이 그대로인지 가리는 표식입니다. 손대지 마세요.
 #   아래를 고치면 build_prompts.js 가 그 내용을 지키고 final/ 만 다시 만듭니다.
 #   자동 갱신을 아예 막으려면 '# locked' 한 줄을 남겨 두세요.
-Yu Jin, a field commander of the line
-in his thirties to forties, at full strength
+# locked
+# 2026-12-26 사용자 검수 «네임드인데 평범하다 / 깃은 특별한 인물에게만» — 공용 투구 · 비늘 갑옷 틀을 벗기고
+#   정사 · 연의의 용모 · 행적에서 한두 가지 표식을 읽히게 다시 씀. 밑그림 정본은 build_portrait_jobs --ref 로 지정
+Yu Jin, a stern disciplinarian general famed for the unbending law of his camp
+in his late forties, grave and severe
 facing the viewer almost squarely, only the faintest turn of the head
 lit from high above, the brow and cheekbones catching the light while the jaw sinks into shadow
-square blocky face, angular squared chin
-weathered tan skin, black hair
-straight level brows, hard glaring eyes under a low brow, straight nose, mouth set in a hard line
-brows sitting low and heavy over the eyes
-a full square-cut beard covering the jaw
-wearing a Han-dynasty iron war helmet with a domed crown and hanging cheek guards
-scale armour over the shoulders, in blue-green teal cloth
-dark iron metal fittings on the helmet
+long rigid face, angular squared chin, deep vertical lines between the brows
+weathered tan skin, black hair streaked with grey
+straight level brows, cold unblinking eyes, straight nose, thin lips pressed tightly together
+a neatly trimmed short beard and moustache, grey at the edges
+an upright rigid bearing, the neck held straight as a spear shaft
+wearing an immaculately polished tall iron officer's helmet with a short red tassel at the crest
+immaculate, perfectly ordered lamellar armour with every plate aligned, in blue-green teal cloth with a crisp straight collar
+the cold dignity of an unbending enforcer of military law

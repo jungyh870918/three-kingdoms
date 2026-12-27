@@ -42,7 +42,7 @@ const GROUP = {
    * 각각 위·오의 장수다. 넣어 두지 않으면 '군웅' 으로 떨어져 엉뚱한 배경을 받는다. */
   위: ['조조', '조비', '조예', '사마의', '사마사', '사마소', '관구검'],
   촉: ['유비', '유선'],
-  오: ['손견', '손책', '손권', '육항'],
+  오: ['손견', '손책', '손권', '육항', '손량'],
 };
 function groupOfRuler(ruler) {
   for (const [g, rs] of Object.entries(GROUP)) if (rs.includes(ruler)) return g;
