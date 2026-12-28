@@ -1,0 +1,67 @@
+[
+ {
+  "id": "TK_FIG_CITYFB_SOLDIER_101",
+  "style": "figure",
+  "prompt": "a young conscript soldier in a plain brown padded tunic and a simple leather cap, leaning lazily on his spear with one hand on his back, yawning, sloppy posture, untrained and bored",
+  "w": 768,
+  "h": 1024,
+  "seeds": [
+   11,
+   12
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cityfb"
+ },
+ {
+  "id": "TK_FIG_CITYFB_MERCHANT_101",
+  "style": "figure",
+  "prompt": "a middle-aged market merchant in a faded blue robe and a cloth cap, standing beside an empty wooden stall basket, shrugging with both palms up, worried and disappointed face, business is bad",
+  "w": 768,
+  "h": 1024,
+  "seeds": [
+   11,
+   12
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cityfb"
+ },
+ {
+  "id": "TK_FIG_CITYFB_MASON_101",
+  "style": "figure",
+  "prompt": "a stonemason labourer in a grey work tunic with rolled sleeves and a headband, holding a mallet, pointing up at something with a worried frown, a few rough stone blocks at his feet",
+  "w": 768,
+  "h": 1024,
+  "seeds": [
+   11,
+   12
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cityfb"
+ },
+ {
+  "id": "TK_FIG_CITYFB_FARMER_101",
+  "style": "figure",
+  "prompt": "an old farmer in a straw rain cape and a conical straw hat, holding a hoe, looking up at the sky anxiously, fearing a flood",
+  "w": 768,
+  "h": 1024,
+  "seeds": [
+   11,
+   12
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cityfb"
+ },
+ {
+  "id": "TK_FIG_CITYFB_KEEPER_101",
+  "style": "figure",
+  "prompt": "a plump granary keeper in an ochre robe and a black cap, smiling proudly, one hand patting a full sack of rice on his shoulder, satisfied",
+  "w": 768,
+  "h": 1024,
+  "seeds": [
+   11,
+   12
+  ],
+  "steps": 9,
+  "out": "art/factory/candidates/cityfb"
+ }
+]

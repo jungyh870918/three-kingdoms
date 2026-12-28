@@ -434,21 +434,28 @@ const PAINT = {
   "CAOCAO": "assets/art/cast/CAOCAO.webp",
   "CAOCAO@back.look": "assets/art/cast/CAOCAO@back.look.webp",
   "CAOCAO@back": "assets/art/cast/CAOCAO@back.webp",
+  "CAOCAO@explain": "assets/art/cast/CAOCAO@explain.webp",
   "CAOCAO@look": "assets/art/cast/CAOCAO@look.webp",
+  "CAOCAO@order2": "assets/art/cast/CAOCAO@order2.webp",
   "CAOPI": "assets/art/cast/CAOPI.webp",
   "CAOPI@back": "assets/art/cast/CAOPI@back.webp",
   "CAORUI": "assets/art/cast/CAORUI.webp",
   "CAORUI@back": "assets/art/cast/CAORUI@back.webp",
   "DONGZHUO": "assets/art/cast/DONGZHUO.webp",
   "DONGZHUO@back": "assets/art/cast/DONGZHUO@back.webp",
+  "DONGZHUO@explain": "assets/art/cast/DONGZHUO@explain.webp",
+  "DONGZHUO@order2": "assets/art/cast/DONGZHUO@order2.webp",
   "GEN_BARBARIAN": "assets/art/cast/GEN_BARBARIAN.webp",
   "GEN_BARBARIAN@back": "assets/art/cast/GEN_BARBARIAN@back.webp",
   "GEN_ELDER": "assets/art/cast/GEN_ELDER.webp",
   "GEN_ELDER@back.bow2": "assets/art/cast/GEN_ELDER@back.bow2.webp",
+  "GEN_ELDER@back.look": "assets/art/cast/GEN_ELDER@back.look.webp",
   "GEN_ELDER@back": "assets/art/cast/GEN_ELDER@back.webp",
   "GEN_ELDER@bow2": "assets/art/cast/GEN_ELDER@bow2.webp",
+  "GEN_ELDER@look": "assets/art/cast/GEN_ELDER@look.webp",
   "GEN_GENERAL_A": "assets/art/cast/GEN_GENERAL_A.webp",
   "GEN_GENERAL_A@back.bow2": "assets/art/cast/GEN_GENERAL_A@back.bow2.webp",
+  "GEN_GENERAL_A@back.look": "assets/art/cast/GEN_GENERAL_A@back.look.webp",
   "GEN_GENERAL_A@back": "assets/art/cast/GEN_GENERAL_A@back.webp",
   "GEN_GENERAL_A@bow2": "assets/art/cast/GEN_GENERAL_A@bow2.webp",
   "GEN_GENERAL_A@look": "assets/art/cast/GEN_GENERAL_A@look.webp",
@@ -463,7 +470,9 @@ const PAINT = {
   "GEN_LORD": "assets/art/cast/GEN_LORD.webp",
   "GEN_LORD@back.look": "assets/art/cast/GEN_LORD@back.look.webp",
   "GEN_LORD@back": "assets/art/cast/GEN_LORD@back.webp",
+  "GEN_LORD@explain": "assets/art/cast/GEN_LORD@explain.webp",
   "GEN_LORD@look": "assets/art/cast/GEN_LORD@look.webp",
+  "GEN_LORD@order2": "assets/art/cast/GEN_LORD@order2.webp",
   "GEN_STRATEGIST_A": "assets/art/cast/GEN_STRATEGIST_A.webp",
   "GEN_STRATEGIST_A@back.bow2": "assets/art/cast/GEN_STRATEGIST_A@back.bow2.webp",
   "GEN_STRATEGIST_A@back.look": "assets/art/cast/GEN_STRATEGIST_A@back.look.webp",
@@ -486,10 +495,12 @@ const PAINT = {
   "GUANYU": "assets/art/cast/GUANYU.webp",
   "GUANYU@back.bow2": "assets/art/cast/GUANYU@back.bow2.webp",
   "GUANYU@back.kneel2": "assets/art/cast/GUANYU@back.kneel2.webp",
+  "GUANYU@back.look": "assets/art/cast/GUANYU@back.look.webp",
   "GUANYU@back": "assets/art/cast/GUANYU@back.webp",
   "GUANYU@bow2": "assets/art/cast/GUANYU@bow2.webp",
   "GUANYU@fist2": "assets/art/cast/GUANYU@fist2.webp",
   "GUANYU@kneel2": "assets/art/cast/GUANYU@kneel2.webp",
+  "GUANYU@look": "assets/art/cast/GUANYU@look.webp",
   "GUANYU@order2": "assets/art/cast/GUANYU@order2.webp",
   "GUARD_HALBERD": "assets/art/cast/GUARD_HALBERD.webp",
   "GUARD_SPEAR": "assets/art/cast/GUARD_SPEAR.webp",
@@ -510,6 +521,7 @@ const PAINT = {
   "LIJUE@back": "assets/art/cast/LIJUE@back.webp",
   "LIUBEI": "assets/art/cast/LIUBEI.webp",
   "LIUBEI@back": "assets/art/cast/LIUBEI@back.webp",
+  "LIUBEI@explain": "assets/art/cast/LIUBEI@explain.webp",
   "LIUBEI@fist2": "assets/art/cast/LIUBEI@fist2.webp",
   "LIUBEI@order2": "assets/art/cast/LIUBEI@order2.webp",
   "LIUBEI@seat": "assets/art/cast/LIUBEI@seat.webp",
@@ -525,6 +537,8 @@ const PAINT = {
   "LIUZHANG@back": "assets/art/cast/LIUZHANG@back.webp",
   "LUBU": "assets/art/cast/LUBU.webp",
   "LUBU@back": "assets/art/cast/LUBU@back.webp",
+  "LUBU@explain": "assets/art/cast/LUBU@explain.webp",
+  "LUBU@order2": "assets/art/cast/LUBU@order2.webp",
   "LUKANG": "assets/art/cast/LUKANG.webp",
   "LUKANG@back": "assets/art/cast/LUKANG@back.webp",
   "MACHAO": "assets/art/cast/MACHAO.webp",
@@ -541,8 +555,10 @@ const PAINT = {
   "MESSENGER@bow2": "assets/art/cast/MESSENGER@bow2.webp",
   "OFFICIAL": "assets/art/cast/OFFICIAL.webp",
   "OFFICIAL@back.bow2": "assets/art/cast/OFFICIAL@back.bow2.webp",
+  "OFFICIAL@back.look": "assets/art/cast/OFFICIAL@back.look.webp",
   "OFFICIAL@back": "assets/art/cast/OFFICIAL@back.webp",
   "OFFICIAL@bow2": "assets/art/cast/OFFICIAL@bow2.webp",
+  "OFFICIAL@look": "assets/art/cast/OFFICIAL@look.webp",
   "PEASANT": "assets/art/cast/PEASANT.webp",
   "PEASANT@back": "assets/art/cast/PEASANT@back.webp",
   "SCRIBE": "assets/art/cast/SCRIBE.webp",
@@ -552,21 +568,31 @@ const PAINT = {
   "SHIXIE": "assets/art/cast/SHIXIE.webp",
   "SHIXIE@back": "assets/art/cast/SHIXIE@back.webp",
   "SIMAHUI": "assets/art/cast/SIMAHUI.webp",
+  "SIMAHUI@back.look": "assets/art/cast/SIMAHUI@back.look.webp",
   "SIMAHUI@back": "assets/art/cast/SIMAHUI@back.webp",
+  "SIMAHUI@look": "assets/art/cast/SIMAHUI@look.webp",
   "SIMASHI": "assets/art/cast/SIMASHI.webp",
   "SIMASHI@back": "assets/art/cast/SIMASHI@back.webp",
   "SIMAYI": "assets/art/cast/SIMAYI.webp",
   "SIMAYI@back.bow2": "assets/art/cast/SIMAYI@back.bow2.webp",
+  "SIMAYI@back.look": "assets/art/cast/SIMAYI@back.look.webp",
   "SIMAYI@back": "assets/art/cast/SIMAYI@back.webp",
   "SIMAYI@bow2": "assets/art/cast/SIMAYI@bow2.webp",
+  "SIMAYI@look": "assets/art/cast/SIMAYI@look.webp",
   "SOLDIER": "assets/art/cast/SOLDIER.webp",
   "SOLDIER@back": "assets/art/cast/SOLDIER@back.webp",
   "SUNCE": "assets/art/cast/SUNCE.webp",
   "SUNCE@back": "assets/art/cast/SUNCE@back.webp",
+  "SUNCE@explain": "assets/art/cast/SUNCE@explain.webp",
+  "SUNCE@order2": "assets/art/cast/SUNCE@order2.webp",
   "SUNJIAN": "assets/art/cast/SUNJIAN.webp",
   "SUNJIAN@back": "assets/art/cast/SUNJIAN@back.webp",
+  "SUNJIAN@explain": "assets/art/cast/SUNJIAN@explain.webp",
+  "SUNJIAN@order2": "assets/art/cast/SUNJIAN@order2.webp",
   "SUNQUAN": "assets/art/cast/SUNQUAN.webp",
   "SUNQUAN@back": "assets/art/cast/SUNQUAN@back.webp",
+  "SUNQUAN@explain": "assets/art/cast/SUNQUAN@explain.webp",
+  "SUNQUAN@order2": "assets/art/cast/SUNQUAN@order2.webp",
   "TAOQIAN": "assets/art/cast/TAOQIAN.webp",
   "TAOQIAN@back": "assets/art/cast/TAOQIAN@back.webp",
   "VILLAGE_ELDER": "assets/art/cast/VILLAGE_ELDER.webp",
@@ -575,18 +601,24 @@ const PAINT = {
   "WANGLANG@back": "assets/art/cast/WANGLANG@back.webp",
   "XUSHU": "assets/art/cast/XUSHU.webp",
   "XUSHU@back.bow2": "assets/art/cast/XUSHU@back.bow2.webp",
+  "XUSHU@back.look": "assets/art/cast/XUSHU@back.look.webp",
   "XUSHU@back": "assets/art/cast/XUSHU@back.webp",
   "XUSHU@bow2": "assets/art/cast/XUSHU@bow2.webp",
+  "XUSHU@look": "assets/art/cast/XUSHU@look.webp",
   "YANBAIHU": "assets/art/cast/YANBAIHU.webp",
   "YANBAIHU@back": "assets/art/cast/YANBAIHU@back.webp",
   "YUANSHAO": "assets/art/cast/YUANSHAO.webp",
   "YUANSHAO@back": "assets/art/cast/YUANSHAO@back.webp",
+  "YUANSHAO@explain": "assets/art/cast/YUANSHAO@explain.webp",
+  "YUANSHAO@order2": "assets/art/cast/YUANSHAO@order2.webp",
   "YUANSHU": "assets/art/cast/YUANSHU.webp",
   "YUANSHU@back": "assets/art/cast/YUANSHU@back.webp",
   "ZHANGFEI": "assets/art/cast/ZHANGFEI.webp",
   "ZHANGFEI@back.bow2": "assets/art/cast/ZHANGFEI@back.bow2.webp",
+  "ZHANGFEI@back.look": "assets/art/cast/ZHANGFEI@back.look.webp",
   "ZHANGFEI@back": "assets/art/cast/ZHANGFEI@back.webp",
   "ZHANGFEI@bow2": "assets/art/cast/ZHANGFEI@bow2.webp",
+  "ZHANGFEI@look": "assets/art/cast/ZHANGFEI@look.webp",
   "ZHANGJIAO": "assets/art/cast/ZHANGJIAO.webp",
   "ZHANGJIAO@back": "assets/art/cast/ZHANGJIAO@back.webp",
   "ZHANGLU": "assets/art/cast/ZHANGLU.webp",
@@ -597,20 +629,26 @@ const PAINT = {
   "ZHAOFAN@back": "assets/art/cast/ZHAOFAN@back.webp",
   "ZHAOYUN": "assets/art/cast/ZHAOYUN.webp",
   "ZHAOYUN@back.bow2": "assets/art/cast/ZHAOYUN@back.bow2.webp",
+  "ZHAOYUN@back.look": "assets/art/cast/ZHAOYUN@back.look.webp",
   "ZHAOYUN@back": "assets/art/cast/ZHAOYUN@back.webp",
   "ZHAOYUN@bow2": "assets/art/cast/ZHAOYUN@bow2.webp",
+  "ZHAOYUN@look": "assets/art/cast/ZHAOYUN@look.webp",
   "ZHOUYU": "assets/art/cast/ZHOUYU.webp",
   "ZHOUYU@back.bow2": "assets/art/cast/ZHOUYU@back.bow2.webp",
+  "ZHOUYU@back.look": "assets/art/cast/ZHOUYU@back.look.webp",
   "ZHOUYU@back": "assets/art/cast/ZHOUYU@back.webp",
   "ZHOUYU@bow2": "assets/art/cast/ZHOUYU@bow2.webp",
+  "ZHOUYU@look": "assets/art/cast/ZHOUYU@look.webp",
   "ZHUGELIANG": "assets/art/cast/ZHUGELIANG.webp",
   "ZHUGELIANG@back.bow2": "assets/art/cast/ZHUGELIANG@back.bow2.webp",
   "ZHUGELIANG@back.kneel2": "assets/art/cast/ZHUGELIANG@back.kneel2.webp",
+  "ZHUGELIANG@back.look": "assets/art/cast/ZHUGELIANG@back.look.webp",
   "ZHUGELIANG@back": "assets/art/cast/ZHUGELIANG@back.webp",
   "ZHUGELIANG@bow2": "assets/art/cast/ZHUGELIANG@bow2.webp",
   "ZHUGELIANG@command": "assets/art/cast/ZHUGELIANG@command.webp",
   "ZHUGELIANG@explain": "assets/art/cast/ZHUGELIANG@explain.webp",
   "ZHUGELIANG@kneel2": "assets/art/cast/ZHUGELIANG@kneel2.webp",
+  "ZHUGELIANG@look": "assets/art/cast/ZHUGELIANG@look.webp",
   "ZHUGELIANG@order2": "assets/art/cast/ZHUGELIANG@order2.webp",
   "ZHUGELIANG@read": "assets/art/cast/ZHUGELIANG@read.webp",
   "ZHUGELIANG@think": "assets/art/cast/ZHUGELIANG@think.webp"
@@ -669,31 +707,37 @@ const PAINT = {
  },
  "castMeta": {
   "AIDE": {
-   "top": 0.0385
+   "top": 0.05
   },
   "AIDE@back": {
-   "top": 0.0625
+   "top": 0.0177
   },
   "AIDE@back.bow2": {
-   "s": 0.9307
+   "s": 0.9575
   },
   "AIDE@bow2": {
-   "s": 0.934
+   "s": 0.9631
   },
   "ARCHER": {
    "top": 0.024
   },
   "CAOCAO": {
-   "top": 0.0135
+   "top": 0.0156
   },
   "CAOCAO@back": {
    "top": 0.0187
   },
   "CAOCAO@back.look": {
-   "s": 0.9958
+   "s": 0.9618
+  },
+  "CAOCAO@explain": {
+   "s": 0.9993
   },
   "CAOCAO@look": {
-   "s": 1.0032
+   "s": 0.9833
+  },
+  "CAOCAO@order2": {
+   "s": 0.9978
   },
   "CAOPI": {
    "top": 0.0063
@@ -708,10 +752,16 @@ const PAINT = {
    "top": 0.0021
   },
   "DONGZHUO": {
-   "top": 0.0094
+   "top": 0.0135
   },
   "DONGZHUO@back": {
-   "top": 0.0083
+   "top": 0.0135
+  },
+  "DONGZHUO@explain": {
+   "s": 1
+  },
+  "DONGZHUO@order2": {
+   "s": 0.9948
   },
   "GEN_BARBARIAN": {
    "top": 0.06
@@ -720,16 +770,22 @@ const PAINT = {
    "top": 0.07
   },
   "GEN_ELDER": {
-   "top": 0.0063
+   "top": 0.0167
   },
   "GEN_ELDER@back": {
-   "top": 0.0073
+   "top": 0.0156
   },
   "GEN_ELDER@back.bow2": {
-   "s": 0.9459
+   "s": 0.9663
+  },
+  "GEN_ELDER@back.look": {
+   "s": 0.9738
   },
   "GEN_ELDER@bow2": {
-   "s": 0.94
+   "s": 0.9839
+  },
+  "GEN_ELDER@look": {
+   "s": 0.9861
   },
   "GEN_GENERAL_A": {
    "top": 0.0396
@@ -738,16 +794,16 @@ const PAINT = {
    "top": 0.0469
   },
   "GEN_GENERAL_A@back.bow2": {
-   "s": 0.9451
+   "s": 0.9606
   },
   "GEN_GENERAL_A@back.look": {
-   "s": 0.9744
+   "s": 0.954
   },
   "GEN_GENERAL_A@bow2": {
-   "s": 0.9358
+   "s": 0.9418
   },
   "GEN_GENERAL_A@look": {
-   "s": 1.0032
+   "s": 0.925
   },
   "GEN_GENERAL_B": {
    "top": 0.0281
@@ -756,16 +812,16 @@ const PAINT = {
    "top": 0.0323
   },
   "GEN_GENERAL_B@back.bow2": {
-   "s": 0.9502
+   "s": 0.9959
   },
   "GEN_GENERAL_B@back.look": {
-   "s": 1.0098
+   "s": 0.9788
   },
   "GEN_GENERAL_B@bow2": {
-   "s": 0.9452
+   "s": 0.953
   },
   "GEN_GENERAL_B@look": {
-   "s": 0.9958
+   "s": 0.9978
   },
   "GEN_LADY": {
    "k": 0.95,
@@ -782,10 +838,16 @@ const PAINT = {
    "top": 0.0198
   },
   "GEN_LORD@back.look": {
-   "s": 0.9833
+   "s": 0.9209
+  },
+  "GEN_LORD@explain": {
+   "s": 0.9985
   },
   "GEN_LORD@look": {
-   "s": 1
+   "s": 0.9855
+  },
+  "GEN_LORD@order2": {
+   "s": 0.9971
   },
   "GEN_STRATEGIST_A": {
    "top": 0.0094
@@ -794,16 +856,16 @@ const PAINT = {
    "top": 0.0187
   },
   "GEN_STRATEGIST_A@back.bow2": {
-   "s": 0.9821
+   "s": 1.0216
   },
   "GEN_STRATEGIST_A@back.look": {
-   "s": 1.0022
+   "s": 0.9672
   },
   "GEN_STRATEGIST_A@bow2": {
-   "s": 0.9419
+   "s": 0.9703
   },
   "GEN_STRATEGIST_A@look": {
-   "s": 1.0021
+   "s": 0.9823
   },
   "GEN_STRATEGIST_B": {
    "top": 0.0063
@@ -812,16 +874,16 @@ const PAINT = {
    "top": 0.0167
   },
   "GEN_STRATEGIST_B@back.bow2": {
-   "s": 0.942
+   "s": 0.9532
   },
   "GEN_STRATEGIST_B@back.look": {
-   "s": 0.9968
+   "s": 0.9657
   },
   "GEN_STRATEGIST_B@bow2": {
-   "s": 0.943
+   "s": 0.9479
   },
   "GEN_STRATEGIST_B@look": {
-   "s": 0.9947
+   "s": 0.9608
   },
   "GONGSUNDU": {
    "top": 0.0385
@@ -848,34 +910,40 @@ const PAINT = {
    "top": 0.0385
   },
   "GUANYU": {
-   "top": 0.0146
+   "top": 0.049
   },
   "GUANYU@back": {
-   "top": 0.0094
+   "top": 0.1271
   },
   "GUANYU@back.bow2": {
-   "s": 1.0112
+   "s": 0.9992
   },
   "GUANYU@back.kneel2": {
-   "s": 0.7807
+   "s": 1.0123
+  },
+  "GUANYU@back.look": {
+   "s": 0.9992
   },
   "GUANYU@bow2": {
-   "s": 1.0048
+   "s": 1.0364
   },
   "GUANYU@fist2": {
-   "s": 1.0205
+   "s": 1
   },
   "GUANYU@kneel2": {
-   "s": 0.7856
+   "s": 0.9841
+  },
+  "GUANYU@look": {
+   "s": 0.981
   },
   "GUANYU@order2": {
-   "s": 1.0096
+   "s": 1
   },
   "GUARD_HALBERD": {
    "top": 0.0792
   },
   "GUARD_SPEAR": {
-   "top": 0.0656
+   "top": 0.0813
   },
   "HANFU": {
    "top": 0.0156
@@ -924,16 +992,19 @@ const PAINT = {
    "top": 0.0323
   },
   "LIUBEI": {
-   "top": 0.0073
+   "top": 0.0135
   },
   "LIUBEI@back": {
-   "top": 0.0042
+   "top": 0.0167
+  },
+  "LIUBEI@explain": {
+   "s": 0.9958
   },
   "LIUBEI@fist2": {
-   "s": 1.0053
+   "s": 0.9993
   },
   "LIUBEI@order2": {
-   "s": 1.0063
+   "s": 0.9986
   },
   "LIUBEI@seat": {
    "s": 0.7447
@@ -969,10 +1040,16 @@ const PAINT = {
    "top": 0.0031
   },
   "LUBU": {
-   "top": 0.07
+   "top": 0.0844
   },
   "LUBU@back": {
-   "top": 0.13
+   "top": 0.1021
+  },
+  "LUBU@explain": {
+   "s": 0.9992
+  },
+  "LUBU@order2": {
+   "s": 0.9757
   },
   "LUKANG": {
    "top": 0.0104
@@ -1007,28 +1084,34 @@ const PAINT = {
    "top": 0.14
   },
   "MESSENGER": {
-   "top": 0.0125
+   "top": 0.0135
   },
   "MESSENGER@back": {
-   "top": 0.0292
+   "top": 0.0135
   },
   "MESSENGER@back.bow2": {
-   "s": 0.945
+   "s": 0.9552
   },
   "MESSENGER@bow2": {
-   "s": 0.939
+   "s": 0.9358
   },
   "OFFICIAL": {
-   "top": 0.0021
+   "top": 0.0094
   },
   "OFFICIAL@back": {
-   "top": 0.0104
+   "top": 0.0094
   },
   "OFFICIAL@back.bow2": {
-   "s": 0.947
+   "s": 0.9386
+  },
+  "OFFICIAL@back.look": {
+   "s": 0.9644
   },
   "OFFICIAL@bow2": {
-   "s": 0.9439
+   "s": 0.9599
+  },
+  "OFFICIAL@look": {
+   "s": 0.9854
   },
   "PEASANT": {
    "top": 0.0156
@@ -1057,10 +1140,16 @@ const PAINT = {
    "top": 0.0063
   },
   "SIMAHUI": {
-   "top": 0.0063
+   "top": 0.0219
   },
   "SIMAHUI@back": {
-   "top": 0.0042
+   "top": 0.0208
+  },
+  "SIMAHUI@back.look": {
+   "s": 0.9753
+  },
+  "SIMAHUI@look": {
+   "s": 1.0062
   },
   "SIMASHI": {
    "top": 0.0042
@@ -1069,16 +1158,22 @@ const PAINT = {
    "top": 0.0052
   },
   "SIMAYI": {
-   "top": 0.0052
+   "top": 0.0073
   },
   "SIMAYI@back": {
-   "top": 0.024
+   "top": 0.0063
   },
   "SIMAYI@back.bow2": {
-   "s": 0.9251
+   "s": 0.9627
+  },
+  "SIMAYI@back.look": {
+   "s": 0.9598
   },
   "SIMAYI@bow2": {
-   "s": 0.939
+   "s": 0.9591
+  },
+  "SIMAYI@look": {
+   "s": 0.9949
   },
   "SOLDIER": {
    "top": 0.0177
@@ -1087,22 +1182,40 @@ const PAINT = {
    "top": 0.0333
   },
   "SUNCE": {
-   "top": 0.065
+   "top": 0.0677
   },
   "SUNCE@back": {
-   "top": 0.085
+   "top": 0.0844
+  },
+  "SUNCE@explain": {
+   "s": 1
+  },
+  "SUNCE@order2": {
+   "s": 1.0007
   },
   "SUNJIAN": {
-   "top": 0.0406
+   "top": 0.025
   },
   "SUNJIAN@back": {
-   "top": 0.0573
+   "top": 0.025
+  },
+  "SUNJIAN@explain": {
+   "s": 0.9986
+  },
+  "SUNJIAN@order2": {
+   "s": 0.9971
   },
   "SUNQUAN": {
-   "top": 0.0073
+   "top": 0.0115
   },
   "SUNQUAN@back": {
-   "top": 0.0021
+   "top": 0.0083
+  },
+  "SUNQUAN@explain": {
+   "s": 0.9978
+  },
+  "SUNQUAN@order2": {
+   "s": 0.9993
   },
   "TAOQIAN": {
    "top": 0.0042
@@ -1125,16 +1238,22 @@ const PAINT = {
    "top": 0.0083
   },
   "XUSHU": {
-   "top": 0.0073
+   "top": 0.0125
   },
   "XUSHU@back": {
-   "top": 0.0135
+   "top": 0.0177
   },
   "XUSHU@back.bow2": {
-   "s": 0.94
+   "s": 0.9816
+  },
+  "XUSHU@back.look": {
+   "s": 0.9712
   },
   "XUSHU@bow2": {
-   "s": 0.943
+   "s": 0.9859
+  },
+  "XUSHU@look": {
+   "s": 0.9904
   },
   "YANBAIHU": {
    "top": 0.0312
@@ -1143,10 +1262,16 @@ const PAINT = {
    "top": 0.0365
   },
   "YUANSHAO": {
-   "top": 0.0073
+   "top": 0.0156
   },
   "YUANSHAO@back": {
-   "top": 0.0031
+   "top": 0.0177
+  },
+  "YUANSHAO@explain": {
+   "s": 1
+  },
+  "YUANSHAO@order2": {
+   "s": 0.9964
   },
   "YUANSHU": {
    "top": 0.0104
@@ -1155,16 +1280,22 @@ const PAINT = {
    "top": 0.0052
   },
   "ZHANGFEI": {
-   "top": 0.0625
+   "top": 0.1198
   },
   "ZHANGFEI@back": {
-   "top": 0.0271
+   "top": 0.1271
   },
   "ZHANGFEI@back.bow2": {
-   "s": 1.0961
+   "s": 0.984
+  },
+  "ZHANGFEI@back.look": {
+   "s": 1.0007
   },
   "ZHANGFEI@bow2": {
-   "s": 1.0342
+   "s": 0.9729
+  },
+  "ZHANGFEI@look": {
+   "s": 0.9757
   },
   "ZHANGJIAO": {
    "top": 0.0083
@@ -1191,49 +1322,70 @@ const PAINT = {
    "top": 0.0094
   },
   "ZHAOYUN": {
-   "top": 0.0604
+   "top": 0.0646
   },
   "ZHAOYUN@back": {
-   "top": 0.0469
+   "top": 0.0917
   },
   "ZHAOYUN@back.bow2": {
-   "s": 1.0239
+   "s": 0.9985
+  },
+  "ZHAOYUN@back.look": {
+   "s": 1
   },
   "ZHAOYUN@bow2": {
-   "s": 0.9746
+   "s": 1.0242
+  },
+  "ZHAOYUN@look": {
+   "s": 0.9758
   },
   "ZHOUYU": {
-   "top": 0.0323
+   "top": 0.0156
   },
   "ZHOUYU@back": {
-   "top": 0.0063
+   "top": 0.0156
   },
   "ZHOUYU@back.bow2": {
-   "s": 0.9409
+   "s": 0.9669
+  },
+  "ZHOUYU@back.look": {
+   "s": 0.9779
   },
   "ZHOUYU@bow2": {
-   "s": 0.9251
+   "s": 0.9631
+  },
+  "ZHOUYU@look": {
+   "s": 0.995
   },
   "ZHUGELIANG": {
-   "top": 0.0063
+   "top": 0.0146
   },
   "ZHUGELIANG@back": {
-   "top": 0.0115
+   "top": 0.0156
   },
   "ZHUGELIANG@back.bow2": {
-   "s": 0.9331
+   "s": 0.9757
   },
   "ZHUGELIANG@back.kneel2": {
-   "s": 0.7192
+   "s": 0.9565
+  },
+  "ZHUGELIANG@back.look": {
+   "s": 0.9764
   },
   "ZHUGELIANG@bow2": {
-   "s": 0.9409
+   "s": 0.9517
+  },
+  "ZHUGELIANG@explain": {
+   "s": 1
   },
   "ZHUGELIANG@kneel2": {
-   "s": 0.7322
+   "s": 0.9577
+  },
+  "ZHUGELIANG@look": {
+   "s": 0.9911
   },
   "ZHUGELIANG@order2": {
-   "s": 1.0127
+   "s": 1
   }
  },
  "city": {

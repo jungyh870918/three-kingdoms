@@ -1483,9 +1483,9 @@ const UI = (() => {
    *  대사 꼬리표(title)나 말에서 고른다. 끝 장을 대사 동안 붙들고, 대사가 끝나면 거꾸로 되돌린다.
    *  무릎 꿇은 사람은 다음에 제가 말할 때까지(또는 막이 내릴 때까지) 꿇은 채 윗사람을 본다. 한 장면에 몸짓 하나는 한 번씩 */
   const GEST_MS = 120, GEST_FADE = 160, GEST_RE = /@(back\.)?(fist|kneel|order|bow)\d$/;
-  /* 윗사람의 말이 명령인가 — «…라.» 로 끝나는 줄(…이라 · …더라 · …니라는 빼고) · «…하라» · «명한다»
+  /* 윗사람의 말이 명령인가 — «…라.» 로 끝나는 줄(…이라 · …더라 · …니라 · …리라는 빼고) · «…하라» · «명한다»
    *  (되짚어 보기 /(?<!…)/ 는 옛 사파리에서 문법 오류라 쓰지 않는다) */
-  const ORDER_LINE = /하라|(?:^|[^이더니])라[.!…」"]*$|명한다|명하노라|봉하노라|임명하노라/m;
+  const ORDER_LINE = /하라|(?:^|[^이더니리])라[.!…」"]*$|명한다|명하노라|봉하노라|임명하노라/m;
   const GEST = [
     ['bow', c => c.mark !== sceneSpec.theater.lead, /국서|예물을 올|혼서|읍하/,
       /명을 받들|받들겠|분부대로|삼가 |감읍|감사드립니다|그대로 아뢰겠|그대로 전하겠/],
@@ -1525,8 +1525,11 @@ const UI = (() => {
     const c = sceneSpec && sceneSpec.theater && cast.find(o => o.name === name);
     if (!c || c.seat) return;                  // 옥좌에 앉은 군주는 앉은 채로 말한다
     const t = String(text || '').replace(/<[^>]+>/g, ''), l = String(title || '');
-    const g = (GEST.find(([g, who, lre, tre]) => !(c.done || []).includes(g) && who(c)
+    let g = (GEST.find(([g, who, lre, tre]) => !(c.done || []).includes(g) && who(c)
       && castArt(gestKey(c, g, 2)) && (lre.test(l) || tre.test(t))) || [])[0];
+    /* 신하들이 읍하는 명령(ORDER_LINE)이면 윗사람도 명하는 몸짓으로 — «가라. 놓치지 마라.» 에 손바닥만 펴지 않게 */
+    if (!g && c.mark === sceneSpec.theater.lead && ORDER_LINE.test(t) && !(c.done || []).includes('order')
+      && castArt(gestKey(c, 'order', 2))) g = 'order';
     const go = () => {
       if (!g) return;
       if (g === 'kneel') {                       // 아뢰는 이는 말을 받는 사람이 아니라 윗사람을 보고 꿇는다
