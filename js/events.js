@@ -165,6 +165,7 @@ const Events = (() => {
       own: {},         // 도시별 : { now, prev, since } 주인이 바뀐 이력
       bond: {},        // 'A|B' : 의형제·친분의 깊이
       tier: {},        // 등급별 : 마지막으로 그 등급 이벤트가 터진 달
+      closed: {},      // 사건별 : 서지 않고 닫힌 까닭 — 'until'(때가 지남) · 'void'(판이 갈라짐). 일어난 일(flag)과 따로 둔다
       start: null,     // 시나리오가 시작한 달
     });
   }
@@ -261,6 +262,24 @@ const Events = (() => {
   };
   const ERA_SLACK = 3, ERA_NEAR = 24;   // 달 — 시작보다 이만큼 앞선 일까지는 아직 «지금» · 시작에서 이만큼 안쪽의 일은 대표 사건
   const ERA_EARLY = 6;                  // 달 — 정사의 그 달보다 이만큼 넘게 앞서서는 서지 않는다(반년)
+  /* 사건의 유통기한 — 정사의 그 달에서 UNTIL 달이 지나도록 서지 않았으면 조용히 닫는다(사건마다 until 로 바꾼다).
+   *  Victoria 3 저널의 invalid(«알리지 않고 조용히 사라진다») · timeout, EU4 의 연도 창, HoI4 의 abort 에서 왔다.
+   *  void(st) 가 참이면 때와 상관없이 닫는다 — 판이 정사와 갈라져 그 일이 뜻을 잃었을 때.
+   *  닫힌 사건은 «일어난 일»이 아니다(past · ago 는 그대로 거짓) — 그 사건을 기다리던 죽음(fate)만 풀어 준다 */
+  const UNTIL = 48;
+  const closed = (st, id) => !!(mem(st).closed || {})[id];
+  function closeIfDue(st, ev) {
+    if (flag(st, ev.id)) return false;
+    const c = mem(st).closed || (mem(st).closed = {});
+    if (c[ev.id]) return true;
+    let gone = false;
+    if (ev.void) { try { gone = !!ev.void(st); } catch (e) { gone = false; } }
+    if (gone) { c[ev.id] = 'void'; return true; }
+    const a = atOf(ev); if (!a) return false;
+    const lim = ev.until === undefined ? UNTIL : ev.until;
+    if (now(st) > a[0] * 12 + a[1] + lim) { c[ev.id] = 'until'; return true; }
+    return false;
+  }
   const atOf = ev => { const a = ev.at || AT[ev.id] || (PAST[ev.id] ? [PAST[ev.id][0], PAST[ev.id][1]] : null);
     return Array.isArray(a) && a.length >= 2 ? a : null; };     // [연, 월] 만 — talent.js 의 at(연도 숫자)은 그쪽 규칙
   /* 이 판에서 지금 이 사건이 설 수 있는 때인가 —
@@ -411,7 +430,7 @@ const Events = (() => {
     return fateMap[nm] || null;
   };
   function fateWaits(st, nm, t) {
-    const ev = fateOf(nm); if (!ev || flag(st, ev.id) || scDone(st, ev.id)) return false;
+    const ev = fateOf(nm); if (!ev || flag(st, ev.id) || scDone(st, ev.id) || closed(st, ev.id)) return false;
     const a = atOf(ev), at = a ? a[0] * 12 + a[1] : t;
     if (at < startAt(st) - ERA_SLACK) return false;              // 시나리오 앞의 역사 — 그 사건은 다시 서지 않는다
     return now(st) <= Math.max(t, at) + FATE_WAIT;               // 사건의 달이 아직이면(창이 열리기 전이라도) 기다린다
@@ -1436,6 +1455,7 @@ const Events = (() => {
       if (!ev.repeat && flag(st, ev.id)) continue;
       if (ev.repeat && since(st, ev.id) >= 0 && since(st, ev.id) < (ev.cool || 12)) continue;
       if (!eraOk(st, ev)) continue;            // 고른 시나리오보다 앞선 역사 — 이 판에서는 이미 지난 일
+      if (!ev.repeat && closeIfDue(st, ev)) continue;   // 때가 지났거나 판이 갈라져 닫힌 사건
       if (!tierOk(st, ev)) continue;
       let ok = false;
       try { ok = ev.cond(st); } catch (e) { ok = false; }
@@ -1452,6 +1472,9 @@ const Events = (() => {
       try { await Stages.play(ev, st, lines); } catch (e) { /* 한 이벤트의 실패가 진행을 막지 않는다 */ }
       fired++;
       if (tier >= 3) heavy++;
+      /* 큰 사건 뒤의 쉼 — L4D 의 Relax(절정 뒤 위협을 줄여 숨을 돌리게): 자잘한 임의 사건만 두세 달 쉰다.
+       *  사서 · 대표 사건은 막지 않는다(L4D 의 보스가 쉼을 무시하듯), 세기는 그대로 두고 빈도만 */
+      if (tier >= 3) { const r = mem(st).rnd || (mem(st).rnd = { quiet: -1, last: {} }); r.quiet = Math.max(r.quiet, now(st) + (tier >= 4 ? 3 : 2)); }
       if (st.gameOver) return;
     }
     if (st.gameOver) return;
@@ -1570,7 +1593,7 @@ const Events = (() => {
   };
 
   return {
-    monthly, aiHistory, lifecycle, bookkeep, tierOk, TIER, warLog,
+    monthly, aiHistory, lifecycle, bookkeep, tierOk, TIER, warLog, UNTIL, closed,
     get STORY() { return storyList(); }, get RANDOM_ALL() { return randomList(); },
     DIPLO, RANDOM, join, leave, clanColor, api,
   };

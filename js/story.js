@@ -9,7 +9,7 @@ const STORY_EVENTS = (() => {
     adjacentTo, anyCityOf, notify, clanColor,
     mem, elapsed, startYear, clanAny, ownerOf, everHeld, peakOf, tookFrom, sinceFell,
     troopsOf, broken, declined, serves, cityOf, together, gone, captive,
-    bondOf, addBond, bondsOf, josa, past, ago, aiDue, aiSiege, aiPressed,
+    bondOf, addBond, bondsOf, josa, past, ago, aiDue, aiSiege, aiPressed, now,
   } = Events.api;
 
   /* 형주 — 유비가 유표에게 몸을 붙이고 있던 땅. 와룡을 만나려면 이 안에 있어야 한다 */
@@ -105,13 +105,20 @@ const STORY_EVENTS = (() => {
     {
       id: 'samgo', title: '삼고초려', tier: 3,
       /* 융중은 양양 옆이다. 형주에 있지 않으면 세 번을 찾아갈 길이 없다 */
-      cond: st => pRuler(st) === '유비' && flag(st, 'jegal_ready') && isFree(st, '제갈량') &&
+      /* 서서가 떠나며 천거하지 못했어도(사슬이 끊김) 정사의 달 반년 뒤엔 사마휘가 복룡을 일러 준다 — TW3K 의 «서서 없는 판» 처럼 */
+      cond: st => pRuler(st) === '유비' && (flag(st, 'jegal_ready') || (now(st) >= 207 * 12 + 10 + 6 && !serves(st, '서서', pc(st)))) &&
+        isFree(st, '제갈량') &&
         capital(st) && cities(st, pc(st)).some(id => HYEONGJU.includes(id)) &&
         cities(st, pc(st)).length <= 6 && ['관우', '장비'].some(n => serves(st, n, pc(st))),
       chance: () => 0.6,
       run: async st => {
         const cid = capital(st);
         await UI.banner('삼고초려');
+        /* 서서의 천거가 없었으면 — 정사 촉서 제갈량전 주의 양양기: 사마휘가 «복룡 · 봉추» 를 일러 주었다 */
+        if (!flag(st, 'jegal_ready')) {
+          if (alive(st, '사마휘')) await UI.speech('사마휘', '시무를 아는 이는 준걸이라 했소.\n이 땅에 복룡과 봉추가 있지요.\n복룡은 융중의 제갈공명이오.', '수경 선생 사마휘');
+          else { const w = serves(st, '관우', pc(st)) ? '관우' : '장비'; await UI.speech(w, '형님, 양양의 선비들이\n융중의 제갈공명을 와룡이라 부른다 합니다.', w); }
+        }
         /* 1고 */
         await UI.speech('유비', '융중으로 가자. 와룡 선생을 뵈어야겠다.', '유비');
         await UI.speech('동자', '선생께서는 오늘 아침 구름을 따라 나가셨습니다.\n언제 돌아오실지는 저도 모르옵니다.', '융중의 동자');
@@ -620,7 +627,7 @@ const STORY_EVENTS = (() => {
       },
     },
     {
-      id: 'heonje', title: '헌제, 동쪽으로', tier: 2,
+      id: 'heonje', title: '헌제, 동쪽으로', tier: 2, until: 24,      // 장안을 빠져나온 그 길 — 두 해가 지나면 닫는다
       cond: st => ago(st, 'igak') >= 3 && !flag(st, 'cheonja') &&          // 이 판에서 장안이 짓밟혔거나, 그 뒤에서 시작했거나
         [12, 20, 11, 7].some(id => st.cities[id].clan === pc(st)),
       chance: () => 0.6,
@@ -1751,6 +1758,15 @@ const STORY_EVENTS = (() => {
           [yu ? '주유' : '손책', (yu ? '백부의 이름만으로 성문이 열립니다.\n백성을 건드리지 말라는 군령이 먼저 닿았으니까요.'
             : '백성의 닭 한 마리, 채소 한 포기도 건드리지 마라.\n그것이 이 손책의 군령이다.'), yu ? '주유' : '손책 군령을 내리며'],
         ]);
+        /* 플레이어가 손책이면 — 성은 제 손으로 친다. 군령을 듣고 모여든 강동의 젊은이들만 보탠다
+         *  (삼국지 14 PK 의 손책 사건은 군사와 사람만 주고, TW3K · 삼국지 11 은 정복한 뒤에 보상한다) */
+        if (sc.id === pc(st)) {
+          const near = cities(st, sc.id).find(a => Game.ADJ[a].includes(target)) || capital(st);
+          if (near) st.cities[near].troops += 3000;
+          cities(st, sc.id).forEach(id => { st.cities[id].loyal = clamp(st.cities[id].loyal + 5, 0, 100); });
+          lines.push(`강동의 젊은이들이 ${UI.gr('손책')}의 군령을 듣고 모여들었습니다 — ${UI.yl(cname(near))}에 군사 삼천`);
+          return;
+        }
         /* 정사 — 유요가 예장으로 달아난 뒤 태사자는 남아 싸우다 사로잡혔다(뒤의 «신정의 겨룸» 으로 이어진다) */
         const caught = st.clans[st.cities[target].clan].ruler === '유요' ? st.cities[target].gens.filter(n => n === '태사자') : [];
         Game.captureCity(sc.id, target, Math.floor(st.cities[target].troops * 0.6), [], caught, []);
