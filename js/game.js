@@ -1210,6 +1210,11 @@ const Game = (() => {
       }
       /* 출병 — 난이도가 문턱을 정한다 */
       const attacks = [];
+      /* 역사의 겨냥 — 시나리오의 aims 가 이 세력이 먼저 노릴 땅을 적으면, 그 땅은 문턱을 낮추고 점수를 곱절로,
+       *  그 땅을 칠 수 있는 동안 다른 땅은 문턱을 높인다. 정복을 대본으로 시키지는 않는다(점수만 기울인다) */
+      const aim = aimOf(cl);
+      const canHit = t => { const o = st.cities[t].clan; return o !== cl.id && o !== st.playerClan && !(o >= 0 && (cl.allies[o] || cl.truce[o])); };
+      const aimOpen = !!aim && aim.some(t => canHit(t) && cities.some(cid => ADJ[cid].includes(t)));
       cities.forEach(cid => {
         const c = st.cities[cid];
         if (c.troops < 9000 || !c.gens.length || c.rice < 12000) return;
@@ -1224,8 +1229,9 @@ const Game = (() => {
           if (atPlayer && onPlayer >= D.onPlayer) return;
           const mine = c.troops * (1 + c.train / 150) * (1 + bestLead(c) / 200);
           const theirs = d.troops * (1 + d.train / 150) * (1 + bestLead(d) / 200) * (1 + d.wall / 250) + 3000;
-          const need = D.edge * (atPlayer ? D.edgePlayer : 1);
-          if (mine > theirs * need) attacks.push({ from: cid, to: t, ratio: mine / theirs, atPlayer });
+          const isAim = !!aim && !atPlayer && aim.includes(t);         // 플레이어의 성은 겨냥으로 더 노리지 않는다
+          const need = D.edge * (atPlayer ? D.edgePlayer : 1) * (isAim ? AIM.edge : aimOpen ? AIM.off : 1);
+          if (mine > theirs * need) attacks.push({ from: cid, to: t, ratio: mine / theirs * (isAim ? AIM.score : 1), atPlayer });
         });
       });
       attacks.sort((a, b) => b.ratio - a.ratio);
@@ -1244,6 +1250,22 @@ const Game = (() => {
   }
 
   function bestLead(c) { return c.gens.length ? Math.max(...c.gens.map(n => S(n)[4])) : 30; }
+
+  /* 역사의 겨냥 (SCENARIOS[].aims = [[군주, [성…], 이 해까지] …]) — 한 군주의 줄이 여럿이면 차례로.
+   *  줄이 풀리는 때: 그 해가 되었다 · 겨냥한 성이 모두 나나 동맹의 것 · 남은 성이 모두 플레이어의 것.
+   *  EU4 의 «정복 목록 밖 ×0 · 영유권 ×2», HoI4 의 conquer ±200 과 abort, Dawn of Civilization 의 성마다 war value 에서 왔다
+   *  (docs/EVENTS_PLAN.md 7 절) */
+  const AIM = { edge: 0.7, off: 2, score: 3 };      // 195 판 24 판씩 재어 고름 — 끈 것 0.54 → 1.58 / 3 성 (EVENTS_PLAN 7 절)
+  function aimOf(cl) {
+    const rows = ((SCENARIOS[st.scen] || {}).aims || []).filter(r => r[0] === cl.ruler);
+    for (const [, ids, until] of rows) {
+      if (st.year >= until) continue;
+      const left = ids.filter(t => st.cities[t] && st.cities[t].clan !== cl.id && !(st.cities[t].clan >= 0 && cl.allies[st.cities[t].clan]));
+      if (!left.length || left.every(t => st.cities[t].clan === st.playerClan)) continue;
+      return left;
+    }
+    return null;
+  }
 
   /* 난이도의 mercy — 물러난 싸움에서 플레이어 무장이 죽는 대신 살아 돌아온다.
      죽은 이 목록에서 빼내고, 빼낸 이름을 돌려준다 (배열을 그 자리에서 고친다) */
@@ -1522,7 +1544,7 @@ const Game = (() => {
     set: s => { st = s; if (typeof Tribes !== 'undefined') Tribes.init(st); }, refresh, diff, monthsIn,
     aiPhase, endOfMonth, checkEnd, tribeWar, tribeRaid,      // 검증용 · tribeRaid 는 사서 이벤트(오환의 침입 · 남만의 봉기)도 부른다
     assignOfficers, killGen, moveGen, captureCity, freeGensIn, player, checkRulers, removeFromCity, surrenderTo,
-    raiseSuccessor,
+    raiseSuccessor, AIM,                                    // AIM — 역사의 겨냥 무게(검증 도구가 바꿔 잰다)
     stat, grant, itemsOf,
   };
 })();
