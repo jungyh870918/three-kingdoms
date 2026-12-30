@@ -19,7 +19,7 @@
 
 ## 공개 페이지
 
-- 소개 https://jeongsa-samguk.vercel.app/
+- 첫 주소 https://jeongsa-samguk.vercel.app/ → 게임 웹판(jeongsa-samguk-play)으로 보낸다(307, `vercel.json redirects`, 2026-12-30 사용자 «초기화면이 소개 페이지로 뜬다»). 소개는 https://jeongsa-samguk.vercel.app/about
 - 개인정보처리방침 https://jeongsa-samguk.vercel.app/privacy
 - 고객 지원 https://jeongsa-samguk.vercel.app/support
 - Vercel 프로젝트 `jeongsa-samguk` (팀 han-jung-mos-projects). 다시 올리기: `cd app/store/site && vercel deploy --prod`

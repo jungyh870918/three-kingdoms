@@ -15,7 +15,7 @@ voyage 와 같은 계정 · 같은 방식을 쓴다: Capacitor 단일 코드베�
 | 앱 이름 | **정사 삼국** (正史三國) — «삼국지»는 이름 · 부제 · 키워드에서 뺐다(게임 분야 상표 다툼이 있었던 낱말) | 2026-12-14 사용자 |
 | 앱 ID | `com.samgukji.jeongsa` (두 스토어 같음, 첫 업로드 뒤 못 바꿈) | 2026-12-14 사용자 |
 | 계정 · 문의 메일 | 두 스토어 로그인과 공개 문의 모두 `jungyh870918@gmail.com` | 2026-12-14 사용자 |
-| 개인정보처리방침 | https://jeongsa-samguk.vercel.app/privacy (지원 `/support`, 소개 `/`) — `store/site/` | 배포 끝 |
+| 개인정보처리방침 | https://jeongsa-samguk.vercel.app/privacy (지원 `/support`, 소개 `/about`, 첫 주소 `/` 는 웹판으로 보냄) — `store/site/` | 배포 끝 |
 | 웹판 | https://jeongsa-samguk-play.vercel.app — Vercel 프로젝트 `jeongsa-samguk-play`. 고칠 때: `npm run web` → `cd web && npx vercel deploy --prod --yes` | 2026-12-15 배포 |
 | iOS 개인정보 매니페스트 | `ios/App/App/PrivacyInfo.xcprivacy` — 추적 · 수집 없음, UserDefaults `CA92.1`(저장 거울 `@capacitor/preferences`). 없으면 업로드가 ITMS-91053 으로 막힌다 | |
 | 글꼴 고지 | `FONTS-LICENSE.txt` → 빌드 때 `www/fonts/LICENSE.txt` 로 들어간다 (OFL 1.1 조건) | |
