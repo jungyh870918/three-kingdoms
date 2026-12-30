@@ -31,8 +31,16 @@ const Council = (() => {
    *  윗사람(군주 · 태수)이 오른쪽, 책사가 왼쪽에서 적정을 아뢰고, 선봉이 나선다 */
   async function march(o) {
     const { lead, advisor, vanguard, from, to, mine, foe, foeGen, tribe } = o;
+    /* 마지막 한마디 — 누가 누구를 치는가 · 지난 일 · 이 판의 싸움 기록 (js/rivals.js) */
+    const rv = !tribe && typeof Rivals !== 'undefined' && typeof Game !== 'undefined'
+      ? Rivals.line(Game.get(), { ac: o.ac, dc: o.dc, to: o.toId, from: o.fromId, lead }, 'march') : null;
+    /* 판세의 말 — 이 판이 지금 어떤 때인가(시나리오에 깔린 사정 · 정사의 계책) (js/seeds.js).
+     *  말할 이가 책사면 병력 이야기 대신 그 말을, 다른 사람이면 책사 다음에 나와서 한다 */
+    const sd = !tribe && typeof Seeds !== 'undefined' && typeof Game !== 'undefined'
+      ? Seeds.line(Game.get(), { ac: o.ac, dc: o.dc, to: o.toId, from: o.fromId, lead, vanguard }) : null;
     const r = mine / Math.max(1, foe);
     const names = [lead, advisor !== lead ? advisor : null, vanguard !== lead && vanguard !== advisor ? vanguard : null].filter(Boolean);
+    if (sd && !names.includes(sd.who)) names.splice(names.length > 2 ? 2 : names.length, 0, sd.who);
     /* 이민족 부락 — 성을 빼앗는 싸움이 아니라 굴복시키는 싸움 (js/tribes.js) */
     if (tribe) return stage('COUNCIL', names, async () => {
       if (advisor && advisor !== lead) {
@@ -48,17 +56,20 @@ const Council = (() => {
         `${to}에 우리의 힘을 보여 주어라. 북을 울려라!`]), '출진 명령');
     }, { block: 'council', props: PROPS.war });
     return stage('COUNCIL', names, async () => {
-      if (advisor && advisor !== lead) {
-        await UI.speech(advisor, `${to}의 병사는 ${n0(foe)}. ` + (foeGen ? `성은 ${ga(foeGen)} 지키고 있습니다.` : '지키는 장수는 없습니다.') + '\n' +
+      const head = `${to}의 병사는 ${n0(foe)}. ` + (foeGen ? `성은 ${ga(foeGen)} 지키고 있습니다.` : '지키는 장수는 없습니다.');
+      if (advisor && advisor !== lead && sd && sd.who === advisor) await UI.speech(advisor, head + '\n' + sd.text, '전략 회의');
+      else if (advisor && advisor !== lead) {
+        await UI.speech(advisor, head + '\n' +
           (r >= 2 ? pick(['병력이 저들의 두 배가 넘습니다. 단숨에 밀어붙이면 됩니다.', '수로는 우리가 크게 앞섭니다. 다만 방심은 금물입니다.'])
             : r >= 1 ? pick(['엇비슷한 싸움이 될 것입니다. 장수들의 기량에 달렸습니다.', '쉽지는 않겠으나 해볼 만한 싸움입니다.', '성을 치는 쪽은 늘 더 많이 잃습니다. 진을 단단히 하십시오.'])
             : pick(['저들의 수가 더 많습니다. 성을 치기엔 무리일 수 있습니다.', '병력이 모자랍니다. 그래도 가시겠다면, 기습뿐입니다.'])), '전략 회의');
       }
-      if (vanguard && vanguard !== lead && vanguard !== advisor) {
+      if (sd && sd.who !== advisor) await UI.speech(sd.who, sd.text, '전략 회의');
+      if (vanguard && vanguard !== lead && vanguard !== advisor && !(sd && sd.who === vanguard)) {
         await UI.speech(vanguard, pick(['선봉은 제가 맡겠습니다. 반드시 성문을 열겠습니다!', '제게 맡겨 주십시오. 적장의 목을 베어 오겠습니다.',
           '오래 기다렸습니다. 출진 명을 내려 주십시오!', `${to}까지 하루면 닿습니다. 길은 제가 열겠습니다.`]));
       }
-      await UI.speech(lead, pick([`좋다. ${ro(to)} 진군하라!`, `${eun(to)} 우리 손에 넣는다. 전군, 출진하라!`,
+      await UI.speech(lead, rv ? rv.text : pick([`좋다. ${ro(to)} 진군하라!`, `${eun(to)} 우리 손에 넣는다. 전군, 출진하라!`,
         `결정했다. 북을 울려라 — ${ro(to)} 간다.`, `${from}의 군사들이여, ${ro(to)} 나아가라!`]), '출진 명령');
     }, { block: 'council', props: PROPS.war });
   }

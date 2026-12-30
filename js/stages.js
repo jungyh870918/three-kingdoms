@@ -105,7 +105,7 @@ const Stages = (() => {
     if (spec) UI.scene(spec);
     if (spec && /\bs\b/.test(spec.kind)) remember(ev.id);
     const id = (ev && ev.id) || '';
-    UI.source(id.startsWith('an_') ? 'annal' : id.startsWith('rn_') ? 'renown'
+    UI.source(id.startsWith('an_') ? 'annal' : id.startsWith('rn_') ? 'renown' : id.startsWith('tl_') ? 'talent'
       : Events.STORY.includes(ev) ? 'story' : 'world');
     try { return await ev.run(st, ...args); } finally { UI.source(null); if (spec) UI.scene(null); }
   }

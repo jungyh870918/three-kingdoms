@@ -331,7 +331,8 @@ const Game = (() => {
     {                                   // 전략 회의 — 출진 전에 무대에서
       const lead = leadOf(cid, units[0]);
       await council('march', { lead, advisor: advisorOf(cid, lead), vanguard: units.find(u => u !== lead) || units[0],
-        from: cname(cid), to: cname(tgt), mine: n, foe: foe.troops, foeGen: isT ? null : st.cities[tgt].governor, tribe: isT });
+        from: cname(cid), to: cname(tgt), mine: n, foe: foe.troops, foeGen: isT ? null : st.cities[tgt].governor, tribe: isT,
+        ac: st.playerClan, dc: dcl, toId: tgt, fromId: cid });
     }
     st.marchArrow = [cid, tgt];
     Render.now();
@@ -471,6 +472,9 @@ const Game = (() => {
       playerSide: playerSide || (defClan === st.playerClan ? 'D' : null),
     });
     if (res.riceD != null) d.rice = res.riceD;           // 성 안에서 먹은 군량
+    /* 이 판의 싸움 기록 — 다음 출진의 한마디(설욕 · 연승)가 여기서 나온다 (js/rivals.js) */
+    if (defClan >= 0 && st.clans[defClan] && typeof Events !== 'undefined' && Events.warLog)
+      Events.warLog(st, st.clans[atkClan].ruler, st.clans[defClan].ruler, res.winner === 'A', toCity);
 
     /* 사상자 반영 */
     const survA = res.survivors.A, survD = res.survivors.D;
@@ -1258,6 +1262,16 @@ const Game = (() => {
       st.marchArrow = [from, to]; st.cursorCity = to;
       UI.cityPane(st, to); Render.now();
       await UI.anyKey(`${UI.rd(cl.ruler + ' 군')}이 ${UI.yl(cname(to))}로 공격해 옵니다!`);
+      /* 쳐들어오는 군주(또는 그 장수)의 한마디, 사연이 있으면 내 군주가 받아친다 (js/rivals.js) */
+      if (typeof Rivals !== 'undefined') {
+        const lead = c.gens.includes(cl.ruler) ? cl.ruler : gens[0];
+        const rv = Rivals.line(st, { ac: cl.id, dc: st.playerClan, to, from, lead }, 'raid');
+        if (rv) {
+          await UI.speech(rv.who, rv.text, `${rv.who}, 군을 몰고 오며`);
+          const me = player().ruler;
+          if (rv.back && st.gens[me]) await UI.speech(me, rv.back, `${me} 받아치기를`);
+        }
+      }
       st.marchArrow = null; UI.cityPane(st, null);
       await resolveWar(cl.id, from, to, atkUnits, 'D', rice);
       return;

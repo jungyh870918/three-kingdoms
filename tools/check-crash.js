@@ -80,6 +80,9 @@ load('js/events.js');
 load('js/story.js');
 load('js/annals.js');
 load('js/renown.js');
+load('js/talent.js');
+load('js/rivals.js');
+load('js/seeds.js');
 load('js/human.js');
 const { Game, SCENARIOS, CITIES, DIFFICULTY } = grab('({ Game, SCENARIOS, CITIES, DIFFICULTY })');
 

@@ -159,7 +159,9 @@ const HUMAN_EVENTS = (() => {
         const gs = clanGens(st, pc(st)); if (!gs.length) return;
         const g = pick(gs);
         const heir = HEIRS[g.name];
-        const named = heir && !alive(st, heir) && LIFE[heir] && LIFE[heir][0] > st.year;
+        /* 아들 이름으로 부르는 것은 성이 같은 후계뿐(여포의 후계 진궁을 아들이라 하지 않게) */
+        const sur = n => (/^(제갈|사마|하후|공손|황보|태사)/.exec(n) || [n[0]])[0];
+        const named = heir && sur(heir) === sur(g.name) && !alive(st, heir) && LIFE[heir] && LIFE[heir][0] > st.year;
         await UI.banner('아이의 첫돌');
         await UI.speech(g.name, named
           ? `사내아이를 얻어 이름을 ${UI.yl(heir)}이라 지었습니다.\n뒷날 주공의 말 앞에 세울 수 있으면 좋겠습니다.`

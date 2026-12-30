@@ -11,6 +11,7 @@
  *   ④ 한 달에 등급 3 이상은 한 건만 터진다
  *   ⑤ 등급 4 사건 사이에는 최소 간격이 있다
  *   ⑥ 모든 사서 이벤트에 등급이 붙어 있고, 조건문이 예외를 던지지 않는다
+ *   ⑦ 수명을 넘겨 사는 사람이 없다 (사건이 맡은 죽음은 그 사건을 한 해까지 기다린다 — js/events.js fateWaits)
  * ========================================================================= */
 const fs = require('fs'), vm = require('vm'), path = require('path');
 const ROOT = path.join(__dirname, '..');
@@ -27,8 +28,14 @@ const load = f => vm.runInContext(fs.readFileSync(path.join(ROOT, 'js', f), 'utf
 
 /* UI · Game 을 말없는 인형으로 바꿔 끼운다 */
 const seen = [];                                   /* 이번 달에 터진 연출 */
+let curEv = null;
+const ghost = {};                                  /* 이미 죽었거나 아직 나오지 않은 사람이 말한 대사 — 참고용 */
 sb.UI = {
-  speech: async () => {}, banner: async () => {}, anyKey: async () => {}, annal: async () => {},
+  speech: async who => {
+    if (!curEv || !st || typeof who !== 'string' || !LIFE[who] || st.gens[who]) return;
+    const k = `${curEv} ← ${who}`; ghost[k] = (ghost[k] || 0) + 1;
+  },
+  banner: async () => {}, anyKey: async () => {}, annal: async () => {},
   confirm: async () => Math.random() < 0.5, face: () => {},
   yl: s => s, gr: s => s, rd: s => s, cy: s => s, mg: s => s,
   prestage: () => {}, scene: () => {}, source: () => {},
@@ -38,8 +45,10 @@ sb.UI = {
 const evErr = {};
 sb.Stages = {
   play: async (ev, st, ...a) => {
+    curEv = ev.id;
     try { return await ev.run(st, ...a); }
     catch (e) { const k = `${ev.id}: ${e.message}`; evErr[k] = (evErr[k] || 0) + 1; throw e; }
+    finally { curEv = null; }
   },
   scene: async (stage, names, fn) => fn(), reserve: () => ({}),
 };
@@ -75,7 +84,7 @@ sb.Game = {
     const g = st.gens[name]; if (!g) return;
     CITIES.forEach(c => {
       const a = st.cities[c.id].gens, i = a.indexOf(name);
-      if (i >= 0) a.splice(i, 1);
+      if (i >= 0) { a.splice(i, 1); sb.Game.assignOfficers(c.id); }   /* 게임처럼 태수를 다시 앉힌다 */
     });
   },
   assignOfficers: cid => {
@@ -116,6 +125,7 @@ load('events.js');
 load('story.js');
 load('annals.js');
 load('renown.js');
+load('talent.js');
 load('human.js');
 load('tribes.js');         /* 이민족 부락 — 오환의 침입 · 남만의 봉기는 부락이 홀로 서 있을 때만 */
 const { Events, HUMAN_EVENTS } = grab('({ Events, HUMAN_EVENTS })');
@@ -428,7 +438,7 @@ const put = (name, ci, cid) => {
 /* ── 굴려 보기 ───────────────────────────────────────────────────── */
 console.log(`⑤ 모의 진행 (시나리오 ${SCENARIOS.length}종 × ${ROUNDS}회 × 240개월)`);
 const fireCount = {};
-let heavyPerMonth = 0, earlyHeavy = 0, tooClose = 0, ordering = 0, gwanBad = 0;
+let heavyPerMonth = 0, earlyHeavy = 0, tooClose = 0, ordering = 0, gwanBad = 0, overstay = 0;
 
 (async () => {
   for (let si = 0; si < SCENARIOS.length; si++) {
@@ -436,7 +446,7 @@ let heavyPerMonth = 0, earlyHeavy = 0, tooClose = 0, ordering = 0, gwanBad = 0;
       const ci = r % SCENARIOS[si].clans.length;
       newGame(si, ci);
       const start = st.year * 12 + st.month;
-      let lastT4 = -999;
+      let lastT4 = -999, lastId = "";
       for (let mo = 0; mo < 240; mo++) {
         const before = st.hist.length;
         const t4before = lastT4;
@@ -454,10 +464,12 @@ let heavyPerMonth = 0, earlyHeavy = 0, tooClose = 0, ordering = 0, gwanBad = 0;
         const now = st.year * 12 + st.month;
         heavy.forEach(e => {
           const warm = Events.TIER[e.tier].warm;
-          if (now - start < warm) earlyHeavy++;
+          if (now - start < warm && !Events.api.eraDue(st, e)) earlyHeavy++;   // 대표 사건은 정사의 그 달에 선다(js/events.js eraDue)
           if (e.tier === 4) {
-            if (now - lastT4 < Events.TIER[4].gap) tooClose++;
-            lastT4 = now;
+            /* 대표 사건(eraDue)은 간격을 반으로 받는다 — js/events.js tierOk 와 같은 규칙 */
+            const gap4 = Events.api.eraDue(st, e) ? Math.ceil(Events.TIER[4].gap / 2) : Events.TIER[4].gap;
+            if (now - lastT4 < gap4) { tooClose++; if (tooClose <= 5) console.log(`   · 촘촘: ${lastId} → ${e.id} (${now - lastT4}달, 시나리오 ${si})`); }
+            lastT4 = now; lastId = e.id;
           }
         });
         /* 불변식 : 사서 이벤트로 관우가 조조에게 넘어가는 순간,
@@ -479,12 +491,17 @@ let heavyPerMonth = 0, earlyHeavy = 0, tooClose = 0, ordering = 0, gwanBad = 0;
         if (st.month > 12) { st.month = 1; st.year++; }
         warTick();
       }
+      /* 불변식 : 수명을 넘겨 사는 사람이 없다 — 떠날 때 + 사건이 맡은 죽음의 기다림(사건의 달 + 12) 넉넉히 30달 */
+      const nowEnd = st.year * 12 + st.month;
+      Object.keys(st.gens).forEach(n => { const t = Events.api.deathAt(st, n);
+        if (t !== Infinity && nowEnd > t + 30) { overstay++; if (overstay <= 5) console.log(`   · 수명 넘김: ${n} (${SCENARIOS[si].title})`); } });
     }
   }
 
   if (heavyPerMonth) err(`한 달에 등급 3 이상이 두 건 이상 터진 경우 ${heavyPerMonth}회`);
   if (earlyHeavy) err(`시작 직후 유예기간 안에 판을 흔드는 사건이 터진 경우 ${earlyHeavy}회`);
   if (tooClose) err(`등급 4 사건이 최소 간격보다 촘촘히 터진 경우 ${tooClose}회`);
+  if (overstay) err(`수명을 넘겨 사는 사람 ${overstay}명`);
   if (ordering) err(`이벤트 순서가 뒤집힌 경우 ${ordering}회`);
   if (gwanBad) err(`사서 경로로 관우가 조조에게 간 조건이 어긋난 경우 ${gwanBad}회`);
   Object.entries(evErr).forEach(([k, v]) => err(`사건 본문 예외 ${v}회 — ${k}`));
@@ -495,6 +512,9 @@ let heavyPerMonth = 0, earlyHeavy = 0, tooClose = 0, ordering = 0, gwanBad = 0;
   if (never.length) console.log('   한 번도 발생하지 않음: ' + never.map(e => e.id).join(' '));
   const top = Object.entries(fireCount).sort((a, b) => b[1] - a[1]).slice(0, 6);
   console.log('   가장 자주:  ' + top.map(([k, v]) => `${k}:${v}`).join('  '));
+
+  const gh = Object.entries(ghost).sort((a, b) => b[1] - a[1]);
+  if (gh.length) console.log('   없는 사람이 말한 대사(참고): ' + gh.map(([k, v]) => `${k}:${v}`).join('  '));
 
   console.log(bad ? `\n✗ 문제 ${bad}건` : '\n✓ 모든 검사 통과');
   process.exit(bad ? 1 : 0);

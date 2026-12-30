@@ -17,7 +17,7 @@ const ANNALS_EVENTS = (() => {
     adjacentTo, anyCityOf, notify,
     mem, elapsed, startYear, clanAny, ownerOf, everHeld, peakOf, tookFrom, sinceFell,
     troopsOf, broken, declined, serves, cityOf, together, gone, captive,
-    bondOf, addBond, bondsOf,
+    bondOf, addBond, bondsOf, past,
   } = Events.api;
 
   const up = (st, id, k, n, lo, hi) => {
@@ -150,7 +150,7 @@ const ANNALS_EVENTS = (() => {
       },
     },
     {
-      id: 'an_sunuk', title: '빈 그릇', tier: 4,
+      id: 'an_sunuk', title: '빈 그릇', tier: 4, fate: ['순욱'],
       cond: st => {
         const cao = clanByRuler(st, '조조');
         if (!cao || !serves(st, '순욱', cao.id)) return false;
@@ -246,7 +246,7 @@ const ANNALS_EVENTS = (() => {
      *  번성과 우금 — 항복한 장수의 여생
      * ══════════════════════════════════════════════════════════════ */
     {
-      id: 'an_beonseong', title: '번성 — 한수가 넘치다', tier: 3,
+      id: 'an_beonseong', title: '번성 — 한수가 넘치다', tier: 3, fate: ['방덕'],
       cond: st => {
         const cao = clanByRuler(st, '조조'); if (!cao) return false;
         const lb = shu(st); if (!lb) return false;
@@ -281,7 +281,7 @@ const ANNALS_EVENTS = (() => {
       },
     },
     {
-      id: 'an_ugeum', title: '능묘의 벽화', tier: 4,
+      id: 'an_ugeum', title: '능묘의 벽화', tier: 4, fate: ['우금'],
       cond: st => {
         if (!flag(st, 'an_ugeum_hang') || since(st, 'an_ugeum_hang') < 12) return false;
         if (!alive(st, '우금')) return false;
@@ -306,7 +306,7 @@ const ANNALS_EVENTS = (() => {
       },
     },
     {
-      id: 'an_janghap', title: '목문도 — 장합을 보내다', tier: 4,
+      id: 'an_janghap', title: '목문도 — 장합을 보내다', tier: 4, fate: ['장합'],
       cond: st => {
         if (!alive(st, '장합')) return false;
         const sm = clanOf(st, '사마의');
@@ -491,7 +491,7 @@ const ANNALS_EVENTS = (() => {
       },
     },
     {
-      id: 'an_juyu_chwichok', title: '주유의 마지막 계책', tier: 4,
+      id: 'an_juyu_chwichok', title: '주유의 마지막 계책', tier: 4, fate: ['주유'],
       cond: st => {
         const sn = sun(st); if (!sn) return false;
         if (!serves(st, '주유', sn.id) || st.year < 209) return false;
@@ -517,7 +517,7 @@ const ANNALS_EVENTS = (() => {
       },
     },
     {
-      id: 'an_seokjeong', title: '석정 — 거짓 항복', tier: 3,
+      id: 'an_seokjeong', title: '석정 — 거짓 항복', tier: 3, fate: ['조휴'],
       cond: st => {
         const sn = sun(st); if (!sn) return false;
         if (!serves(st, '육손', sn.id) || !alive(st, '조휴')) return false;
@@ -585,7 +585,7 @@ const ANNALS_EVENTS = (() => {
       },
     },
     {
-      id: 'an_igung', title: '이궁의 변', tier: 4,
+      id: 'an_igung', title: '이궁의 변', tier: 4, fate: ['육손'],
       cond: st => {
         const sk = clanByRuler(st, '손권'); if (!sk) return false;
         return st.year >= 242 && serves(st, '육손', sk.id) &&
@@ -610,7 +610,7 @@ const ANNALS_EVENTS = (() => {
       },
     },
     {
-      id: 'an_jegalgak', title: '신성의 이십만', tier: 4,
+      id: 'an_jegalgak', title: '신성의 이십만', tier: 4, fate: ['제갈각'],
       cond: st => {
         const ci = clanOf(st, '제갈각'); if (ci < 0) return false;
         const sn = st.clans[ci];
@@ -829,7 +829,7 @@ const ANNALS_EVENTS = (() => {
         await UI.banner('남으로 갈 것인가');
         await talk(st, ch.id, [
           ['유선', '적이 이미 검각을 넘었다 한다.\n남중으로 물러날 것인가, 오로 갈 것인가.', '유선'],
-          ['강유', '검각은 아직 제 손에 있습니다.\n한 달만 버티면 적의 군량이 다합니다!', '강유의 급보'],
+          ['강유|@무', '검각은 아직 제 손에 있습니다.\n한 달만 버티면 적의 군량이 다합니다!', '{}의 급보'],
           ['@', '광록대부 초주의 말을 전합니다.\n남중의 만족은 평소 세도 물지 않으니 의지할 수 없고,\n오로 가면 오가 망할 때 또 항복해야 합니다.\n지금 항복하는 것이 낫다 합니다.', '{}, 초주의 권고를 아뢰며'],
         ]);
         clanGens(st, ch.id).forEach(g => { g.loyal = clamp(g.loyal - rr(8, 18), 0, 100); });
@@ -853,7 +853,7 @@ const ANNALS_EVENTS = (() => {
       cond: st => {
         const ci = clanOf(st, '장완') >= 0 ? clanOf(st, '장완') : clanOf(st, '비의');
         if (ci < 0) return false;
-        return flag(st, 'ojangwon') && cities(st, ci).includes(41) && st.year >= 235;
+        return past(st, 'ojangwon') && cities(st, ci).includes(41) && st.year >= 235;
       },
       chance: () => 0.55,
       run: async (st, lines) => {
@@ -878,7 +878,7 @@ const ANNALS_EVENTS = (() => {
      *  진(晉) — 마지막 장
      * ══════════════════════════════════════════════════════════════ */
     {
-      id: 'an_jonghoe', title: '성도의 두 장수', tier: 4,
+      id: 'an_jonghoe', title: '성도의 두 장수', tier: 4, fate: ['종회', '등애', '강유'],
       cond: st => {
         if (!alive(st, '등애') || !alive(st, '종회')) return false;
         const ci = clanOf(st, '등애');

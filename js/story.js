@@ -9,11 +9,14 @@ const STORY_EVENTS = (() => {
     adjacentTo, anyCityOf, notify, clanColor,
     mem, elapsed, startYear, clanAny, ownerOf, everHeld, peakOf, tookFrom, sinceFell,
     troopsOf, broken, declined, serves, cityOf, together, gone, captive,
-    bondOf, addBond, bondsOf,
+    bondOf, addBond, bondsOf, josa, past, ago, aiDue, aiSiege, aiPressed,
   } = Events.api;
 
   /* 형주 — 유비가 유표에게 몸을 붙이고 있던 땅. 와룡을 만나려면 이 안에 있어야 한다 */
   const HYEONGJU = [25, 26, 27, 30, 31, 32, 37, 38];
+  /* 유표의 세력 — 시나리오 처음에 유표가 군주였고, 지금은 다른 사람이 이은 세력 */
+  const pyoHeir = st => { const sc = typeof SCENARIOS !== 'undefined' && SCENARIOS[st.scen];
+    return sc ? st.clans.find(c => c.alive && c.ruler !== '유표' && sc.clans[c.id] && sc.clans[c.id][0] === '유표') : null; };
 
   /* 이민족 부락 (js/tribes.js) — 홀로 서 있고 노략질할 힘이 찼으며(cd 0) 시작 유예가 끝났을 때,
    *  그 부락과 맞닿은 플레이어의 고을. 오환의 침입 · 남만의 봉기는 이 부락의 노략질을 무대 위에서 여는 막이다 */
@@ -168,7 +171,7 @@ const STORY_EVENTS = (() => {
         cities(st, pc(st)).forEach(id => {
           st.cities[id].train = clamp(st.cities[id].train + 10, 0, 100);
         });
-        await UI.speech('관우', '노졸 황충과 어찌 나란히 서겠습니까…\n허나 주공의 명이시라면 받들겠습니다.', '관우');
+        await UI.speech('관우', '노졸 황충과 어찌 나란히 서겠습니까…\n허나 형님의 명이시라면 받들겠습니다.', '관우');
       },
     },
 
@@ -230,7 +233,7 @@ const STORY_EVENTS = (() => {
 
     /* ── 동탁 주살 ───────────────────────────────────────────────── */
     {
-      id: 'dongtak_dead', title: '동탁 주살', tier: 4,
+      id: 'dongtak_dead', title: '동탁 주살', tier: 4, fate: ['동탁', '이유'],
       cond: st => {
         const d = clanByRuler(st, '동탁');
         return d && d.id !== pc(st) && flag(st, 'yeonhwan') && since(st, 'yeonhwan') >= 2 &&
@@ -268,7 +271,7 @@ const STORY_EVENTS = (() => {
           rebels.forEach(n => join(st, n, nid, city, 90));
           Game.assignOfficers(city);
         }
-        await UI.speech('왕윤', '역적이 죽었으니 한실이 다시 서리라!\n허나 서량의 무리가 아직 남았소…', '사도 왕윤');
+        if (alive(st, '왕윤')) await UI.speech('왕윤', '역적이 죽었으니 한실이 다시 서리라!\n허나 서량의 무리가 아직 남았소…', '사도 왕윤');
       },
     },
 
@@ -316,6 +319,40 @@ const STORY_EVENTS = (() => {
       },
     },
 
+    /* ── 형주, 항복하다 — 적벽의 앞자리 ─────────────────────────────
+     *  유표가 죽고 유종이 뒤를 이었는데 조조의 대군이 맞닿아 있으면, 형주는 싸우지 않고 항복한다(정사 유표전 — 괴월 · 한숭 · 부손이 권했다).
+     *  이 일이 없으면 조조가 형주를 힘으로만 얻어야 해서, 207 년 판에서 적벽(조조가 강릉이나 강하를 쥐어야 선다)이 거의 서지 못했다.
+     *  삼국지 14 의 «형주 분열» 이 적벽의 앞자리인 것과 같은 짜임. 플레이어가 유표의 뒤를 이은 군주면 서지 않는다(«원가 분열» 이 원소 플레이에서 서지 않듯).
+     *  ▸ 유표의 세력 = 시나리오 처음에 유표가 군주였던 세력, 지금 군주가 유표가 아닌 것(유종이 아니어도 — 뒤를 누가 이었든)
+     *  ▸ 조조의 군세가 형주 어귀에 닿았는가 — 맞닿음이 아니다. 207 년 판에서는 유비의 신야가 사이에 끼어 있다(정사에서도 조조는 신야를 지나 내려왔다) */
+    {
+      id: 'hyeongju_bun', title: '형주, 항복하다', tier: 3,
+      cond: st => {
+        const cao = clanByRuler(st, '조조'), lj = pyoHeir(st);
+        if (!cao || !lj || lj.id === pc(st) || alive(st, '유표')) return false;
+        const atGate = cities(st, cao.id).some(id => (Game.ADJ[id] || []).some(n => HYEONGJU.includes(n)));
+        return atGate && troopsOf(st, cao.id) > troopsOf(st, lj.id) * 2;
+      },
+      chance: () => 0.6,
+      run: async (st, lines) => {
+        const cao = clanByRuler(st, '조조'), lj = pyoHeir(st), heir = lj.ruler;
+        const adv = ['괴월', '괴량', '채모'].find(n => n !== heir && serves(st, n, lj.id));
+        await UI.banner('형주, 항복하다');
+        await scenes([
+          adv ? [adv, '신하가 조정의 군사를 막는 것은 거스름이요,\n갓 이어받은 형주로 조공을 막기에는 형세가 모자랍니다.\n항복하여 형주 사람들을 지키십시오.', `${adv} 아뢰기를`] : null,
+          [heir, heir === '유종' ? '아버님께서 남기신 땅을…\n형주의 인수를 조공께 보내라.' : '경승께서 남기신 땅을 지키지 못하는구나…\n형주의 인수를 조공께 보내라.', heir],
+        ].filter(Boolean));
+        /* 유기 — 강하에서 유비와 손을 잡았다. 유비가 있으면 그리로, 없으면 재야로 */
+        if (serves(st, '유기', lj.id)) {
+          const lb = clanByRuler(st, '유비'), cs = lb ? cities(st, lb.id) : [];
+          if (cs.length) join(st, '유기', lb.id, cs[0], 80); else leave(st, '유기');
+        }
+        Game.surrenderTo(lj.id, cao.id);
+        if (Game.checkRulers) Game.checkRulers();
+        lines.push(`${josa(UI.gr(heir), '이', '가')} 형주를 들어 ${UI.rd('조조')}에게 항복했습니다`);
+      },
+    },
+
     /* ── 적벽 ────────────────────────────────────────────────────── */
     {
       id: 'jeokbyeok', title: '적벽대전', tier: 3,
@@ -332,16 +369,25 @@ const STORY_EVENTS = (() => {
         const sun = st.clans.find(c => c.alive && ['손권', '손책', '손견'].includes(c.ruler));
         await UI.banner('적벽 — 동남풍');
         await UI.speech('조조', '강을 뒤덮은 배가 천 리에 이었으니\n강동의 아이들은 손을 묶고 항복할 것이다.', '조조 창을 비껴들고');
-        await UI.speech('주유', '북군은 물에 익숙지 않아 배를 쇠사슬로 묶었소.\n불을 놓으면 한 척도 남지 않으리다.', `${sun.ruler} 군 도독 주유`);
-        await UI.speech('황개', '이 늙은 몸의 살가죽으로 조조를 속이겠소.\n오늘 밤 기름 실은 배가 강을 건너갈 것이오.', '황개의 고육계');
+        /* 도독과 불배 — 주유 · 황개가 이 판의 손씨에 없으면(죽었거나 다른 세력) 그 자리에 실제로 있는 사람이 선다 */
+        const inSun = n => st.gens[n] && st.gens[n].clan === sun.id;
+        if (inSun('주유')) await UI.speech('주유', '북군은 물에 익숙지 않아 배를 쇠사슬로 묶었소.\n불을 놓으면 한 척도 남지 않으리다.', `${sun.ruler} 군 도독 주유`);
+        else await talk(st, sun.id, [['노숙|여몽|육손|정보|@', '북군은 물에 익숙지 않아 배를 쇠사슬로 묶었습니다.\n불을 놓으면 한 척도 남지 않을 것입니다.', `${sun.ruler} 군 {}`]]);
+        if (inSun('황개')) await UI.speech('황개', '이 늙은 몸의 살가죽으로 조조를 속이겠소.\n오늘 밤 기름 실은 배가 강을 건너갈 것이오.', '황개의 고육계');
+        else await talk(st, sun.id, [['한당|정보|감녕|@무', '거짓 항복의 배는 제가 몰고 가겠습니다.\n오늘 밤 기름 실은 배가 강을 건너갑니다.', '{}, 불배를 맡아']]);
         cities(st, cao.id).filter(id => [26, 30, 27, 25, 19, 24, 23, 28].includes(id)).forEach(id => {
           const c = st.cities[id];
           c.troops = Math.floor(c.troops * 0.42);
           c.train = clamp(c.train - 20, 0, 100);
           c.loyal = clamp(c.loyal - 8, 0, 100);
         });
-        if (cao.id === pc(st)) await UI.speech('조조', '내가 곽봉효를 잃은 탓이로다…\n화용도로 길을 잡아라!', '조조 웃다 울며');
-        else await UI.speech(pRuler(st), '조조의 백만 대군이 하룻밤에 재가 되었다 합니다.', '전령');
+        /* 조조의 탄식 — 곽가전에 적힌 말(«봉효가 있었다면 나를 이 지경에 두지 않았으리라»)은 곽가가 이미 죽은 판에서만 */
+        if (cao.id === pc(st)) {
+          const gk = st.gens['곽가'];
+          if (gk && gk.clan === cao.id) await UI.speech('곽가', '주공, 지금은 물러나 뒷날을 도모하실 때입니다.\n화용도로 길을 잡으십시오!', '곽가 말고삐를 잡고');
+          else if (gone(st, '곽가')) await UI.speech('조조', '곽봉효가 살아 있었다면\n나를 이 지경에 두지 않았으리라…\n화용도로 길을 잡아라!', '조조 웃다 울며');
+          else await UI.speech('조조', '강을 덮은 배가 하룻밤에 재가 되었구나…\n화용도로 길을 잡아라!', '조조 웃다 울며');
+        } else await UI.speech('전령', '조조의 백만 대군이 하룻밤에 재가 되었다 합니다.', '전령');
       },
     },
 
@@ -366,14 +412,17 @@ const STORY_EVENTS = (() => {
           (['손권', '손책'].includes(c.ruler) || c.ruler === '유비'));
         if (!me || !other) return;
         await UI.banner('손유동맹');
-        await UI.speech('노숙', '조조가 형주를 삼키고 강을 내려오고 있습니다.\n한 쪽이 무너지면 다른 쪽도 없습니다.', `${other.ruler} 군의 사자`);
+        /* 사자 — 손씨에서 오면 노숙, 유비에게서 오면 제갈량(정사에서 둘이 서로 오갔다). 없으면 그 세력의 문관 */
+        const envoy = other.ruler === '유비' ? '제갈량|손건|간옹|미축|@' : '노숙|제갈근|장굉|@';
+        const sent = await talk(st, other.id, [[envoy, '조조가 형주를 삼키고 강을 내려오고 있습니다.\n한 쪽이 무너지면 다른 쪽도 없습니다.', `${other.ruler} 군의 사자 {}`]]);
         if (await UI.confirm(`${UI.yl(other.ruler)}와 동맹을 맺겠습니까?`)) {
           me.allies[other.id] = 1; other.allies[me.id] = 1;
           me.truce[other.id] = 24; other.truce[me.id] = 24;
           me.relation[other.id] = 90; other.relation[me.id] = 90;
-          await UI.speech('제갈량', '북군을 함께 막는다면\n천하는 셋으로 나뉠 것입니다.', '동맹 성립');
+          const kong = ['제갈량', '노숙'].find(n => st.gens[n] && [me.id, other.id].includes(st.gens[n].clan));
+          await UI.speech(kong || me.ruler, '북군을 함께 막는다면\n천하는 셋으로 나뉠 것입니다.', '동맹 성립');
         } else {
-          await UI.speech('노숙', '뒷날 후회하지 않으시겠습니까…', '사자 물러가며');
+          await UI.speech(sent[envoy], '뒷날 후회하지 않으시겠습니까…', '사자 물러가며');
         }
       },
     },
@@ -449,7 +498,7 @@ const STORY_EVENTS = (() => {
       },
     },
     {
-      id: 'hwaung', title: '사수관의 화웅', tier: 3,
+      id: 'hwaung', title: '사수관의 화웅', tier: 3, fate: ['화웅'],
       cond: st => {
         const d = clanByRuler(st, '동탁');
         return d && flag(st, 'yeonhap') && alive(st, '화웅') && st.year <= 193 && pc(st) !== d.id;
@@ -507,8 +556,8 @@ const STORY_EVENTS = (() => {
       run: async (st, lines) => {
         const d = clanByRuler(st, '동탁');
         await UI.banner('낙양이 불타다');
-        await scenes([
-          ['이유', '관동의 무리가 밀려옵니다.\n장안으로 옮기시고 낙양은 태워 버리십시오.', '이유 아뢰기를'],
+        await talk(st, d.id, [
+          ['이유|@', '관동의 무리가 밀려옵니다.\n장안으로 옮기시고 낙양은 태워 버리십시오.', '{} 아뢰기를'],
           ['동탁', '궁실과 민가를 모두 불살라라.\n백성은 수레에 실어 서쪽으로 몰아라!', '동탁'],
         ]);
         const c = st.cities[12];
@@ -549,8 +598,8 @@ const STORY_EVENTS = (() => {
       },
     },
     {
-      id: 'igak', title: '이각·곽사의 난', tier: 4,
-      cond: st => flag(st, 'dongtak_dead') && since(st, 'dongtak_dead') >= 2 && alive(st, '왕윤'),
+      id: 'igak', title: '이각·곽사의 난', tier: 4, fate: ['왕윤'],
+      cond: st => ago(st, 'dongtak_dead') >= 2 && alive(st, '왕윤'),
       chance: () => 0.7,
       run: async (st, lines) => {
         await UI.banner('장안의 피');
@@ -572,7 +621,7 @@ const STORY_EVENTS = (() => {
     },
     {
       id: 'heonje', title: '헌제, 동쪽으로', tier: 2,
-      cond: st => flag(st, 'igak_nan') && since(st, 'igak_nan') >= 3 && !flag(st, 'cheonja') &&
+      cond: st => ago(st, 'igak') >= 3 && !flag(st, 'cheonja') &&          // 이 판에서 장안이 짓밟혔거나, 그 뒤에서 시작했거나
         [12, 20, 11, 7].some(id => st.cities[id].clan === pc(st)),
       chance: () => 0.6,
       run: async (st, lines) => {
@@ -620,13 +669,14 @@ const STORY_EVENTS = (() => {
       },
     },
     {
-      id: 'baekmun', title: '백문루', tier: 4,
+      id: 'baekmun', title: '백문루', tier: 4, fate: ['여포', '진궁', '고순'],
       cond: st => {
         const y = clanByRuler(st, '여포'); if (!y) return false;
         const cao = clanByRuler(st, '조조'); if (!cao) return false;
         /* 여포가 한때 여러 성을 쥐었다가 다 잃고, 조조에게 포위되었을 때만 */
-        return broken(st, y.id) && peakOf(st, y.id) >= 2 && st.year >= 196 &&
-          adjacentTo(st, cao.id, y.id) && cities(st, cao.id).length >= 4;
+        return (broken(st, y.id) && peakOf(st, y.id) >= 2 && st.year >= 196 &&
+          adjacentTo(st, cao.id, y.id) && cities(st, cao.id).length >= 4) ||
+          aiSiege(st, 'baekmun', '조조', '여포');               // 하비를 에워싼 정사의 그 겨울 — 둘 다 컴퓨터일 때만
       },
       chance: () => 0.5,
       run: async (st, lines) => {
@@ -702,7 +752,7 @@ const STORY_EVENTS = (() => {
       },
     },
     {
-      id: 'wanseong', title: '완성의 밤', tier: 4,
+      id: 'wanseong', title: '완성의 밤', tier: 4, fate: ['전위'],
       cond: st => {
         const cao = clanByRuler(st, '조조');
         return cao && cities(st, cao.id).includes(19) && st.year >= 196 &&
@@ -754,7 +804,7 @@ const STORY_EVENTS = (() => {
       id: 'wiwang', title: '위왕 즉위', tier: 1,
       cond: st => {
         const cao = clanByRuler(st, '조조');
-        return cao && cities(st, cao.id).length >= 18 && st.year >= 212 && flag(st, 'cheonja');
+        return cao && cities(st, cao.id).length >= 18 && st.year >= 212 && past(st, 'cheonja');   // 시나리오가 196 뒤에서 시작해도 헌제는 이미 조조에게
       },
       chance: () => 0.7,
       run: async (st, lines) => {
@@ -776,10 +826,10 @@ const STORY_EVENTS = (() => {
       },
     },
     {
-      id: 'hwata', title: '화타', tier: 4,
+      id: 'hwata', title: '화타', tier: 4, fate: ['화타'],
       cond: st => {
         const cao = clanByRuler(st, '조조');
-        return cao && st.year >= 207 && alive(st, '조조') &&
+        return cao && st.year >= 207 && alive(st, '조조') && alive(st, '화타') &&
           elapsed(st) >= 24 && cities(st, cao.id).length >= 10;
       },
       chance: () => 0.35,
@@ -810,7 +860,7 @@ const STORY_EVENTS = (() => {
       },
     },
     {
-      id: 'yodong_head', title: '요동의 선물', tier: 4,
+      id: 'yodong_head', title: '요동의 선물', tier: 4, fate: ['원상', '원희'],
       cond: st => {
         const cao = clanByRuler(st, '조조'), gs = clanByRuler(st, '공손강');
         if (!cao || !gs || st.year < 206 || alive(st, '원소')) return false;
@@ -861,11 +911,12 @@ const STORY_EVENTS = (() => {
       },
     },
     {
-      id: 'wonsul_end', title: '원술의 최후', tier: 4,
+      id: 'wonsul_end', title: '원술의 최후', tier: 4, fate: ['원술'],
       cond: st => {
         const w = clanByRuler(st, '원술');
-        return w && flag(st, 'wonsul_ching') && since(st, 'wonsul_ching') >= 12 &&
-          (broken(st, w.id) || (st.year >= 199 && declined(st, w.id, 0.5)));
+        return w && ago(st, 'wonsul_ching') >= 12 &&
+          (broken(st, w.id) || (st.year >= 199 && declined(st, w.id, 0.5)) ||
+           aiPressed(st, 'wonsul_end', '원술'));                  // 굶주리고 사방이 막힌 그해 여름 — 컴퓨터 원술일 때만
       },
       chance: () => 0.6,
       run: async (st, lines) => {
@@ -928,6 +979,7 @@ const STORY_EVENTS = (() => {
       cond: st => {
         const sn = st.clans.find(c => c.alive && ['손책', '손견', '손권'].includes(c.ruler));
         if (!sn || !alive(st, '태사자') || clanOf(st, '태사자') === sn.id || st.year < 194) return false;
+        if (clanOf(st, '손책') !== sn.id) return false;      /* 신정에서 겨룬 이는 손책 — 손책이 없는 판에서는 이 장면이 없다 */
         const ci = clanOf(st, '태사자');
         return (ci < 0 || broken(st, ci) || captive(st, '태사자')) &&
           (ci < 0 || adjacentTo(st, sn.id, ci));
@@ -951,8 +1003,8 @@ const STORY_EVENTS = (() => {
       id: 'ugil', title: '우길의 저주', tier: 4,
       cond: st => {
         const sn = clanByRuler(st, '손책');
-        return sn && st.year >= 199 && elapsed(st) >= 18 &&
-          (flag(st, 'gangdong') || cities(st, sn.id).length >= 4);
+        return sn && st.year >= 199 &&                         // 이르게 서는 것은 때의 관문(eraOk)이 막는다
+          (past(st, 'gangdong') || cities(st, sn.id).length >= 4);
       },
       chance: () => 0.4,
       run: async (st, lines) => {
@@ -995,12 +1047,14 @@ const STORY_EVENTS = (() => {
       },
     },
     {
-      id: 'baekui', title: '백의도강', tier: 4,
+      id: 'baekui', title: '백의도강', tier: 4, fate: ['관우', '관평'],
       cond: st => {
         const sn = st.clans.find(c => c.alive && ['손권', '손책'].includes(c.ruler));
         if (!sn || !alive(st, '여몽') || clanOf(st, '여몽') !== sn.id) return false;
         const gw = st.gens['관우'];
         if (!gw || gw.clan < 0 || gw.clan === sn.id) return false;
+        /* 정사의 그해 겨울 — 두 세력 모두 컴퓨터면 동맹을 깨고 형주를 친다(관우가 번성으로 북상한 틈) */
+        if (aiDue(st, 'baekui', sn.id, gw.clan) && [26, 30, 27].includes(gw.city) && adjacentTo(st, sn.id, gw.clan)) return true;
         if (st.year < 214 || sn.allies[gw.clan]) return false;
         if (!alive(st, '육손')) return false;
         /* 관우가 형주에 홀로 남고, 본군은 딴 곳에 있을 때 — 스스로 만든 빈틈이다 */
@@ -1022,6 +1076,10 @@ const STORY_EVENTS = (() => {
         ]);
         const c = st.cities[city];
         const surv = Math.floor(c.troops * 0.4);
+        /* 동맹이었어도 여기서 끝난다 — 정사의 손권도 맹약을 깨고 쳤다 */
+        const lord = st.clans[owner];
+        if (lord) { delete sn.allies[owner]; delete lord.allies[sn.id]; delete sn.truce[owner]; delete lord.truce[sn.id];
+          lord.relation[sn.id] = 0; sn.relation[owner] = Math.min(sn.relation[owner] || 30, 20); }
         Game.captureCity(sn.id, city, surv, [], [], []);
         if (alive(st, '관우')) {
           await UI.speech('관우', '형주를 잃고 맥성에 갇혔구나…\n하늘이 나를 버리시는가.', '맥성');
@@ -1037,7 +1095,7 @@ const STORY_EVENTS = (() => {
     {
       id: 'iryeong', title: '이릉대전', tier: 3,
       cond: st => {
-        if (!flag(st, 'gwanwoo_dead')) return false;
+        if (!past(st, 'baekui')) return false;          // 이 판에서 관우를 잃었거나, 시나리오가 그 뒤에서 시작했거나
         const lb = st.clans.find(c => c.alive && c.ruler === '유비');
         const sn = st.clans.find(c => c.alive && ['손권', '손책'].includes(c.ruler));
         return lb && sn && adjacentTo(st, lb.id, sn.id);
@@ -1074,7 +1132,7 @@ const STORY_EVENTS = (() => {
     {
       id: 'baekje', title: '백제성 탁고', tier: 4,
       cond: st => flag(st, 'iryeong') && since(st, 'iryeong') >= 4 &&
-        alive(st, '유비') && alive(st, '제갈량') && clanOf(st, '제갈량') === clanOf(st, '유비'),
+        alive(st, '유비') && alive(st, '제갈량') && clanOf(st, '유비') >= 0 && clanOf(st, '제갈량') === clanOf(st, '유비'),
       chance: () => 0.5,
       run: async (st, lines) => {
         const cl = st.clans[clanOf(st, '유비')];
@@ -1132,10 +1190,8 @@ const STORY_EVENTS = (() => {
         const lb = st.clans.find(c => c.alive && c.ruler === '유비');
         const sn = st.clans.find(c => c.alive && ['손권', '손책'].includes(c.ruler));
         await UI.banner('형주 대여');
-        await scenes([
-          ['노숙', '유황숙이 몸 붙일 곳이 없으니\n강릉을 잠시 빌려 주는 것이 어떻겠습니까.', '노숙 아뢰기를'],
-          ['제갈량', '서천을 얻는 대로 반드시 돌려드리겠습니다.\n증서에 손을 찍겠습니다.', '제갈량'],
-        ]);
+        await talk(st, sn.id, [['노숙|@', '유황숙이 몸 붙일 곳이 없으니\n강릉을 잠시 빌려 주는 것이 어떻겠습니까.', '{} 아뢰기를']]);
+        await talk(st, lb.id, [['제갈량|@', '서천을 얻는 대로 반드시 돌려드리겠습니다.\n증서에 손을 찍겠습니다.']]);
         let ok = true;
         if (sn.id === pc(st)) ok = await UI.confirm(UI.yl('강릉을 유비에게 빌려주겠습니까?'));
         if (!ok) {
@@ -1198,7 +1254,7 @@ const STORY_EVENTS = (() => {
       },
     },
     {
-      id: 'eupcham', title: '읍참마속', tier: 4,
+      id: 'eupcham', title: '읍참마속', tier: 4, fate: ['마속'],
       cond: st => clanOf(st, '제갈량') === pc(st) && clanOf(st, '마속') === pc(st) &&
         cities(st, pc(st)).includes(17) && st.year >= 226 && flag(st, 'chulsa'),
       chance: () => 0.5,
@@ -1293,25 +1349,29 @@ const STORY_EVENTS = (() => {
       chance: () => 0.5,
       run: async (st, lines) => {
         await UI.banner('하루 천 리를 달리는 말');
-        await scenes([
+        if (alive(st, '이유') && alive(st, '동탁')) await scenes([
           ['이유', '여포의 마음을 사려면 적토마만 한 것이 없습니다.', '이유 아뢰기를'],
           ['여포', '이런 말을 주시다니…\n무엇으로 은혜를 갚으리까!', '여포 기뻐하며'],
+        ]);
+        else await scenes([
+          ['상인', '서량에서 끌고 온 붉은 말입니다.\n하루 천 리를 가지만 아무도 등에 오르지 못했지요.', '말 장수'],
+          ['여포', '사람 가운데 여포, 말 가운데 적토라 했다.\n이 말은 오늘부터 내 것이다!', '여포 고삐를 잡고'],
         ]);
         await grant(st, '여포', '적토마', clanOf(st, '여포') !== pc(st));
         st.gens['여포'].loyal = clamp(st.gens['여포'].loyal + 15, 0, 100);
       },
     },
     {
-      id: 'gwanro', title: '관로의 점', tier: 0,
+      id: 'gwanro', title: '떠도는 점쟁이', tier: 0,
       cond: st => st.year >= 200 && cities(st, pc(st)).length >= 3,
       chance: () => 0.25, repeat: true, cool: 36,
       run: async (st, lines) => {
         const good = Math.random() < 0.5;
         await UI.banner('점쟁이가 오다');
-        await UI.speech('사마휘',
+        await UI.speech('노인',
           good ? '올해는 별이 밝고 바람이 순하니\n곳간이 넘칠 것입니다.'
                : '서쪽에 붉은 기운이 서렸습니다.\n칼과 불을 조심하십시오.',
-          '떠도는 점쟁이');
+          st.year >= 235 ? '점쟁이 관로' : '떠도는 점쟁이');
         if (good) {
           setFlag(st, 'pungnyeon_year', st.year);
           cities(st, pc(st)).forEach(id => { st.cities[id].loyal = clamp(st.cities[id].loyal + 4, 0, 100); });
@@ -1374,7 +1434,7 @@ const STORY_EVENTS = (() => {
       },
     },
     {
-      id: 'janggak_death', title: '장각의 죽음', tier: 4,
+      id: 'janggak_death', title: '장각의 죽음', tier: 4, fate: ['장각'],
       cond: st => {
         const jg = clanByRuler(st, '장각');
         if (!jg || !alive(st, '장각')) return false;
@@ -1401,7 +1461,7 @@ const STORY_EVENTS = (() => {
       },
     },
     {
-      id: 'sipsangsi', title: '십상시의 난', tier: 4,
+      id: 'sipsangsi', title: '십상시의 난', tier: 4, fate: ['하진'],
       cond: st => clanByRuler(st, '하진') && st.year >= 188 && elapsed(st) >= 6,
       chance: () => 0.4,
       run: async (st, lines) => {
@@ -1472,12 +1532,13 @@ const STORY_EVENTS = (() => {
       },
     },
     {
-      id: 'yeokgyeong', title: '역경루', tier: 4,
+      id: 'yeokgyeong', title: '역경루', tier: 4, fate: ['공손찬'],
       cond: st => {
         const gs = clanByRuler(st, '공손찬'); if (!gs) return false;
         const wn = clanByRuler(st, '원소');
-        return broken(st, gs.id) && peakOf(st, gs.id) >= 3 && st.year >= 197 &&
-          (!wn || adjacentTo(st, wn.id, gs.id) || cities(st, wn.id).length >= 8);
+        return (broken(st, gs.id) && peakOf(st, gs.id) >= 3 && st.year >= 197 &&
+          (!wn || adjacentTo(st, wn.id, gs.id) || cities(st, wn.id).length >= 8)) ||
+          aiSiege(st, 'yeokgyeong', '원소', '공손찬');          // 역경을 한 해 넘게 에워싼 원소 — 둘 다 컴퓨터일 때만
       },
       chance: () => 0.5,
       run: async (st, lines) => {
@@ -1488,6 +1549,12 @@ const STORY_EVENTS = (() => {
           ['공손찬', '이제는 끝이구나.\n내 손으로 불을 놓으리라.', '스스로 불을 지르며'],
         ]);
         Game.killGen('공손찬');
+        /* 정사 — 원소가 역경을 거두고 유주를 아울렀다. 플레이어의 나라는 넘기지 않는다(뒤를 이을 사람이 잇는다) */
+        const wn = clanByRuler(st, '원소');
+        if (wn && gs.id !== pc(st) && wn.id !== gs.id && adjacentTo(st, wn.id, gs.id)) {
+          Game.surrenderTo(gs.id, wn.id);
+          lines.push(`${UI.gr('원소')}가 역경을 거두고 유주를 아울렀습니다`);
+        }
         Game.checkRulers();
         lines.push(`${UI.rd('공손찬')}이 역경루에 불을 놓고 스스로 목숨을 끊었습니다`);
       },
@@ -1581,8 +1648,8 @@ const STORY_EVENTS = (() => {
         /* 돌아갈 곳이 있어야 떠난다 — 유비가 다시 성을 얻었을 때 */
         const lb = clanByRuler(st, '유비');
         if (!lb || !cities(st, lb.id).length) return false;
-        /* 조조가 마음을 얻었다면 관우는 남는다 (조조로 플레이할 때의 보람) */
-        return st.gens['관우'].loyal < 60;
+        /* 조조가 마음을 얻었다면 관우는 남는다 (조조로 플레이할 때의 보람). 컴퓨터 조조면 정사대로 떠난다 */
+        return cao.id !== pc(st) || st.gens['관우'].loyal < 60;
       },
       chance: st => clamp(0.25 + (60 - st.gens['관우'].loyal) / 100, 0.25, 0.7),
       run: async (st, lines) => {
@@ -1668,10 +1735,8 @@ const STORY_EVENTS = (() => {
         const sn = st.clans.find(c => c.alive && ['손권', '손책'].includes(c.ruler));
         const yp = clanByRuler(st, '유표');
         await UI.banner('아버지의 원수');
-        await scenes([
-          ['손권', '황조는 아버님을 쏘아 죽인 원수다.\n강하를 뭉개고 그 목을 가져오라.', '손권'],
-          ['감녕', '저는 황조 밑에 있으면서 배 한 척 얻지 못했습니다.\n강하의 물길은 제 손바닥 안에 있습니다.', '감녕 귀순하며'],
-        ]);
+        await UI.speech(sn.ruler, '황조는 아버님을 쏘아 죽인 원수다.\n강하를 뭉개고 그 목을 가져오라.', sn.ruler);
+        if (alive(st, '감녕')) await UI.speech('감녕', '저는 황조 밑에 있으면서 배 한 척 얻지 못했습니다.\n강하의 물길은 제 손바닥 안에 있습니다.', '감녕 귀순하며');
         const gangha = st.gens['황조'].city;
         if (st.cities[gangha].clan === yp.id) {
           Game.captureCity(sn.id, gangha, Math.floor(st.cities[gangha].troops * 0.5), [], [], ['황조']);
@@ -1698,7 +1763,7 @@ const STORY_EVENTS = (() => {
         await UI.banner('팔백 기의 새벽');
         await scenes([
           ['장료', '적이 진을 세우기 전에 기세를 꺾어야 한다.\n나를 따를 팔백을 고르라!', '장료'],
-          ['손권', '저것이 장문원인가…\n십만이 팔백에게 밀리다니!', '손권 언덕 위에서'],
+          [sn.ruler, '저것이 장문원인가…\n십만이 팔백에게 밀리다니!', `${sn.ruler} 언덕 위에서`],
         ]);
         cities(st, sn.id).forEach(id => {
           const c = st.cities[id];
@@ -1795,7 +1860,7 @@ const STORY_EVENTS = (() => {
       },
     },
     {
-      id: 'wiyeon_ran', title: '위연의 최후', tier: 4,
+      id: 'wiyeon_ran', title: '위연의 최후', tier: 4, fate: ['위연'],
       cond: st => flag(st, 'ojangwon') && alive(st, '위연') && clanOf(st, '위연') >= 0,
       chance: () => 0.6,
       run: async (st, lines) => {
@@ -1842,9 +1907,9 @@ const STORY_EVENTS = (() => {
       run: async (st, lines) => {
         const ci = clanOf(st, '강유');
         await UI.banner('아홉 번 중원으로');
-        await scenes([
+        await talk(st, ci, [
           ['강유', '승상께서 못다 이루신 뜻이 남았습니다.\n다시 기산으로 나갑니다.', '강유'],
-          ['장익', '나라는 작고 백성은 지쳤습니다.\n어찌 해마다 군을 내십니까…', '장익 말리며'],
+          ['장익|요화|초주|@', '나라는 작고 백성은 지쳤습니다.\n어찌 해마다 군을 내십니까…', '{} 말리며'],
         ]);
         const cs = cities(st, ci);
         cs.forEach(id => {

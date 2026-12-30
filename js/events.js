@@ -112,7 +112,8 @@ const Events = (() => {
   /* 사서 이벤트 — 연의 계열(story.js) + 정사 계열(annals.js) */
   const storyList = () => (typeof STORY_EVENTS !== 'undefined' ? STORY_EVENTS : [])
     .concat(typeof ANNALS_EVENTS !== 'undefined' ? ANNALS_EVENTS : [])
-    .concat(typeof RENOWN_EVENTS !== 'undefined' ? RENOWN_EVENTS : []);
+    .concat(typeof RENOWN_EVENTS !== 'undefined' ? RENOWN_EVENTS : [])
+    .concat(typeof TALENT_EVENTS !== 'undefined' ? TALENT_EVENTS : []);
   /* 사람 사이의 일 — human.js. 읽는 순서에 매이지 않도록 그때그때 찾는다 */
   const randomList = () => RANDOM.concat(typeof HUMAN_EVENTS !== 'undefined' ? HUMAN_EVENTS : []);
 
@@ -167,9 +168,15 @@ const Events = (() => {
       start: null,     // 시나리오가 시작한 달
     });
   }
+  /* 시나리오가 «이미 지난 일»로 적은 것(data.js done — 사건 id 나 깃발)을 첫 달에 깃발로 세운다, 정사의 달로.
+   *  사건이면 다시 서지 않고, 뒤따르는 사건(천리행 · 헌제 동귀 …)은 그 깃발을 닻으로 삼는다 */
+  function openDone(st) {
+    const sc = SCENARIOS[st.scen]; if (!sc || !sc.done) return;
+    sc.done.forEach(k => { if (flag(st, k)) return; const a = PAST[k] || AT[k]; setFlag(st, k, a ? a[0] * 12 + a[1] : startAt(st) - 1); });
+  }
   function bookkeep(st) {
     const m = mem(st);
-    if (m.start === null) m.start = now(st);
+    if (m.start === null) { m.start = now(st); openDone(st); }
     st.clans.forEach(c => {
       if (!c.alive) return;
       const h = m.held[c.id] || (m.held[c.id] = {});
@@ -188,6 +195,143 @@ const Events = (() => {
   /* 시나리오가 시작한 뒤 몇 달이 지났는가 — '시작 직후 대사건' 을 막는 자물쇠 */
   const elapsed = st => { const m = mem(st); return m.start === null ? 0 : now(st) - m.start; };
   const startYear = st => (SCENARIOS[st.scen] || { year: st.year }).year;
+
+  /* ── 지난 일(前史)과 이 판의 일 — 대사가 고른 시나리오에 맞게 흐르게 하는 열쇠 ─────────
+   *  고른 시나리오보다 앞선 역사는 정사대로 «있었던 일» 이다(그 판의 사람들이 기억한다).
+   *  시나리오보다 뒤의 일은 이 판에서 실제로 터졌을 때(그 사건의 깃발)만 있었던 일이 된다.
+   *  그래서 208 년 적벽에서 시작한 판의 조조는 처음부터 적벽을 기억하고,
+   *  190 년에서 시작한 판의 조조는 적벽을 치른 뒤에야 그 말을 꺼낸다 — 치르지 않았으면 끝내 꺼내지 않는다.
+   *  [해, 달, 이 판에서 그 일을 뜻하는 깃발(없으면 시나리오 앞일 때만)] */
+  const PAST = {
+    hwangeon:     [184, 2, 'hwangeon'],        // 황건이 일어나다
+    yeonhap:      [190, 1, 'yeonhap'],         // 반동탁 연합
+    nakyang:      [190, 3, 'nakyang'],         // 낙양을 불태우고 장안으로
+    dongtak_dead: [192, 4, 'dongtak_dead'],    // 동탁 주살
+    seoju_bok:    [193, 7, 'seoju_bok'],       // 조숭이 죽고 조조가 서주를 치다
+    cheonja:      [196, 8, 'cheonja'],         // 조조, 헌제를 허현으로 모시다
+    wanseong:     [197, 1, 'wanseong'],        // 완성의 밤 — 조앙 · 전위를 잃다
+    wonsul_ching: [197, 1, 'wonsul_ching'],    // 원술 칭제
+    baekmun:      [198, 12, 'baekmun'],        // 여포의 최후
+    cheongmae:    [199, 3, 'cheongmae'],       // 천하의 영웅은 그대와 나
+    gyegyo:       [192, 1, 'gyegyo'],          // 계교 — 원소가 공손찬의 백마를 꺾다
+    yeokgyeong:   [199, 3, 'yeokgyeong'],      // 공손찬, 역경에서 죽다
+    gwando:       [200, 10, 'gwando'],         // 관도 — 오소를 불사르다
+    samgo:        [207, 10, 'samgo'],          // 삼고초려
+    jangpan:      [208, 9, 'jangpan'],         // 장판파
+    jeokbyeok:    [208, 12, 'jeokbyeok'],      // 적벽
+    hyeongju_dae: [210, 1, 'hyeongju_dae'],    // 형주를 빌리다
+    dongkwan:     [211, 9],                    // 마초, 동관에서 조조와 싸우다
+    madeung:      [212, 5],                    // 마등과 그 일족이 업에서 죽다
+    seocheon:     [214, 5, 'seocheon'],        // 유비, 익주를 얻다
+    hanjungwang:  [219, 7, 'hanjungwang'],     // 한중왕
+    baekui:       [219, 12, 'baekui'],         // 백의도강 — 관우를 잃다
+    seonyang:     [220, 10],                   // 조비, 한의 선양을 받다
+    iryeong:      [222, 6, 'iryeong'],         // 이릉
+    chulsa:       [227, 3, 'chulsa'],          // 출사표
+    ojangwon:     [234, 8, 'ojangwon'],        // 오장원
+    gopyeong:     [249, 1, 'gopyeong'],        // 고평릉의 변
+  };
+  const startAt = st => { const sc = SCENARIOS[st.scen] || { year: st.year, month: st.month }; return sc.year * 12 + (sc.month || 1); };
+  /* ── 사건의 역사 시점 — 고른 시나리오에 맞는 사건만 서게 하는 공통 관문(eraOk)의 열쇠 ─────────
+   *  [해, 달] = 정사에서 그 일이 있었던 때. PAST 에 있는 것은 거기서 가져오고, 나머지는 여기에 적는다.
+   *  ▸ 시나리오가 이 시점보다 석 달 넘게 뒤에서 시작하면, 그 판에서 이 일은 이미 지난 역사다 — 다시 서지 않는다
+   *  ▸ 시나리오 시작에서 두 해 안쪽의 일(그 시나리오의 대표 사건)은 등급의 «시작 유예»를 받지 않고 제때 설 수 있다
+   *  ▸ 여기 없는 사건(사섭의 교주 · 점쟁이 · 부락의 노략질처럼 «때» 가 아니라 «형편» 인 것)은 관문을 거치지 않는다
+   *  renown · talent 사건은 저마다 해 창(t.y)을 갖고 있어 여기에 적지 않는다 */
+  const AT = {
+    // story.js — 연의 장면
+    /* 수경선생 → 단복 → 서서 떠남 → 삼고초려 는 깃발로 차례가 이어지는 한 줄기(연의의 차례) — 닻은 삼고초려(PAST) 하나, 중간 고리에는 날짜를 달지 않는다 */
+    bongchu: [210, 1], ohoo: [219, 7], hyeongju_bun: [208, 9],
+    gangyu: [228, 1], yeonhwan: [192, 1], sonyu: [208, 10], chiljong: [225, 5],
+    hwaung: [191, 2], samyoung: [190, 6], oksae: [191, 3], igak: [192, 6], heonje: [195, 7], wonmun: [196, 9],
+    dongjak: [210, 12], wiwang: [216, 5], hwata: [208, 1], yodong_head: [207, 9], wonsul_end: [199, 6],
+    won_split: [203, 1], taesaja: [195, 1], ugil: [200, 4], gamnyeong_night: [213, 1], baekje: [223, 4],
+    eupcham: [228, 5], mokwoo: [231, 2], jeokto_bul: [189, 12], janggak_death: [184, 8], sipsangsi: [189, 8],
+    sam_isan: [200, 1], gwanwoo_uitak: [200, 1], cheollihang: [200, 6], goseong: [200, 8], gangdong: [195, 6],
+    hwangjo: [208, 2], hapbi: [215, 8], jinchang: [228, 12], samaui_su: [231, 5], wiyeon_ran: [234, 9],
+    gangyu_buk: [240, 1], jin_seonyang: [265, 12], eumpyeong: [263, 10],
+    // annals.js — 정사
+    an_dunjeon: [196, 10], an_guhyeon: [210, 2], an_seosin: [200, 11], an_jeokbyeok_yeok: [208, 12],
+    an_sunuk: [212, 10], an_choiyeom: [216, 6], an_jochung: [208, 5], an_chaeyeom: [207, 1], an_beonseong: [219, 8],
+    an_ugeum: [221, 6], an_janghap: [231, 6], an_gupin: [220, 2], an_joye_tomok: [235, 1], an_yodong_jeongbeol: [238, 1],
+    an_jeharon: [241, 1], an_tapsang: [200, 6], an_yeomong_book: [210, 1], an_juyu_chwichok: [210, 12],
+    an_seokjeong: [228, 8], an_sonkwon_yodong: [233, 3], an_igung: [244, 1], an_jegalgak: [253, 5],
+    an_beopjeong: [211, 12], an_jangbi_wagu: [215, 9], an_wangpyeong: [228, 5], an_jourun_gigok: [228, 5],
+    an_hwanggwon: [222, 8], an_gangyu_yeom: [258, 1], an_chojoo: [263, 11], an_jonghoe: [264, 1],
+  };
+  const ERA_SLACK = 3, ERA_NEAR = 24;   // 달 — 시작보다 이만큼 앞선 일까지는 아직 «지금» · 시작에서 이만큼 안쪽의 일은 대표 사건
+  const ERA_EARLY = 6;                  // 달 — 정사의 그 달보다 이만큼 넘게 앞서서는 서지 않는다(반년)
+  const atOf = ev => { const a = ev.at || AT[ev.id] || (PAST[ev.id] ? [PAST[ev.id][0], PAST[ev.id][1]] : null);
+    return Array.isArray(a) && a.length >= 2 ? a : null; };     // [연, 월] 만 — talent.js 의 at(연도 숫자)은 그쪽 규칙
+  /* 이 판에서 지금 이 사건이 설 수 있는 때인가 —
+   *  ① 시나리오보다 앞선 역사는 서지 않는다(이미 지난 일)
+   *  ② 정사의 그 달보다 반년 넘게 앞서서도 서지 않는다(삼국지 14 처럼 사건마다 때의 창을 둔다 — 190 년 판에서 적벽이 196 년에 서지 않게) */
+  function eraOk(st, ev) {
+    if (scDone(st, ev.id)) return false;                 // 시나리오가 «이미 지난 일»로 적어 둔 사건
+    const a = atOf(ev); if (!a) return true;
+    const t = a[0] * 12 + a[1];
+    return t >= startAt(st) - ERA_SLACK && now(st) >= t - ERA_EARLY;
+  }
+  /* 시나리오의 대표 사건인가 — 시작에서 두 해 안쪽에 정사의 그 일이 있다 */
+  function eraNear(st, ev) {
+    if (scDone(st, ev.id)) return false;
+    const a = atOf(ev); if (!a) return false;
+    const d = a[0] * 12 + a[1] - startAt(st);
+    return d >= -ERA_SLACK && d <= ERA_NEAR;
+  }
+  /* 대표 사건의 그 달이 왔는가 — 정사의 날보다 한 달 앞부터, 그래도 첫 달은 비운다(군주가 먼저 판을 둘러보게).
+   *  이 때가 되면 시작 직후의 유예(TIER.warm)를 건너뛴다. 그 전에는 다른 사건과 똑같이 기다린다 */
+  function eraDue(st, ev) {
+    if (!eraNear(st, ev) || elapsed(st) < 1) return false;
+    const a = atOf(ev); return now(st) >= a[0] * 12 + a[1] - 1;
+  }
+  /* 시나리오가 «이미 지난 일»로 적어 둔 사건 — 시작 달과 정사의 달이 겹쳐 날짜로는 가를 수 없는 것 (data.js 의 done) */
+  const scDone = (st, key) => { const sc = SCENARIOS[st.scen]; return !!(sc && sc.done && sc.done.includes(key)); };
+  /* 정사의 그 싸움이 컴퓨터 세력끼리 무르익었는가 — 그 사건의 달이 왔고(eraDue), 두 세력 모두 플레이어가 아니며,
+   *  치는 쪽이 이웃해 병력이 ratio 배를 넘고 막는 쪽 성이 most 개 이하면, 성을 다 빼앗지 않았어도 정사대로 흘러가게 한다.
+   *  플레이어가 낀 싸움은 플레이어 손으로 낸 결판만 친다 — 삼국지 14 의 袁家分裂 이 원소가 플레이어면 서지 않는 것과 같다 */
+  /* 그 사건의 달이 왔고, 얽힌 세력(번호)이 모두 살아 있는 컴퓨터 세력인가 */
+  const aiDue = (st, id, ...cis) => eraDue(st, { id }) &&
+    cis.every(ci => ci >= 0 && ci !== pc(st) && st.clans[ci] && st.clans[ci].alive);
+  /* 막는 쪽만 정해진 몰락 — 이웃 누구든 병력이 ratio 배를 넘으면 «사방이 막혔다»로 본다(원술처럼 굶주려 무너진 경우) */
+  function aiPressed(st, id, defRuler, ratio = 2, most = 2) {
+    const d = st.clans.find(c => c.alive && c.ruler === defRuler);
+    if (!d || !aiDue(st, id, d.id) || cities(st, d.id).length > most) return false;
+    const mine = troopsOf(st, d.id);
+    return st.clans.some(c => c.alive && c.id !== d.id && adjacentTo(st, c.id, d.id) && troopsOf(st, c.id) >= mine * ratio);
+  }
+  function aiSiege(st, id, atkRuler, defRuler, ratio = 2, most = 2) {
+    const a = st.clans.find(c => c.alive && c.ruler === atkRuler), d = st.clans.find(c => c.alive && c.ruler === defRuler);
+    if (!a || !d || !aiDue(st, id, a.id, d.id)) return false;
+    return adjacentTo(st, a.id, d.id) && cities(st, d.id).length <= most && troopsOf(st, a.id) >= troopsOf(st, d.id) * ratio;
+  }
+  function past(st, key) {
+    if (scDone(st, key)) return true;
+    const p = PAST[key];
+    if (!p) { if (flag(st, key)) return true; const a = AT[key]; return !!a && startAt(st) > a[0] * 12 + a[1]; }
+    if (p[2] && flag(st, p[2])) return true;
+    return startAt(st) > p[0] * 12 + p[1];
+  }
+  /* 그 일이 있은 지 몇 달 — 이 판에서 겪었으면 그 달부터, 시나리오 앞의 역사면 정사의 달부터. 아직이면 -1.
+   *  «관우를 잃고 넉 달 뒤» 같은 뒤따름 조건을, 그 일보다 뒤에서 시작한 판에서도 똑같이 쓰게 한다 */
+  function ago(st, key) {
+    const p = PAST[key], f = flag(st, p && p[2] ? p[2] : key);
+    if (f) return now(st) - f;
+    if (!past(st, key)) return -1;
+    const a = p ? p : AT[key]; return a ? now(st) - (a[0] * 12 + a[1]) : 0;
+  }
+  /* 이 판에서 그 일이 몸소 겪은 일인가 (시나리오 앞의 기억이 아니라) */
+  const lived = (st, key) => { const p = PAST[key]; return !scDone(st, key) && !!flag(st, p && p[2] ? p[2] : key); };
+
+  /* ── 이 판의 싸움 기록 — 'A>B' (공격한 군주 > 막은 군주) : { won, lost, at(마지막으로 물러난 성), t } ── */
+  function warLog(st, atk, def, win, city) {
+    if (!atk || !def) return;
+    const m = mem(st), w = m.war || (m.war = {}), k = `${atk}>${def}`;
+    const r = w[k] || (w[k] = { won: 0, lost: 0, at: 0, t: 0 });
+    if (win) r.won++; else { r.lost++; r.at = city; }
+    r.t = now(st);
+  }
+  const warOf = (st, atk, def) => ((mem(st).war || {})[`${atk}>${def}`]) || null;
 
   /* ── 땅 ────────────────────────────────────────────────────────── */
   const clanAny = (st, ruler) => st.clans.find(c => c.ruler === ruler);   // 망한 세력도 찾는다
@@ -223,7 +367,8 @@ const Events = (() => {
   const together = (st, a, b) => alive(st, a) && alive(st, b) &&
     st.gens[a].clan === st.gens[b].clan && st.gens[a].city === st.gens[b].city;
   /* 등장했다가 죽어 없어졌는가 (아직 등장 전인 인물과 구별한다) */
-  const gone = (st, name) => !st.gens[name] && !!(LIFE[name] && LIFE[name][0] && LIFE[name][0] <= st.year);
+  /*  LIFE 의 등장 해가 0 인 사람(처음부터 있는 사람)도 판에서 사라졌으면 죽은 것이다 */
+  const gone = (st, name) => !st.gens[name] && !!LIFE[name] && (LIFE[name][0] || 0) <= st.year;
   /* 포로인가 */
   const captive = (st, name) => CITIES.some(c => st.cities[c.id].prisoners.includes(name));
 
@@ -242,10 +387,34 @@ const Events = (() => {
   /* ─────────────────────────────────────────────────────────────────
    *  수명 — 등장 · 사망 · 군주 승계
    * ──────────────────────────────────────────────────────────────── */
+  const nameHash = name => { let h = 0; for (let i = 0; i < name.length; i++) h = (h * 131 + name.charCodeAt(i)) >>> 0; return h; };
+  /* 떠나는 달 — 정사가 달까지 적었으면 그 달(data.js DEATH_MONTH), 아니면 이름으로 정한 달 */
   function deathMonth(name) {
-    let h = 0;
-    for (let i = 0; i < name.length; i++) h = (h * 131 + name.charCodeAt(i)) >>> 0;
-    return (h % 12) + 1;
+    const dm = typeof DEATH_MONTH !== 'undefined' && DEATH_MONTH[name];
+    return dm || (nameHash(name) % 12) + 1;
+  }
+  /* 떠나는 때(해*12+달). 시나리오가 그해 그 달을 넘겨 시작했으면(시나리오가 일부러 넣은 사람) 첫 해 안에 다시 잡는다.
+   *  lifeMod(명의 · 저주 · 탁고)는 그 위에 해 단위로 더한다 — 당겨진 때가 이미 지났으면 다음 달에 떠난다 */
+  function deathAt(st, nm) {
+    const L = LIFE[nm]; if (!L || !L[1]) return Infinity;
+    let t = L[1] * 12 + deathMonth(nm);
+    const s0 = startAt(st);
+    if (t < s0) t = s0 + 2 + nameHash(nm) % 10;
+    return t + ((st.lifeMod && st.lifeMod[nm]) || 0) * 12;
+  }
+  /* 죽음을 사건이 맡은 사람 — 사건의 fate: [이름…]. 그 사건이 아직 설 수 있으면 수명이 다해도 기다린다(FATE_WAIT 달까지).
+   *  CK3 가 사건마다 죽음의 까닭을 다는 것과 같은 생각: 여포가 «병을 얻어» 죽지 않게 */
+  const FATE_WAIT = 12;
+  let fateMap = null;
+  const fateOf = nm => {
+    if (!fateMap) { fateMap = {}; storyList().forEach(ev => (ev.fate || []).forEach(n => { fateMap[n] = ev; })); }
+    return fateMap[nm] || null;
+  };
+  function fateWaits(st, nm, t) {
+    const ev = fateOf(nm); if (!ev || flag(st, ev.id) || scDone(st, ev.id)) return false;
+    const a = atOf(ev), at = a ? a[0] * 12 + a[1] : t;
+    if (at < startAt(st) - ERA_SLACK) return false;              // 시나리오 앞의 역사 — 그 사건은 다시 서지 않는다
+    return now(st) <= Math.max(t, at) + FATE_WAIT;               // 사건의 달이 아직이면(창이 열리기 전이라도) 기다린다
   }
 
   async function lifecycle(st, lines) {
@@ -266,14 +435,16 @@ const Events = (() => {
     }
     /* 사망 */
     for (const nm of Object.keys(st.gens)) {
-      const L = LIFE[nm]; if (!L || !L[1]) continue;
-      const mod = (st.lifeMod && st.lifeMod[nm]) || 0;
-      if (L[1] + mod !== st.year || deathMonth(nm) !== st.month) continue;
-      const g = st.gens[nm];
+      const t = deathAt(st, nm);
+      if (now(st) < t || fateWaits(st, nm, t)) continue;
+      const g = st.gens[nm]; if (!g) continue;
       const mine = g.clan === pc(st);
       const rulerOf = st.clans.find(c => c.alive && c.ruler === nm);
       if (mine || rulerOf) {
-        await UI.speech(nm, `${UI.yl(nm)}(이)가 병을 얻어 세상을 떠났습니다.\n향년을 다하니 온 나라가 슬퍼했습니다.`, `${nm} 별세`);
+        /* 사건이 맡았던 죽음(정사에서 병사가 아닌 사람)이 사건 없이 오면 병을 지어내지 않는다 */
+        const said = fateOf(nm) ? `${UI.yl(nm)}(이)가 세상을 떠났습니다.\n온 나라가 그 죽음을 슬퍼했습니다.`
+          : `${UI.yl(nm)}(이)가 병을 얻어 세상을 떠났습니다.\n향년을 다하니 온 나라가 슬퍼했습니다.`;
+        await UI.speech(nm, said, `${nm} 별세`);
       } else {
         lines.push(`${UI.gr(nm)}(이)가 세상을 떠났습니다`);
       }
@@ -351,8 +522,10 @@ const Events = (() => {
       run: async (st, lines) => {
         const cs = cities(st, pc(st)); if (!cs.length) return;
         const cid = cs[rnd(cs.length)];
-        const sages = ['사마휘', '왕랑', '공융', '진규'].filter(n => alive(st, n));
-        const sage = sages.length ? sages[rnd(sages.length)] : '사마휘';
+        /* 찾아오는 명사 — 그 해에 살아 있고 내 신하가 아닌 이름난 선비. 아무도 없으면 이름 없는 노인 */
+        const sages = ['사마휘', '공융', '진규', '왕랑', '장굉', '우번', '장소']
+          .filter(n => alive(st, n) && st.gens[n].clan !== pc(st));
+        const sage = sages.length ? sages[rnd(sages.length)] : '노인';
         await UI.speech(sage, `${UI.yl(cname(cid))}의 정사가 맑다는 소문을 듣고 왔습니다.\n백성이 그 이름을 칭송하더군요.`, '명사의 방문');
         st.cities[cid].loyal = clamp(st.cities[cid].loyal + rr(6, 12), 0, 100);
         const pool = Object.values(st.gens).filter(g => g.clan === -1 && g.city === cid);
@@ -1235,12 +1408,14 @@ const Events = (() => {
   /* 이 사건이 지금 터져도 되는 판인가 — 개별 cond 와 별개로 걸리는 자물쇠 */
   function tierOk(st, ev) {
     const t = TIER[ev.tier === undefined ? 2 : ev.tier];
-    if (elapsed(st) < t.warm) return false;
+    /* 시나리오의 대표 사건(시작에서 두 해 안쪽의 정사)은 시작 유예를 받지 않는다 — 208 년 판의 적벽이 제때 서도록 */
+    if (elapsed(st) < t.warm && !eraDue(st, ev)) return false;
     if (t.gap) {
-      const m = mem(st);
+      /* 대표 사건은 그 달이 오면 무거운 사건 사이의 간격을 반으로 — 형주 항복(208.9) 석 달 뒤의 적벽(208.12)처럼 정사에서도 붙어 일어난 일들 */
+      const gap = eraDue(st, ev) ? Math.ceil(t.gap / 2) : t.gap, m = mem(st);
       for (const lv of Object.keys(m.tier)) {
         if (+lv < (ev.tier || 0)) continue;
-        if (now(st) - m.tier[lv] < t.gap) return false;
+        if (now(st) - m.tier[lv] < gap) return false;
       }
     }
     return true;
@@ -1260,11 +1435,16 @@ const Events = (() => {
       if (tier >= 3 && heavy) continue;
       if (!ev.repeat && flag(st, ev.id)) continue;
       if (ev.repeat && since(st, ev.id) >= 0 && since(st, ev.id) < (ev.cool || 12)) continue;
+      if (!eraOk(st, ev)) continue;            // 고른 시나리오보다 앞선 역사 — 이 판에서는 이미 지난 일
       if (!tierOk(st, ev)) continue;
       let ok = false;
       try { ok = ev.cond(st); } catch (e) { ok = false; }
       if (!ok) continue;
-      const ch = typeof ev.chance === 'function' ? ev.chance(st) : (ev.chance === undefined ? 1 : ev.chance);
+      let ch = typeof ev.chance === 'function' ? ev.chance(st) : (ev.chance === undefined ? 1 : ev.chance);
+      /* 대표 사건이 정사의 그때를 넘겼으면 조금 서두른다 */
+      /* 대표 사건 — 정사의 그 달이 지나면 확률 두 배, 석 달이 지나도록 조건이 서 있으면 반드시
+       *  (삼국지 14 «장안 천도»: 호뢰관이 떨어지면 곧, 아니어도 반년 안에 — 조건 또는 기한) */
+      if (eraNear(st, ev)) { const at = atOf(ev)[0] * 12 + atOf(ev)[1]; if (now(st) >= at + 3) ch = 1; else if (now(st) >= at) ch = Math.min(1, ch * 2); }
       if (Math.random() > ch * TIER[tier].mul) continue;
       setFlag(st, ev.id);
       mem(st).tier[tier] = now(st);
@@ -1276,8 +1456,9 @@ const Events = (() => {
     }
     if (st.gameOver) return;
 
-    /* 외교 : 확률적으로 하나 */
-    if (cities(st, pc(st)).length && Math.random() < 0.3) {
+    /* 외교 : 확률적으로 하나 — 사서 사건이 선 달에는 사자가 다음 달로 미룬다(한 달에 화면을 끊는 일이 몰리지 않게) */
+    let diplo = false;
+    if (!fired && cities(st, pc(st)).length && Math.random() < 0.3) {
       const bag = [];
       for (const d of DIPLO) {
         let list = [];
@@ -1287,6 +1468,7 @@ const Events = (() => {
       if (bag.length) {
         const [d, cl] = bag[rnd(bag.length)];
         (st.hist || (st.hist = [])).push([st.year, st.month, `${cl.ruler} 군의 사자가 오다`]);
+        diplo = true;
         try { await Stages.play(d, st, cl); } catch (e) { /* 사자 하나가 넘어져도 진행 */ }
       }
     }
@@ -1314,20 +1496,26 @@ const Events = (() => {
     /* 의형제 · 친분이 저절로 깊어지고 옅어진다 */
     driftBonds(st);
 
-    /* 임의 사건 — 한 달에 최대 두 건 */
+    /* 임의 사건(자잘한 일 · 사람 사이의 일) — 흐름을 끊지 않게 (2026-12-30 잰 값: 한 해 7.9 번 → 3~4 번)
+     *  ▸ 한 달에 한 건까지 · 사서 사건이나 사자가 온 달에는 쉰다
+     *  ▸ 한 건이 지나가면 한두 달은 조용하다(RimWorld 의 «쉼» 처럼)
+     *  ▸ 같은 일은 세 해 안에 되풀이되지 않는다 */
+    const m = mem(st), rest = m.rnd || (m.rnd = { quiet: -1, last: {} });
+    if (fired || diplo || now(st) < rest.quiet || Math.random() >= RND.chance) return;
     const bag = [];
-    randomList().forEach(e => { for (let i = 0; i < (e.w || 2); i++) bag.push(e); });
-    const rolls = Math.random() < 0.6 ? (Math.random() < 0.3 ? 2 : 1) : 0;
-    const used = new Set();
-    for (let k = 0; k < rolls; k++) {
-      const e = bag[rnd(bag.length)];
-      if (used.has(e.id)) continue;
-      used.add(e.id);
-      if (e.cond) { let ok = false; try { ok = e.cond(st); } catch (err) { ok = false; } if (!ok) continue; }
-      try { await Stages.play(e, st, lines); } catch (err) { /* 사건 하나가 실패해도 진행 */ }
-      if (st.gameOver) return;
-    }
+    randomList().forEach(e => {
+      if (now(st) - (rest.last[e.id] === undefined ? -999 : rest.last[e.id]) < RND.same) return;
+      for (let i = 0; i < (e.w || 2); i++) bag.push(e);
+    });
+    if (!bag.length) return;
+    const e = bag[rnd(bag.length)];
+    if (e.cond) { let ok = false; try { ok = e.cond(st); } catch (err) { ok = false; } if (!ok) return; }
+    rest.last[e.id] = now(st);
+    rest.quiet = now(st) + rr(RND.rest[0], RND.rest[1]);
+    try { await Stages.play(e, st, lines); } catch (err) { /* 사건 하나가 실패해도 진행 */ }
   }
+  /* 임의 사건의 박자 — chance: 쉬지 않는 달에 하나 굴릴 확률 · rest: 한 건 뒤 조용한 달 · same: 같은 일 사이 최소 달 */
+  const RND = { chance: 0.55, rest: [1, 2], same: 36 };
 
   /* 같은 성에서 어깨를 맞대면 정이 붙고, 떨어져 지내면 옅어진다.
      정이 깊은 둘은 서로의 충성을 붙들어 준다 — 장수 보유에는 손대지 않는다. */
@@ -1365,6 +1553,8 @@ const Events = (() => {
       const cs = cities(st, sun.id);
       if (cs.length) { join(st, '방통', sun.id, cs[0], 70); }
     }
+    /* 인재 천거 — 컴퓨터 세력도 같은 사연이 맞으면 가끔 (js/talent.js) */
+    if (typeof talentAI === 'function') talentAI(st, lines);
   }
 
   const api = {
@@ -1375,10 +1565,12 @@ const Events = (() => {
     mem, elapsed, startYear, clanAny, ownerOf, everHeld, peakOf, tookFrom, sinceFell,
     troopsOf, broken, declined, serves, cityOf, together, gone, captive,
     bondOf, addBond, bondsOf,
+    /* 지난 일 · 이 판의 싸움 — 대사가 시나리오와 이 판의 흐름을 따라가게 */
+    past, ago, aiDue, aiSiege, aiPressed, deathAt, lived, warLog, warOf, now, PAST, startAt, AT, atOf, eraOk, eraNear, eraDue,
   };
 
   return {
-    monthly, aiHistory, lifecycle, bookkeep, tierOk, TIER,
+    monthly, aiHistory, lifecycle, bookkeep, tierOk, TIER, warLog,
     get STORY() { return storyList(); }, get RANDOM_ALL() { return randomList(); },
     DIPLO, RANDOM, join, leave, clanColor, api,
   };
