@@ -1968,7 +1968,7 @@ const UI = (() => {
 
   return {
     fit, cmdbar, msg, anyKey, market, date, face, cityPane, menu, topCommand, pickNum,
-    pickCity, pickGeneral, table, speech, voice, confirm, report, nextInput, isCancel, isOk,
+    pickCity, pickGeneral, table, speech, voice, confirm, report, remember, nextInput, isCancel, isOk,
     banner, source, bio, annal, narrate, scene, prestage, gallery, paintedFace, TOUCH, get BAR() { return BAR; }, view, toStage, castActor, actorArt, marks,
     cy, yl, gr, mg, og, rd, $,
     /* 새 화면(main.js)이 같이 쓰는 재료 */

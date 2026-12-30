@@ -1414,11 +1414,13 @@ const Game = (() => {
       if (g.name === cl.ruler) continue;
       if (g.loyal >= 40 || Math.random() > 0.10) continue;
       const c = st.cities[g.city];
+      const far = typeof Events !== 'undefined' && Events.relOf && Events.relOf(st, g.clan) === 'far';
+      const tell = h => { if (!far) lines.push(h); else if (UI.remember) UI.remember(h); };
       if (c.governor !== g.name || clanCities(g.clan).length < 2) {
         /* 단순 이탈 */
         removeFromCity(g.name);
         g.clan = -1; g.loyal = 0;
-        lines.push(`${UI.gr(g.name)}가 ${UI.yl(cname(c.id))}를 떠났습니다`);
+        tell(`${UI.gr(g.name)}가 ${UI.yl(cname(c.id))}를 떠났습니다`);
       } else {
         /* 태수 모반 → 독립 */
         const nid = st.clans.length;
@@ -1444,8 +1446,8 @@ const Game = (() => {
         });
         assignOfficers(c.id);
         lines.push(...checkRulers());
-        lines.push(`${UI.yl(cname(c.id))}의 ${UI.gr(g.name)}이 모반을 일으켰습니다`);
-        lines.push(`${UI.gr(g.name)}은 독립해서 군주가 되었습니다`);
+        tell(`${UI.yl(cname(c.id))}의 ${UI.gr(g.name)}이 모반을 일으켰습니다`);
+        tell(`${UI.gr(g.name)}은 독립해서 군주가 되었습니다`);
         checkClanDeath();
       }
     }
@@ -1492,7 +1494,12 @@ const Game = (() => {
     }
 
     /* 결과 보고 */
-    if (lines.length) { UI.cityPane(st, null); await UI.report(lines.slice(0, 14)); }
+    if (lines.length) {
+      UI.cityPane(st, null);
+      const MAX = 14, over = lines.length > MAX ? lines.slice(MAX - 1) : [];
+      await UI.report(over.length ? [...lines.slice(0, MAX - 1), `외 ${over.length} 건은 «지난 기록»에 적었습니다`] : lines);
+      if (UI.remember) over.forEach(h => UI.remember(h));
+    }
 
     /* 날짜 진행 */
     st.month++;

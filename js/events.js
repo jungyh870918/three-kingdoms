@@ -34,6 +34,23 @@ const Events = (() => {
   /* 두 세력이 국경을 맞대고 있는가 */
   const adjacentTo = (st, a, b) =>
     cities(st, a).some(x => Game.ADJ[x].some(y => st.cities[y].clan === b));
+  /* 소식의 거리 — 'mine' 내 세력 · 'near' 맹약 · 국경을 맞댐 · 한 해 안에 나와 싸움 · 'far' 그 밖과 재야.
+   *  같은 일도 누구에게 일어났느냐로 알림의 크기가 달라진다
+   *  (EU4 messagetypes 의 to_me / interesting / default, TW3K event_feed 의 target, CK3 는 가까운 사람의 죽음만 창으로) */
+  function relOf(st, ci) {
+    const me = pc(st);
+    if (ci === me) return 'mine';
+    const cl = ci >= 0 ? st.clans[ci] : null, my = st.clans[me];
+    if (!cl || !cl.alive || !my) return 'far';
+    if (my.allies && my.allies[ci]) return 'near';
+    if (adjacentTo(st, me, ci)) return 'near';
+    const w = [warOf(st, my.ruler, cl.ruler), warOf(st, cl.ruler, my.ruler)];
+    return w.some(r => r && now(st) - r.t <= 12) ? 'near' : 'far';
+  }
+  /* 보고 창에 올리지 않고 «지난 기록» 두루마리에만 적는다 */
+  const logOnly = html => { if (UI.remember) UI.remember(html); };
+  /* 이름난 사람 — 등장 소문을 내는 기준과 같다 */
+  const notable = nm => { const s = S(nm); return s[0] >= 85 || s[1] >= 88 || s[4] >= 88; };
   /* 세력이 가진 도시 중 하나 (없으면 null) */
   const anyCityOf = (st, ci) => { const cs = cities(st, ci); return cs.length ? cs[rnd(cs.length)] : null; };
   /* 대사 여러 줄을 잇달아 보여준다 : [[말한이, 내용, 제목], ...] */
@@ -459,13 +476,16 @@ const Events = (() => {
       const g = st.gens[nm]; if (!g) continue;
       const mine = g.clan === pc(st);
       const rulerOf = st.clans.find(c => c.alive && c.ruler === nm);
-      if (mine || rulerOf) {
+      const rel = relOf(st, g.clan);
+      if (mine || (rulerOf && rel === 'near')) {
         /* 사건이 맡았던 죽음(정사에서 병사가 아닌 사람)이 사건 없이 오면 병을 지어내지 않는다 */
         const said = fateOf(nm) ? `${UI.yl(nm)}(이)가 세상을 떠났습니다.\n온 나라가 그 죽음을 슬퍼했습니다.`
           : `${UI.yl(nm)}(이)가 병을 얻어 세상을 떠났습니다.\n향년을 다하니 온 나라가 슬퍼했습니다.`;
         await UI.speech(nm, said, `${nm} 별세`);
-      } else {
+      } else if (rulerOf || (rel === 'near' && notable(nm))) {
         lines.push(`${UI.gr(nm)}(이)가 세상을 떠났습니다`);
+      } else {
+        logOnly(`${UI.gr(nm)}(이)가 세상을 떠났습니다`);
       }
       Game.killGen(nm);
       await mourn(st, nm, lines);
@@ -484,7 +504,8 @@ const Events = (() => {
         await UI.speech(t.other,
           `${UI.yl(dead)}…\n그 사람과 술잔을 나눈 것이 어제 같은데.\n이제 누구와 더불어 창을 들겠습니까.`, `${t.other}의 슬픔`);
       } else if (deep) {
-        lines.push(`${UI.gr(t.other)}(이)가 ${UI.gr(dead)}의 죽음을 듣고 곡했습니다`);
+        const h = `${UI.gr(t.other)}(이)가 ${UI.gr(dead)}의 죽음을 듣고 곡했습니다`;
+        if (relOf(st, g.clan) === 'near') lines.push(h); else logOnly(h);
       }
       delete mem(st).bond[bkey(dead, t.other)];
     }
@@ -1561,16 +1582,36 @@ const Events = (() => {
     });
   }
 
+  /* 컴퓨터 판 짝 — 플레이어만 서는 사서 사건(ev.ai)을 컴퓨터 세력도 같은 때의 창에서 겪는다.
+   *  TW3K 의 _pc / _npc 짝(컴퓨터 유비는 liu_zhuge_liang_npc 로 제갈량을 얻는다), Victoria 3 저널은 컴퓨터 나라도 겪는다,
+   *  Stellaris 의 «플레이어에게 안 보이는 상황» 에서 왔다.
+   *  ev.ai = { who: 군주 이름(들) · 없으면 누구든, cond(st, cl), chance(달마다, 기본 .25), apply(st, cl), line(st, cl) }
+   *  때의 문은 플레이어 판과 같다(eraOk · 유통기한, 정사의 달 한 달 앞부터). 서면 같은 깃발을 세워 뒤따르는 사건이
+   *  컴퓨터 판에서도 이어지고(출사표 → 읍참마속 · 조운의 기곡), 누가 했는지 mem.by 에 남긴다. 화면은 끊지 않고 보고 한 줄. 한 달에 하나 */
+  function aiPairs(st, lines) {
+    for (const ev of storyList()) {
+      const A = ev.ai;
+      if (!A || ev.repeat || flag(st, ev.id)) continue;
+      if (!eraOk(st, ev) || closeIfDue(st, ev)) continue;
+      const a = atOf(ev); if (a && now(st) < a[0] * 12 + a[1] - 1) continue;
+      const who = A.who ? [].concat(A.who) : null;
+      const cl = st.clans.find(c => {
+        if (!c.alive || c.id === pc(st) || (who && !who.includes(c.ruler))) return false;
+        try { return !A.cond || A.cond(st, c); } catch (e) { return false; }
+      });
+      if (!cl || Math.random() > (A.chance === undefined ? 0.25 : A.chance)) continue;
+      setFlag(st, ev.id);
+      (mem(st).by || (mem(st).by = {}))[ev.id] = cl.id;
+      (st.hist || (st.hist = [])).push([st.year, st.month, `${cl.ruler} — ${ev.title || ev.id}`]);
+      try { if (A.apply) A.apply(st, cl); } catch (e) { /* 짝 하나가 넘어져도 진행 */ }
+      try { const t = A.line && A.line(st, cl); if (t) lines.push(t); } catch (e) { /* 보고 한 줄 */ }
+      return;
+    }
+  }
+
   /* AI 세력의 사서 진행 (플레이어가 유비가 아닐 때도 세상은 돈다) */
   function aiHistory(st, lines) {
-    const liu = st.clans.find(c => c.alive && c.ruler === '유비' && c.id !== pc(st));
-    if (liu && st.year >= 207 && isFree(st, '제갈량') && Math.random() < 0.06) {
-      const cs = cities(st, liu.id);
-      if (cs.length) {
-        join(st, '제갈량', liu.id, cs[0], 100);
-        lines.push(`${UI.gr('유비')}가 삼고초려 끝에 ${UI.yl('제갈량')}을 얻었다 합니다`);
-      }
-    }
+    aiPairs(st, lines);
     const sun = st.clans.find(c => c.alive && ['손권', '손책'].includes(c.ruler) && c.id !== pc(st));
     if (sun && st.year >= 208 && isFree(st, '방통') && Math.random() < 0.03) {
       const cs = cities(st, sun.id);
@@ -1593,7 +1634,7 @@ const Events = (() => {
   };
 
   return {
-    monthly, aiHistory, lifecycle, bookkeep, tierOk, TIER, warLog, UNTIL, closed,
+    monthly, aiHistory, lifecycle, bookkeep, tierOk, TIER, warLog, UNTIL, closed, relOf,
     get STORY() { return storyList(); }, get RANDOM_ALL() { return randomList(); },
     DIPLO, RANDOM, join, leave, clanColor, api,
   };

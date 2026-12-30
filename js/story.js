@@ -104,6 +104,11 @@ const STORY_EVENTS = (() => {
     /* ── 삼고초려 ────────────────────────────────────────────────── */
     {
       id: 'samgo', title: '삼고초려', tier: 3,
+      /* 컴퓨터 유비 — 형주에 발을 붙이고 있으면 같은 때에 제갈량을 얻는다 */
+      ai: { who: '유비', chance: 0.2,
+        cond: (st, cl) => isFree(st, '제갈량') && cities(st, cl.id).some(id => HYEONGJU.includes(id)),
+        apply: (st, cl) => { const cs = cities(st, cl.id); join(st, '제갈량', cl.id, cs.find(id => HYEONGJU.includes(id)) || cs[0], 100); setFlag(st, 'jegal_in'); },
+        line: () => `${UI.gr('유비')}가 융중을 세 번 찾아가 ${UI.yl('제갈량')}을 얻었다 합니다` },
       /* 융중은 양양 옆이다. 형주에 있지 않으면 세 번을 찾아갈 길이 없다 */
       /* 서서가 떠나며 천거하지 못했어도(사슬이 끊김) 정사의 달 반년 뒤엔 사마휘가 복룡을 일러 준다 — TW3K 의 «서서 없는 판» 처럼 */
       cond: st => pRuler(st) === '유비' && (flag(st, 'jegal_ready') || (now(st) >= 207 * 12 + 10 + 6 && !serves(st, '서서', pc(st)))) &&
@@ -185,6 +190,11 @@ const STORY_EVENTS = (() => {
     /* ── 출사표 ──────────────────────────────────────────────────── */
     {
       id: 'chulsa', title: '출사표', tier: 1,
+      /* 컴퓨터 촉 — 제갈량이 한중을 쥐고 있으면 같은 때에 북벌을 연다(뒤의 읍참마속 · 조운의 기곡이 이어진다) */
+      ai: { chance: 0.3,
+        cond: (st, cl) => clanOf(st, '제갈량') === cl.id && cities(st, cl.id).includes(17),
+        apply: (st, cl) => cities(st, cl.id).forEach(id => { st.cities[id].train = clamp(st.cities[id].train + 12, 0, 100); }),
+        line: () => `${UI.gr('제갈량')}이 ${UI.yl('출사표')}를 올리고 한중으로 나아갔다 합니다` },
       cond: st => clanOf(st, '제갈량') === pc(st) && cities(st, pc(st)).includes(17) && st.year >= 224,
       chance: () => 0.8,
       run: async st => {
@@ -285,6 +295,11 @@ const STORY_EVENTS = (() => {
     /* ── 헌제 옹립 ───────────────────────────────────────────────── */
     {
       id: 'cheonja', title: '천자를 받들다', tier: 2,
+      /* 컴퓨터 세력 — 허창이나 낙양을 쥔 이가 천자를 맞아들인다(정사에서는 조조, 196 년 8 월 허현으로) */
+      ai: { chance: 0.3,
+        cond: (st, cl) => st.year >= 196 && [20, 12].some(id => st.cities[id].clan === cl.id),
+        apply: (st, cl) => cities(st, cl.id).forEach(id => { st.cities[id].loyal = clamp(st.cities[id].loyal + 10, 0, 100); }),
+        line: (st, cl) => `${UI.gr(cl.ruler)}가 ${UI.yl('천자')}를 맞아들였다 합니다` },
       cond: st => st.year >= 196 && [20, 12].some(id => st.cities[id].clan === pc(st)),
       chance: () => 0.5,
       run: async st => {
@@ -1002,9 +1017,10 @@ const STORY_EVENTS = (() => {
         const sn = st.clans.find(c => c.alive && ['손책', '손견', '손권'].includes(c.ruler));
         await UI.banner('손책과 태사자');
         await scenes([
-          ['태사자', '소패왕이라 하였느냐.\n오늘 그 목을 가져가겠다!', '태사자 창을 겨누고'],
-          ['손책', '투구를 빼앗겼으나 나는 그대의 창을 잡았소.\n하루 종일 싸워도 승부가 나지 않는구려.', '손책 웃으며'],
-          ['태사자', '나를 죽이지 않고 풀어 준다면\n흩어진 병사를 거두어 돌아오겠소.', '태사자'],
+          ['손책', '신정에서의 일을 기억하시오?\n그때 그대가 나를 잡았다면 어찌했겠소?', '손책, 포승을 풀어 주며'],
+          ['태사자', '그야 알 수 없는 일이지요.', '태사자'],
+          ['손책', '오늘의 일은 그대와 함께하겠소!', '손책 크게 웃으며'],
+          ['태사자', '흩어진 병사들을 거두어 돌아오겠소.\n이 몸을 믿고 보내 주시겠소?', '태사자'],
           ['손책', '그대의 말을 믿겠소.\n내일 해가 중천에 뜰 때까지 기다리리다.', '손책'],
         ]);
         const cs = cities(st, sn.id);
@@ -1252,6 +1268,11 @@ const STORY_EVENTS = (() => {
     },
     {
       id: 'hanjungwang', title: '한중왕', tier: 1,
+      /* 컴퓨터 유비 — 한중을 얻고 여덟 성을 넘으면 같은 때에 왕위에 오른다 */
+      ai: { who: '유비', chance: 0.3,
+        cond: (st, cl) => cities(st, cl.id).includes(17) && cities(st, cl.id).length >= 8,
+        apply: (st, cl) => clanGens(st, cl.id).forEach(g => { g.loyal = clamp(g.loyal + 10, 0, 100); }),
+        line: () => `${UI.gr('유비')}가 ${UI.yl('한중왕')}에 올랐다 합니다` },
       cond: st => pRuler(st) === '유비' && cities(st, pc(st)).includes(17) && cities(st, pc(st)).length >= 8,
       chance: () => 0.8,
       run: async (st, lines) => {
@@ -1708,10 +1729,11 @@ const STORY_EVENTS = (() => {
      *  손씨의 약진 · 강하 공방
      * ══════════════════════════════════════════════════════════════ */
     {
-      /* 손책이 원술에게서 아버지의 옛 군사를 돌려받는다 — 손책이 원술의 부장으로 시작한 판의 첫머리(삼국지 14 의 孫策出陣 처럼).
-       *  정사 손책전: 원술은 유요가 곡아에, 왕랑이 회계에 있어 손책이 이기지 못하리라 여기면서도 천여 명을 내주었고,
-       *  역양에 이르렀을 때 무리가 오륙천이었다 */
-      id: 'sonchaek_byeong', title: '아버지의 군사', tier: 2,
+      /* 손책이 외숙 오경을 도와 강동을 평정하겠다고 청해 원술의 허락을 받는다 — 손책이 원술의 부장으로 시작한 판의 첫머리(삼국지 14 의 孫策出陣 처럼).
+       *  아버지의 옛 군사 천여 명은 그보다 앞서, 여강을 치기 전에 돌려받았다(손책전 · 江表傳 «求索故兵，再往才得千餘人耳»).
+       *  江表傳: 원술은 유요가 곡아에, 왕랑이 회계에 있어 손책이 이기지 못하리라 여기고 허락했다.
+       *  손책전: 절충교위로 표를 올렸고, 군사는 천여 · 말은 수십 필 — 역양에 이르렀을 때 무리가 오륙천이었다 */
+      id: 'sonchaek_byeong', title: '강을 건너는 허락', tier: 2,
       cond: st => {
         const sc = clanByRuler(st, '손책'), w = clanByRuler(st, '원술');
         return !!sc && !!w && !!sc.allies[w.id] && cities(st, sc.id).length <= 1;
@@ -1719,17 +1741,17 @@ const STORY_EVENTS = (() => {
       chance: () => 0.8,
       run: async (st, lines) => {
         const sc = clanByRuler(st, '손책');
-        await UI.banner('아버지의 군사를 돌려받다');
+        await UI.banner('강을 건너도록 허락받다');
         await scenes([
-          ['손책', '외숙께서 유요에게 쫓겨 역양에 계십니다.\n아버님의 옛 군사를 돌려주시면\n강을 건너 외숙을 돕겠습니다.', '손책, 원술에게 청하기를'],
-          ['원술', '유요는 곡아에, 왕랑은 회계에 버티고 있다.\n네가 이길 수 있겠느냐. 천여 명을 내주마.', '원술'],
-          [serves(st, '정보', sc.id) ? '정보' : '손책', '옛 군사가 다시 손씨의 깃발 아래 모였습니다.\n역양에 이르자 따르는 자가 오륙천이 되었습니다.', '역양'],
+          ['손책', '외숙께서 유요에게 쫓겨 역양에 계십니다.\n외숙을 도와 횡강을 치게 해 주십시오.\n강동에서 모으면 삼만은 됩니다.', '손책, 원술에게 청하기를'],
+          ['원술', '유요는 곡아에, 왕랑은 회계에 버티고 있다.\n가 보아라. 절충교위로 표를 올려 주마.', '원술'],
+          [serves(st, '정보', sc.id) ? '정보' : '손책', '군사는 천여, 말은 수십 필뿐이었으나\n역양에 이르자 따르는 자가 오륙천이 되었습니다.', '역양'],
           ['손책', '아버님의 뜻을 강동에서 다시 세운다.\n강을 건넌다!', '손책 백부'],
         ]);
         const cs = cities(st, sc.id);
         if (cs.length) st.cities[cs[0]].troops += 4500;
         ['정보', '황개', '한당'].forEach(n => { if (serves(st, n, sc.id)) st.gens[n].loyal = 100; });
-        lines.push(`${UI.gr('손책')}이 아버지의 옛 군사를 돌려받아 역양에 이르렀습니다 — 무리가 오륙천`);
+        lines.push(`${UI.gr('손책')}이 원술의 허락을 받아 역양에 이르렀습니다 — 무리가 오륙천`);
       },
     },
     {
@@ -1754,7 +1776,7 @@ const STORY_EVENTS = (() => {
         const yu = serves(st, '주유', sc.id);
         await UI.banner('소패왕의 진격');
         await scenes([
-          ['손책', '아버님의 옛 군사 오륙천으로 강동을 얻겠다.\n뒤를 돌아보지 마라!', '손책'],
+          ['손책', '역양에서 모인 오륙천으로 강동을 얻겠다.\n뒤를 돌아보지 마라!', '손책'],
           [yu ? '주유' : '손책', (yu ? '백부의 이름만으로 성문이 열립니다.\n백성을 건드리지 말라는 군령이 먼저 닿았으니까요.'
             : '백성의 닭 한 마리, 채소 한 포기도 건드리지 마라.\n그것이 이 손책의 군령이다.'), yu ? '주유' : '손책 군령을 내리며'],
         ]);

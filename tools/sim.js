@@ -4,7 +4,7 @@
  *
  *    const sim = require('./sim')();     sim.newGame(si, ci); await sim.month(); sim.st …
  *    sim.log  — 이번 달에 일어난 일 [{ k: 'story'|'random'|'diplo'|'death'|'speech', id, pop }]
- *      pop = 화면을 멈추고 눌러야 넘어가는 것(대사 창 · 장면), 아니면 기록 줄만
+ *      pop = 화면을 멈추고 눌러야 넘어가는 것(대사 창 · 장면) · false 보고 한 줄 · null «지난 기록»에만
  * ========================================================================= */
 const fs = require('fs'), vm = require('vm'), path = require('path');
 const ROOT = path.join(__dirname, '..');
@@ -23,6 +23,8 @@ module.exports = function makeSim() {
       note(/별세/.test(title || '') ? 'death' : 'speech', title || who, true);
     },
     confirm: async () => Math.random() < 0.5,
+    /* «지난 기록»에만 적는 줄(js/events.js relOf — 먼 세력의 일) — pop: null */
+    remember: h => { if (/세상을 떠났습니다/.test(h)) note('death', h, null); },
     yl: s => s, gr: s => s, rd: s => s, cy: s => s, mg: s => s,
   };
   sb.UI = new Proxy(ui, { get: (o, k) => (k in o ? o[k] : async () => {}) });

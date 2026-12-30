@@ -19,13 +19,13 @@ const ym = (y, m) => y * 12 + m;
 
 let badPast = 0;
 const key = { on: 0, late: 0, never: 0, early: 0 }, keyRows = [];
-const total = { story: 0, random: 0, diplo: 0, death: 0, deathLog: 0, speech: 0, years: 0 };
+const total = { story: 0, random: 0, diplo: 0, death: 0, deathLog: 0, deathScroll: 0, speech: 0, years: 0 };
 const byId = {};
 const rows = [];
 (async () => {
   for (let si = 0; si < SCENARIOS.length; si++) {
     const sc = SCENARIOS[si], start = ym(sc.year, sc.month);
-    const c = { story: 0, random: 0, diplo: 0, death: 0, deathLog: 0, speech: 0 };
+    const c = { story: 0, random: 0, diplo: 0, death: 0, deathLog: 0, deathScroll: 0, speech: 0 };
     const pastHits = {}, first = {}, kfire = {}, kn = {};
     for (let r = 0; r < ROUNDS; r++) {
       sim.newGame(si, r % sc.clans.length);
@@ -39,8 +39,15 @@ const rows = [];
           (kfire[x.id] = kfire[x.id] || []).push(d);
           key[d < -3 ? 'early' : d <= 3 ? 'on' : 'late']++;
         }
+        /* 컴퓨터 판 짝(ev.ai)으로 선 대표 사건 — 화면은 없지만 세상에서는 일어났다 */
+        const by = (sim.st.mem && sim.st.mem.by) || {};
+        for (const e of keys) if (!got[e.id] && by[e.id] !== undefined) {
+          got[e.id] = 1; const a = at(e), d = nowM - ym(a[0], a[1]);
+          (kfire[e.id] = kfire[e.id] || []).push(d); key.ai = (key.ai || 0) + 1;
+          key[d < -3 ? 'early' : d <= 3 ? 'on' : 'late']++;
+        }
         for (const x of log) {
-          if (x.k === 'death') c[x.pop ? 'death' : 'deathLog']++;
+          if (x.k === 'death') c[x.pop ? 'death' : x.pop === null ? 'deathScroll' : 'deathLog']++;
           else if (x.pop) c[x.k]++;
           if (x.k === 'story' || x.k === 'random') byId[x.id] = (byId[x.id] || 0) + 1;
           if (x.k === 'story') {
@@ -58,7 +65,7 @@ const rows = [];
     const per = k => (c[k] / yrs).toFixed(1);
     const stop = (c.story + c.random + c.diplo + c.death + c.speech) / yrs;
     rows.push(`${String(si).padStart(2)} ${sc.year} ${sc.title.padEnd(10, '　')} 멈춤/년 ${stop.toFixed(1).padStart(5)}  ` +
-      `사서 ${per('story')} · 임의 ${per('random')} · 사자 ${per('diplo')} · 별세창 ${per('death')} · 그밖 창 ${per('speech')}  (기록뿐인 별세 ${per('deathLog')})`);
+      `사서 ${per('story')} · 임의 ${per('random')} · 사자 ${per('diplo')} · 별세창 ${per('death')} · 그밖 창 ${per('speech')}  (보고 줄 별세 ${per('deathLog')} · 기록만 ${per('deathScroll')})`);
     const ph = Object.entries(pastHits);
     if (ph.length) { badPast += ph.reduce((s, [, v]) => s + v, 0); rows.push('     ✗ 이미 지난 일이 다시: ' + ph.map(([k, v]) => `${k}×${v}`).join(' ')); }
     const f = Object.entries(first).sort((a, b) => b[1] - a[1]).slice(0, 6);
@@ -71,12 +78,12 @@ const rows = [];
   console.log(`사건 빈도 — 시나리오 ${SCENARIOS.length}종 × ${ROUNDS}판 × ${MONTHS}달 (세력을 돌아가며)\n`);
   rows.forEach(r => console.log(r));
   const y = total.years, all = total.story + total.random + total.diplo + total.death + total.speech;
-  console.log(`\n전체 한 해 평균: 멈춤 ${(all / y).toFixed(1)} — 사서 ${(total.story / y).toFixed(1)} · 임의 ${(total.random / y).toFixed(1)} · 사자 ${(total.diplo / y).toFixed(1)} · 별세창 ${(total.death / y).toFixed(1)} · 그밖 ${(total.speech / y).toFixed(1)}`);
+  console.log(`\n전체 한 해 평균: 멈춤 ${(all / y).toFixed(1)} — 사서 ${(total.story / y).toFixed(1)} · 임의 ${(total.random / y).toFixed(1)} · 사자 ${(total.diplo / y).toFixed(1)} · 별세창 ${(total.death / y).toFixed(1)} · 그밖 ${(total.speech / y).toFixed(1)}  (보고 줄 별세 ${(total.deathLog / y).toFixed(1)} · 기록만 ${(total.deathScroll / y).toFixed(1)})`);
   const top = Object.entries(byId).sort((a, b) => b[1] - a[1]).slice(0, 12);
   console.log('가장 잦은 사건(판 전체): ' + top.map(([k, v]) => `${k} ${(v / y).toFixed(2)}/년`).join(' · '));
   const kt = key.on + key.late + key.never + key.early;
   console.log(`대표 사건 ${kt}건 — 제때(정사 ±3달) ${key.on} · 늦음 ${key.late} · 이름 ${key.early} · 끝내 안 섬 ${key.never}` +
-    (key.on + key.late ? ` · 선 것 가운데 제때 ${Math.round(100 * key.on / (key.on + key.late + key.early))}%` : ''));
+    (key.on + key.late ? ` · 선 것 가운데 제때 ${Math.round(100 * key.on / (key.on + key.late + key.early))}%` : '') + (key.ai ? ` (그 가운데 컴퓨터 판 짝 ${key.ai})` : ''));
   console.log(badPast ? `\n✗ 이미 지난 역사가 다시 터짐 ${badPast}회` : '\n✓ 이미 지난 역사는 다시 터지지 않음');
   process.exit(0);
 })();
