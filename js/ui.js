@@ -1385,6 +1385,9 @@ const UI = (() => {
     '공융': 'KONGRONG', '유요': 'LIUYAO', '한수': 'HANSUI', '유선': 'LIUSHAN', '한복': 'HANFU', '유도': 'LIUDU',
     '엄백호': 'YANBAIHU', '조범': 'ZHAOFAN', '장연': 'ZHANGYAN', '장각': 'ZHANGJIAO', '하진': 'HEJIN', '공손탁': 'GONGSUNDU',
     '한현': 'HANXUAN', '마초': 'MACHAO', '조비': 'CAOPI', '조예': 'CAORUI', '사마사': 'SIMASHI', '관구검': 'GUANQIUJIAN', '육항': 'LUKANG',
+  }, {
+    /* 무대에 자주 서는 신하 — 초상(정본 얼굴)에서 새로 그린 35° 전신(2026-12-30 시범 넷부터) */
+    '순욱': 'XUNYU', '육손': 'LUXUN', '여몽': 'LVMENG', '가후': 'JIAXU',
   });
   const ROLE_CAST = [[/전령|사자|파발|급보/, 'MESSENGER'], [/병사|군사|장졸|수문|파수|문지기/, 'SOLDIER'],
     [/아이|동자/, 'SERVANT_BOY'], [/노인|촌로|노옹/, 'VILLAGE_ELDER'], [/백성|농부|노인|촌로|상인/, 'PEASANT'], [/시녀|궁녀/, 'MAID'], [/서기|사관|관리|문관/, 'AIDE']];
@@ -1681,6 +1684,7 @@ const UI = (() => {
    *  정사(正史) 기록과 연의(演義) 장면을 화면에서 바로 구별하게 하는 것이 이 게임의 얼굴이다 */
   const SOURCE = {
     annal: ['正史', '정사의 기록', 'src-annal'], renown: ['正史', '인물평 · 열전', 'src-annal'],
+    talent: ['正史', '천거 · 열전', 'src-annal'],
     story: ['演義', '연의의 장면', 'src-story'], world: ['世事', '세상의 일', 'src-world'],
     prologue: ['序', '서막', 'src-world'],
   };
@@ -1729,8 +1733,32 @@ const UI = (() => {
     } finally { wrap.remove(); }
   }
 
+  /* ── 도원의 세 형제 — 관우 · 장비는 유비를 «형님», 유비는 두 사람을 «아우» 라 부른다 ──────
+   *  화자를 그때그때 고르는 대본(Events.talk 의 '@무' · 명령 장면의 사자 · 선봉)에는 «주공» 이 적혀 있다.
+   *  그 입이 관우 · 장비이고 섬기는 군주가 손위 형제(유비, 장비에게는 관우도)이면 «형님» 으로 읽는다.
+   *  주공 · 주군 · 명공 · 형님 모두 받침으로 끝나 뒤의 조사가 그대로 맞는다.
+   *  유비(관우)가 같은 세력의 손아래 형제를 이름으로 부르는 줄머리(«관우, …» «장비는 …»)는 «아우» 로 —
+   *  관우 · 장비 · 아우 모두 받침이 없다. */
+  const ELDER = { '관우': ['유비'], '장비': ['유비', '관우'] };
+  const YOUNGER = { '유비': ['관우', '장비'], '관우': ['장비'] };
+  function kinTalk(name, text) {
+    if (typeof text !== 'string' || !(ELDER[name] || YOUNGER[name])) return text;
+    const st = typeof Game !== 'undefined' && Game.get ? Game.get() : null;
+    const g = st && st.gens && st.gens[name];
+    const cl = g && g.clan >= 0 ? st.clans[g.clan] : null;
+    if (!cl) return text;
+    if (ELDER[name] && ELDER[name].includes(cl.ruler)) {
+      text = text.replace(/주공(?!근)|주군|명공/g, '형님').replace(new RegExp(`${cl.ruler}님`, 'g'), '형님');
+    }
+    (YOUNGER[name] || []).filter(b => st.gens[b] && st.gens[b].clan === g.clan).forEach(b => {
+      text = text.replace(new RegExp(`(^|\\n)${b}(, |는 )`, 'g'), '$1아우$2');
+    });
+    return text;
+  }
+
   /* ── 말풍선 이벤트 (원작의 초상화 + 말풍선) ─────────────────────── */
   async function speech(name, text, title) {
+    text = kinTalk(name, text);
     if (sceneOn) return stagedSpeech(name, text, title);
     const wrap = document.createElement('div');
     wrap.className = 'vn';
@@ -1772,6 +1800,21 @@ const UI = (() => {
     lastSpeaker = name;
     remember(`${strip(title || name)} — ${text}`);
     try { await nextInput(); } finally { wrap.remove(); if (th) gestAfter(name); }
+  }
+
+  /* 성 안 — 그 자리에서 일하는 사람이 큰 초상과 함께 한마디(js/cityview.js).
+   *  무대 대사와 같은 짜임(왼쪽 큰 초상 · 낮은 대화창 · 붓 획 이름판)을 무대 틀 없이 쓴다 */
+  async function voice(name, text, title, src) {
+    if (!src) return speech(name, text, title);
+    const wrap = document.createElement('div');
+    wrap.className = 'vn staged big voice';
+    wrap.innerHTML = `<div class="scrim"></div><div class="hero"><img alt="${name}" src="${src}"></div>
+      <div class="box"><div class="plate"><b>${name}</b>${title ? `<small>${title}</small>` : ''}</div>
+        <div class="tx">${text}</div>${tapHint()}</div>`;
+    center.appendChild(wrap);
+    lastSpeaker = null;
+    remember(`${name} — ${text}`);
+    try { await nextInput(); } finally { wrap.remove(); }
   }
 
   /* 해설 — 시작 컷씬의 서막(js/openings.js). 그림 위 가운데 낮게, 이름판 자리에 연호 · 해 */
@@ -1925,7 +1968,7 @@ const UI = (() => {
 
   return {
     fit, cmdbar, msg, anyKey, market, date, face, cityPane, menu, topCommand, pickNum,
-    pickCity, pickGeneral, table, speech, confirm, report, nextInput, isCancel, isOk,
+    pickCity, pickGeneral, table, speech, voice, confirm, report, nextInput, isCancel, isOk,
     banner, source, bio, annal, narrate, scene, prestage, gallery, paintedFace, TOUCH, get BAR() { return BAR; }, view, toStage, castActor, actorArt, marks,
     cy, yl, gr, mg, og, rd, $,
     /* 새 화면(main.js)이 같이 쓰는 재료 */

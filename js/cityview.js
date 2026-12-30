@@ -8,6 +8,7 @@
  *
  *  건물 이름패에는 그 자리의 수치(병사 · 훈련, 군량, 상업 …)와 이번 달 거기서 일한
  *  무장의 얼굴이 붙는다(game.js 가 명령마다 st.gens[n].did 를 적는다).
+ *  건물을 누르면 그 자리 사람(교관 · 석공 · 상인 · 백성 …)이 초상과 함께 형편을 아뢴 뒤 명령이 열린다(VOICE).
  *
  *  그림 · 누를 자리: assets/art/city/<KIND>.webp + _meta.json (손으로 잡은 다각형, 그림 좌표)
  *    → js/artmap.js PAINT.city · PAINT.cityMeta. 그리는 법은 art/factory/build_bfl_city.py
@@ -34,6 +35,63 @@ const CityView = (() => {
     yeokcham:    { nm: '역참', han: '驛站', cmd: 3, line: () => '사신을 보낸다' },
     deulyeok:    { nm: '들녘', han: '田野', cmd: 5, item: '개간', line: c => `농업 ${c.agri}` },
   };
+  /* 그 자리 사람의 한마디 — 건물을 누르면 거기서 일하는 사람이 초상과 함께 형편을 아뢴다(UI.voice).
+   *  수치(0~100)는 80 이상 넉넉(上) · 50~79 보통(中) · 50 아래 모자람(下). 창고는 군량이 몇 달 가는지로.
+   *  한 달에 자리마다 한 번만 — 같은 달 다시 누르면 바로 명령으로. 초상: assets/art/portraits/<사람>.webp */
+  const grade = v => v >= 80 ? 2 : v >= 50 ? 1 : 0;
+  const VOICE = {
+    byeongyeong: { who: '교관', lab: '훈련', v: c => c.train, say: [
+      '훈련이 부족합니다. 창 쥐는 법도 서툰 자가 태반이라, 이대로 싸움터에 내보내면 쉽게 무너집니다.',
+      '훈련은 그럭저럭입니다. 조금만 더 다그치면 제법 쓸 만한 군사가 되겠습니다.',
+      '군사들의 손발이 척척 맞습니다. 명만 내리시면 언제든 나아가겠습니다.'],
+      more: c => c.troops < 5000 ? ' 다만 머릿수가 모자랍니다 — 징병이 필요합니다.' : '' },
+    seongbyeok: { who: '석공', lab: '성벽', v: c => c.wall, say: [
+      '증축이 필요합니다. 벽이 낮고 곳곳이 허물어져, 적이 사다리만 걸쳐도 넘어오겠습니다.',
+      '성벽은 버틸 만합니다만, 큰 군세가 몰려오면 장담하기 어렵습니다. 조금 더 쌓아 두시지요.',
+      '성벽이 높고 단단합니다. 웬만한 군세로는 어림도 없습니다.'] },
+    sijang: { who: '상인', lab: '상업', v: c => c.comm, say: [
+      '개발이 필요합니다. 길이 험하고 장이 작아 손님이 통 없습니다. 이래서야 세금 낼 돈도 안 모입니다.',
+      '장사는 그럭저럭 됩니다. 길을 조금만 더 닦아 주시면 사람이 더 모일 겁니다.',
+      '장이 북적입니다! 먼 곳 상인들까지 몰려와 돈이 잘 돕니다.'] },
+    minga: { who: '백성', lab: '민충', v: c => c.loyal, say: [
+      '민심이 흉흉합니다. 다들 떠날 궁리만 하고 있어요. 돌봐 주시지 않으면 무슨 일이 날지 모릅니다.',
+      '그럭저럭 살 만합니다. 그래도 살림이 빠듯하다는 말이 돕니다.',
+      '다들 편히 삽니다. 아이 울음소리가 늘었어요.'] },
+    haeja: { who: '둑지기', lab: '치수', v: c => c.flood, say: [
+      '둑이 약합니다. 큰물 한 번이면 터져서 논밭이 다 잠기겠습니다. 치수가 급합니다.',
+      '둑은 버티고 있습니다만, 여름 장마가 걱정입니다. 손봐 두시지요.',
+      '둑이 튼튼합니다. 큰물이 와도 끄떡없겠습니다.'] },
+    deulyeok: { who: '농부', lab: '농업', v: c => c.agri, say: [
+      '땅이 메말랐습니다. 묵은 밭이 많아 거둘 게 없어요. 개간이 필요합니다.',
+      '농사는 그럭저럭입니다. 밭을 조금 더 일구면 소출이 늘겠습니다.',
+      '들녘이 누렇게 물들었습니다. 올해는 풍년이겠습니다.'] },
+    gongbang: { who: '대장장이', lab: '기술', v: c => c.tech, say: [
+      '연장이 낡고 솜씨 좋은 장인이 없습니다. 기술을 길러 주셔야 쓸 만한 병기가 나옵니다.',
+      '쓸 만한 물건은 나옵니다. 조금만 더 밀어 주시면 더 좋은 병기를 내겠습니다.',
+      '화덕 불이 꺼질 날이 없습니다. 어디 내놓아도 빠지지 않는 병기를 만들고 있습니다.'] },
+    changgo: { who: '곳간지기', lab: '군량', v: c => months(c), cut: [6, 12], unit: '달', say: [
+      '곳간이 비어 갑니다. 이대로면 {m}달도 못 버팁니다. 군량을 들이셔야 합니다.',
+      '군량은 {m}달쯤 버틸 만큼 있습니다. 넉넉하다고는 못 하겠습니다.',
+      '곳간이 그득합니다. 한 해는 너끈히 먹입니다.'] },
+  };
+  /* 군량이 몇 달 가는가 — game.js 달마다 먹는 양(병사 /20 + 백성 /1500)으로 */
+  const months = c => { const eat = Math.floor(c.troops / 20) + Math.floor(c.pop / 1500); return eat > 0 ? Math.floor(c.rice / eat) : 99; };
+  const heard = new Set();
+  async function voiceOf(k) {
+    const vo = VOICE[k], c = st && st.cities[cid];
+    if (!vo || !c || typeof UI === 'undefined' || !UI.voice) return;
+    const src = UI.paintedFace(vo.who);
+    if (!src) return;                                    // 초상이 없으면 말없이 명령으로
+    const id = `${st.year}.${st.month}.${cid}.${k}`;
+    if (heard.has(id)) return;
+    heard.add(id);
+    const v = vo.v(c), g = vo.cut ? (v >= vo.cut[1] ? 2 : v >= vo.cut[0] ? 1 : 0) : grade(v);
+    const text = vo.say[g].replace('{m}', v) + (vo.more ? vo.more(c) : '');
+    const nm = (meta.places[k] && meta.places[k].nm) || PLACES[k].nm;
+    const val = vo.unit ? `${f(c.rice)} · ${v >= 99 ? '넉넉' : `약 ${v}${vo.unit}`}` : v;
+    el.classList.add('cv-voice');                       // 말하는 동안 이름패는 걷는다(대화창 뒤로 비치지 않게)
+    try { await UI.voice(vo.who, text, `${nm} · ${vo.lab} ${val}`, src); } finally { el.classList.remove('cv-voice'); }
+  }
   const CMD_NM = ['휴양', '군사', '인사', '외교', '정보', '개발', '계략', '상인', '특별', '기능'];
   /* 성의 생김 — 도시의 땅(t)에 따라. 그림이 아직 없는 땅은 평야성으로 */
   const KIND_OF = { p: 'PLAIN', w: 'RIVER', s: 'MOUNT' };
@@ -236,6 +294,7 @@ const CityView = (() => {
             const k = tg ? tg.dataset.k : placeAt(ev.x, ev.y);
             if (!k) { setHot(null); continue; }
             if (UI.twoTap() && hot !== k) { setHot(k); focus = keys.indexOf(k); continue; }   /* 손가락: 처음엔 밝히기만 */
+            await voiceOf(k);
             UI.cmdbar(PLACES[k].cmd);
             return pick(k);
           }
@@ -250,7 +309,7 @@ const CityView = (() => {
           setHot(keys[focus]);
           continue;
         }
-        if (UI.isOk(ev) && hot) { UI.cmdbar(PLACES[hot].cmd); return pick(hot); }
+        if (UI.isOk(ev) && hot) { const k = hot; await voiceOf(k); UI.cmdbar(PLACES[k].cmd); return pick(k); }
       }
     } finally { bar.classList.remove('live'); }
   }

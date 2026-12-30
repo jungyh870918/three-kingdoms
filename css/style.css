@@ -1109,6 +1109,9 @@ html.touch #warscreen .tbtn:active { background: rgba(217, 181, 108, .25); }
   animation: heroIn .45s cubic-bezier(.2, .7, .2, 1) both;
 }
 .vn.staged.same .hero { animation: none; }
+#cityview.cv-voice .cv-tags { opacity: 0; transition: opacity .2s; }
+/* 성 안 — 건물 사람의 한마디(UI.voice): 성 그림을 한 겹 눌러 이름패가 대화창 뒤로 비치지 않게 */
+.vn.staged.voice .scrim { background: linear-gradient(180deg, rgba(8, 6, 4, .3) 0%, rgba(8, 6, 4, .45) 50%, rgba(8, 6, 4, .82) 100%); }
 .vn.staged .hero img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; filter: drop-shadow(0 0 30px rgba(0, 0, 0, .6)); }
 @keyframes heroIn { from { opacity: 0; transform: translateX(-26px); } to { opacity: 1; transform: none; } }
 /* 폰 가로 — 무대 높이가 540 이라 750 높이 초상은 위 28%(관 · 투구 · 두건)가 화면 밖으로 나갔다.
