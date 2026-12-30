@@ -111,11 +111,21 @@ const Game = (() => {
       const L = LIFE[nm] || [0, 0];
       if (L[0] && L[0] > st.year) return;
       if (L[1] && L[1] < st.year) return;
-      const home = S(nm)[7];
+      const home = (sc.free || {})[nm] || S(nm)[7];          // 시나리오가 재야의 자리를 따로 적으면 그곳(195 판 주유 · 이장)
       st.gens[nm] = { name: nm, clan: -1, city: st.cities[home] ? home : 1, acted: false, loyal: 0 };
     });
 
     st.clans.forEach((a, i) => st.clans.forEach((b, j) => { if (i !== j) a.relation[j] = rr(30, 55); }));
+    /* 시나리오가 적은 맹약 · 병력 — 195 판의 손책은 원술의 부장, 군사는 천여 명에서 시작한다 */
+    (sc.allies || []).forEach(([a, b]) => {
+      const A = st.clans.find(c => c.ruler === a), B = st.clans.find(c => c.ruler === b);
+      if (A && B) { A.allies[B.id] = 1; B.allies[A.id] = 1; A.relation[B.id] = 75; B.relation[A.id] = 75; }
+    });
+    (sc.truce || []).forEach(([a, b, m]) => {
+      const A = st.clans.find(c => c.ruler === a), B = st.clans.find(c => c.ruler === b);
+      if (A && B) { A.truce[B.id] = m; B.truce[A.id] = m; }
+    });
+    Object.entries(sc.troops || {}).forEach(([cid, n]) => { if (st.cities[cid]) st.cities[cid].troops = n; });
     if (typeof Tribes !== 'undefined') Tribes.init(st);
     return st;
   }
@@ -562,10 +572,12 @@ const Game = (() => {
     const cs = clanCities(clanIdx);
     if (!cs.length) return null;
     const score = n => S(n)[2] + S(n)[3] + S(n)[1] / 2;
+    /* 천거 사연(js/talent.js)이 기다리는 사람 — 주유 · 제갈량 같은 이가 남의 세력의 대를 이어 군주가 되면 그 사연이 사라진다 */
+    const story = n => typeof TALENT !== 'undefined' && TALENT.some(t => t.who === n || (t.also || []).includes(n));
+    const pick = gs => gs.sort((a, b) => (story(a.name) - story(b.name)) || (score(b.name) - score(a.name)))[0];
     /* 재야 */
-    const free = Object.values(st.gens)
-      .filter(g => g.clan === -1 && cs.includes(g.city))
-      .sort((a, b) => score(b.name) - score(a.name))[0];
+    const free = pick(Object.values(st.gens)
+      .filter(g => g.clan === -1 && cs.includes(g.city)));
     if (free) {
       free.clan = clanIdx; free.loyal = 100; free.found = false; free.acted = true;
       if (!st.cities[free.city].gens.includes(free.name)) st.cities[free.city].gens.push(free.name);
@@ -585,9 +597,8 @@ const Game = (() => {
     }
     /* 천하의 재야 — 후기 시나리오는 살아 있는 인물이 적어 내 고을에 아무도 없을 수 있다.
        땅을 가진 세력이 사람 하나 없어 하룻밤에 사라지는 것보다는 멀리서 불러오는 편이 낫다. */
-    const far = Object.values(st.gens)
-      .filter(g => g.clan === -1)
-      .sort((a, b) => score(b.name) - score(a.name))[0];
+    const far = pick(Object.values(st.gens)
+      .filter(g => g.clan === -1));
     if (far) {
       const seat = cs[0];
       removeFromCity(far.name);

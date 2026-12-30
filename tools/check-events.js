@@ -177,10 +177,16 @@ function newGame(scenIdx, playerClanIdx) {
     const L = LIFE[nm] || [0, 0];
     if (L[0] && L[0] > st.year) return;
     if (L[1] && L[1] < st.year) return;
-    const home = S(nm)[7];
+    const home = (sc.free || {})[nm] || S(nm)[7];
     st.gens[nm] = { name: nm, clan: -1, city: st.cities[home] ? home : 1, acted: false, loyal: 0 };
   });
   st.clans.forEach((a, i) => st.clans.forEach((b, j) => { if (i !== j) a.relation[j] = rr(30, 55); }));
+  /* 시나리오가 적은 맹약 · 병력 (js/game.js newGame 과 같게) */
+  (sc.allies || []).forEach(([a, b]) => { const A = st.clans.find(c => c.ruler === a), B = st.clans.find(c => c.ruler === b);
+    if (A && B) { A.allies[B.id] = 1; B.allies[A.id] = 1; A.relation[B.id] = 75; B.relation[A.id] = 75; } });
+  (sc.truce || []).forEach(([a, b, m]) => { const A = st.clans.find(c => c.ruler === a), B = st.clans.find(c => c.ruler === b);
+    if (A && B) { A.truce[B.id] = m; B.truce[A.id] = m; } });
+  Object.entries(sc.troops || {}).forEach(([cid, n]) => { if (st.cities[cid]) st.cities[cid].troops = n; });
   grab('Tribes').init(st);
   return st;
 }
@@ -225,7 +231,7 @@ const ids = STORY_EVENTS.map(e => e.id).concat(HUMAN_EVENTS.map(e => e.id));
 ids.forEach((id, i) => { if (ids.indexOf(id) !== i) err(`이벤트 id 중복: ${id}`); });
 
 /* ── 시작 직후 검사 : 첫 달에 판을 흔드는 사건이 서면 안 된다 ────────── */
-console.log('② 시나리오 시작 직후 (16종 × 전 세력)');
+console.log('② 시나리오 시작 직후 (' + SCENARIOS.length + '종 × 전 세력)');
 SCENARIOS.forEach((sc, si) => {
   sc.clans.forEach((cl, ci) => {
     newGame(si, ci);
@@ -451,7 +457,7 @@ let heavyPerMonth = 0, earlyHeavy = 0, tooClose = 0, ordering = 0, gwanBad = 0, 
         const before = st.hist.length;
         const t4before = lastT4;
         Object.values(st.tribes).forEach(t => { if (t.cd > 0) t.cd--; });   /* 부락의 노략질 쉬는 달 (js/tribes.js 가 하는 일의 흉내) */
-        try { await Events.monthly(st, []); } catch (ex) {
+        try { Events.aiHistory(st, []); await Events.monthly(st, []); } catch (ex) {
           err(`${SCENARIOS[si].title} ${st.year}/${st.month} monthly 예외: ${ex.message}`);
           break;
         }

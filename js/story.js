@@ -903,6 +903,12 @@ const STORY_EVENTS = (() => {
           ['원술', '옥새가 내게 있고 사세삼공의 가문이 나를 낳았다.\n오늘부터 황제를 칭하리라!', '원술'],
           ['기령', '아직 인심이 따르지 않습니다, 폐하…', '기령 근심하며'],
         ]);
+        /* 정사 — 손책은 장굉에게 글을 짓게 해 원술을 꾸짖고 관계를 끊었다 */
+        const sc = clanByRuler(st, '손책');
+        if (sc && sc.id !== w.id) {
+          await scenes([['손책', '사세삼공의 집안이 한실을 엎으려 하는가.\n' +
+            (serves(st, '장굉', sc.id) ? '자강에게 글을 짓게 하라.' : '글을 지어 보내라.') + '\n원술과의 의리는 오늘로 끊는다.', '손책, 원술과 끊다']]);
+        }
         w.emperor = true;
         st.clans.forEach(c => { if (c.alive && c.id !== w.id) { c.relation[w.id] = 0; delete c.truce[w.id]; delete c.allies[w.id]; } });
         cities(st, w.id).forEach(id => { st.cities[id].loyal = clamp(st.cities[id].loyal - 22, 0, 100); });
@@ -1695,13 +1701,39 @@ const STORY_EVENTS = (() => {
      *  손씨의 약진 · 강하 공방
      * ══════════════════════════════════════════════════════════════ */
     {
+      /* 손책이 원술에게서 아버지의 옛 군사를 돌려받는다 — 손책이 원술의 부장으로 시작한 판의 첫머리(삼국지 14 의 孫策出陣 처럼).
+       *  정사 손책전: 원술은 유요가 곡아에, 왕랑이 회계에 있어 손책이 이기지 못하리라 여기면서도 천여 명을 내주었고,
+       *  역양에 이르렀을 때 무리가 오륙천이었다 */
+      id: 'sonchaek_byeong', title: '아버지의 군사', tier: 2,
+      cond: st => {
+        const sc = clanByRuler(st, '손책'), w = clanByRuler(st, '원술');
+        return !!sc && !!w && !!sc.allies[w.id] && cities(st, sc.id).length <= 1;
+      },
+      chance: () => 0.8,
+      run: async (st, lines) => {
+        const sc = clanByRuler(st, '손책');
+        await UI.banner('아버지의 군사를 돌려받다');
+        await scenes([
+          ['손책', '외숙께서 유요에게 쫓겨 역양에 계십니다.\n아버님의 옛 군사를 돌려주시면\n강을 건너 외숙을 돕겠습니다.', '손책, 원술에게 청하기를'],
+          ['원술', '유요는 곡아에, 왕랑은 회계에 버티고 있다.\n네가 이길 수 있겠느냐. 천여 명을 내주마.', '원술'],
+          [serves(st, '정보', sc.id) ? '정보' : '손책', '옛 군사가 다시 손씨의 깃발 아래 모였습니다.\n역양에 이르자 따르는 자가 오륙천이 되었습니다.', '역양'],
+          ['손책', '아버님의 뜻을 강동에서 다시 세운다.\n강을 건넌다!', '손책 백부'],
+        ]);
+        const cs = cities(st, sc.id);
+        if (cs.length) st.cities[cs[0]].troops += 4500;
+        ['정보', '황개', '한당'].forEach(n => { if (serves(st, n, sc.id)) st.gens[n].loyal = 100; });
+        lines.push(`${UI.gr('손책')}이 아버지의 옛 군사를 돌려받아 역양에 이르렀습니다 — 무리가 오륙천`);
+      },
+    },
+    {
       id: 'gangdong', title: '소패왕의 강동 평정', tier: 3,
       cond: st => {
         const sc = clanByRuler(st, '손책');
         if (!sc) return false;
+        /* 플레이어의 성은 사건으로 빼앗지 않는다 — 플레이어가 손책이면 제 손으로 친다 */
         return Game.ADJ && cities(st, sc.id).some(a => Game.ADJ[a].some(b => {
           const o = st.cities[b].clan;
-          return o >= 0 && o !== sc.id && ['유요', '왕랑', '엄백호', '김선'].includes(st.clans[o].ruler);
+          return o >= 0 && o !== sc.id && o !== pc(st) && ['유요', '왕랑', '엄백호', '김선'].includes(st.clans[o].ruler);
         }));
       },
       chance: () => 0.45,
@@ -1709,15 +1741,19 @@ const STORY_EVENTS = (() => {
         const sc = clanByRuler(st, '손책');
         const target = cities(st, sc.id).flatMap(a => Game.ADJ[a]).find(b => {
           const o = st.cities[b].clan;
-          return o >= 0 && o !== sc.id && ['유요', '왕랑', '엄백호', '김선'].includes(st.clans[o].ruler);
+          return o >= 0 && o !== sc.id && o !== pc(st) && ['유요', '왕랑', '엄백호', '김선'].includes(st.clans[o].ruler);
         });
         if (!target) return;
+        const yu = serves(st, '주유', sc.id);
         await UI.banner('소패왕의 진격');
         await scenes([
-          ['손책', '빌린 삼천으로 강동을 얻겠다.\n뒤를 돌아보지 마라!', '손책'],
-          ['주유', '백부의 이름만으로 성문이 열립니다.\n백성을 건드리지 말라는 군령이 먼저 도착했으니까요.', '주유'],
+          ['손책', '아버님의 옛 군사 오륙천으로 강동을 얻겠다.\n뒤를 돌아보지 마라!', '손책'],
+          [yu ? '주유' : '손책', (yu ? '백부의 이름만으로 성문이 열립니다.\n백성을 건드리지 말라는 군령이 먼저 닿았으니까요.'
+            : '백성의 닭 한 마리, 채소 한 포기도 건드리지 마라.\n그것이 이 손책의 군령이다.'), yu ? '주유' : '손책 군령을 내리며'],
         ]);
-        Game.captureCity(sc.id, target, Math.floor(st.cities[target].troops * 0.6), [], [], []);
+        /* 정사 — 유요가 예장으로 달아난 뒤 태사자는 남아 싸우다 사로잡혔다(뒤의 «신정의 겨룸» 으로 이어진다) */
+        const caught = st.clans[st.cities[target].clan].ruler === '유요' ? st.cities[target].gens.filter(n => n === '태사자') : [];
+        Game.captureCity(sc.id, target, Math.floor(st.cities[target].troops * 0.6), [], caught, []);
         st.cities[target].loyal = clamp(st.cities[target].loyal + 10, 0, 100);
         Game.checkRulers();
         lines.push(`${UI.gr('손책')}이 ${UI.yl(cname(target))}를 평정했습니다`);

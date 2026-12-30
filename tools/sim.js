@@ -95,10 +95,16 @@ module.exports = function makeSim() {
       if (st.gens[nm]) return;
       const L = LIFE[nm] || [0, 0];
       if ((L[0] && L[0] > st.year) || (L[1] && L[1] < st.year)) return;
-      const home = stat(nm)[7];
+      const home = (sc.free || {})[nm] || stat(nm)[7];
       st.gens[nm] = { name: nm, clan: -1, city: st.cities[home] ? home : 1, acted: false, loyal: 0 };
     });
     st.clans.forEach((a, i) => st.clans.forEach((b, j) => { if (i !== j) a.relation[j] = rr(30, 55); }));
+    /* 시나리오가 적은 맹약 · 병력 (js/game.js newGame 과 같게) */
+    (sc.allies || []).forEach(([a, b]) => { const A = st.clans.find(c => c.ruler === a), B = st.clans.find(c => c.ruler === b);
+      if (A && B) { A.allies[B.id] = 1; B.allies[A.id] = 1; A.relation[B.id] = 75; B.relation[A.id] = 75; } });
+    (sc.truce || []).forEach(([a, b, m]) => { const A = st.clans.find(c => c.ruler === a), B = st.clans.find(c => c.ruler === b);
+      if (A && B) { A.truce[B.id] = m; B.truce[A.id] = m; } });
+    Object.entries(sc.troops || {}).forEach(([cid, n]) => { if (st.cities[cid]) st.cities[cid].troops = n; });
     vm.runInContext('Tribes', sb).init(st);
     return st;
   }
@@ -109,7 +115,8 @@ module.exports = function makeSim() {
     const owned = CITIES.map(c => c.id).filter(id => st.cities[id].clan >= 0);
     if (!owned.length) return;
     const src = owned[Math.floor(Math.random() * owned.length)], me = st.cities[src].clan;
-    const tgt = ADJ[src].filter(id => st.cities[id].clan !== me);
+    const cl = st.clans[me];
+    const tgt = ADJ[src].filter(id => { const d = st.cities[id].clan; return d !== me && !(d >= 0 && (cl.allies[d] || cl.truce[d])); });
     if (!tgt.length) return;
     const dst = tgt[Math.floor(Math.random() * tgt.length)];
     game.captureCity(me, dst, Math.floor(st.cities[src].troops * 0.4));
@@ -122,6 +129,8 @@ module.exports = function makeSim() {
     const st = S.st; S.log = [];
     const lines = [];
     Object.values(st.tribes || {}).forEach(t => { if (t.cd > 0) t.cd--; });
+    st.clans.forEach(cl => Object.keys(cl.truce || {}).forEach(k => { cl.truce[k]--; if (cl.truce[k] <= 0) delete cl.truce[k]; }));
+    Events.aiHistory(st, lines);                    /* 게임과 같은 차례 — js/game.js 의 달 넘김 */
     await Events.monthly(st, lines);
     lines.forEach(l => { if (/세상을 떠났습니다/.test(l)) note('death', l, false); });
     st.month++; if (st.month > 12) { st.month = 1; st.year++; }

@@ -245,7 +245,7 @@ const Events = (() => {
     gangyu: [228, 1], yeonhwan: [192, 1], sonyu: [208, 10], chiljong: [225, 5],
     hwaung: [191, 2], samyoung: [190, 6], oksae: [191, 3], igak: [192, 6], heonje: [195, 7], wonmun: [196, 9],
     dongjak: [210, 12], wiwang: [216, 5], hwata: [208, 1], yodong_head: [207, 9], wonsul_end: [199, 6],
-    won_split: [203, 1], taesaja: [195, 1], ugil: [200, 4], gamnyeong_night: [213, 1], baekje: [223, 4],
+    won_split: [203, 1], taesaja: [195, 1], sonchaek_byeong: [195, 1], ugil: [200, 4], gamnyeong_night: [213, 1], baekje: [223, 4],
     eupcham: [228, 5], mokwoo: [231, 2], jeokto_bul: [189, 12], janggak_death: [184, 8], sipsangsi: [189, 8],
     sam_isan: [200, 1], gwanwoo_uitak: [200, 1], cheollihang: [200, 6], goseong: [200, 8], gangdong: [195, 6],
     hwangjo: [208, 2], hapbi: [215, 8], jinchang: [228, 12], samaui_su: [231, 5], wiyeon_ran: [234, 9],

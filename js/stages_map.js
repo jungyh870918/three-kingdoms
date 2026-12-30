@@ -29,6 +29,7 @@ const EVENT_STAGE = {
   cheongmae: ['GARDEN', 'rain', 'S'],
   seoju_bok: ['WALL', 'day'],
   hyeongju_bun: ['THRONE', 'day'],
+  sonchaek_byeong: ['THRONE', 'day'],
   wanseong: ['CAMP', 'fire', 'S'],
   dongjak: ['BANQUET', 'night'],
   wiwang: ['THRONE', 'day'],

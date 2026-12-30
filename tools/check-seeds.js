@@ -78,6 +78,7 @@ const EXPECT = [
   [0, '동탁', '원소', 'dt_split'], [0, '조조', '동탁', 'cc_sanjo'], [0, '손견', '동탁', 'sg_hwaung'], [0, '원소', '한복', 'ws_gizu'],
   [4, '이각', '조조', 'ig_west'],
   [1, '조조', '여포', 'cc_lubu'], [1, '손책', '왕랑', 'sc_gangdong'],
+  [16, '손책', '유요', 'sc_ujeo'], [16, '손책', '엄백호', 'sc_gangdong'],
   [6, '조조', '여포', 'cc_habi'], [6, '원소', '공손찬', 'ws_yeokgyeong'],
   [7, '조조', '원소', 'cc_wonso'], [7, '원소', '조조', 'ws_jigu'],
   [2, '조조', '유표', 'cc_hyeongju'], [2, '손권', '유표', 'sn_hwangjo'],
