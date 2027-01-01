@@ -18,7 +18,7 @@ const at = e => (api.atOf ? api.atOf(e) : (e.at || (PAST[e.id] ? [PAST[e.id][0],
 const ym = (y, m) => y * 12 + m;
 
 let badPast = 0;
-const key = { on: 0, late: 0, never: 0, early: 0 }, keyRows = [];
+const key = { on: 0, late: 0, never: 0, early: 0, shut: 0 }, keyRows = [];
 const total = { story: 0, random: 0, diplo: 0, death: 0, deathLog: 0, deathScroll: 0, speech: 0, years: 0 };
 const byId = {};
 const rows = [];
@@ -26,7 +26,7 @@ const rows = [];
   for (let si = 0; si < SCENARIOS.length; si++) {
     const sc = SCENARIOS[si], start = ym(sc.year, sc.month);
     const c = { story: 0, random: 0, diplo: 0, death: 0, deathLog: 0, deathScroll: 0, speech: 0 };
-    const pastHits = {}, first = {}, kfire = {}, kn = {};
+    const pastHits = {}, first = {}, kfire = {}, kn = {}, kshut = {};
     for (let r = 0; r < ROUNDS; r++) {
       sim.newGame(si, r % sc.clans.length);
       const keys = STORY.filter(e => api.eraNear(sim.st, e)), got = {};
@@ -58,6 +58,9 @@ const rows = [];
         }
         if (sim.st.gameOver) break;
       }
+      /* 판이 정사와 갈라져 닫힌 사건(void) · 유통기한이 지난 사건(until) — «안 섬»과 따로 */
+      const shut = (sim.st.mem && sim.st.mem.closed) || {};
+      for (const e of keys) if (!got[e.id] && shut[e.id]) { kshut[e.id] = (kshut[e.id] || 0) + 1; key.shut++; }
     }
     const yrs = ROUNDS * MONTHS / 12;
     Object.keys(c).forEach(k => { total[k] += c[k]; });
@@ -70,9 +73,9 @@ const rows = [];
     if (ph.length) { badPast += ph.reduce((s, [, v]) => s + v, 0); rows.push('     ✗ 이미 지난 일이 다시: ' + ph.map(([k, v]) => `${k}×${v}`).join(' ')); }
     const f = Object.entries(first).sort((a, b) => b[1] - a[1]).slice(0, 6);
     rows.push('     처음 2년에 잦은 것: ' + (f.map(([k, v]) => `${k}×${v}`).join(' ') || '없음'));
-    const kr = Object.keys(kn).map(id => { const v = kfire[id] || []; key.never += kn[id] - v.length;
+    const kr = Object.keys(kn).map(id => { const v = kfire[id] || [], z = kshut[id] || 0; key.never += kn[id] - v.length - z;
       const med = v.length ? v.slice().sort((p, q) => p - q)[v.length >> 1] : null;
-      return `${id} ${v.length}/${kn[id]}` + (med === null ? '' : `(${med >= 0 ? '+' : ''}${med}달)`); });
+      return `${id} ${v.length}/${kn[id]}` + (med === null ? '' : `(${med >= 0 ? '+' : ''}${med}달)`) + (z ? `닫힘${z}` : ''); });
     rows.push('     대표 사건 — 선 판/판 (정사의 달과 차이, 가운데 값): ' + (kr.join(' · ') || '없음'));
   }
   console.log(`사건 빈도 — 시나리오 ${SCENARIOS.length}종 × ${ROUNDS}판 × ${MONTHS}달 (세력을 돌아가며)\n`);
@@ -81,8 +84,8 @@ const rows = [];
   console.log(`\n전체 한 해 평균: 멈춤 ${(all / y).toFixed(1)} — 사서 ${(total.story / y).toFixed(1)} · 임의 ${(total.random / y).toFixed(1)} · 사자 ${(total.diplo / y).toFixed(1)} · 별세창 ${(total.death / y).toFixed(1)} · 그밖 ${(total.speech / y).toFixed(1)}  (보고 줄 별세 ${(total.deathLog / y).toFixed(1)} · 기록만 ${(total.deathScroll / y).toFixed(1)})`);
   const top = Object.entries(byId).sort((a, b) => b[1] - a[1]).slice(0, 12);
   console.log('가장 잦은 사건(판 전체): ' + top.map(([k, v]) => `${k} ${(v / y).toFixed(2)}/년`).join(' · '));
-  const kt = key.on + key.late + key.never + key.early;
-  console.log(`대표 사건 ${kt}건 — 제때(정사 ±3달) ${key.on} · 늦음 ${key.late} · 이름 ${key.early} · 끝내 안 섬 ${key.never}` +
+  const kt = key.on + key.late + key.never + key.early + key.shut;
+  console.log(`대표 사건 ${kt}건 — 제때(정사 ±3달) ${key.on} · 늦음 ${key.late} · 이름 ${key.early} · 닫힘(갈라짐 · 기한) ${key.shut} · 끝내 안 섬 ${key.never}` +
     (key.on + key.late ? ` · 선 것 가운데 제때 ${Math.round(100 * key.on / (key.on + key.late + key.early))}%` : '') + (key.ai ? ` (그 가운데 컴퓨터 판 짝 ${key.ai})` : ''));
   console.log(badPast ? `\n✗ 이미 지난 역사가 다시 터짐 ${badPast}회` : '\n✓ 이미 지난 역사는 다시 터지지 않음');
   process.exit(0);

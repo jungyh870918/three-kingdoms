@@ -7,13 +7,23 @@ const STORY_EVENTS = (() => {
     flag, setFlag, since, clanOf, isFree, alive, pc, pClan, pRuler, cities, capital,
     clanByRuler, clanGens, join, leave, S, cname, rr, rnd, clamp, scenes, talk, grant,
     adjacentTo, anyCityOf, notify, clanColor,
-    mem, elapsed, startYear, clanAny, ownerOf, everHeld, peakOf, tookFrom, sinceFell,
+    mem, elapsed, startYear, clanAny, ownerOf, everHeld, peakOf, tookFrom, sinceFell, beatSince,
     troopsOf, broken, declined, serves, cityOf, together, gone, captive,
     bondOf, addBond, bondsOf, josa, past, ago, aiDue, aiSiege, aiPressed, now,
   } = Events.api;
 
   /* 형주 — 유비가 유표에게 몸을 붙이고 있던 땅. 와룡을 만나려면 이 안에 있어야 한다 */
   const HYEONGJU = [25, 26, 27, 30, 31, 32, 37, 38];
+  /* sam_isan — 유비가 딛고 있던 땅이(서주권이면 서주권, 아니면 가졌던 땅 전부) 조조의 것이 되었고 유비군이 무너졌는가.
+   *  빼앗은 땅을 곧 남에게 잃었어도 한 해 안이면 친 것으로 본다(198 판 — 조조가 신야를 빼앗은 이튿달 유표가 가져가던 것) */
+  const samLost = (st, cao, lb) => {
+    const held = Object.keys(mem(st).held[lb.id] || {}).map(Number);
+    if (!held.length) return false;
+    const seoju = [21, 22].filter(id => held.includes(id));
+    const home = seoju.length ? seoju : held;
+    if (!home.every(id => ownerOf(st, id) === cao.id) && beatSince(st, cao.id, lb.id) > 12) return false;
+    return !lb.alive || broken(st, lb.id);
+  };
   /* 유표의 세력 — 시나리오 처음에 유표가 군주였고, 지금은 다른 사람이 이은 세력 */
   const pyoHeir = st => { const sc = typeof SCENARIOS !== 'undefined' && SCENARIOS[st.scen];
     return sc ? st.clans.find(c => c.alive && c.ruler !== '유표' && sc.clans[c.id] && sc.clans[c.id][0] === '유표') : null; };
@@ -157,6 +167,11 @@ const STORY_EVENTS = (() => {
     /* ── 봉추 방통 ───────────────────────────────────────────────── */
     {
       id: 'bongchu', title: '봉추 방통', tier: 3,
+      /* 컴퓨터 유비 — 제갈량이 곁에 있고 형주에 성이 있으면 같은 때에 방통을 얻는다 */
+      ai: { who: '유비', chance: 0.2,
+        cond: (st, cl) => isFree(st, '방통') && clanOf(st, '제갈량') === cl.id && cities(st, cl.id).some(id => HYEONGJU.includes(id)),
+        apply: (st, cl) => { const cs = cities(st, cl.id); join(st, '방통', cl.id, cs.find(id => HYEONGJU.includes(id)) || cs[0], 92); },
+        line: () => `${UI.gr('유비')}가 뇌양현령 ${UI.yl('방통')}을 불러 치중종사로 삼았다 합니다` },
       cond: st => flag(st, 'jegal_in') && clanOf(st, '제갈량') === pc(st) && isFree(st, '방통') && capital(st),
       chance: () => 0.3,
       run: async st => {
@@ -416,6 +431,16 @@ const STORY_EVENTS = (() => {
     /* ── 손·유 동맹 (플레이어가 손씨 또는 유비일 때) ─────────────── */
     {
       id: 'sonyu', title: '손유동맹', tier: 3,
+      /* 컴퓨터끼리 — 플레이어가 손씨도 유비도 아니면 같은 때(208.10)에 둘이 손을 잡는다. 이 맹약이 있어야 뒤의 «형주를 빌리다» 가 선다 */
+      ai: { who: '유비', chance: 0.5,
+        cond: (st, cl) => { const cao = clanByRuler(st, '조조'), sn = st.clans.find(c => c.alive && ['손권', '손책'].includes(c.ruler));
+          return !!cao && !!sn && sn.id !== pc(st) && !cl.allies[sn.id] && cities(st, cao.id).length >= 12; },
+        apply: (st, cl) => {
+          const sn = st.clans.find(c => c.alive && ['손권', '손책'].includes(c.ruler));
+          cl.allies[sn.id] = 1; sn.allies[cl.id] = 1; cl.truce[sn.id] = 24; sn.truce[cl.id] = 24;
+          cl.relation[sn.id] = 90; sn.relation[cl.id] = 90;
+        },
+        line: st => `${UI.gr('유비')}와 ${UI.gr((st.clans.find(c => c.alive && ['손권', '손책'].includes(c.ruler)) || {}).ruler || '손권')}이 손을 잡고 조조에 맞섰다 합니다` },
       cond: st => {
         const cao = clanByRuler(st, '조조');
         if (!cao || st.year < 207) return false;
@@ -643,6 +668,7 @@ const STORY_EVENTS = (() => {
     },
     {
       id: 'heonje', title: '헌제, 동쪽으로', tier: 2, until: 24,      // 장안을 빠져나온 그 길 — 두 해가 지나면 닫는다
+      void: st => flag(st, 'cheonja'),                                   // 누가 이미 천자를 맞았다 — 컴퓨터 조조의 cheonja 가 먼저 서면 닫는다
       cond: st => ago(st, 'igak') >= 3 && !flag(st, 'cheonja') &&          // 이 판에서 장안이 짓밟혔거나, 그 뒤에서 시작했거나
         [12, 20, 11, 7].some(id => st.cities[id].clan === pc(st)),
       chance: () => 0.6,
@@ -799,6 +825,7 @@ const STORY_EVENTS = (() => {
     },
     {
       id: 'dongjak', title: '동작대', tier: 1,
+      news: '사사', who: st => (clanByRuler(st, '조조') || {}).id,
       cond: st => {
         const cao = clanByRuler(st, '조조');
         return cao && cities(st, cao.id).length >= 14 && st.year >= 208 && cities(st, cao.id).includes(7);
@@ -849,6 +876,7 @@ const STORY_EVENTS = (() => {
     },
     {
       id: 'hwata', title: '화타', tier: 4, fate: ['화타'],
+      news: '사사', who: st => (clanByRuler(st, '조조') || {}).id,
       cond: st => {
         const cao = clanByRuler(st, '조조');
         return cao && st.year >= 207 && alive(st, '조조') && alive(st, '화타') &&
@@ -962,6 +990,7 @@ const STORY_EVENTS = (() => {
     },
     {
       id: 'won_split', title: '원씨 형제의 분열', tier: 3,
+      news: '지방', who: st => st.clans.filter(c => c.alive && ['원상', '원담'].includes(c.ruler)).map(c => c.id),
       cond: st => {
         const cl = st.clans.find(c => c.alive && ['원상', '원담'].includes(c.ruler));
         if (!cl) return false;
@@ -1004,6 +1033,7 @@ const STORY_EVENTS = (() => {
      * ══════════════════════════════════════════════════════════════ */
     {
       id: 'taesaja', title: '신정의 겨룸', tier: 3,
+      news: '사사', who: st => (st.clans.find(c => c.alive && ['손책', '손견', '손권'].includes(c.ruler)) || {}).id,
       cond: st => {
         const sn = st.clans.find(c => c.alive && ['손책', '손견', '손권'].includes(c.ruler));
         if (!sn || !alive(st, '태사자') || clanOf(st, '태사자') === sn.id || st.year < 194) return false;
@@ -1029,7 +1059,9 @@ const STORY_EVENTS = (() => {
       },
     },
     {
-      id: 'ugil', title: '우길의 저주', tier: 4,
+      /* 손책의 죽음은 이 사건이 맡는다(fate) — 수명이 먼저 다해 «병으로» 죽지 않게. 정사는 허공의 빈객에게 입은 상처가 덧나 죽었다고 적는다 */
+      id: 'ugil', title: '우길의 저주', tier: 4, fate: ['손책'],
+      news: '지방', who: st => (clanByRuler(st, '손책') || {}).id,
       cond: st => {
         const sn = clanByRuler(st, '손책');
         return sn && st.year >= 199 &&                         // 이르게 서는 것은 때의 관문(eraOk)이 막는다
@@ -1052,6 +1084,7 @@ const STORY_EVENTS = (() => {
     },
     {
       id: 'gamnyeong_night', title: '감녕의 백기 야습', tier: 2,
+      news: '사사', who: st => clanOf(st, '감녕'),
       cond: st => {
         const g = st.gens['감녕'];
         return g && g.clan >= 0 && Game.ADJ[g.city] &&
@@ -1182,6 +1215,7 @@ const STORY_EVENTS = (() => {
      * ══════════════════════════════════════════════════════════════ */
     {
       id: 'jangpan', title: '장판파', tier: 2,
+      news: '지방', who: st => [(clanByRuler(st, '유비') || {}).id, (clanByRuler(st, '조조') || {}).id],
       cond: st => {
         const lb = st.clans.find(c => c.alive && c.ruler === '유비');
         if (!lb || cities(st, lb.id).length > 2) return false;
@@ -1208,6 +1242,18 @@ const STORY_EVENTS = (() => {
     },
     {
       id: 'hyeongju_dae', title: '형주를 빌리다', tier: 3,
+      /* 컴퓨터끼리 — 손씨가 강릉을 쥐고 유비와 맹약해 있으면 같은 때에 빌려준다(플레이어가 어느 한쪽이면 아래 장면) */
+      ai: { who: '유비', chance: 0.3,
+        cond: (st, cl) => { const sn = st.clans.find(c => c.alive && ['손권', '손책'].includes(c.ruler));
+          return !!sn && sn.id !== pc(st) && !!cl.allies[sn.id] && cities(st, sn.id).includes(30); },
+        apply: (st, cl) => {
+          const sn = st.clans.find(c => c.alive && ['손권', '손책'].includes(c.ruler));
+          Game.captureCity(cl.id, 30, Math.floor(st.cities[30].troops * 0.7), [], [], []);
+          st.cities[30].loyal = clamp(st.cities[30].loyal + 15, 0, 100);
+          sn.relation[cl.id] = clamp((sn.relation[cl.id] || 50) + 10, 0, 100);
+          Game.checkRulers();
+        },
+        line: () => `${UI.gr('유비')}가 손씨에게서 ${UI.yl('강릉')}을 빌렸다 합니다` },
       cond: st => {
         const lb = st.clans.find(c => c.alive && c.ruler === '유비');
         const sn = st.clans.find(c => c.alive && ['손권', '손책'].includes(c.ruler));
@@ -1289,6 +1335,14 @@ const STORY_EVENTS = (() => {
     },
     {
       id: 'eupcham', title: '읍참마속', tier: 4, fate: ['마속'],
+      /* 컴퓨터 촉 — 출사표 뒤 마속이 곁에 있으면 같은 때에 가정을 잃고 군율로 다스린다 */
+      ai: { chance: 0.3,
+        cond: (st, cl) => clanOf(st, '제갈량') === cl.id && clanOf(st, '마속') === cl.id && flag(st, 'chulsa'),
+        apply: (st, cl) => {
+          Game.killGen('마속');
+          cities(st, cl.id).forEach(id => { st.cities[id].train = clamp(st.cities[id].train + 10, 0, 100); });
+        },
+        line: () => `${UI.gr('제갈량')}이 가정을 잃은 ${UI.yl('마속')}을 군율로 다스렸다 합니다` },
       cond: st => clanOf(st, '제갈량') === pc(st) && clanOf(st, '마속') === pc(st) &&
         cities(st, pc(st)).includes(17) && st.year >= 226 && flag(st, 'chulsa'),
       chance: () => 0.5,
@@ -1431,6 +1485,7 @@ const STORY_EVENTS = (() => {
     },
     {
       id: 'namman_chim', title: '남만의 봉기', tier: 2,
+      news: '지방', who: st => tribeTargets(st, 105).map(cid => st.cities[cid].clan),
       /* 홀로 선 남만 부락(105)의 노략질 — 맹획이 플레이어 편이 아닐 때, 맹획의 외침으로 막이 오른다 */
       cond: st => alive(st, '맹획') && clanOf(st, '맹획') !== pc(st) && tribeTargets(st, 105).length > 0,
       chance: () => 0.3, repeat: true, cool: 30,
@@ -1611,29 +1666,34 @@ const STORY_EVENTS = (() => {
         const lb = clanAny(st, '유비'); if (!lb) return false;
         if (!alive(st, '유비') || !alive(st, '관우') || !alive(st, '장비')) return false;
         if (st.year > 205 || flag(st, 'jegal_in')) return false;
-        /* 유비가 딛고 있던 땅이 — 서주권이면 서주권, 아니면 가졌던 땅 전부가 — 조조의 것이 되었는가 */
-        const held = Object.keys(mem(st).held[lb.id] || {}).map(Number);
-        if (!held.length) return false;
-        const seoju = [21, 22].filter(id => held.includes(id));
-        const home = seoju.length ? seoju : held;
-        if (!home.every(id => ownerOf(st, id) === cao.id)) return false;
-        /* 그리고 유비군이 실제로 무너졌는가 */
-        return !lb.alive || broken(st, lb.id);
+        if (samLost(st, cao, lb)) return true;
+        /* 컴퓨터 둘 — 조조가 몸소 친 그 정월: 곁의 조조가 압도하면 땅을 다 빼앗지 않아도 유비군이 깨지고 관우가 사로잡힌다 */
+        return lb.alive && clanOf(st, '관우') === lb.id && aiSiege(st, 'sam_isan', '조조', '유비', 1.5, 2);
       },
       chance: () => 0.75,
+      /* 정사 — 건안 5 년 정월 조조가 몸소 동쪽으로 쳤다. «유비는 인걸이다, 지금 치지 않으면 뒷날 근심이 된다.
+       *  원소는 뜻은 크나 일을 보는 것이 느리니 움직이지 않으리라»(무제기). 유비는 무리를 버리고 달아났고,
+       *  조조는 그 처자와 관우를 사로잡아 돌아갔다(선주전). 유비가 서주가 아닌 땅에서 무너졌으면 그 땅 이름으로 */
       run: async (st, lines) => {
-        await UI.banner('서주, 하룻밤에 무너지다');
+        const cao = clanByRuler(st, '조조'), lb = clanAny(st, '유비'), held = lb ? Object.keys(mem(st).held[lb.id] || {}).map(Number) : [];
+        const place = !held.length || held.some(id => id === 21 || id === 22) ? '서주' : CITIES[held[0] - 1].name;
+        const aiPath = !!cao && !!lb && !samLost(st, cao, lb);
+        await UI.banner(aiPath ? '유비군, 흩어지다' : `${place}, 하룻밤에 무너지다`);
         await scenes([
-          ['조조', '유비는 사람을 얻는 재주가 있으나 땅을 지키는 재주가 없다.\n서주를 비운 사이에 성을 취하라.', '조조'],
-          ['장비', '술에 취해 성을 잃었소…\n형님, 이 아우를 베어 주시오!', '장비 창을 던지며'],
-          ['유비', '성은 다시 얻으면 된다.\n사람이 상하지 않았으니 그것으로 되었다.', '유비'],
+          ['조조', '유비는 인걸이다. 지금 치지 않으면\n반드시 뒷날의 근심이 된다.\n원소는 뜻은 크나 굼뜨니\n움직이지 못할 것이다.', '조조, 몸소 군을 이끌고'],
+          ['유비', '조공이 몸소 왔단 말인가…\n여기서는 버틸 수 없다. 몸을 빼라!', '유비'],
         ]);
-        await UI.speech('관우', '형님과 아우의 소식을 알 수 없습니다.\n형수님을 모시고 성에 남았으나, 사방이 조조의 군입니다…', '관우, 하비에 남아');
+        await UI.speech('관우', '형님의 소식을 알 수 없습니다.\n형수님들과 함께 조조의 군에 에워싸였으니…', '관우, 홀로 남아');
         setFlag(st, 'sam_scatter');
         ['관우', '장비'].forEach(n => {
           if (clanOf(st, n) >= 0) st.gens[n].loyal = clamp(st.gens[n].loyal - 6, 0, 100);
         });
-        lines.push(`${UI.rd('유비군이 서주에서 흩어졌습니다')}`);
+        if (aiPath) {          // 땅은 남고 군이 깨졌다 — 관우는 조조의 옥으로, 유비는 남은 성으로
+          const at = cityOf(st, '관우'), jail = cities(st, cao.id).find(id => at > 0 && Game.ADJ[id].includes(at)) || cities(st, cao.id)[0];
+          if (jail) { Game.removeFromCity('관우'); st.gens['관우'].clan = -3; st.gens['관우'].city = jail; st.cities[jail].prisoners.push('관우'); }
+          cities(st, lb.id).forEach(id => { st.cities[id].troops = Math.floor(st.cities[id].troops * 0.5); });
+          lines.push(`${UI.rd('유비군이 조조에게 깨져 흩어졌습니다')} — 관우가 사로잡혔습니다`);
+        } else lines.push(`${UI.rd(`유비군이 ${place}에서 흩어졌습니다`)}`);
       },
     },
     {
@@ -1734,6 +1794,10 @@ const STORY_EVENTS = (() => {
        *  江表傳: 원술은 유요가 곡아에, 왕랑이 회계에 있어 손책이 이기지 못하리라 여기고 허락했다.
        *  손책전: 절충교위로 표를 올렸고, 군사는 천여 · 말은 수십 필 — 역양에 이르렀을 때 무리가 오륙천이었다 */
       id: 'sonchaek_byeong', title: '강을 건너는 허락', tier: 2,
+      void: st => {                                     // 이미 제 땅을 가진 손책(194 판 등) · 원술과 갈라선 손책 — 허락을 청할 일이 없다
+        const sc = clanByRuler(st, '손책'), w = clanByRuler(st, '원술'); if (!sc) return false;   // 손견이 아직 살아 있는 판은 열어 둔다
+        return !w || !sc.allies[w.id] || cities(st, sc.id).length > 1;
+      },
       cond: st => {
         const sc = clanByRuler(st, '손책'), w = clanByRuler(st, '원술');
         return !!sc && !!w && !!sc.allies[w.id] && cities(st, sc.id).length <= 1;
@@ -1756,6 +1820,7 @@ const STORY_EVENTS = (() => {
     },
     {
       id: 'gangdong', title: '소패왕의 강동 평정', tier: 3,
+      news: '지방', who: st => (clanByRuler(st, '손책') || {}).id,
       cond: st => {
         const sc = clanByRuler(st, '손책');
         if (!sc) return false;
@@ -1825,6 +1890,7 @@ const STORY_EVENTS = (() => {
     },
     {
       id: 'hapbi', title: '합비 — 장료가 온다', tier: 2,
+      news: '지방', who: st => [clanOf(st, '장료'), (st.clans.find(c => c.alive && ['손권', '손책'].includes(c.ruler)) || {}).id],
       cond: st => {
         const sn = st.clans.find(c => c.alive && ['손권', '손책'].includes(c.ruler));
         if (!sn || !alive(st, '장료')) return false;
@@ -1854,6 +1920,7 @@ const STORY_EVENTS = (() => {
      * ══════════════════════════════════════════════════════════════ */
     {
       id: 'saseop', title: '교주의 사왕(士王)', tier: 0,
+      news: '사사', who: st => clanOf(st, '사섭'),
       cond: st => clanOf(st, '사섭') >= 0 && st.year >= 190,
       chance: () => 0.35, repeat: true, cool: 48,
       run: async (st, lines) => {
@@ -1975,6 +2042,7 @@ const STORY_EVENTS = (() => {
     },
     {
       id: 'gangyu_buk', title: '강유의 북벌', tier: 2,
+      news: '지방', who: st => clanOf(st, '강유'),
       cond: st => clanOf(st, '강유') >= 0 && st.year >= 240 &&
         cities(st, clanOf(st, '강유')).includes(17),
       chance: () => 0.4, repeat: true, cool: 30,

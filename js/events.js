@@ -49,6 +49,36 @@ const Events = (() => {
   }
   /* 보고 창에 올리지 않고 «지난 기록» 두루마리에만 적는다 */
   const logOnly = html => { if (UI.remember) UI.remember(html); };
+  /* 사건의 크기 × 소식의 거리 — 'scene' 장면 · 'line' 보고 한 줄 · 'log' 기록만.
+   *  ev.news : '천하'(누구에게나 장면 — HoI4 major news · Civ VI 가 모두에게 알리는 정복 · 전쟁) ·
+   *            '지방'(내 일이면 장면, 남의 일이면 이웃이든 멀든 보고 한 줄) · '사사'(남의 일이면 이웃은 보고 한 줄, 먼 곳은 기록만).
+   *  ev.who(st) : 얽힌 세력(하나 또는 여럿) — 그 가운데 플레이어와 가장 가까운 관계로 정한다.
+   *  news 가 없으면 장면 — 붙인 사건만 줄어든다. 플레이어가 얽혔으면 언제나 장면 (research/phase5_otherevents.md) */
+  const SHOW = { 천하: { near: 'scene', far: 'scene' }, 지방: { near: 'line', far: 'line' }, 사사: { near: 'line', far: 'log' } };
+  const RANK = { far: 0, near: 1, mine: 2 };
+  const whoOf = (st, ev) => { try { return [].concat(ev.who(st)).filter(x => x !== undefined && x !== null); } catch (e) { return []; } };
+  function showOf(st, ev) {
+    if (!ev || !ev.news || !ev.who || !SHOW[ev.news]) return 'scene';
+    const rel = whoOf(st, ev).map(ci => relOf(st, ci)).reduce((a, r) => (RANK[r] > RANK[a] ? r : a), 'far');
+    return rel === 'mine' ? 'scene' : SHOW[ev.news][rel];
+  }
+  /* 장면 없이 효과만 — 대사 · 막 · 기록 글을 잠시 끄고 돌린다(물음은 «아니오»). 그 사건이 남긴 줄은
+   *  'line' 이면 보고로, 'log' 면 «지난 기록»으로. 줄을 남기지 않는 사건이면 «누구 쪽에서 — 제목» 한 줄 */
+  const MUTE = ['banner', 'speech', 'annal', 'bio', 'narrate', 'prestage', 'anyKey', 'face', 'voice'];
+  async function quietRun(ev, st, args, how) {
+    const real = Array.isArray(args[0]) ? args[0] : null, out = [];
+    const names = whoOf(st, ev).map(ci => st.clans[ci] && st.clans[ci].ruler).filter(Boolean);
+    const head = `${names.length ? UI.gr([...new Set(names)].join(' · ')) + ' 쪽에서 — ' : ''}${UI.yl(ev.title || ev.id)}`;
+    const keep = {}, ask = UI.confirm;
+    MUTE.forEach(k => { keep[k] = UI[k]; UI[k] = async () => {}; });
+    UI.confirm = async () => false;
+    try { return await ev.run(st, ...(real ? [out, ...args.slice(1)] : args)); }
+    finally {
+      MUTE.forEach(k => { UI[k] = keep[k]; }); UI.confirm = ask;
+      if (!out.length) out.push(head);
+      out.forEach(h => { if (how === 'line' && real) real.push(h); else logOnly(h); });
+    }
+  }
   /* 이름난 사람 — 등장 소문을 내는 기준과 같다 */
   const notable = nm => { const s = S(nm); return s[0] >= 85 || s[1] >= 88 || s[4] >= 88; };
   /* 세력이 가진 도시 중 하나 (없으면 null) */
@@ -205,7 +235,10 @@ const Events = (() => {
     CITIES.forEach(c => {
       const o = st.cities[c.id].clan;
       const r = m.own[c.id] || (m.own[c.id] = { now: o, prev: -9, since: now(st) });
-      if (r.now !== o) { r.prev = r.now; r.now = o; r.since = now(st); }
+      if (r.now !== o) {
+        if (r.now >= 0 && o >= 0) (m.beat || (m.beat = {}))[o + '>' + r.now] = now(st);   // o 가 r.now 의 성을 빼앗았다
+        r.prev = r.now; r.now = o; r.since = now(st);
+      }
     });
   }
 
@@ -381,6 +414,8 @@ const Events = (() => {
     return (r && r.prev === loser) || everHeld(st, loser, cityId);
   };
   const sinceFell = (st, cityId) => { const r = mem(st).own[cityId]; return r ? now(st) - r.since : 999; };
+  /* taker 가 loser 의 성을 마지막으로 빼앗은 지 몇 달 — 빼앗은 성을 곧 남에게 잃어도 «쳐서 무너뜨린» 일은 남는다 */
+  const beatSince = (st, taker, loser) => { const t = (mem(st).beat || {})[taker + '>' + loser]; return t === undefined ? 999 : now(st) - t; };
 
   /* ── 세력의 힘 ─────────────────────────────────────────────────── */
   const troopsOf = (st, ci) => cities(st, ci).reduce((s, id) => s + st.cities[id].troops, 0);
@@ -1612,8 +1647,9 @@ const Events = (() => {
   /* AI 세력의 사서 진행 (플레이어가 유비가 아닐 때도 세상은 돈다) */
   function aiHistory(st, lines) {
     aiPairs(st, lines);
+    /* 방통 — 유비가 있으면 봉추(story.js bongchu 의 ai)가 맡는다. 유비가 없는 판에서만 손씨가 가끔(정사: 주유의 공조) */
     const sun = st.clans.find(c => c.alive && ['손권', '손책'].includes(c.ruler) && c.id !== pc(st));
-    if (sun && st.year >= 208 && isFree(st, '방통') && Math.random() < 0.03) {
+    if (sun && st.year >= 208 && !clanByRuler(st, '유비') && isFree(st, '방통') && Math.random() < 0.03) {
       const cs = cities(st, sun.id);
       if (cs.length) { join(st, '방통', sun.id, cs[0], 70); }
     }
@@ -1626,15 +1662,17 @@ const Events = (() => {
     clanByRuler, clanGens, join, leave, S, cname, rr, rnd, clamp, scenes, talk, chief, josa, grant,
     adjacentTo, anyCityOf, notify, deathMonth, clanColor,
     /* 조건을 까다롭게 쓰기 위한 것들 */
-    mem, elapsed, startYear, clanAny, ownerOf, everHeld, peakOf, tookFrom, sinceFell,
+    mem, elapsed, startYear, clanAny, ownerOf, everHeld, peakOf, tookFrom, sinceFell, beatSince,
     troopsOf, broken, declined, serves, cityOf, together, gone, captive,
     bondOf, addBond, bondsOf,
     /* 지난 일 · 이 판의 싸움 — 대사가 시나리오와 이 판의 흐름을 따라가게 */
     past, ago, aiDue, aiSiege, aiPressed, deathAt, lived, warLog, warOf, now, PAST, startAt, AT, atOf, eraOk, eraNear, eraDue,
+    /* 소식의 거리 — 남의 일을 창 · 보고 한 줄 · 기록만으로 가른다 */
+    relOf, logOnly, showOf,
   };
 
   return {
-    monthly, aiHistory, lifecycle, bookkeep, tierOk, TIER, warLog, UNTIL, closed, relOf,
+    monthly, aiHistory, lifecycle, bookkeep, tierOk, TIER, warLog, UNTIL, closed, relOf, showOf, quietRun,
     get STORY() { return storyList(); }, get RANDOM_ALL() { return randomList(); },
     DIPLO, RANDOM, join, leave, clanColor, api,
   };

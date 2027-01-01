@@ -139,6 +139,8 @@ const Battle = (() => {
         lead, navy, bonus: bo,
         war: (st ? st[0] : 45) + (bo.w || 0),
         int: (st ? st[1] : 40) + (bo.i || 0),
+        /* 네임드 — 무력 80 · 지력 85 · 통솔 80 가운데 하나라도 넘는 이름난 사람(무장 225 중 124). 싸움터에서 좀처럼 죽지 않는다 */
+        fame: !!st && (st[0] >= 80 || st[1] >= 85 || st[4] >= 80),
         x: 0, y: 0, acted: false, alive: true,
         jit: Math.random(), countered: false, defend: false, confused: 0, waited: false, cmd: false,
       };
@@ -566,18 +568,30 @@ const Battle = (() => {
     }
     /* 결과를 먼저 정하고, 군집끼리 맞붙는 모습으로 보여 준다 (병력 숫자는 맞붙는 동안 깎인다) */
     if (B.field) await BattleField.attack(a, d, { aBefore, dBefore, dmg: r.dmg, rd: r.back, ranged: r.D > 1, quick: !B.playerSide });
-    [d, a].forEach(u => { if (u.alive && (u.troops <= u.max * .08 || u.troops <= 0 || u.morale <= 0)) rout(u, log); });
+    [d, a].forEach(u => { if (u.alive && (u.troops <= u.max * .08 || u.troops <= 0 || u.morale <= 0)) rout(u, log, undefined, u === d ? a : d); });
   }
 
   /* ── 무너짐 — 운명(전사 · 포로 · 퇴각)과 사기의 연쇄 ─────────────── */
-  function rout(u, log, why) {
+  /* by — 이 부대를 무너뜨린 적 부대(맞붙어 싸운 때만). 불 · 낙석 · 사기의 연쇄 · 달아남에는 없다 */
+  function rout(u, log, why, by) {
     if (!u.alive) return;
     u.alive = false; u.troops = Math.max(0, u.troops);
     const nm = nameOf(u);
     const boxed = nbrs(u.x, u.y).every(([x, y]) => { if (!inGrid(x, y) || burning(x, y)) return true; const o = unitAt(x, y); return o && o.side !== u.side; });
     if (u.faceless) log.push(`${nm} 부대가 궤멸했습니다`);
     else {
-      const r = Math.random(), [pd, pc] = why === 'duel' ? [.25, .6] : boxed ? [.14, .84] : why === 'flee' ? [.04, .3] : [.16, .55];
+      const r = Math.random();
+      let [pd, pc] = why === 'duel' ? [.25, .6] : boxed ? [.14, .84] : why === 'flee' ? [.04, .3] : [.16, .55];
+      /* 이름난 장수는 장수 없는 병졸 · 불 · 낙석 · 무너지는 사기에는 좀처럼 목숨을 잃지 않는다 — 정사에서 장수가 싸움터에서 죽은 일은
+       *  대개 이름난 적장에게 꺾였을 때(정군산의 하후연 — 황충, 번성의 방덕 — 관우). 무력이 높을수록 몸을 빼낸다. 일기토는 그대로 */
+      /* 네임드는 더 드물게(2027-01-01 사용자 «전투 후에 장수가 너무 쉽게 죽는다 · 네임드는 잘 죽지 않게»):
+       *  이름난 적장에게 꺾여도 죽는 일은 다섯에 하나꼴로, 병졸 · 불 · 사기에는 거의 없이 — 대신 사로잡히거나 빠져나간다.
+       *  일기토에서 진 네임드도 절반으로. 하후연(무력 89)이 황충에게 꺾여 죽을 확률 .16 → 약 .02 */
+      if (why !== 'duel') {
+        const named = !!(by && !by.faceless), cap = pc - pd;
+        pd *= (u.fame ? (named ? .2 : .06) : (named ? 1 : .25)) * (u.war >= 90 ? .45 : u.war >= 80 ? .65 : u.war >= 65 ? .85 : 1);
+        pc = pd + cap * (named ? 1 : .7);
+      } else if (u.fame) pd *= .5;
       if (r < pd) { u.fate = 'dead'; log.push(`${UI.rd(nm + ' 전사')}!`); }
       else if (r < pc) { u.fate = 'captured'; log.push(`${UI.og(nm)}가 ${boxed ? '퇴로가 막혀 ' : ''}붙잡혔습니다`); }
       else { u.fate = 'fled'; log.push(`${nm} 부대가 퇴각했습니다`); }

@@ -35,9 +35,10 @@ module.exports = function makeSim() {
   };
   sb.Stages = {
     play: async (ev, st, ...a) => {
-      note(kindOf(ev.id), ev.id, true);
+      const E = vm.runInContext('Events', sb), how = E.showOf ? E.showOf(st, ev) : 'scene';
+      note(kindOf(ev.id), ev.id, how === 'scene');                // 장면이 아닌 남의 일(js/events.js showOf)은 화면을 멈추지 않는다
       S.cur = ev.id;
-      try { return await ev.run(st, ...a); } finally { S.cur = null; }
+      try { return how === 'scene' ? await ev.run(st, ...a) : await E.quietRun(ev, st, a, how); } finally { S.cur = null; }
     },
     scene: async (stage, names, fn) => fn(), reserve: () => ({}),
   };

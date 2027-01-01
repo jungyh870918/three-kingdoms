@@ -35,6 +35,12 @@
  "CAOCAO@order2": {
   "s": 0.9978
  },
+ "CAOHONG": {
+  "top": 0.051
+ },
+ "CAOHONG@back": {
+  "top": 0.0417
+ },
  "CAOPI": {
   "top": 0.0156
  },
@@ -46,6 +52,12 @@
  },
  "CAOPI@order2": {
   "s": 0.9979
+ },
+ "CAOREN": {
+  "top": 0.0177
+ },
+ "CAOREN@back": {
+  "top": 0.0115
  },
  "CAORUI": {
   "top": 0.0146
@@ -59,6 +71,78 @@
  "CAORUI@order2": {
   "s": 1.0
  },
+ "CAOZHEN": {
+  "top": 0.0094
+ },
+ "CAOZHEN@back": {
+  "top": 0.0135
+ },
+ "CHENDENG": {
+  "top": 0.0094
+ },
+ "CHENDENG@back": {
+  "top": 0.0115
+ },
+ "CHENGONG": {
+  "top": 0.0063
+ },
+ "CHENGONG@back": {
+  "top": 0.0063
+ },
+ "CHENGONG@back.bow2": {
+  "s": 0.9334
+ },
+ "CHENGONG@back.look": {
+  "s": 0.9986
+ },
+ "CHENGONG@bow2": {
+  "s": 0.93
+ },
+ "CHENGONG@look": {
+  "s": 0.9986
+ },
+ "CHENGPU": {
+  "top": 0.0271
+ },
+ "CHENGPU@back": {
+  "top": 0.0187
+ },
+ "CHENGYU": {
+  "top": 0.0094
+ },
+ "CHENGYU@back": {
+  "top": 0.0125
+ },
+ "DENGAI": {
+  "top": 0.0104
+ },
+ "DENGAI@back": {
+  "top": 0.0083
+ },
+ "DENGAI@back.bow2": {
+  "s": 0.9864
+ },
+ "DENGAI@back.look": {
+  "s": 1.0007
+ },
+ "DENGAI@bow2": {
+  "s": 0.9972
+ },
+ "DENGAI@look": {
+  "s": 0.9868
+ },
+ "DIANWEI": {
+  "top": 0.1062
+ },
+ "DIANWEI@back": {
+  "top": 0.1198
+ },
+ "DINGFENG": {
+  "top": 0.0479
+ },
+ "DINGFENG@back": {
+  "top": 0.0427
+ },
  "DONGZHUO": {
   "top": 0.0135
  },
@@ -70,6 +154,42 @@
  },
  "DONGZHUO@order2": {
   "s": 0.9948
+ },
+ "FAZHENG": {
+  "top": 0.0135
+ },
+ "FAZHENG@back": {
+  "top": 0.0156
+ },
+ "FAZHENG@back.bow2": {
+  "s": 0.9871
+ },
+ "FAZHENG@back.look": {
+  "s": 0.9993
+ },
+ "FAZHENG@bow2": {
+  "s": 0.9704
+ },
+ "FAZHENG@look": {
+  "s": 1.0034
+ },
+ "FEIYI": {
+  "top": 0.0052
+ },
+ "FEIYI@back": {
+  "top": 0.0073
+ },
+ "GANNING": {
+  "top": 0.0156
+ },
+ "GANNING@back": {
+  "top": 0.0125
+ },
+ "GAOSHUN": {
+  "top": 0.0354
+ },
+ "GAOSHUN@back": {
+  "top": 0.0375
  },
  "GEN_BARBARIAN": {
   "top": 0.0792
@@ -87,13 +207,13 @@
   "s": 0.9663
  },
  "GEN_ELDER@back.look": {
-  "s": 0.9738
+  "s": 0.9985
  },
  "GEN_ELDER@bow2": {
   "s": 0.9839
  },
  "GEN_ELDER@look": {
-  "s": 0.9861
+  "s": 1.0029
  },
  "GEN_GENERAL_A": {
   "top": 0.0396
@@ -102,16 +222,16 @@
   "top": 0.0469
  },
  "GEN_GENERAL_A@back.bow2": {
-  "s": 0.9606
+  "s": 0.9978
  },
  "GEN_GENERAL_A@back.look": {
-  "s": 0.954
+  "s": 1.0044
  },
  "GEN_GENERAL_A@bow2": {
-  "s": 0.9418
+  "s": 0.9904
  },
  "GEN_GENERAL_A@look": {
-  "s": 0.925
+  "s": 0.9941
  },
  "GEN_GENERAL_B": {
   "top": 0.0281
@@ -120,16 +240,16 @@
   "top": 0.0323
  },
  "GEN_GENERAL_B@back.bow2": {
-  "s": 0.9959
+  "s": 0.9935
  },
  "GEN_GENERAL_B@back.look": {
-  "s": 0.9788
+  "s": 0.9959
  },
  "GEN_GENERAL_B@bow2": {
-  "s": 0.953
+  "s": 0.9978
  },
  "GEN_GENERAL_B@look": {
-  "s": 0.9978
+  "s": 1.0059
  },
  "GEN_LADY": {
   "k": 0.95,
@@ -167,13 +287,13 @@
   "s": 1.0216
  },
  "GEN_STRATEGIST_A@back.look": {
-  "s": 0.9672
+  "s": 0.9993
  },
  "GEN_STRATEGIST_A@bow2": {
   "s": 0.9703
  },
  "GEN_STRATEGIST_A@look": {
-  "s": 0.9823
+  "s": 1.0021
  },
  "GEN_STRATEGIST_B": {
   "top": 0.0063
@@ -185,13 +305,13 @@
   "s": 0.9532
  },
  "GEN_STRATEGIST_B@back.look": {
-  "s": 0.9657
+  "s": 0.9891
  },
  "GEN_STRATEGIST_B@bow2": {
   "s": 0.9479
  },
  "GEN_STRATEGIST_B@look": {
-  "s": 0.9608
+  "s": 1.0031
  },
  "GONGSUNDU": {
   "top": 0.0365
@@ -229,6 +349,12 @@
  "GONGSUNZAN@order2": {
   "s": 1.0
  },
+ "GUANPING": {
+  "top": 0.0187
+ },
+ "GUANPING@back": {
+  "top": 0.0177
+ },
  "GUANQIUJIAN": {
   "top": 0.0271
  },
@@ -248,16 +374,16 @@
   "top": 0.1271
  },
  "GUANYU@back.bow2": {
-  "s": 0.9992
+  "s": 0.9854
  },
  "GUANYU@back.kneel2": {
   "s": 1.0123
  },
  "GUANYU@back.look": {
-  "s": 0.9992
+  "s": 0.9977
  },
  "GUANYU@bow2": {
-  "s": 1.0364
+  "s": 1.0129
  },
  "GUANYU@fist2": {
   "s": 1.0
@@ -266,7 +392,7 @@
   "s": 0.9841
  },
  "GUANYU@look": {
-  "s": 0.981
+  "s": 0.9727
  },
  "GUANYU@order2": {
   "s": 1.0
@@ -279,6 +405,30 @@
  },
  "GUARD_SPEAR": {
   "top": 0.0813
+ },
+ "GUOJIA": {
+  "top": 0.0115
+ },
+ "GUOJIA@back": {
+  "top": 0.0135
+ },
+ "GUOJIA@back.bow2": {
+  "s": 0.9561
+ },
+ "GUOJIA@back.look": {
+  "s": 1.0007
+ },
+ "GUOJIA@bow2": {
+  "s": 0.944
+ },
+ "GUOJIA@look": {
+  "s": 0.9971
+ },
+ "HANDANG": {
+  "top": 0.0312
+ },
+ "HANDANG@back": {
+  "top": 0.026
  },
  "HANFU": {
   "top": 0.0104
@@ -328,8 +478,71 @@
  "HEJIN@order2": {
   "s": 1.0
  },
+ "HUANGGAI": {
+  "top": 0.0406
+ },
+ "HUANGGAI@back": {
+  "top": 0.0417
+ },
+ "HUANGQUAN": {
+  "top": 0.0073
+ },
+ "HUANGQUAN@back": {
+  "top": 0.0063
+ },
+ "HUANGZHONG": {
+  "top": 0.0219
+ },
+ "HUANGZHONG@back": {
+  "top": 0.0156
+ },
+ "JIANGWAN": {
+  "top": 0.0094
+ },
+ "JIANGWAN@back": {
+  "top": 0.0073
+ },
+ "JIANGWEI": {
+  "top": 0.0073
+ },
+ "JIANGWEI@back": {
+  "top": 0.0146
+ },
+ "JIANGWEI@back.bow2": {
+  "s": 1.0
+ },
+ "JIANGWEI@back.look": {
+  "s": 0.9963
+ },
+ "JIANGWEI@bow2": {
+  "s": 0.9756
+ },
+ "JIANGWEI@look": {
+  "s": 0.9658
+ },
+ "JIANYONG": {
+  "top": 0.0083
+ },
+ "JIANYONG@back": {
+  "top": 0.0094
+ },
  "JIAXU": {
   "top": 0.0104
+ },
+ "JIAXU@back": {
+  "top": 0.0104
+ },
+ "JIAXU@back.bow2": {
+  "s": 0.9371
+ },
+ "JIAXU@back.look": {
+  "s": 1.0007
+ },
+ "JIAXU@bow2": {
+  "s": 0.9557
+ },
+ "JIAXU@look": {
+  "s": 0.9964
  },
  "JINXUAN": {
   "top": 0.0104
@@ -342,6 +555,12 @@
  },
  "JINXUAN@order2": {
   "s": 1.0007
+ },
+ "JUSHOU": {
+  "top": 0.0052
+ },
+ "JUSHOU@back": {
+  "top": 0.0052
  },
  "KNEEL_OFFICIAL": {
   "k": 0.64,
@@ -370,6 +589,12 @@
  },
  "LIJUE@order2": {
   "s": 0.9993
+ },
+ "LINGTONG": {
+  "top": 0.0406
+ },
+ "LINGTONG@back": {
+  "top": 0.0417
  },
  "LIUBEI": {
   "top": 0.0135
@@ -473,11 +698,59 @@
  "LUKANG@order2": {
   "s": 1.0007
  },
+ "LUSU": {
+  "top": 0.0104
+ },
+ "LUSU@back": {
+  "top": 0.0115
+ },
+ "LUSU@back.bow2": {
+  "s": 0.9787
+ },
+ "LUSU@back.look": {
+  "s": 1.0007
+ },
+ "LUSU@bow2": {
+  "s": 0.9736
+ },
+ "LUSU@look": {
+  "s": 1.0021
+ },
  "LUXUN": {
   "top": 0.0052
  },
+ "LUXUN@back": {
+  "top": 0.0083
+ },
+ "LUXUN@back.bow2": {
+  "s": 0.9766
+ },
+ "LUXUN@back.look": {
+  "s": 0.9993
+ },
+ "LUXUN@bow2": {
+  "s": 0.9806
+ },
+ "LUXUN@look": {
+  "s": 0.9986
+ },
  "LVMENG": {
   "top": 0.0083
+ },
+ "LVMENG@back": {
+  "top": 0.0146
+ },
+ "LVMENG@back.bow2": {
+  "s": 0.9976
+ },
+ "LVMENG@back.look": {
+  "s": 0.9929
+ },
+ "LVMENG@bow2": {
+  "s": 0.9866
+ },
+ "LVMENG@look": {
+  "s": 1.0022
  },
  "MACHAO": {
   "top": 0.0615
@@ -491,6 +764,12 @@
  "MACHAO@order2": {
   "s": 1.0029
  },
+ "MADAI": {
+  "top": 0.025
+ },
+ "MADAI@back": {
+  "top": 0.0167
+ },
  "MAID": {
   "k": 0.93,
   "top": 0.0083
@@ -498,6 +777,24 @@
  "MAID@back": {
   "k": 0.93,
   "top": 0.0073
+ },
+ "MALIANG": {
+  "top": 0.0094
+ },
+ "MALIANG@back": {
+  "top": 0.0094
+ },
+ "MANCHONG": {
+  "top": 0.0094
+ },
+ "MANCHONG@back": {
+  "top": 0.0167
+ },
+ "MASU": {
+  "top": 0.0063
+ },
+ "MASU@back": {
+  "top": 0.0094
  },
  "MATENG": {
   "top": 0.0385
@@ -535,6 +832,12 @@
  "MESSENGER@bow2": {
   "s": 0.9358
  },
+ "MIZHU": {
+  "top": 0.0083
+ },
+ "MIZHU@back": {
+  "top": 0.0125
+ },
  "OFFICIAL": {
   "top": 0.0094
  },
@@ -545,13 +848,37 @@
   "s": 0.9386
  },
  "OFFICIAL@back.look": {
-  "s": 0.9644
+  "s": 0.9985
  },
  "OFFICIAL@bow2": {
   "s": 0.9599
  },
  "OFFICIAL@look": {
-  "s": 0.9854
+  "s": 1.0015
+ },
+ "PANGDE": {
+  "top": 0.0177
+ },
+ "PANGDE@back": {
+  "top": 0.0208
+ },
+ "PANGTONG": {
+  "top": 0.0104
+ },
+ "PANGTONG@back": {
+  "top": 0.0083
+ },
+ "PANGTONG@back.bow2": {
+  "s": 0.9381
+ },
+ "PANGTONG@back.look": {
+  "s": 1.0008
+ },
+ "PANGTONG@bow2": {
+  "s": 0.9681
+ },
+ "PANGTONG@look": {
+  "s": 1.0007
  },
  "PEASANT": {
   "top": 0.0177
@@ -573,6 +900,12 @@
   "k": 0.74,
   "top": 0.0187
  },
+ "SHENPEI": {
+  "top": 0.0073
+ },
+ "SHENPEI@back": {
+  "top": 0.0083
+ },
  "SHIXIE": {
   "top": 0.0125
  },
@@ -592,10 +925,10 @@
   "top": 0.0208
  },
  "SIMAHUI@back.look": {
-  "s": 0.9753
+  "s": 0.9993
  },
  "SIMAHUI@look": {
-  "s": 1.0062
+  "s": 0.9827
  },
  "SIMASHI": {
   "top": 0.0083
@@ -619,13 +952,13 @@
   "s": 0.9627
  },
  "SIMAYI@back.look": {
-  "s": 0.9598
+  "s": 0.9963
  },
  "SIMAYI@bow2": {
   "s": 0.9591
  },
  "SIMAYI@look": {
-  "s": 0.9949
+  "s": 1.0066
  },
  "SOLDIER": {
   "top": 0.0135
@@ -657,6 +990,12 @@
  "SUNJIAN@order2": {
   "s": 0.9971
  },
+ "SUNQIAN": {
+  "top": 0.0042
+ },
+ "SUNQIAN@back": {
+  "top": 0.0063
+ },
  "SUNQUAN": {
   "top": 0.0115
  },
@@ -669,6 +1008,12 @@
  "SUNQUAN@order2": {
   "s": 0.9993
  },
+ "TAISHICI": {
+  "top": 0.0115
+ },
+ "TAISHICI@back": {
+  "top": 0.0125
+ },
  "TAOQIAN": {
   "top": 0.0135
  },
@@ -680,6 +1025,12 @@
  },
  "TAOQIAN@order2": {
   "s": 0.9993
+ },
+ "TIANFENG": {
+  "top": 0.0063
+ },
+ "TIANFENG@back": {
+  "top": 0.0125
  },
  "VILLAGE_ELDER": {
   "k": 0.96,
@@ -701,8 +1052,77 @@
  "WANGLANG@order2": {
   "s": 1.0
  },
+ "WANGPING": {
+  "top": 0.0156
+ },
+ "WANGPING@back": {
+  "top": 0.0083
+ },
+ "WEIYAN": {
+  "top": 0.0354
+ },
+ "WEIYAN@back": {
+  "top": 0.024
+ },
+ "WEIYAN@back.bow2": {
+  "s": 0.9895
+ },
+ "WEIYAN@back.look": {
+  "s": 0.9979
+ },
+ "WEIYAN@bow2": {
+  "s": 1.009
+ },
+ "WEIYAN@look": {
+  "s": 1.0048
+ },
+ "WENCHOU": {
+  "top": 0.0396
+ },
+ "WENCHOU@back": {
+  "top": 0.0333
+ },
+ "XIAHOUDUN": {
+  "top": 0.0177
+ },
+ "XIAHOUDUN@back": {
+  "top": 0.0229
+ },
+ "XIAHOUYUAN": {
+  "top": 0.0208
+ },
+ "XIAHOUYUAN@back": {
+  "top": 0.0219
+ },
+ "XUHUANG": {
+  "top": 0.0115
+ },
+ "XUHUANG@back": {
+  "top": 0.0125
+ },
+ "XUNYOU": {
+  "top": 0.0135
+ },
+ "XUNYOU@back": {
+  "top": 0.0073
+ },
  "XUNYU": {
   "top": 0.0135
+ },
+ "XUNYU@back": {
+  "top": 0.0052
+ },
+ "XUNYU@back.bow2": {
+  "s": 0.9268
+ },
+ "XUNYU@back.look": {
+  "s": 1.0
+ },
+ "XUNYU@bow2": {
+  "s": 0.9409
+ },
+ "XUNYU@look": {
+  "s": 0.9979
  },
  "XUSHU": {
   "top": 0.0125
@@ -714,13 +1134,13 @@
   "s": 0.9816
  },
  "XUSHU@back.look": {
-  "s": 0.9712
+  "s": 0.9992
  },
  "XUSHU@bow2": {
   "s": 0.9859
  },
  "XUSHU@look": {
-  "s": 0.9904
+  "s": 0.9985
  },
  "YANBAIHU": {
   "top": 0.0448
@@ -733,6 +1153,12 @@
  },
  "YANBAIHU@order2": {
   "s": 0.9978
+ },
+ "YANLIANG": {
+  "top": 0.0521
+ },
+ "YANLIANG@back": {
+  "top": 0.0437
  },
  "YUANSHAO": {
   "top": 0.0156
@@ -758,23 +1184,53 @@
  "YUANSHU@order2": {
   "s": 0.9986
  },
+ "YUEJIN": {
+  "top": 0.0146
+ },
+ "YUEJIN@back": {
+  "top": 0.0135
+ },
+ "YUFAN": {
+  "top": 0.0073
+ },
+ "YUFAN@back": {
+  "top": 0.0135
+ },
+ "YUJIN": {
+  "top": 0.0177
+ },
+ "YUJIN@back": {
+  "top": 0.0094
+ },
  "ZHANGFEI": {
-  "top": 0.1198
+  "top": 0.1417
  },
  "ZHANGFEI@back": {
-  "top": 0.1271
+  "top": 0.174
  },
  "ZHANGFEI@back.bow2": {
-  "s": 0.984
+  "s": 1.0
  },
  "ZHANGFEI@back.look": {
-  "s": 1.0007
+  "s": 1.0
  },
  "ZHANGFEI@bow2": {
-  "s": 0.9729
+  "s": 1.0021
  },
  "ZHANGFEI@look": {
-  "s": 0.9757
+  "s": 0.9886
+ },
+ "ZHANGHE": {
+  "top": 0.0052
+ },
+ "ZHANGHE@back": {
+  "top": 0.0073
+ },
+ "ZHANGHONG": {
+  "top": 0.0063
+ },
+ "ZHANGHONG@back": {
+  "top": 0.0052
  },
  "ZHANGJIAO": {
   "top": 0.0146
@@ -787,6 +1243,12 @@
  },
  "ZHANGJIAO@order2": {
   "s": 0.9985
+ },
+ "ZHANGLIAO": {
+  "top": 0.0292
+ },
+ "ZHANGLIAO@back": {
+  "top": 0.0229
  },
  "ZHANGLU": {
   "top": 0.0115
@@ -812,6 +1274,12 @@
  "ZHANGYAN@order2": {
   "s": 0.9985
  },
+ "ZHANGZHAO": {
+  "top": 0.0115
+ },
+ "ZHANGZHAO@back": {
+  "top": 0.0083
+ },
  "ZHAOFAN": {
   "top": 0.0135
  },
@@ -831,16 +1299,28 @@
   "top": 0.0917
  },
  "ZHAOYUN@back.bow2": {
-  "s": 0.9985
+  "s": 0.997
  },
  "ZHAOYUN@back.look": {
-  "s": 1.0
+  "s": 0.9962
  },
  "ZHAOYUN@bow2": {
-  "s": 1.0242
+  "s": 0.9915
  },
  "ZHAOYUN@look": {
-  "s": 0.9758
+  "s": 0.9986
+ },
+ "ZHONGHUI": {
+  "top": 0.0052
+ },
+ "ZHONGHUI@back": {
+  "top": 0.0073
+ },
+ "ZHOUTAI": {
+  "top": 0.0146
+ },
+ "ZHOUTAI@back": {
+  "top": 0.0208
  },
  "ZHOUYU": {
   "top": 0.0156
@@ -849,16 +1329,28 @@
   "top": 0.0156
  },
  "ZHOUYU@back.bow2": {
-  "s": 0.9669
+  "s": 0.986
  },
  "ZHOUYU@back.look": {
-  "s": 0.9779
+  "s": 0.9993
  },
  "ZHOUYU@bow2": {
-  "s": 0.9631
+  "s": 1.0
  },
  "ZHOUYU@look": {
-  "s": 0.995
+  "s": 1.0035
+ },
+ "ZHUGEJIN": {
+  "top": 0.0125
+ },
+ "ZHUGEJIN@back": {
+  "top": 0.0156
+ },
+ "ZHUGEKE": {
+  "top": 0.0073
+ },
+ "ZHUGEKE@back": {
+  "top": 0.0115
  },
  "ZHUGELIANG": {
   "top": 0.0146
@@ -873,7 +1365,7 @@
   "s": 0.9565
  },
  "ZHUGELIANG@back.look": {
-  "s": 0.9764
+  "s": 1.0
  },
  "ZHUGELIANG@bow2": {
   "s": 0.9517
@@ -885,7 +1377,7 @@
   "s": 0.9191
  },
  "ZHUGELIANG@look": {
-  "s": 0.9911
+  "s": 0.997
  },
  "ZHUGELIANG@order2": {
   "s": 1.0

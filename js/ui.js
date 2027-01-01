@@ -1388,6 +1388,16 @@ const UI = (() => {
   }, {
     /* 무대에 자주 서는 신하 — 초상(정본 얼굴)에서 새로 그린 35° 전신(2026-12-30 시범 넷부터) */
     '순욱': 'XUNYU', '육손': 'LUXUN', '여몽': 'LVMENG', '가후': 'JIAXU',
+    '곽가': 'GUOJIA', '강유': 'JIANGWEI', '법정': 'FAZHENG', '방통': 'PANGTONG', '노숙': 'LUSU', '진궁': 'CHENGONG', '등애': 'DENGAI', '위연': 'WEIYAN',
+    /* 주요 진영의 주요 문무관 48 (2026-12-31) — 앞 · 뒤 */
+    '하후돈': 'XIAHOUDUN', '하후연': 'XIAHOUYUAN', '조인': 'CAOREN', '장료': 'ZHANGLIAO', '서황': 'XUHUANG', '장합': 'ZHANGHE',
+    '순유': 'XUNYOU', '정욱': 'CHENGYU', '우금': 'YUJIN', '악진': 'YUEJIN', '방덕': 'PANGDE', '전위': 'DIANWEI', '조홍': 'CAOHONG',
+    '만총': 'MANCHONG', '종회': 'ZHONGHUI', '조진': 'CAOZHEN',
+    '안량': 'YANLIANG', '문추': 'WENCHOU', '전풍': 'TIANFENG', '저수': 'JUSHOU', '심배': 'SHENPEI', '고순': 'GAOSHUN', '진등': 'CHENDENG',
+    '황충': 'HUANGZHONG', '마대': 'MADAI', '왕평': 'WANGPING', '관평': 'GUANPING', '마속': 'MASU', '마량': 'MALIANG', '장완': 'JIANGWAN',
+    '비의': 'FEIYI', '황권': 'HUANGQUAN', '간옹': 'JIANYONG', '손건': 'SUNQIAN', '미축': 'MIZHU',
+    '정보': 'CHENGPU', '황개': 'HUANGGAI', '한당': 'HANDANG', '장소': 'ZHANGZHAO', '감녕': 'GANNING', '태사자': 'TAISHICI', '주태': 'ZHOUTAI',
+    '우번': 'YUFAN', '제갈근': 'ZHUGEJIN', '제갈각': 'ZHUGEKE', '능통': 'LINGTONG', '정봉': 'DINGFENG', '장굉': 'ZHANGHONG',
   });
   const ROLE_CAST = [[/전령|사자|파발|급보/, 'MESSENGER'], [/병사|군사|장졸|수문|파수|문지기/, 'SOLDIER'],
     [/아이|동자/, 'SERVANT_BOY'], [/노인|촌로|노옹/, 'VILLAGE_ELDER'], [/백성|농부|노인|촌로|상인/, 'PEASANT'], [/시녀|궁녀/, 'MAID'], [/서기|사관|관리|문관/, 'AIDE']];
@@ -1599,7 +1609,9 @@ const UI = (() => {
      *  막이 오를 때(quiet)는 모두가 윗사람을, 윗사람은 마주 선 사람(짜임의 둘째 자리)을 본다.
      *  시선 규칙(2026-12-27): 대사가 탁자 위의 일 — 지도탁이면 계책 · 길 · 성 · 강, 책상이면 문서 · 장부 — 을 말하면
      *  말하는 사람과 탁자 곁의 사람들은 탁자를 내려다본다(KEY@look 그림이 있으면 그것으로). 윗사람은 남이 계책을 아뢸 때 그 사람을 본다.
-     *  윗사람(군주)은 제가 지도를 두고 말할 때도 탁자가 아니라 사람을 보고 명한다(2026-12-27 지시) — 신하들만 탁자를 본다 */
+     *  윗사람(군주)은 제가 지도를 두고 말할 때도 탁자가 아니라 사람을 보고 명한다(2026-12-27 지시) — 신하들만 탁자를 본다.
+     *  가리키는 사람은 한 장면에 하나 — 말하는 사람만(2027-01-01). 탁자 곁의 나머지는 탁자 쪽으로 돌아서되 손은 들지 않는다.
+     *  둘이 탁자 건너 서로를 가리키면 다투는 것처럼 읽혔다 */
     const lead = cast.find(c => c.mark === T.lead), face = cast.find(c => c.mark === T.order[1]);
     const focus = T.focus, onTable = !!(focus && talker && (FOCUS_LINE[focus.k] || /$^/).test(curLine));
     const near = c => focus && Math.hypot(c.wx - focus.wx, c.wy - focus.wy) < 2.1;
@@ -1608,7 +1620,7 @@ const UI = (() => {
       let t = null;
       c.look = false;
       if (onTable && c === talker && c !== lead) { t = focus; c.look = true; }
-      else if (onTable && c !== lead && near(c)) { t = focus; c.look = true; }
+      else if (onTable && c !== lead && near(c)) t = focus;
       else if (talker && c !== talker) t = talker;
       else if (talker) t = (lastTalker && lastTalker !== c && cast.includes(lastTalker)) ? lastTalker : (lead && lead !== c ? lead : (face && face !== c ? face : null));
       else t = c === lead ? face || null : lead || null;

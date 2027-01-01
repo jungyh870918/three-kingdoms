@@ -99,6 +99,9 @@ const Stages = (() => {
 
   /* 이벤트 하나를 무대 위에서 돌린다 */
   async function play(ev, st, ...args) {
+    /* 남의 일 — 사건의 크기(ev.news) × 소식의 거리로 장면이 아니면 무대를 세우지 않고 효과만(js/events.js showOf · quietRun) */
+    const how = typeof Events !== 'undefined' && Events.showOf ? Events.showOf(st, ev) : 'scene';
+    if (how !== 'scene') return Events.quietRun(ev, st, args, how);
     const spec = of(ev, st);
     if (spec && spec.theater) { spec.cast = castOf(ev, 4); spec.reserve = reserve(spec, spec.cast, st); }
     else if (spec && spec.spots) spec.cast = castOf(ev);

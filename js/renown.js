@@ -17,8 +17,15 @@ const RENOWN_EVENTS = (() => {
   const {
     flag, setFlag, since, clanOf, isFree, alive, pc, pClan, pRuler, cities, capital,
     clanByRuler, clanGens, S, cname, rr, rnd, clamp, scenes, talk, josa,
-    mem, elapsed, serves, cityOf, together, adjacentTo, addBond,
+    mem, elapsed, serves, cityOf, together, adjacentTo, addBond, now,
   } = Events.api;
+
+  /* 일화의 걸음 — 인물평은 한꺼번에 풀지 않는다(2026-12-31 사용자: «준비는 다 해 두되 아주 천천히»).
+   *  판을 연 뒤 TALE_START 달은 없고, 하나가 서면 TALE_GAP 달 사이에서 쉰다. 남의 세력 사람의 세평도 같은 몫.
+   *  못 다 푼 이야기는 그대로 남아 있다가 때가 되면 선다 — 사람이 먼저 떠나면 서지 않는다 */
+  const TALE_START = 6, TALE_GAP = [6, 12];
+  const paced = st => { const m = mem(st); return elapsed(st) >= TALE_START && !(m.taleNext > now(st)); };
+  const spend = st => { mem(st).taleNext = now(st) + rr(TALE_GAP[0], TALE_GAP[1]); };
 
   /* ── 인물평 목록 ────────────────────────────────────────────────────
    *  who   평의 대상
@@ -496,6 +503,7 @@ const RENOWN_EVENTS = (() => {
     id: t.id, title: t.title, tier: t.by ? 1 : 0,
     cond: st => {
       if (!cities(st, pc(st)).length) return false;
+      if (!paced(st)) return false;
       if (t.y && (st.year < t.y[0] || st.year > t.y[1])) return false;
       /* 평의 대상이 내 군주라면 그때의 대본(self)이 있어야 한다 */
       if (t.who === pRuler(st) && !t.self) return false;
@@ -503,6 +511,7 @@ const RENOWN_EVENTS = (() => {
     },
     chance: st => (inReach(st, t.who) === 'other' ? 0.18 : 0.4),
     run: async (st, lines) => {
+      spend(st);
       const where = inReach(st, t.who);
       const g = DEF;
       const G = { ...g, ...(t.gain || {}) };

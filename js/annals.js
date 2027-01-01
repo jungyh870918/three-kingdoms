@@ -41,10 +41,11 @@ const ANNALS_EVENTS = (() => {
      * ══════════════════════════════════════════════════════════════ */
     {
       id: 'an_dunjeon', title: '둔전(屯田)', tier: 2,
+      news: '사사', who: st => (clanByRuler(st, '조조') || {}).id,
       /* 건안 원년(196), 조지·한호가 건의하고 임준이 크게 벌였다 */
       cond: st => {
         const cao = clanByRuler(st, '조조');
-        return !!cao && st.year >= 196 && cities(st, cao.id).length >= 4;
+        return !!cao && st.year >= 196 && (cities(st, cao.id).includes(20) || cities(st, cao.id).length >= 4);   // 허도 근방에서 열었다 — 땅 둘로 시작하는 195 판도
       },
       chance: () => 0.6,
       run: async (st, lines) => {
@@ -66,6 +67,7 @@ const ANNALS_EVENTS = (() => {
     },
     {
       id: 'an_guhyeon', title: '구현령 — 오직 재주만 보고 뽑는다', tier: 2,
+      news: '사사', who: st => (clanByRuler(st, '조조') || {}).id,
       cond: st => {
         const cao = clanByRuler(st, '조조');
         return !!cao && st.year >= 208 && cities(st, cao.id).length >= 8 && elapsed(st) >= 6;
@@ -97,6 +99,7 @@ const ANNALS_EVENTS = (() => {
     },
     {
       id: 'an_seosin', title: '원소의 서신을 태우다', tier: 1,
+      news: '사사', who: st => (clanByRuler(st, '조조') || {}).id,
       cond: st => {
         const cao = clanByRuler(st, '조조');
         return !!cao && flag(st, 'gwando') && since(st, 'gwando') >= 1;
@@ -118,6 +121,7 @@ const ANNALS_EVENTS = (() => {
     },
     {
       id: 'an_jeokbyeok_yeok', title: '적벽 — 강 위의 역병', tier: 2,
+      news: '지방', who: st => [(clanByRuler(st, '조조') || {}).id, (sun(st) || {}).id],
       cond: st => {
         const cao = clanByRuler(st, '조조'); const sn = sun(st);
         if (!cao || !sn || st.year < 208) return false;
@@ -151,6 +155,7 @@ const ANNALS_EVENTS = (() => {
     },
     {
       id: 'an_sunuk', title: '빈 그릇', tier: 4, fate: ['순욱'],
+      news: '사사', who: st => (clanByRuler(st, '조조') || {}).id,
       cond: st => {
         const cao = clanByRuler(st, '조조');
         if (!cao || !serves(st, '순욱', cao.id)) return false;
@@ -176,6 +181,7 @@ const ANNALS_EVENTS = (() => {
     },
     {
       id: 'an_choiyeom', title: '최염의 옥사', tier: 4,
+      news: '사사', who: st => (clanByRuler(st, '조조') || {}).id,
       cond: st => {
         const cao = clanByRuler(st, '조조');
         return !!cao && (flag(st, 'wiwang') || st.year >= 216) && cities(st, cao.id).length >= 14 &&
@@ -200,6 +206,7 @@ const ANNALS_EVENTS = (() => {
     },
     {
       id: 'an_jochung', title: '창서(倉舒)', tier: 1,
+      news: '사사', who: st => (clanByRuler(st, '조조') || {}).id,
       cond: st => {
         const cao = clanByRuler(st, '조조');
         /* 조충은 건안 13년(208) 열세 살에 죽었다 — 그 뒤 조조가 문관과 옛일을 말한다 */
@@ -223,6 +230,7 @@ const ANNALS_EVENTS = (() => {
     },
     {
       id: 'an_chaeyeom', title: '흉노에서 돌아온 붓', tier: 1,
+      news: '사사', who: st => (clanByRuler(st, '조조') || {}).id,
       cond: st => {
         const cao = clanByRuler(st, '조조');
         return !!cao && st.year >= 207 && cities(st, cao.id).some(id => [12, 13, 4].includes(id));
@@ -359,6 +367,7 @@ const ANNALS_EVENTS = (() => {
     },
     {
       id: 'an_joye_tomok', title: '허창의 궁궐', tier: 2,
+      news: '사사', who: st => (clanByRuler(st, '조예') || {}).id,
       cond: st => {
         const w = clanByRuler(st, '조예');
         return !!w && st.year >= 233 && cities(st, w.id).length >= 14 && elapsed(st) >= 8;
@@ -447,6 +456,7 @@ const ANNALS_EVENTS = (() => {
      * ══════════════════════════════════════════════════════════════ */
     {
       id: 'an_tapsang', title: '탑상책(榻上策)', tier: 1,
+      news: '사사', who: st => (sun(st) || {}).id,
       cond: st => {
         const sn = sun(st); if (!sn) return false;
         return serves(st, '노숙', sn.id) && st.year >= 200 && cities(st, sn.id).length >= 3;
@@ -492,6 +502,7 @@ const ANNALS_EVENTS = (() => {
     },
     {
       id: 'an_juyu_chwichok', title: '주유의 마지막 계책', tier: 4, fate: ['주유'],
+      news: '사사', who: st => (sun(st) || {}).id,
       cond: st => {
         const sn = sun(st); if (!sn) return false;
         if (!serves(st, '주유', sn.id) || st.year < 209) return false;
@@ -518,6 +529,7 @@ const ANNALS_EVENTS = (() => {
     },
     {
       id: 'an_seokjeong', title: '석정 — 거짓 항복', tier: 3, fate: ['조휴'],
+      news: '지방', who: st => [(sun(st) || {}).id, clanOf(st, '조휴')],
       cond: st => {
         const sn = sun(st); if (!sn) return false;
         if (!serves(st, '육손', sn.id) || !alive(st, '조휴')) return false;
@@ -701,6 +713,7 @@ const ANNALS_EVENTS = (() => {
     },
     {
       id: 'an_jegal_beopchi', title: '엄하되 원망이 없다', tier: 1,
+      news: '사사', who: st => clanOf(st, '제갈량'),
       cond: st => {
         const ci = clanOf(st, '제갈량'); if (ci < 0) return false;
         return cities(st, ci).includes(41) && st.year >= 214;
@@ -747,6 +760,7 @@ const ANNALS_EVENTS = (() => {
     },
     {
       id: 'an_jourun_gigok', title: '기곡 — 스스로 후미를 맡다', tier: 1,
+      news: '사사', who: st => clanOf(st, '제갈량'),
       cond: st => {
         const ci = clanOf(st, '제갈량'); if (ci < 0) return false;
         return serves(st, '조운', ci) && flag(st, 'chulsa') && st.year >= 226;

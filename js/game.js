@@ -502,6 +502,7 @@ const Game = (() => {
       if (cap.length) lines.push(`${UI.og(cap.join('  '))} 를 포로로 잡았습니다`);
       if (dead.length) lines.push(`${UI.rd(dead.join('  '))} 가 전사했습니다`);
       await UI.report(lines);
+      if (atkClan === st.playerClan && cap.length) await disposePrisoners(cap, defClan, toCity);
     } else {
       // 공격 실패 → 생존군 귀환
       const f = st.cities[fromCity];
@@ -509,12 +510,15 @@ const Game = (() => {
       const sparedA = spare(res.dead.A, atkClan), sparedD = spare(res.dead.D, d.clan);
       res.dead.A.forEach(nm => killGen(nm));
       res.dead.D.forEach(nm => killGen(nm));
-      res.captured.forEach(nm => { if (st.gens[nm]) { st.gens[nm].clan = -3; st.gens[nm].city = toCity; d.prisoners.push(nm); } });
+      /* 사로잡힌 공격 장수는 떠나온 성의 명단에서 빼고 옥에 넣는다(예전엔 그 성 명단에도 남아 두 곳에 있었다) */
+      res.captured.forEach(nm => { if (st.gens[nm]) { removeFromCity(nm); st.gens[nm].clan = -3; st.gens[nm].city = toCity; d.prisoners.push(nm); } });
       const lines = [`${UI.rd(cname(toCity) + ' 공략 실패')}. 군은 물러났습니다`];
       if (res.dead.A.length) lines.push(`${UI.rd(res.dead.A.join('  '))} 가 전사했습니다`);
       const back = sparedA.concat(sparedD);
       if (back.length) lines.push(`${UI.gr(back.join('  '))} 는 죽은 줄 알았으나 살아 돌아왔습니다`);
+      if (res.captured.length && d.clan === st.playerClan) lines.push(`${UI.og(res.captured.join('  '))} 를 포로로 잡았습니다`);
       await UI.report(lines);
+      if (d.clan === st.playerClan && res.captured.length) await disposePrisoners(res.captured, atkClan, toCity);
     }
     st.cities[fromCity] && assignOfficers(fromCity);
     assignOfficers(toCity);
@@ -523,6 +527,49 @@ const Game = (() => {
     if (succ.length) await UI.report(succ);
     refresh(st.cursorCity);
     return res;
+  }
+
+  /* 사로잡은 장수의 처분 — 2027-01-01 사용자 «상대 군주의 처분에서 사형이 될지 투옥될지 풀어줄지 정할 수 있게».
+   *  플레이어가 이긴 싸움에서 잡은 사람을 군주부터 하나씩 정한다:
+   *   옥에 가둔다(지금까지처럼 — 나중에 «등용»으로 권할 수 있다) · 풀어 보낸다(제 세력의 성으로, 세력의 땅이 없으면 재야로) · 벤다.
+   *  둘 이상 남았으면 «나머지는 모두 옥에»로 건너뛴다. 후계는 이 처분 뒤에 정하므로(checkRulers),
+   *  풀어 보낸 군주는 그대로 군주로 돌아가고, 가두거나 벤 군주의 세력은 뒤를 세운다. */
+  async function disposePrisoners(names, clanIdx, cid) {
+    const c = st.cities[cid];
+    if (!c || c.clan !== st.playerClan) return;
+    const cl = clanIdx >= 0 ? st.clans[clanIdx] : null, lordName = cl ? cl.ruler : null;
+    const list = names.filter(n => st.gens[n] && c.prisoners.includes(n))
+      .sort((a, b) => (b === lordName) - (a === lordName));
+    const lines = [];
+    /* 받침에 맞춘 조사 — «원소를» · «안량을» · «평원으로» · «업으로» */
+    const jong = w => { const c = String(w).charCodeAt(String(w).length - 1) - 0xAC00; return c >= 0 && c < 11172 && c % 28 !== 0 ? c % 28 : 0; };
+    const eul = w => w + (jong(w) ? '을' : '를'), ga = w => w + (jong(w) ? '이' : '가');
+    const ro = w => w + (jong(w) && jong(w) !== 8 ? '으로' : '로');
+    for (let k = 0; k < list.length; k++) {
+      const nm = list[k], lord = nm === lordName;
+      const home = cl && cl.alive ? clanCities(clanIdx).filter(x => x !== cid) : [];
+      const items = [
+        { label: '1 옥에 가둔다', meta: '뒤에 등용을 권할 수 있다' },
+        { label: '2 풀어 보낸다', meta: home.length ? ro(cname(home[0])) : '돌아갈 곳이 없어 재야로' },
+        { label: '3 벤다', meta: lord ? (home.length ? '그 세력은 뒤를 세운다' : '남은 땅이 없어 세력이 끝난다') : '' },
+      ];
+      if (list.length - k > 1) items.push({ label: '4 나머지는 모두 옥에' });
+      const i = await UI.menu(items, { title: `${lord ? '적 군주 ' : ''}${nm}의 처분`, center: true, noCancel: true });
+      if (i === 3) break;
+      if (i === 1) {
+        c.prisoners.splice(c.prisoners.indexOf(nm), 1);
+        const g = st.gens[nm];
+        if (home.length) moveGen(nm, home[0], clanIdx);
+        else { g.clan = -1; g.city = cid; g.loyal = 0; g.found = false; }
+        st.hist.push([st.year, st.month, `${ga(player().ruler)} 사로잡은 ${eul(nm)} 풀어 보냄`]);
+        lines.push(`${UI.gr(eul(nm))} 풀어 보냈습니다`);
+      } else if (i === 2) {
+        killGen(nm);
+        st.hist.push([st.year, st.month, `${ga(player().ruler)} 사로잡은 ${eul(nm)} 벰`]);
+        lines.push(`${UI.rd(eul(nm))} 베었습니다`);
+      }
+    }
+    if (lines.length) await UI.report(lines);
   }
 
   function killGen(nm) {
@@ -573,40 +620,44 @@ const Game = (() => {
     if (!cs.length) return null;
     const score = n => S(n)[2] + S(n)[3] + S(n)[1] / 2;
     /* 천거 사연(js/talent.js)이 기다리는 사람 — 주유 · 제갈량 같은 이가 남의 세력의 대를 이어 군주가 되면 그 사연이 사라진다 */
-    const story = n => typeof TALENT !== 'undefined' && TALENT.some(t => t.who === n || (t.also || []).includes(n));
-    const pick = gs => gs.sort((a, b) => (story(a.name) - story(b.name)) || (score(b.name) - score(a.name)))[0];
-    /* 재야 */
-    const free = pick(Object.values(st.gens)
-      .filter(g => g.clan === -1 && cs.includes(g.city)));
-    if (free) {
-      free.clan = clanIdx; free.loyal = 100; free.found = false; free.acted = true;
-      if (!st.cities[free.city].gens.includes(free.name)) st.cities[free.city].gens.push(free.name);
-      return { name: free.name, how: '재야' };
+    const story = n => typeof TALENT !== 'undefined' && TALENT.some(t => t.who === n || (t.also || []).includes(n)) ? 1 : 0;
+    /* 남의 집 후계(HEIRS) — 조비 · 손권 같은 이가 아직 재야라고 남의 세력을 잇지 않게 */
+    const kin = n => Object.entries(HEIRS).some(([r, h]) => h === n && st.gens[r] && st.gens[r].clan >= 0 && st.gens[r].clan !== clanIdx) ? 1 : 0;
+    /* 컴퓨터 세력은 이름난 사람을 뒤로 — 변방 소세력의 대를 관우 · 방통 · 순욱 같은 이가 잇지 않게
+       (정사에서 그런 자리는 그 고을 사람이나 아들이 이었다). 플레이어 세력은 지금처럼 고을 · 포로 · 이웃 · 먼 곳 순, 재주 순 */
+    const ai = clanIdx !== st.playerClan;
+    const fame = n => { const s = S(n); return ai && (s[0] >= 85 || s[1] >= 88 || s[4] >= 88) ? 1 : 0; };
+    const near = new Set(cs.flatMap(id => [id, ...(ADJ[id] || [])]));
+    const SRC = ai ? { own: 0, nb: 1, pris: 2, rest: 3 } : { own: 0, pris: 1, nb: 2, rest: 3 };
+    const cand = [];
+    Object.values(st.gens).forEach(g => {
+      if (g.clan !== -1) return;
+      cand.push({ n: g.name, src: cs.includes(g.city) ? 'own' : near.has(g.city) ? 'nb' : 'rest' });
+    });
+    cs.forEach(cid => st.cities[cid].prisoners.forEach(n => { if (st.gens[n]) cand.push({ n, src: 'pris', cid }); }));
+    if (!cand.length) return null;
+    cand.sort((x, y) => ai
+      ? (story(x.n) + kin(x.n) - story(y.n) - kin(y.n)) || (fame(x.n) - fame(y.n)) || (SRC[x.src] - SRC[y.src]) || (score(y.n) - score(x.n))
+      : (SRC[x.src] - SRC[y.src]) || (story(x.n) + kin(x.n) - story(y.n) - kin(y.n)) || (score(y.n) - score(x.n)));
+    const c = cand[0], g = st.gens[c.n];
+    if (c.src === 'own') {
+      g.clan = clanIdx; g.loyal = 100; g.found = false; g.acted = true;
+      if (!st.cities[g.city].gens.includes(g.name)) st.cities[g.city].gens.push(g.name);
+      return { name: g.name, how: '재야' };
     }
-    /* 포로 */
-    for (const cid of cs) {
-      const arr = st.cities[cid].prisoners;
-      if (!arr.length) continue;
-      const nm = arr.slice().sort((a, b) => score(b) - score(a))[0];
-      arr.splice(arr.indexOf(nm), 1);
-      const g = st.gens[nm];
-      if (!g) continue;
-      g.clan = clanIdx; g.city = cid; g.loyal = 70; g.acted = true;
-      if (!st.cities[cid].gens.includes(nm)) st.cities[cid].gens.push(nm);
-      return { name: nm, how: '포로' };
+    if (c.src === 'pris') {
+      const arr = st.cities[c.cid].prisoners; arr.splice(arr.indexOf(c.n), 1);
+      g.clan = clanIdx; g.city = c.cid; g.loyal = 70; g.acted = true;
+      if (!st.cities[c.cid].gens.includes(c.n)) st.cities[c.cid].gens.push(c.n);
+      return { name: c.n, how: '포로' };
     }
-    /* 천하의 재야 — 후기 시나리오는 살아 있는 인물이 적어 내 고을에 아무도 없을 수 있다.
-       땅을 가진 세력이 사람 하나 없어 하룻밤에 사라지는 것보다는 멀리서 불러오는 편이 낫다. */
-    const far = pick(Object.values(st.gens)
-      .filter(g => g.clan === -1));
-    if (far) {
-      const seat = cs[0];
-      removeFromCity(far.name);
-      far.clan = clanIdx; far.city = seat; far.loyal = 100; far.found = false; far.acted = true;
-      st.cities[seat].gens.push(far.name);
-      return { name: far.name, how: '먼 고을' };
-    }
-    return null;
+    /* 이웃 · 천하의 재야 — 후기 시나리오는 살아 있는 인물이 적어 내 고을에 아무도 없을 수 있다.
+       땅을 가진 세력이 사람 하나 없어 하룻밤에 사라지는 것보다는 멀리서 불러오는 편이 낫다 */
+    const seat = cs[0];
+    removeFromCity(g.name);
+    g.clan = clanIdx; g.city = seat; g.loyal = 100; g.found = false; g.acted = true;
+    st.cities[seat].gens.push(g.name);
+    return { name: g.name, how: '먼 고을' };
   }
 
   function checkRulers() {
@@ -1251,15 +1302,19 @@ const Game = (() => {
 
   function bestLead(c) { return c.gens.length ? Math.max(...c.gens.map(n => S(n)[4])) : 30; }
 
-  /* 역사의 겨냥 (SCENARIOS[].aims = [[군주, [성…], 이 해까지] …]) — 한 군주의 줄이 여럿이면 차례로.
+  /* 역사의 겨냥 (SCENARIOS[].aims = [[군주, [성…], 이 해까지, (이 해부터)] …]) — 한 군주의 줄이 여럿이면 차례로.
+   *  넷째 칸이 있으면 그 해가 되어서야 겨냥한다 — 정사보다 너무 일찍 쳐서 그 사건의 때를 놓치지 않게.
    *  줄이 풀리는 때: 그 해가 되었다 · 겨냥한 성이 모두 나나 동맹의 것 · 남은 성이 모두 플레이어의 것.
    *  EU4 의 «정복 목록 밖 ×0 · 영유권 ×2», HoI4 의 conquer ±200 과 abort, Dawn of Civilization 의 성마다 war value 에서 왔다
    *  (docs/EVENTS_PLAN.md 7 절) */
   const AIM = { edge: 0.7, off: 2, score: 3 };      // 195 판 24 판씩 재어 고름 — 끈 것 0.54 → 1.58 / 3 성 (EVENTS_PLAN 7 절)
   function aimOf(cl) {
-    const rows = ((SCENARIOS[st.scen] || {}).aims || []).filter(r => r[0] === cl.ruler);
-    for (const [, ids, until] of rows) {
-      if (st.year >= until) continue;
+    /* 줄은 군주가 아니라 집안을 따른다 — 시나리오에서 그 군주로 시작한 세력이면 대를 이은 사람도(손책 → 손권의 황조 겨냥).
+     *  CK3 몽골 침공이 테무진 → 같은 집안 → 대신할 사람으로 내려가는 것과 같은 생각(EVENTS_PLAN 11 절) */
+    const sc = SCENARIOS[st.scen] || {}, first = sc.clans && sc.clans[cl.id] ? sc.clans[cl.id][0] : null;
+    const rows = (sc.aims || []).filter(r => r[0] === cl.ruler || r[0] === first);
+    for (const [, ids, until, from] of rows) {
+      if (st.year >= until || (from && st.year < from)) continue;
       const left = ids.filter(t => st.cities[t] && st.cities[t].clan !== cl.id && !(st.cities[t].clan >= 0 && cl.allies[st.cities[t].clan]));
       if (!left.length || left.every(t => st.cities[t].clan === st.playerClan)) continue;
       return left;
@@ -1315,13 +1370,20 @@ const Game = (() => {
     const win = A * (0.8 + Math.random() * 0.5) > D;
     if (win) {
       const surv = Math.floor(send * (0.35 + Math.random() * 0.35));
-      const dead = d.gens.filter(() => Math.random() < 0.12);
-      const cap = d.gens.filter(n => !dead.includes(n) && Math.random() < 0.35);
+      /* 군주는 갈 성이 남아 있으면 그리로 물러난다(죽거나 잡히지 않는다) — 정사에서 군주가 성 하나를 잃고
+       *  사로잡혀 적에게 몸을 맡긴 일은 없다. 항복은 세력째로(유종 · 장로)였다 */
+      const lord = d.clan >= 0 && st.clans[d.clan] ? st.clans[d.clan].ruler : null;
+      const away = n => n === lord && clanCities(d.clan).some(x => x !== to);
+      /* 성이 떨어질 때 지키던 장수 — 무력이 높을수록 몸을 빼낸다(battle.js rout 와 같은 생각) */
+      /* 네임드(battle.js fame 과 같은 기준)는 성이 떨어져도 거의 죽지 않는다 — 2027-01-01 */
+      const fame = n => { const s = S(n); return s[0] >= 80 || s[1] >= 85 || s[4] >= 80; };
+      const dead = d.gens.filter(n => !away(n) && Math.random() < 0.12 * (S(n)[0] >= 90 ? .45 : S(n)[0] >= 80 ? .65 : 1) * (fame(n) ? .25 : 1));
+      const cap = d.gens.filter(n => !away(n) && !dead.includes(n) && Math.random() < 0.35);
       const wasPlayerNeighbor = false;
       captureCity(cl.id, to, surv, gens, cap, dead);
       st.cities[to].rice += Math.floor(rice * .4);
-      cap.forEach(nm => {                       // AI 는 절반쯤 등용
-        if (Math.random() < 0.45 && st.gens[nm]) {
+      cap.forEach(nm => {                       // AI 는 절반쯤 등용 — 사로잡은 군주는 쓰지 않는다
+        if (nm !== lord && Math.random() < 0.45 && st.gens[nm]) {
           const i2 = st.cities[to].prisoners.indexOf(nm);
           if (i2 >= 0) st.cities[to].prisoners.splice(i2, 1);
           st.gens[nm].clan = cl.id; st.gens[nm].city = to; st.gens[nm].loyal = rr(45, 70);
@@ -1551,7 +1613,7 @@ const Game = (() => {
     set: s => { st = s; if (typeof Tribes !== 'undefined') Tribes.init(st); }, refresh, diff, monthsIn,
     aiPhase, endOfMonth, checkEnd, tribeWar, tribeRaid,      // 검증용 · tribeRaid 는 사서 이벤트(오환의 침입 · 남만의 봉기)도 부른다
     assignOfficers, killGen, moveGen, captureCity, freeGensIn, player, checkRulers, removeFromCity, surrenderTo,
-    raiseSuccessor, AIM,                                    // AIM — 역사의 겨냥 무게(검증 도구가 바꿔 잰다)
+    raiseSuccessor, AIM, disposePrisoners,                  // AIM — 역사의 겨냥 무게(검증 도구가 바꿔 잰다) · disposePrisoners 검증용
     stat, grant, itemsOf,
   };
 })();
