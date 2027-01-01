@@ -1465,6 +1465,16 @@ const UI = (() => {
     }
     return best;
   }
+  /* 탁자 둘레의 자리는 몸의 방향이 정해져 있다(js/theater.js HALF · pos.fv, 2027-01-02 지시) — 말하는 사람을 따라 돌지 않는다.
+   *  등을 보일 자리인데 뒷모습 그림이 없는 사람(창 · 활 병사 · 엎드린 관리)과 윗사람은 그 쪽에 가장 가까운 앞모습으로 */
+  function fixedFace(c) {
+    const p = sceneSpec && sceneSpec.theater && sceneSpec.theater.pos[c.mark], v = p && p.fv;
+    if (!v) return null;
+    const a = AXES.find(x => x.v[0] === v[0] && x.v[1] === v[1]);
+    const lead = c.mark === sceneSpec.theater.lead;
+    if (!a.back || (!lead && castArt(c.key + '@back'))) return a;
+    return facing(c, { wx: c.wx + v[0], wy: c.wy + v[1] }, true);
+  }
   /* 그리기 — 얼굴 방향(c.face) · 말하는가(c.talking) · 몸짓(c.gest)으로 그림 하나를 고른다 */
   function paint(c, fade) {
     const f = c.face || AXES[0];
@@ -1545,7 +1555,7 @@ const UI = (() => {
       && castArt(gestKey(c, 'order', 2))) g = 'order';
     const go = () => {
       if (!g) return;
-      if (g === 'kneel') {                       // 아뢰는 이는 말을 받는 사람이 아니라 윗사람을 보고 꿇는다
+      if (g === 'kneel' && !fixedFace(c)) {     // 아뢰는 이는 말을 받는 사람이 아니라 윗사람을 보고 꿇는다(탁자 둘레는 제자리 방향 그대로)
         const lead = cast.find(o => o.mark === sceneSpec.theater.lead);
         if (lead) c.face = facing(c, lead, !castArt(c.key + '@back'));
       }
@@ -1628,6 +1638,7 @@ const UI = (() => {
       c.talking = c === talker;
       /* 옥좌에 앉은 군주는 돌아앉지 않는다 — 옥좌가 보는 쪽(+x, 앉은 그림의 방향)으로 */
       if (c.seat) c.face = AXES[0];
+      else if (fixedFace(c)) c.face = fixedFace(c);
       else if (!(c.gest && c.gest.g === 'kneel')) c.face = t ? facing(c, t, c === lead || !castArt(c.key + '@back')) : AXES[0];
       paint(c);
       c.el.classList.toggle('talk', c.talking);
