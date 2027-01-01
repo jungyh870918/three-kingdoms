@@ -1142,7 +1142,7 @@ const PAINT = {
    "top": 0.0375
   },
   "GEN_BARBARIAN": {
-   "top": 0.0792
+   "top": 0.0844
   },
   "GEN_BARBARIAN@back": {
    "top": 0.0792
@@ -1184,7 +1184,7 @@ const PAINT = {
    "s": 0.9941
   },
   "GEN_GENERAL_B": {
-   "top": 0.0281
+   "top": 0.0177
   },
   "GEN_GENERAL_B@back": {
    "top": 0.0323
@@ -1199,7 +1199,7 @@ const PAINT = {
    "s": 0.9978
   },
   "GEN_GENERAL_B@look": {
-   "s": 1.0059
+   "s": 0.9985
   },
   "GEN_LADY": {
    "k": 0.95,
@@ -1300,7 +1300,7 @@ const PAINT = {
    "s": 1
   },
   "GUANPING": {
-   "top": 0.0187
+   "top": 0.0146
   },
   "GUANPING@back": {
    "top": 0.0177
@@ -1541,7 +1541,7 @@ const PAINT = {
    "s": 0.9993
   },
   "LINGTONG": {
-   "top": 0.0406
+   "top": 0.0385
   },
   "LINGTONG@back": {
    "top": 0.0417
@@ -1703,7 +1703,7 @@ const PAINT = {
    "s": 1.0022
   },
   "MACHAO": {
-   "top": 0.0615
+   "top": 0.0552
   },
   "MACHAO@back": {
    "top": 0.0708
@@ -2045,7 +2045,7 @@ const PAINT = {
    "top": 0.0219
   },
   "XUHUANG": {
-   "top": 0.0115
+   "top": 0.0094
   },
   "XUHUANG@back": {
    "top": 0.0125
@@ -2153,7 +2153,7 @@ const PAINT = {
    "top": 0.0094
   },
   "ZHANGFEI": {
-   "top": 0.1417
+   "top": 0.1479
   },
   "ZHANGFEI@back": {
    "top": 0.174
@@ -2165,10 +2165,10 @@ const PAINT = {
    "s": 1
   },
   "ZHANGFEI@bow2": {
-   "s": 1.0021
+   "s": 0.9978
   },
   "ZHANGFEI@look": {
-   "s": 0.9886
+   "s": 1.0015
   },
   "ZHANGHE": {
    "top": 0.0052
